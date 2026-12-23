@@ -252,11 +252,12 @@ private fun Inside(a: MainActivity, p: Palette) {
     val all = data?.positions ?: emptyList()
     val inset = WindowInsets.safeDrawing.asPaddingValues()
     var tab by rememberSaveable { mutableStateOf(HOME) }                 // a sign of the bar: Home, what the server has (Pages.sections), Settings
+    var find by rememberSaveable { mutableStateOf(false) }              // the search lies over everything
     val more = Pages.sections.orEmpty()
     val section = more.firstOrNull { it.sign == tab }
     LaunchedEffect(more, tab) { if (tab != HOME && tab != SETTINGS && section == null) tab = HOME }      // (after a way back to an older Axiom)
     LaunchedEffect(connected) { if (!connected) Pages.sample(a.applicationContext) }      // while he looks around
-    LaunchedEffect(section == null) { if (section == null) Pages.look(emptySet()) }
+    LaunchedEffect(section == null, find) { if (section == null && !find) Pages.look(emptySet()) }
     var check by rememberSaveable { mutableStateOf(false) }             // Settings: the page "Check this phone"
     var warm by remember { mutableStateOf<Position?>(null) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
@@ -361,7 +362,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             }.clearAndSetSemantics { }, inset.calculateTopPadding(), inset.calculateBottomPadding(), true, onBack = { })
         }
 
-        BackHandler(enabled = tab != HOME && open == null && big == null) { if (check) check = false else tab = HOME }
+        BackHandler(enabled = tab != HOME && open == null && big == null && !find) { if (check) check = false else tab = HOME }
 
         // ---- the board
         val rail = if (wide) 64.dp else 0.dp
@@ -431,7 +432,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                 }
             }
         } else if (section != null) {
-            SectionScreen(p, section, wide, half, rail, inset)
+            SectionScreen(p, section, wide, half, rail, inset, !find)
         } else if (check) {
             Checks(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = false }
         } else {
@@ -450,6 +451,8 @@ private fun Inside(a: MainActivity, p: Palette) {
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) { Signs(p, tab, more) { tab = it; check = false } }
         }
+
+        if (more.isNotEmpty() && (wide || open == null)) Lens(p, Modifier.align(Alignment.TopEnd).padding(top = inset.calculateTopPadding() + 7.dp, end = 8.dp)) { find = true }
 
         // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
         val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
@@ -511,6 +514,13 @@ private fun Inside(a: MainActivity, p: Palette) {
                     )
                 }
             }
+        }
+        if (find) {
+            Search(p, inset, settings = {
+                find = false
+                check = false
+                tab = SETTINGS
+            }) { find = false }
         }
         val chart = big
         if (chart != null && data != null) {

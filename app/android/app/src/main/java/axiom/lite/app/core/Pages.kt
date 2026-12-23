@@ -39,6 +39,11 @@ class Block(val title: String, val lead: String, val say: String, val about: Str
 
 class Head(val caption: String, val value: Double?, val unit: String, val tone: String, val signed: Boolean, val chip: String)
 class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>)
+/** One thing the search can find. [go] empty: the app cannot show it; [title] is then the command that does it in Telegram. */
+class Found(val title: String, val under: String, val go: String, val words: String) {
+    val all: String = "$title $under $words".lowercase()
+}
+
 class Section(val name: String, val sign: String, val pages: List<Pair<String, String>>)
 
 /**
@@ -51,9 +56,14 @@ object Pages {
         private set
     val pages = mutableStateMapOf<String, Page>()
 
+    /** Everything there is, by name (the page "find"). */
+    var find by mutableStateOf<List<Found>>(emptyList())
+        private set
+
     /** Why a page is not here, by its key. */
     val trouble = mutableStateMapOf<String, String>()
 
+    const val FIND = "find"
     private var marks: Map<String, String> = emptyMap()
     private var indexMark: String? = null
     private val have = HashMap<String, String?>()
@@ -62,6 +72,7 @@ object Pages {
 
     fun clear() {
         sections = null
+        find = emptyList()
         pages.clear()
         trouble.clear()
         marks = emptyMap()
@@ -78,11 +89,13 @@ object Pages {
         Api.scope.launch {
             val j = JSONObject(c.assets.open("pages.json").use { String(it.readBytes()) })
             val s = readSections(j.getJSONObject("index"))
-            val p = j.keys().asSequence().filter { it != "index" }.associateWith { readPage(j.getJSONObject(it)) }
+            val p = j.keys().asSequence().filter { it != "index" && it != FIND }.associateWith { readPage(j.getJSONObject(it)) }
+            val f = readFind(j.getJSONObject(FIND))
             withContext(Dispatchers.Main) {
                 if (made) {
                     sections = s
                     pages.putAll(p)
+                    find = f
                 }
             }
         }
@@ -132,10 +145,12 @@ object Pages {
             }
             try {
                 val (j, mark) = Api.news("$base/api/page/$k", secret, null) ?: continue
-                val p = readPage(j)
+                val p = if (k == FIND) null else readPage(j)
+                val f = if (k == FIND) readFind(j) else null
                 withContext(Dispatchers.Main) {
                     if (Vault.secret == secret) {
-                        pages[k] = p
+                        if (p != null) pages[k] = p
+                        if (f != null) find = f
                         trouble.remove(k)
                         have[k] = mark?.trim('"')
                     }
@@ -152,6 +167,8 @@ object Pages {
     private fun readSections(j: JSONObject): List<Section> = j.getJSONArray("sections").objects().map { s ->
         Section(s.str("name"), s.str("sign"), s.getJSONArray("pages").lists().map { it.getString(0) to it.getString(1) })
     }.filter { it.pages.isNotEmpty() }.take(3)
+
+    private fun readFind(j: JSONObject): List<Found> = j.getJSONArray("rows").objects().map { Found(it.str("title"), it.str("under"), it.str("go"), it.str("words")) }
 
     private fun readPage(j: JSONObject): Page {
         val h = j.optJSONObject("head")

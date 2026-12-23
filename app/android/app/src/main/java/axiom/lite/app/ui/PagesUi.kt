@@ -49,7 +49,7 @@ import axiom.lite.app.core.Section
  * something, the first thing of the list does. Folding and unfolding keeps the place: only ``path`` says what is open.
  */
 @Composable
-fun SectionScreen(p: Palette, s: Section, wide: Boolean, half: Dp, rail: Dp, inset: PaddingValues) {
+fun SectionScreen(p: Palette, s: Section, wide: Boolean, half: Dp, rail: Dp, inset: PaddingValues, seen: Boolean) {
     var at by rememberSaveable(s.sign) { mutableIntStateOf(0) }
     var path by rememberSaveable(s.sign) { mutableStateOf("") }      // what is open, one key after the other, the last one is seen
     val (key, _) = s.pages[at.coerceIn(0, s.pages.size - 1)]
@@ -66,7 +66,7 @@ fun SectionScreen(p: Palette, s: Section, wide: Boolean, half: Dp, rail: Dp, ins
     fun back() {
         path = path.substringBeforeLast('|', "")
     }
-    LaunchedEffect(key, beside) { Pages.look(setOf(key, beside).filter { it.isNotEmpty() }.toSet()) }
+    LaunchedEffect(key, beside, seen) { if (seen) Pages.look(setOf(key, beside).filter { it.isNotEmpty() }.toSet()) }
     BackHandler(enabled = path.isNotEmpty()) { back() }
 
     val top = inset.calculateTopPadding() + 68.dp
@@ -116,7 +116,7 @@ fun SectionScreen(p: Palette, s: Section, wide: Boolean, half: Dp, rail: Dp, ins
 
 /** From one page to the next: deeper comes from the right, back goes to the right. Short, and nothing with movement switched off. */
 @Composable
-private fun Turning(key: String, depth: Int, modifier: Modifier, content: @Composable (String) -> Unit) {
+internal fun Turning(key: String, depth: Int, modifier: Modifier, content: @Composable (String) -> Unit) {
     val step = with(LocalDensity.current) { 26.dp.roundToPx() }
     AnimatedContent(
         key to depth, modifier,
@@ -130,7 +130,7 @@ private fun Turning(key: String, depth: Int, modifier: Modifier, content: @Compo
 }
 
 @Composable
-private fun Title(p: Palette, title: String, back: (() -> Unit)?) {
+internal fun Title(p: Palette, title: String, back: (() -> Unit)?) {
     val view = LocalView.current
     val tap = if (back == null) Modifier else Modifier.clickable(interactionSource = null, indication = null) {
         Knock.tap(view)
@@ -143,7 +143,7 @@ private fun Title(p: Palette, title: String, back: (() -> Unit)?) {
 }
 
 @Composable
-private fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go: (String) -> Unit) {
+internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go: (String) -> Unit) {
     if (page == null) {
         val why = Pages.trouble[key]
         Card(p, Modifier.fillMaxWidth()) {
