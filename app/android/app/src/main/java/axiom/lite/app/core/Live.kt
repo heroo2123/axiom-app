@@ -29,7 +29,7 @@ class Agent(val state: String, val words: String)
 /** What stands on Home: everything the server said, ready to draw. */
 class Home(
     val who: String, val real: Boolean, val label: String, val quote: String, val equity: Double, val paused: String, val positions: List<Position>, val bots: List<Item>,
-    val messages: List<Item>, val agent: Agent?, val needs: Int, val at: Long, val zone: ZoneId,
+    val messages: List<Item>, val agent: Agent?, val needs: Int, val at: Long, val zone: ZoneId, val marked: Set<String>, val dayBlocks: List<Int>,
 )
 
 /**
@@ -46,6 +46,10 @@ object Live {
     var trouble by mutableStateOf("")
         private set
     val candles = mutableStateMapOf<String, List<Candle>>()
+
+    /** The last week as it was measured, every quarter of an hour: [time, the account, the same money in Bitcoin]. */
+    var week by mutableStateOf<List<DoubleArray>>(emptyList())
+        private set
 
     private var job: Job? = null
     private var homeMark: String? = null
@@ -72,7 +76,11 @@ object Live {
                     if (round % LINE_EVERY == 0 || lines == null) {
                         Api.news("$base/api/line", secret, lineMark)?.let { (j, mark) ->
                             val l = curves(j, home?.zone ?: ZoneId.systemDefault())
-                            withContext(Dispatchers.Main) { lines = l }
+                            val w = points(j.getJSONObject("periods").getJSONObject("week").optJSONArray("points"))
+                            withContext(Dispatchers.Main) {
+                                lines = l
+                                week = w
+                            }
                             lineMark = mark
                         }
                     }
@@ -106,6 +114,8 @@ object Live {
         trouble = ""
         candles.clear()
         asked.clear()
+        week = emptyList()
+        Charts.clear()
     }
 
     /** The last days of a coin in 4-hour candles, for its page. */
@@ -174,6 +184,7 @@ object Live {
             j.optJSONArray("feed").objects().takeLast(8).reversed().map { f -> Item(f.str("text").lineSequence().firstOrNull().orEmpty(), clock.format(Instant.ofEpochSecond(f.optLong("at")))) },
             a?.str("state")?.takeIf { it.isNotEmpty() && it != "OFF" }?.let { Agent(it, a.str("words")) },
             j.optJSONArray("waiting")?.length() ?: 0, j.optLong("at"), zone,
+            j.optJSONArray("marked")?.let { m -> (0 until m.length()).map { m.getString(it) } }.orEmpty().toSet(), j.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } }.orEmpty(),
         )
     }
 
@@ -193,9 +204,10 @@ object Live {
         return out
     }
 
+    private fun points(a: JSONArray?): List<DoubleArray> = if (a == null) emptyList() else (0 until a.length()).map { i -> a.getJSONArray(i).let { doubleArrayOf(it.getDouble(0), it.getDouble(1), it.getDouble(2)) } }
+
     private fun curves(j: JSONObject, zone: ZoneId): List<Curve> {
         val p = j.getJSONObject("periods")
-        fun points(a: JSONArray?): List<DoubleArray> = if (a == null) emptyList() else (0 until a.length()).map { i -> a.getJSONArray(i).let { doubleArrayOf(it.getDouble(0), it.getDouble(1), it.getDouble(2)) } }
         fun one(name: String, words: String, pts: List<DoubleArray>, pattern: String, o: JSONObject, real: Long?, more: String): Curve {
             val f = DateTimeFormatter.ofPattern(pattern, Locale.US).withZone(zone)
             if (pts.size < 2) return Curve(name, "", Curve.FLAT, Curve.FLAT, 0, "", empty = o.str("words").ifEmpty { "Not enough measured yet." }) { "" }

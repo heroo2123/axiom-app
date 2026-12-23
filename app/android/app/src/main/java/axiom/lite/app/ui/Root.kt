@@ -70,6 +70,7 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
@@ -97,7 +98,7 @@ private fun mix(a: Float, b: Float, q: Float) = a + (b - a) * q
  * The one thing that moves between a row and its page: a box. At q = 0 it lies exactly on the row, at q = 1 it is the whole screen. The texts keep their real size
  * and stand in its top left corner; the row's words go early, the page's words come after them. So nothing is drawn twice and nothing is ever stretched.
  */
-private fun boxOf(row: Rect?, q: Float, pull: Float, whole: Size): Rect {
+internal fun boxOf(row: Rect?, q: Float, pull: Float, whole: Size): Rect {
     val side = (pull * q * 0.06f).coerceIn(0f, whole.width * 0.07f)
     val full = Rect(side, pull * q, whole.width - side, whole.height + pull * q)
     val r = row ?: return full
@@ -105,7 +106,7 @@ private fun boxOf(row: Rect?, q: Float, pull: Float, whole: Size): Rect {
 }
 
 /** What is seen of the box: round while it is on its way, and at its start not over the header and the signs below, which lie above the row. */
-private class Seen(private val box: Rect, private val round: Float, private val top: Float, private val bottom: Float) : Shape {
+internal class Seen(private val box: Rect, private val round: Float, private val top: Float, private val bottom: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
         val t = maxOf(box.top, top)
         val b = maxOf(t, minOf(box.bottom, size.height - bottom))
@@ -207,6 +208,8 @@ private fun Inside(a: MainActivity, p: Palette) {
     val rows = remember { HashMap<String, Rect>() }                      // where each row lies: written while scrolling, so no state that would draw anything anew
     var aim by remember { mutableStateOf<Rect?>(null) }                  // the row the box grows from and goes back to
     val pages = remember { mutableMapOf<String, ScrollState>() }
+    var big by rememberSaveable { mutableStateOf<String?>(null) }       // the chart that fills the screen: "" the balance, or a coin
+    var bigFrom by remember { mutableStateOf<Rect?>(null) }
     val narrow = rememberScrollState()
     val right = rememberScrollState()
 
@@ -293,7 +296,10 @@ private fun Inside(a: MainActivity, p: Palette) {
                         }.padding(start = rail + 8.dp, end = 12.dp, top = inset.calculateTopPadding() + 60.dp),
                     ) {
                         Hero(p, data, period, null)
-                        BalanceCard(p, data.curves, data.quote, period, { period = it }, compact = true)
+                        BalanceCard(p, data.curves, data.quote, period, { period = it }, compact = true) {
+                            bigFrom = it
+                            big = ""
+                        }
                         Column(Modifier.weight(1f).padding(top = 12.dp).verticalScroll(narrow).padding(bottom = 32.dp)) { Rows(p, all, rows, open) { show(it, true) } }
                     }
                     // the right half stays where it is; only what stands in it changes
@@ -314,14 +320,20 @@ private fun Inside(a: MainActivity, p: Palette) {
                         if (o == null) {
                             Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(p, data) }
                         } else {
-                            PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) })
+                            PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) }, onFull = {
+                                bigFrom = it
+                                big = o.id
+                            })
                         }
                     }
                 }
             } else {
                 Column(Modifier.fillMaxSize().verticalScroll(narrow).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp)) {
                     Hero(p, data, period, narrow)
-                    BalanceCard(p, data.curves, data.quote, period, { period = it })
+                    BalanceCard(p, data.curves, data.quote, period, { period = it }) {
+                        bigFrom = it
+                        big = ""
+                    }
                     Spacer(Modifier.height(12.dp))
                     Rows(p, all, rows, null) { show(it, false) }
                     Beside(p, data)
@@ -387,6 +399,10 @@ private fun Inside(a: MainActivity, p: Palette) {
                         },
                         inset.calculateTopPadding(), inset.calculateBottomPadding(), true,
                         onBack = { back(false) },
+                        onFull = {
+                            bigFrom = it
+                            big = o.id
+                        },
                         onPull = { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } },
                         onLet = { v, far ->
                             if (pull.value > far || v > far * 5) back(false, -(v / (far * 12f)).coerceIn(0f, 6f)) else scope.launch { pull.animateTo(0f, Springs.page(), v) }
@@ -401,7 +417,12 @@ private fun Inside(a: MainActivity, p: Palette) {
                 }
             }
         }
-        if (wide) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
+        val chart = big
+        if (chart != null && data != null) {
+            val pos = all.firstOrNull { it.id == chart }
+            if (chart.isEmpty() || pos != null) Full(a, p, chart.ifEmpty { null }, pos, data.total, data.quote, bigFrom) { big = null } else big = null
+        }
+        if (wide && big == null) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
     }
 }
 
@@ -607,7 +628,7 @@ fun Coin(p: Palette, id: String) {
 @Composable
 private fun PositionPage(
     p: Palette, o: Position, scroll: ScrollState, modifier: Modifier, top: Dp, bottom: Dp, grip: Boolean,
-    onBack: () -> Unit, onPull: (Float) -> Unit = {}, onLet: (Float, Float) -> Unit = { _, _ -> }, onCatch: () -> Unit = {},
+    onBack: () -> Unit, onPull: (Float) -> Unit = {}, onLet: (Float, Float) -> Unit = { _, _ -> }, onCatch: () -> Unit = {}, onFull: (Rect?) -> Unit = {},
 ) {
     var far by remember { mutableFloatStateOf(1f) }
     LaunchedEffect(o.id) { if (o.candles.isEmpty()) Live.want(o.id) }
@@ -641,8 +662,12 @@ private fun PositionPage(
                 T("USDT", p.mut, Modifier.padding(start = 7.dp, bottom = 7.dp), 15f, FontWeight.Medium)
             }
         }
-        Card(p) {
-            T(if (o.stop != null || o.target != null) "Price, and where it closes" else "Price", p.ink, size = 15f, weight = FontWeight.SemiBold)
+        val place = remember { arrayOfNulls<Rect>(1) }
+        Card(p, Modifier.onGloballyPositioned { place[0] = it.boundsInRoot() }.spread { onFull(place[0]) }) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                T(if (o.stop != null || o.target != null) "Price, and where it closes" else "Price", p.ink, Modifier.weight(1f), 15f, FontWeight.SemiBold)
+                Sign(p, "Fill the screen", FULL) { onFull(place[0]) }
+            }
             T("4-hour candles: hollow rose, filled fell", p.mut, Modifier.padding(top = 8.dp, bottom = 8.dp), 14f)
             val list = o.candles.ifEmpty { Live.candles[o.id] }
             if (list.isNullOrEmpty()) {

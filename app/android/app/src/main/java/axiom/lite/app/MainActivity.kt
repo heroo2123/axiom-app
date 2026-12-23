@@ -109,6 +109,7 @@ class MainActivity : ComponentActivity() {
         Vault.secret = null
         Live.clear()
         pictures = false
+        java.io.File(cacheDir, "share").deleteRecursively()      // the last picture he shared
         cover()
         locked = true
     }

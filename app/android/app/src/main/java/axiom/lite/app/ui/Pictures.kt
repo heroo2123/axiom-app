@@ -3,6 +3,9 @@ package axiom.lite.app.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +38,10 @@ import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
@@ -156,7 +162,7 @@ private fun Density.geo(size: Size, from: FloatArray, to: FloatArray, fromB: Flo
 }
 
 /** Where a name can stand beside its line without lying on any line: the free place nearest to the line's end, not beyond the other line. */
-private fun clearOf(own: List<Float>, other: List<Float>, top: Float, bottom: Float, unit: Float): Float {
+internal fun clearOf(own: List<Float>, other: List<Float>, top: Float, bottom: Float, unit: Float): Float {
     val all = own + other
     val end = own.last()
     val mate = other.last()
@@ -181,7 +187,7 @@ private fun clearOf(own: List<Float>, other: List<Float>, top: Float, bottom: Fl
  * Slide a finger along them: both are read at once. The lines are one kept picture; the finger moves only what lies above it.
  */
 @Composable
-fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onPeriod: (Int) -> Unit, compact: Boolean = false) {
+fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onPeriod: (Int) -> Unit, compact: Boolean = false, onFull: (Rect?) -> Unit = {}) {
     val coin = Store.coin
     val percent = Store.percent
     val cur = curves[period]
@@ -213,13 +219,14 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
     LaunchedEffect(coin) { b.animateTo(if (coin) 1f else 0f, Springs.line()) }
     LaunchedEffect(percent, cur.real > 0) { g.animateTo(if (percent && cur.real > 0) 1f else 0f, Springs.line()) }
     val m = rememberTextMeasurer(32)
-    Card(p) {
+    val place = remember { arrayOfNulls<Rect>(1) }      // where the card lies now; no state, so that scrolling draws nothing anew
+    Card(p, Modifier.onGloballyPositioned { place[0] = it.boundsInRoot() }) {
         Choice(p, curves.map { it.name }, period, onPeriod)
         val room = Modifier.padding(top = 10.dp).fillMaxWidth().height(if (compact) 150.dp else 200.dp)
         if (cur.empty.isNotEmpty()) {
             Box(room, contentAlignment = Alignment.Center) { T(cur.empty, p.mut, size = 14f, align = TextAlign.Center) }
         } else {
-            Box(room.semantics { contentDescription = "Balance ${cur.words}, now ${num(cur.values.last().toDouble())} $quote. ${if (coin) cur.beside(cur.values.size - 1, quote) else ""}" }) {
+            Box(room.spread { onFull(place[0]) }.semantics { contentDescription = "Balance ${cur.words}, now ${num(cur.values.last().toDouble())} $quote. ${if (coin) cur.beside(cur.values.size - 1, quote) else ""}" }) {
                 Spacer(
                     Modifier.matchParentSize().drawWithCache {
                         val n = b.value
@@ -264,11 +271,13 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
         if (!compact && cur.more.isNotEmpty()) T(cur.more, p.mut, Modifier.padding(top = 8.dp), 13f)
         Row(Modifier.fillMaxWidth().padding(top = if (compact) 2.dp else 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Switch(p, "Bitcoin", coin) { Store.flipCoin() }
-            if (cur.real > 0) Switch(p, if (compact) "Percent" else "Percent scale", percent) { Store.flipPercent() }
-            Box(
+            if (cur.real > 0) Switch(p, if (compact) "%" else "Percent scale", percent, "Percent scale") { Store.flipPercent() }
+            if (!compact || cur.real == 0) Box(
                 Modifier.size(44.dp).semantics { contentDescription = "What are these lines?" }.clickable(interactionSource = null, indication = null) { why = !why },
                 contentAlignment = Alignment.Center,
             ) { Box(Modifier.size(24.dp).pill(p.soft, 12.dp), contentAlignment = Alignment.Center) { T("i", p.mut, size = 13f, weight = FontWeight.SemiBold) } }
+            Spacer(Modifier.weight(1f))
+            Sign(p, "Fill the screen", FULL) { onFull(place[0]) }
         }
         if (why) {
             T(
@@ -277,6 +286,27 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
                     (if (cur.real > 0) "\nPercent scale: the same height is the same percent, so the early years can be read too." else ""),
                 p.mut, Modifier.padding(top = 4.dp), 13f,
             )
+        }
+    }
+}
+
+/** Two fingers spread on a small chart open it to the whole screen. */
+fun Modifier.spread(open: () -> Unit): Modifier = this.pointerInput(Unit) {
+    awaitEachGesture {
+        awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        var wide = 1f
+        while (true) {
+            val e = awaitPointerEvent(PointerEventPass.Initial)
+            val fingers = e.changes.count { it.pressed }
+            if (fingers == 0) break
+            if (fingers >= 2) {
+                wide *= e.calculateZoom()
+                e.changes.forEach { it.consume() }
+                if (wide > 1.2f) {
+                    open()
+                    break
+                }
+            }
         }
     }
 }
@@ -335,10 +365,10 @@ private fun Beside(p: Palette, cur: Curve, quote: String) {
 
 /** A small switch with its name: filled = on. Its sign says it too, so it does not depend on the colour. */
 @Composable
-private fun Switch(p: Palette, name: String, on: Boolean, flip: () -> Unit) {
+private fun Switch(p: Palette, name: String, on: Boolean, said: String = name, flip: () -> Unit) {
     val view = LocalView.current
     Row(
-        Modifier.height(44.dp).semantics { contentDescription = "$name, ${if (on) "on" else "off"}" }.clickable(interactionSource = null, indication = null) {
+        Modifier.height(44.dp).semantics { contentDescription = "$said, ${if (on) "on" else "off"}" }.clickable(interactionSource = null, indication = null) {
             Knock.tap(view)
             flip()
         },

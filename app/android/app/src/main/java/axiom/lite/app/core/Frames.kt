@@ -24,7 +24,7 @@ object Frames {
 
     @Volatile private var spans: List<Span> = emptyList()
 
-    val names = listOf("open" to "Opening a position", "back" to "Going back", "scroll" to "Scrolling", "finger" to "Finger on the chart", "period" to "Changing the period")
+    val names = listOf("open" to "Opening a position", "back" to "Going back", "scroll" to "Scrolling", "finger" to "Finger on the chart", "period" to "Changing the period", "chart" to "Full-screen chart")
 
     @Synchronized
     fun begin(name: String) {
