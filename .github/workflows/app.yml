@@ -51,6 +51,10 @@ jobs:
         run: |
           set -eu -o pipefail
           O="$GITHUB_WORKSPACE/out"; G="$RUNNER_TEMP/gradle-$GRADLE/bin/gradle"
+          for t in 1 2 3; do      # the library servers sometimes refuse a moment: asked again before anything is built
+            "$G" --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > /dev/null 2> "$O/first.log" && break
+            sleep $((t * 30))
+          done
           for c in 1 2 3; do
             "$G" --no-daemon --stacktrace -PaxCode=$c :app:assembleRelease 2>&1 | tee -a "$O/build.log"
             cp app/build/outputs/apk/release/app-release-unsigned.apk "$O/axiom-$c-unsigned.apk"
