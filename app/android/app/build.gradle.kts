@@ -9,7 +9,7 @@ val code = (findProperty("axCode") as String?)?.toInt() ?: 1
 android {
     namespace = "axiom.lite.app"
     compileSdk {
-        version = release(37)
+        version = release(37) { minorApiLevel = 2 }      // the libraries ask for 37.1 or newer
     }
     defaultConfig {
         applicationId = "axiom.lite.app"      // for everybody the same; it names the program, no person. It can never change: Android knows the app by it

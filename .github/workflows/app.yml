@@ -45,7 +45,7 @@ jobs:
           set -eu
           S="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           (yes || true) | "$S" --licenses > /dev/null || true
-          "$S" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
+          "$S" "platforms;android-37.2" "build-tools;36.0.0" > /dev/null
       - name: Three versions (to try the update twice)
         working-directory: app/android
         run: |
