@@ -163,7 +163,13 @@ internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go:
         if (h.chip.isNotEmpty()) T(h.chip, p.ink, Modifier.pill(p.soft, 9.dp).padding(horizontal = 10.dp, vertical = 5.dp), 13f, FontWeight.Medium)
         Spacer(Modifier.height(14.dp))
     }
-    Blocks(p, page, some, go)
+    if (page.can.isNotEmpty()) {
+        Blocks(p, page, if (some == null) 0..0 else some, go)      // the first picture, what can be done, and then the rest
+        Doing(p, page.can)
+        if (some == null) Blocks(p, page, 1 until page.blocks.size, go)
+    } else {
+        Blocks(p, page, some, go)
+    }
 }
 
 @Composable

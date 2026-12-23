@@ -38,7 +38,7 @@ class Answers(val rows: List<Pair<String, String>>) : Drawing
 class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?)
 
 class Head(val caption: String, val value: Double?, val unit: String, val tone: String, val signed: Boolean, val chip: String)
-class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>)
+class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>, val can: List<Can>)
 /** One thing the search can find. [go] empty: the app cannot show it; [title] is then the command that does it in Telegram. */
 class Found(val title: String, val under: String, val go: String, val words: String) {
     val all: String = "$title $under $words".lowercase()
@@ -178,8 +178,12 @@ object Pages {
             j.getJSONArray("blocks").objects().map { b ->
                 Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull())
             },
+            cans(j.optJSONArray("do")),
         )
     }
+
+    /** What can be done, as the server says it. An older Axiom says nothing: then there are no buttons. */
+    fun cans(a: JSONArray?): List<Can> = a?.objects().orEmpty().map { o -> Can(o.str("words"), o.getJSONArray("do").let { d -> (0 until d.length()).map { d.getString(it) } }, o.str("tone") == "stop") }
 
     private fun drawing(b: JSONObject): Drawing? = when (b.str("type")) {
         "bars" -> Bars(b.getJSONArray("rows").lists().map { Share(it.getString(0), it.number(1), it.getString(2), it.getString(3)) }, b.optBoolean("zero"))

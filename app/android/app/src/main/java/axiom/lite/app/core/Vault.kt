@@ -21,13 +21,15 @@ import javax.crypto.spec.GCMParameterSpec
 
 /**
  * The secret of this phone, locked by a key that lives in the Android Keystore and opens only after the fingerprint (or the phone's PIN); and a second key that
- * signs "he opened the app" for the server, usable only for a moment after his finger. Neither key can leave the phone. Nothing here is our own cryptography.
+ * signs "he opened the app" for the server, usable only for a moment after his finger. A third one signs the cards he says yes to: one signature for one touch of a strong
+ * biometric, never the PIN, and void for ever as soon as another finger is saved on the phone. No key can leave the phone. Nothing here is our own cryptography.
  */
 object Vault {
     private const val A = "axiom-phone-a"
     private const val B = "axiom-phone-b"
     private const val AES = "AES/GCM/NoPadding"
     private const val AFTER_FINGER_S = 30
+    private const val ACT = "axiom-act"
 
     /** The secret while the app is open; gone when the app locks or ends. */
     @Volatile
@@ -89,6 +91,85 @@ object Vault {
             sign()
         }
         return Base64.encodeToString(s, WEB)
+    }
+
+    // ================================================================================ the key for acting
+    /** Has this phone a biometric that Android calls strong, and is one saved? */
+    fun canAct(): Boolean = newKey("$ACT-try") != null && runCatching { store().deleteEntry("$ACT-try") }.isSuccess
+
+    /** A new key; the one before is gone with it. Its public half as the server wants it, or null when this phone has no strong biometric. */
+    fun newActKey(): String? = newKey(ACT)
+
+    private fun newKey(name: String): String? = try {
+        val spec = KeyGenParameterSpec.Builder(name, KeyProperties.PURPOSE_SIGN)
+            .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
+            .setDigests(KeyProperties.DIGEST_SHA256)
+            .setUserAuthenticationRequired(true)
+            .setInvalidatedByBiometricEnrollment(true)
+        if (Build.VERSION.SDK_INT >= 30) spec.setUserAuthenticationParameters(0, KeyProperties.AUTH_BIOMETRIC_STRONG)      // (before 30 a key for each single use takes only biometrics anyway)
+        val pair = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore").run {
+            initialize(spec.build())
+            generateKeyPair()
+        }
+        Base64.encodeToString(pair.public.encoded, WEB)
+    } catch (_: Exception) {
+        null
+    }
+
+    /** Six digits that belong to this phone's key, made as the server makes them. Null: there is no such key. */
+    fun actCode(): String? = try {
+        store().getCertificate(ACT)?.publicKey?.encoded?.let {
+            val h = java.security.MessageDigest.getInstance("SHA-256").digest(Base64.encodeToString(it, WEB).toByteArray())
+            val n = h.take(6).fold(0L) { a, b -> a * 256 + (b.toInt() and 0xff) } % 1_000_000
+            String.format(java.util.Locale.US, "%03d %03d", n / 1000, n % 1000)
+        }
+    } catch (_: Exception) {
+        null
+    }
+
+    /** Ready to sign once, after his finger. Null: the key is void (another finger was saved, or none is left) or was never made. */
+    fun toAct(): Signature? = try {
+        (store().getKey(ACT, null) as? PrivateKey)?.let { k -> Signature.getInstance("SHA256withECDSA").apply { initSign(k) } }
+    } catch (_: Exception) {
+        runCatching { store().deleteEntry(ACT) }
+        null
+    }
+
+    fun signed(s: Signature, text: String): String? = try {
+        s.update(text.toByteArray())
+        Base64.encodeToString(s.sign(), WEB)
+    } catch (_: Exception) {
+        null
+    }
+
+    /** Android's own dialog, for one signature: a strong biometric, no PIN. */
+    fun askFinger(a: Activity, title: String, under: String, s: Signature, done: (Signature?, String) -> Unit) {
+        val b = BiometricPrompt.Builder(a).setTitle(title).setSubtitle(under).setNegativeButton("Cancel", a.mainExecutor) { _, _ -> done(null, "") }
+        if (Build.VERSION.SDK_INT >= 30) b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+        b.build().authenticate(
+            BiometricPrompt.CryptoObject(s), CancellationSignal(), a.mainExecutor,
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(r: BiometricPrompt.AuthenticationResult) = done(r.cryptoObject?.signature, "Android gave no key.")
+                override fun onAuthenticationError(code: Int, words: CharSequence?) = done(null, words?.toString() ?: "error $code")
+            },
+        )
+    }
+
+    /** The finger or the PIN: enough to ask, because the yes comes in Telegram. */
+    fun askAny(a: Activity, title: String, under: String, done: (Boolean, String) -> Unit) {
+        val b = BiometricPrompt.Builder(a).setTitle(title).setSubtitle(under)
+        if (Build.VERSION.SDK_INT >= 30) {
+            b.setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG or BiometricManager.Authenticators.DEVICE_CREDENTIAL)
+        } else {
+            b.setNegativeButton("Cancel", a.mainExecutor) { _, _ -> done(false, "Cancelled.") }
+        }
+        b.build().authenticate(
+            CancellationSignal(), a.mainExecutor,
+            object : BiometricPrompt.AuthenticationCallback() {
+                override fun onAuthenticationSucceeded(r: BiometricPrompt.AuthenticationResult) = done(true, "")
+                override fun onAuthenticationError(code: Int, words: CharSequence?) = done(false, words?.toString() ?: "error $code")
+            },
+        )
     }
 
     /** Null: the key is gone or the fingerprints were changed; the phone must be connected again. */

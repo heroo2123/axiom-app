@@ -44,10 +44,7 @@ fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: Padding
             T("Settings", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
             T("For this phone. Axiom's own settings are in Telegram and the terminal.", p.mut, Modifier.padding(top = 4.dp, bottom = 14.dp), 14f)
 
-            Card(p) {
-                T("This app only looks", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                T("It cannot trade, move money or change a setting, and it holds no key of an exchange. Whatever needs your yes waits in Telegram.", p.mut, Modifier.padding(top = 6.dp), 14f)
-            }
+            ActCardOfSettings(p)
             Spacer(Modifier.height(12.dp))
 
             if (!connected) {

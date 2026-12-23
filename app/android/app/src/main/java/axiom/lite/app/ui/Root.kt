@@ -91,6 +91,7 @@ import androidx.compose.ui.unit.toSize
 import axiom.lite.app.Ask
 import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
+import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Home
 import axiom.lite.app.core.Item
@@ -188,7 +189,7 @@ private fun Welcome(a: MainActivity, p: Palette) {
         ) {
             Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 T("Axiom", p.ink, Modifier, 28f, FontWeight.SemiBold)
-                T("Your account on your phone. This app only looks: it cannot trade, move money or change a setting.", p.mut, Modifier.padding(top = 8.dp, bottom = 22.dp), 15f, align = TextAlign.Center)
+                T("Your account on your phone. Every action shows you a card first and needs your yes.", p.mut, Modifier.padding(top = 8.dp, bottom = 22.dp), 15f, align = TextAlign.Center)
                 if (a.words.isNotEmpty()) T(a.words, p.ink, Modifier.padding(bottom = 18.dp), 15f, FontWeight.Medium, TextAlign.Center)
                 Card(p, Modifier.fillMaxWidth()) {
                     T("Connect it to your Axiom", p.ink, size = 15f, weight = FontWeight.SemiBold)
@@ -527,7 +528,8 @@ private fun Inside(a: MainActivity, p: Palette) {
             val pos = all.firstOrNull { it.id == chart }
             if (chart.isEmpty() || pos != null) Full(a, p, chart.ifEmpty { null }, pos, data.total, data.quote, bigFrom) { big = null } else big = null
         }
-        if (wide && big == null) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
+        ActSheet(a, p, inset)
+        if (wide && big == null && Acts.step == Acts.Step.REST) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
     }
 }
 
@@ -714,7 +716,11 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> U
         Spacer(Modifier.height(12.dp))
     }
     if (h.paused.isNotEmpty()) {
-        Card(p) { T(h.paused, p.ink, size = 15f, weight = FontWeight.Medium) }
+        Card(p) {
+            T(h.paused, p.ink, size = 15f, weight = FontWeight.Medium)
+            T("Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 4.dp, bottom = if (h.can.isEmpty()) 0.dp else 12.dp), 14f)
+            h.can.forEach { c -> Press(p, c.words) { Acts.begin(c.ask) } }
+        }
         Spacer(Modifier.height(12.dp))
     }
     if (h.needs > 0) {
@@ -733,13 +739,13 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> U
     }
     if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots)
     if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages)
-    Looks(p)
+    if (h.can.isEmpty()) Looks(p) else if (h.paused.isEmpty()) h.can.forEach { c -> Press(p, "${c.words} trading", quiet = true) { Acts.begin(c.ask) } }
 }
 
-/** Said where he might look for a button. */
+/** Said where he might look for a button: an older Axiom takes no action from the app. */
 @Composable
 private fun Looks(p: Palette) {
-    T("This app only looks. To trade or change something: Telegram or the terminal.", p.mut, Modifier.fillMaxWidth().padding(vertical = 10.dp), 13f, align = TextAlign.Center)
+    T("To trade or change something: Telegram or the terminal.", p.mut, Modifier.fillMaxWidth().padding(vertical = 10.dp), 13f, align = TextAlign.Center)
 }
 
 private var warmed = false
@@ -880,6 +886,10 @@ private fun PositionPage(
             Fact(p, if (o.short) "Sold at" else "Bought at", price(o.entry))
             if (o.stop != null) Fact(p, "Stop", price(o.stop))
             if (o.why.isNotEmpty()) T(o.why, p.mut, Modifier.padding(top = 8.dp), 14f)
+        }
+        Live.home?.canPos?.get(o.id)?.let { (can, note) ->
+            Spacer(Modifier.height(14.dp))
+            Doing(p, can, note)
         }
     }
 }
