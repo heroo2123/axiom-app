@@ -88,7 +88,7 @@ fun num(v: Double, d: Int = 2): String = (if (v < 0) "\u2212" else "") + (if (d 
 fun signed(v: Double, d: Int = 2): String = (if (v > 0.004) "+" else "") + num(v, d)
 private val fine = DecimalFormat("#,##0.######", DecimalFormatSymbols(Locale.US))
 fun amount(v: Double): String = fine.format(v)
-fun price(v: Double): String = if (v < 1) fine.format(v) else num(v, if (v < 1000) 2 else 0)
+fun price(v: Double): String = if (abs(v) < 1) fine.format(v) else num(v, if (abs(v) < 1000) 2 else 0)
 
 @Composable
 fun Card(p: Palette, modifier: Modifier = Modifier, pad: PaddingValues = PaddingValues(16.dp), content: @Composable ColumnScope.() -> Unit) {

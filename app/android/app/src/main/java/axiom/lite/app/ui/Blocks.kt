@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -105,12 +106,12 @@ fun BlockCard(p: Palette, b: Block, go: (String) -> Unit) {
                     is Facts -> Column {
                         d.rows.forEachIndexed { i, f ->
                             if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
-                            Row(Modifier.fillMaxWidth().padding(vertical = 11.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                Column(Modifier.weight(1.2f)) {
-                                    T(f.name, p.ink, size = 14f, weight = FontWeight.Medium)
-                                    if (f.under.isNotEmpty()) T(f.under, p.mut, size = 13f)
+                            Column(Modifier.fillMaxWidth().padding(vertical = 11.dp)) {
+                                Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                    T(f.name, p.ink, Modifier.weight(1f), 14f, FontWeight.Medium)
+                                    T(f.words, hue(p, f.tone, p.ink), Modifier.widthIn(max = 180.dp), 14f, FontWeight.Medium, TextAlign.End)
                                 }
-                                T(f.words, hue(p, f.tone, p.ink), Modifier.weight(1f), 14f, FontWeight.Medium, TextAlign.End)
+                                if (f.under.isNotEmpty()) T(f.under, p.mut, Modifier.padding(top = 2.dp), 13f)
                             }
                         }
                     }
@@ -141,11 +142,13 @@ private fun LineRow(p: Palette, r: Line, above: Boolean, go: (String) -> Unit) {
     }
     Column(Modifier.fillMaxWidth().then(tap).heightIn(min = 52.dp).padding(vertical = 10.dp), verticalArrangement = Arrangement.Center) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).padding(end = 10.dp)) {
-                T(r.title, p.ink, size = 15f, weight = FontWeight.Medium)
-                if (r.under.isNotEmpty()) T(r.under, p.mut, size = 13f)
+            Column(Modifier.weight(1f)) {
+                Row {
+                    T(r.title, p.ink, Modifier.weight(1f).padding(end = 10.dp), 15f, FontWeight.Medium)
+                    if (r.value.isNotEmpty()) T(r.value, hue(p, r.tone, p.ink), size = 14f, weight = FontWeight.Medium)
+                }
+                if (r.under.isNotEmpty()) T(r.under, p.mut, Modifier.padding(top = 1.dp), 13f)      // the whole width under the name
             }
-            if (r.value.isNotEmpty()) T(r.value, hue(p, r.tone, p.ink), size = 14f, weight = FontWeight.Medium)
             if (r.go.isNotEmpty()) T("\u203a", p.mut, Modifier.padding(start = 10.dp), 20f)
         }
         r.bar?.let { b ->
@@ -418,7 +421,7 @@ private fun CourseView(p: Palette, d: Course, grow: Animatable<Float, *>) {
     val drawn = d.points.size > 1
     val times = d.points.map { it.first } + d.columns.map { it.first } + (d.columns.lastOrNull()?.let { listOf(it.first + 7 * 86400.0) } ?: emptyList())
     if (times.isEmpty()) return
-    Canvas(Modifier.fillMaxWidth().height(if (drawn) 250.dp else 110.dp)) {
+    Canvas(Modifier.fillMaxWidth().height(if (!drawn) 110.dp else if (d.columns.isEmpty()) 176.dp else 250.dp)) {
         val right = 58.dp.toPx()
         val w = size.width - right
         val t0 = times.min()
@@ -493,7 +496,7 @@ private fun MonthsView(p: Palette, d: Months, grow: Animatable<Float, *>) {
             if (r.put > 0) {
                 val h = max(2.dp.toPx(), r.put.toFloat() * k)
                 drawRoundRect(p.acc, Offset(x - wide / 2, zero - h), Size(wide, h), round)
-                if (r.put >= put * 0.999) word(m, num(r.put, 0), x, zero - h - 9.dp.toPx(), p.ink, middle = true, strong = true)
+                if (r.put >= put * 0.999) word(m, num(r.put, if (r.put < 10) 1 else 0), x, zero - h - 9.dp.toPx(), p.ink, middle = true, strong = true)
             }
             if (r.took > 0) {
                 val h = max(3.dp.toPx(), r.took.toFloat() * k)

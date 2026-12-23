@@ -650,6 +650,13 @@ private fun Signs(p: Palette, at: String, more: List<Section>, pick: (String) ->
                     path.moveTo(ox + 12.5f * u, oy + 16 * u)
                     path.lineTo(ox + 16 * u, oy + 20 * u)
                     path.lineTo(ox + 20 * u, oy + 16 * u)
+                } else if (i == "agent") {      // a thought: a talk bubble with a point in it
+                    path.addRoundRect(RoundRect(ox + 4 * u, oy + 5 * u, ox + 20 * u, oy + 16.5f * u, CornerRadius(4 * u)))
+                    path.moveTo(ox + 9 * u, oy + 16.5f * u)
+                    path.lineTo(ox + 9 * u, oy + 20 * u)
+                    path.lineTo(ox + 13 * u, oy + 16.5f * u)
+                    drawCircle(c, 1.3f * u, Offset(ox + 9.5f * u, oy + 10.8f * u))
+                    drawCircle(c, 1.3f * u, Offset(ox + 14.5f * u, oy + 10.8f * u))
                 } else if (i == "money") {      // a wallet
                     path.addRoundRect(RoundRect(ox + 3.5f * u, oy + 7 * u, ox + 20.5f * u, oy + 19.5f * u, CornerRadius(3 * u)))
                     path.moveTo(ox + 5 * u, oy + 7 * u)
