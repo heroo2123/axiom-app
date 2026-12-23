@@ -2,7 +2,14 @@ package axiom.lite.app.ui
 
 import androidx.activity.BackEventCompat
 import androidx.activity.compose.PredictiveBackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -47,9 +54,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
@@ -60,6 +70,8 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -67,6 +79,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Store
 import kotlinx.coroutines.CancellationException
@@ -74,11 +87,23 @@ import kotlinx.coroutines.launch
 
 private fun mix(a: Float, b: Float, q: Float) = a + (b - a) * q
 
-/** The part of the page that is seen while it grows out of its row: at q = 0 the row, at q = 1 everything. */
-private class Window(private val from: Rect?, private val q: Float) : Shape {
+/**
+ * The one thing that moves between a row and its page: a box. At q = 0 it lies exactly on the row, at q = 1 it is the whole screen. The texts keep their real size
+ * and stand in its top left corner; the row's words go early, the page's words come after them. So nothing is drawn twice and nothing is ever stretched.
+ */
+private fun boxOf(row: Rect?, q: Float, pull: Float, whole: Size): Rect {
+    val side = (pull * q * 0.06f).coerceIn(0f, whole.width * 0.07f)
+    val full = Rect(side, pull * q, whole.width - side, whole.height + pull * q)
+    val r = row ?: return full
+    return Rect(mix(r.left, full.left, q), mix(r.top, full.top, q), mix(r.right, full.right, q), mix(r.bottom, full.bottom, q))
+}
+
+/** What is seen of the box: round while it is on its way, and at its start not over the header and the signs below, which lie above the row. */
+private class Seen(private val box: Rect, private val round: Float, private val top: Float, private val bottom: Float) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val f = from ?: return Outline.Rectangle(Rect(0f, 0f, size.width, size.height))
-        return Outline.Rectangle(Rect(mix(f.left, 0f, q), mix(f.top, 0f, q), mix(f.right, size.width, q), mix(f.bottom, size.height, q)))
+        val t = maxOf(box.top, top)
+        val b = maxOf(t, minOf(box.bottom, size.height - bottom))
+        return Outline.Rounded(RoundRect(box.left, t, box.right, b, CornerRadius(round)))
     }
 }
 
@@ -127,58 +152,55 @@ private fun Inside(a: MainActivity, p: Palette) {
     var tab by rememberSaveable { mutableIntStateOf(if (Store.connected) 0 else 1) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var period by rememberSaveable { mutableIntStateOf(0) }
-    val q = remember { Animatable(if (open != null) 1f else 0f) }      // 0 = the row, 1 = the page. One number drives everything
-    val pull = remember { Animatable(0f) }                               // how far the finger has pulled the page down
+    val q = remember { Animatable(if (open != null) 1f else 0f) }      // folded: 0 = the row, 1 = the page. One number drives everything
+    val pull = remember { Animatable(0f) }                               // folded: how far the finger has pulled the page down
+    val hand = remember { Animatable(0f) }                               // unfolded: how far the back gesture has gone
     val rows = remember { mutableStateMapOf<String, Rect>() }
+    val pages = remember { mutableMapOf<String, ScrollState>() }
     val narrow = rememberScrollState()
     val right = rememberScrollState()
-    val page = rememberScrollState()
 
-    fun show(id: String) {
+    fun show(id: String, wide: Boolean) {
         Knock.tap(view)
+        if (open != id) pages[id] = ScrollState(0)
         scope.launch {
-            if (open == null) {
-                page.scrollTo(0)
-                q.snapTo(0f)
-            }
-            open = id
             pull.snapTo(0f)
-            q.animateTo(1f, Springs.page())
+            q.snapTo(if (wide) 1f else 0f)
+            open = id
+            if (!wide) q.animateTo(1f, Springs.grow())
         }
     }
 
-    fun back(speed: Float = 0f) {
-        scope.launch { pull.animateTo(0f, Springs.page()) }
+    fun back(wide: Boolean, speed: Float = 0f) {
         scope.launch {
-            q.animateTo(0f, Springs.page(), speed)      // caught on the way (another animateTo): the next line is never reached
-            open = null
+            if (wide) {
+                open = null
+                hand.animateTo(0f, Springs.shrink())
+            } else {
+                q.animateTo(0f, Springs.shrink(), speed)      // caught on the way (another animateTo): the next lines are never reached
+                open = null
+                pull.snapTo(0f)
+            }
         }
     }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= 600.dp && maxHeight >= 480.dp
         val half = maxWidth / 2
+        val whole = Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
         Turned(a, wide, open != null) { narrow.value }
 
         PredictiveBackHandler(enabled = open != null) { steps ->
             try {
-                steps.collect { e: BackEventCompat -> q.snapTo(1f - e.progress * 0.22f) }
-                back()
+                steps.collect { e: BackEventCompat -> if (wide) hand.snapTo(e.progress) else q.snapTo(1f - e.progress * 0.22f) }
+                back(wide)
             } catch (c: CancellationException) {
-                scope.launch { q.animateTo(1f, Springs.page()) }
+                scope.launch { if (wide) hand.animateTo(0f, Springs.shrink()) else q.animateTo(1f, Springs.grow()) }
                 throw c
             }
         }
 
         // ---- the board
-        val board = Modifier.graphicsLayer {
-            if (!wide && tab == 0) {
-                val s = 1f - 0.04f * q.value
-                scaleX = s
-                scaleY = s
-                alpha = 1f - 0.5f * q.value
-            }
-        }
         val rail = if (wide) 64.dp else 0.dp
         if (tab == 0) {
             if (wide) {
@@ -187,7 +209,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                     come.snapTo(0f)
                     come.animateTo(1f, Springs.sheet())
                 }
-                Row(board.fillMaxSize()) {
+                Row(Modifier.fillMaxSize()) {
                     Column(
                         Modifier.width(half).fillMaxHeight().graphicsLayer {
                             translationX = (1f - come.value) * 90.dp.toPx()
@@ -195,20 +217,40 @@ private fun Inside(a: MainActivity, p: Palette) {
                         }.verticalScroll(narrow).padding(start = rail + 8.dp, end = 12.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp),
                     ) {
                         Hero(p, period, narrow, true)
-                        Rows(p, rows, open, q) { show(it) }
+                        Rows(p, rows, open) { show(it, true) }
                     }
-                    Column(Modifier.width(half).fillMaxHeight().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) {
-                        BalanceCard(p, period, { period = it }) { touched = it }
-                        Spacer(Modifier.height(12.dp))
-                        TodayCard(p)
+                    // the right half stays where it is; only what stands in it changes
+                    val step = with(LocalDensity.current) { 12.dp.roundToPx() }
+                    AnimatedContent(
+                        open,
+                        Modifier.width(half).fillMaxHeight().graphicsLayer {
+                            translationX = -hand.value * 28.dp.toPx()
+                            alpha = 1f - 0.35f * hand.value
+                        },
+                        transitionSpec = {
+                            val from = if (targetState == null) step else -step
+                            (fadeIn(tween(160, 60)) + slideInHorizontally(tween(220, 40)) { from }) togetherWith fadeOut(tween(90)) using null
+                        },
+                        label = "right half",
+                    ) { id ->
+                        val o = Sample.positions.firstOrNull { it.id == id }
+                        if (o == null) {
+                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) {
+                                BalanceCard(p, period, { period = it }) { touched = it }
+                                Spacer(Modifier.height(12.dp))
+                                TodayCard(p)
+                            }
+                        } else {
+                            PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) })
+                        }
                     }
                 }
             } else {
-                Column(board.fillMaxSize().verticalScroll(narrow).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp)) {
+                Column(Modifier.fillMaxSize().verticalScroll(narrow).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp)) {
                     Hero(p, period, narrow, false)
                     BalanceCard(p, period, { period = it }) { touched = it }
                     Spacer(Modifier.height(12.dp))
-                    Rows(p, rows, open, q) { show(it) }
+                    Rows(p, rows, null) { show(it, false) }
                     TodayCard(p)
                 }
             }
@@ -229,32 +271,59 @@ private fun Inside(a: MainActivity, p: Palette) {
             ) { Signs(p, tab) { tab = it } }
         }
 
-        // ---- the page: over everything when folded, the right half when open. Its width stays the same, so nothing in it moves when the phone opens
-        val id = open
-        if (id != null && tab == 0) {
-            val o = Sample.positions.first { it.id == id }
-            var place by remember { mutableStateOf(Rect.Zero) }
-            Box(
-                Modifier.align(Alignment.CenterEnd).width(if (wide) half else maxWidth).fillMaxHeight()
-                    .onGloballyPositioned { if (pull.value == 0f) place = it.boundsInRoot() }
-                    .graphicsLayer {
-                        val r = rows[id]
+        // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
+        val o = if (wide || tab != 0) null else Sample.positions.firstOrNull { it.id == open }
+        if (o != null) {
+            val r = rows[o.id]
+            val head = inset.calculateTopPadding() + 60.dp
+            val foot = inset.calculateBottomPadding() + 68.dp
+            Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * q.value.coerceIn(0f, 1f)) }) {
+                Box(
+                    Modifier.fillMaxSize().graphicsLayer {
+                        val k = q.value.coerceIn(0f, 1f)
                         clip = true
-                        shape = Window(if (r == null) null else r.translate(-place.left, -place.top), q.value.coerceIn(0f, 1f))
-                        translationY = pull.value
-                        val s = 1f - (pull.value / 4200f).coerceIn(0f, 0.12f)
-                        scaleX = s
-                        scaleY = s
+                        shape = Seen(
+                            boxOf(r, k, pull.value, whole), maxOf(4f * k * (1f - k), (pull.value / 200.dp.toPx()).coerceIn(0f, 1f) * k) * 26.dp.toPx(),
+                            if (narrow.value > 0) mix(head.toPx(), 0f, k) else 0f, mix(foot.toPx(), 0f, k),
+                        )
+                    }.drawBehind {
+                        drawRect(p.card)
+                        drawRect(p.bg, alpha = (q.value * 3f).coerceIn(0f, 1f))
+                    },
+                ) {
+                    if (r != null) {
+                        PositionRow(
+                            p, o,
+                            Modifier.width(with(LocalDensity.current) { r.width.toDp() }).graphicsLayer {
+                                val at = boxOf(r, q.value.coerceIn(0f, 1f), pull.value, whole)
+                                translationX = at.left
+                                translationY = at.top
+                                alpha = (1f - q.value * 4f).coerceIn(0f, 1f)
+                            },
+                        )
                     }
-                    .drawBehind { drawRect(p.bg, alpha = (q.value * 2.4f).coerceIn(0f, 1f)) },
-            ) {
-                PositionPage(
-                    p, o, q, rows[id], page, inset.calculateTopPadding(), inset.calculateBottomPadding(),
-                    onBack = { back() },
-                    onPull = { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } },
-                    onLet = { v, far -> if (pull.value > far || v > far * 5) back(-(v / 900f).coerceIn(0f, 8f)) else scope.launch { pull.animateTo(0f, Springs.page(), v) } },
-                    onCatch = { if (q.targetValue == 0f) scope.launch { q.animateTo(1f, Springs.page()) } },
-                )
+                    PositionPage(
+                        p, o, pages.getOrPut(o.id) { ScrollState(0) },
+                        Modifier.graphicsLayer {
+                            val at = boxOf(r, q.value.coerceIn(0f, 1f), pull.value, whole)
+                            translationX = at.left
+                            translationY = at.top
+                            alpha = ((q.value - 0.22f) * 3f).coerceIn(0f, 1f)
+                        },
+                        inset.calculateTopPadding(), inset.calculateBottomPadding(), true,
+                        onBack = { back(false) },
+                        onPull = { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } },
+                        onLet = { v, far ->
+                            if (pull.value > far || v > far * 5) back(false, -(v / (far * 12f)).coerceIn(0f, 6f)) else scope.launch { pull.animateTo(0f, Springs.page(), v) }
+                        },
+                        onCatch = {
+                            if (q.targetValue == 0f) {
+                                scope.launch { pull.animateTo(0f, Springs.page()) }
+                                scope.launch { q.animateTo(1f, Springs.grow()) }
+                            }
+                        },
+                    )
+                }
             }
         }
         if (wide) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
@@ -352,36 +421,49 @@ private fun Signs(p: Palette, at: Int, pick: (Int) -> Unit) {
 }
 
 @Composable
-private fun Rows(p: Palette, rows: MutableMap<String, Rect>, open: String?, q: Animatable<Float, *>, pick: (String) -> Unit) {
+private fun Rows(p: Palette, rows: MutableMap<String, Rect>, picked: String?, pick: (String) -> Unit) {
     Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
         Sample.positions.forEachIndexed { i, o ->
-            Column(
+            val lit by animateFloatAsState(if (picked == o.id) 1f else 0f, tween(160), label = "picked")
+            PositionRow(
+                p, o,
                 Modifier.fillMaxWidth()
-                    .onGloballyPositioned {
-                        val r = it.boundsInRoot()
+                    .onGloballyPositioned {      // its true place, also when a part of it is scrolled away (boundsInRoot would give only the part that is seen)
+                        val r = Rect(it.positionInRoot(), it.size.toSize())
                         if (rows[o.id] != r) rows[o.id] = r
                     }
-                    .graphicsLayer { alpha = if (open == o.id) (1f - q.value * 6f).coerceIn(0f, 1f) else 1f }
-                    .clickable(interactionSource = null, indication = null) { pick(o.id) }
-                    .padding(vertical = 12.dp),
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Coin(p, o.id)
-                    Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                        T(o.name, p.ink, size = 15f, weight = FontWeight.Medium, lines = 1)
-                        T(o.by, p.mut, size = 13f, lines = 1)
+                    .drawBehind {
+                        if (lit > 0f) {
+                            val x = 8.dp.toPx()
+                            val y = 4.dp.toPx()
+                            drawRoundRect(p.soft, Offset(-x, y), Size(size.width + 2 * x, size.height - 2 * y), CornerRadius(14.dp.toPx()), alpha = lit)
+                        }
                     }
-                    Column(horizontalAlignment = Alignment.End) {
-                        T(signed(o.result), if (o.result < 0) p.down else p.up, size = 15f, weight = FontWeight.Medium)
-                        T(price(o.now), p.mut, size = 13f)
-                    }
-                }
-                Rail(p, o, Modifier.padding(start = 46.dp, top = 8.dp))
-            }
+                    .clickable(interactionSource = null, indication = null) { pick(o.id) },
+            )
             if (i < Sample.positions.size - 1) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
         }
     }
     Spacer(Modifier.height(12.dp))
+}
+
+/** One position as a row. The same thing stands in the list and in the box that grows out of it: at the start and at the end they are the same picture. */
+@Composable
+private fun PositionRow(p: Palette, o: Position, modifier: Modifier) {
+    Column(modifier.padding(vertical = 12.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Coin(p, o.id)
+            Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
+                T(o.name, p.ink, size = 15f, weight = FontWeight.Medium, lines = 1)
+                T(o.by, p.mut, size = 13f, lines = 1)
+            }
+            Column(horizontalAlignment = Alignment.End) {
+                T(signed(o.result), if (o.result < 0) p.down else p.up, size = 15f, weight = FontWeight.Medium)
+                T(price(o.now), p.mut, size = 13f)
+            }
+        }
+        Rail(p, o, Modifier.padding(start = 46.dp, top = 8.dp))
+    }
 }
 
 @Composable
@@ -389,40 +471,22 @@ fun Coin(p: Palette, id: String) {
     Box(Modifier.size(36.dp).clip(CircleShape).background(p.soft), contentAlignment = Alignment.Center) { T(id, p.ink, size = 11f, weight = FontWeight.SemiBold) }
 }
 
-/** One thing that flies from the row to the page: it is drawn at its place in the page and moved back towards the row. */
-@Composable
-private fun Fly(q: Animatable<Float, *>, row: Rect?, at: (Rect, Density) -> Offset, small: Float, content: @Composable () -> Unit) {
-    var here by remember { mutableStateOf(Rect.Zero) }
-    Box(
-        Modifier.onGloballyPositioned { if (q.value == 0f || q.value == 1f || here == Rect.Zero) here = it.boundsInRoot() }.graphicsLayer {
-            val k = 1f - q.value
-            if (row != null && here != Rect.Zero && k != 0f) {
-                val o = at(row, this)
-                transformOrigin = TransformOrigin(0f, 0f)
-                translationX = (o.x - here.left) * k
-                translationY = (o.y - here.top) * k
-                val s = mix(1f, small, k)
-                scaleX = s
-                scaleY = s
-            }
-        },
-    ) { content() }
-}
-
 @Composable
 private fun PositionPage(
-    p: Palette, o: Position, q: Animatable<Float, *>, row: Rect?, scroll: ScrollState, top: Dp, bottom: Dp,
-    onBack: () -> Unit, onPull: (Float) -> Unit, onLet: (Float, Float) -> Unit, onCatch: () -> Unit,
+    p: Palette, o: Position, scroll: ScrollState, modifier: Modifier, top: Dp, bottom: Dp, grip: Boolean,
+    onBack: () -> Unit, onPull: (Float) -> Unit = {}, onLet: (Float, Float) -> Unit = { _, _ -> }, onCatch: () -> Unit = {},
 ) {
-    val fade = Modifier.graphicsLayer { alpha = (q.value * 1.8f - 0.8f).coerceIn(0f, 1f) }
     var far by remember { mutableFloatStateOf(1f) }
     val drag = rememberDraggableState { onPull(it) }
-    Column(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { onCatch() }.verticalScroll(scroll).padding(start = 12.dp, end = 16.dp, top = top, bottom = bottom + 40.dp)) {
+    Column(
+        modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { onCatch() }.verticalScroll(scroll)
+            .padding(start = 12.dp, end = 16.dp, top = top, bottom = bottom + 40.dp),
+    ) {
         Column(
-            Modifier.fillMaxWidth().drawBehind { far = 120.dp.toPx() }.draggable(drag, Orientation.Vertical, onDragStopped = { v -> onLet(v, far) }),
+            Modifier.fillMaxWidth().drawBehind { far = 120.dp.toPx() }.draggable(drag, Orientation.Vertical, enabled = grip, onDragStopped = { v -> onLet(v, far) }),
         ) {
             Row(Modifier.height(60.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(fade.size(44.dp).clickable(interactionSource = null, indication = null) { onBack() }, contentAlignment = Alignment.Center) {
+                Box(Modifier.size(44.dp).clickable(interactionSource = null, indication = null) { onBack() }, contentAlignment = Alignment.Center) {
                     Canvas(Modifier.size(22.dp)) {
                         val u = size.width / 24f
                         val path = Path().apply {
@@ -433,25 +497,23 @@ private fun PositionPage(
                         drawPath(path, p.ink, style = Stroke(1.9f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
                     }
                 }
-                Fly(q, row, { r, d -> Offset(r.left, r.top + with(d) { 14.dp.toPx() }) }, 1f) { Coin(p, o.id) }
+                Coin(p, o.id)
                 Spacer(Modifier.width(9.dp))
-                Fly(q, row, { r, d -> Offset(r.left + with(d) { 46.dp.toPx() }, r.top + with(d) { 12.dp.toPx() }) }, 15f / 17f) { T(o.name, p.ink, size = 17f, weight = FontWeight.SemiBold) }
+                T(o.name, p.ink, size = 17f, weight = FontWeight.SemiBold, lines = 1)
             }
-            T(if (o.short) "Result now \u00b7 short: it earns when the price falls" else "Result now \u00b7 long: it earns when the price rises", p.mut, fade.padding(start = 4.dp), 14f)
+            T(if (o.short) "Result now \u00b7 short: it earns when the price falls" else "Result now \u00b7 long: it earns when the price rises", p.mut, Modifier.padding(start = 4.dp), 14f)
             Row(Modifier.padding(start = 4.dp, bottom = 14.dp), verticalAlignment = Alignment.Bottom) {
-                Fly(q, row, { r, d -> Offset(r.right - with(d) { 50.dp.toPx() }, r.top + with(d) { 12.dp.toPx() }) }, 15f / HERO) {
-                    T(signed(o.result), if (o.result < 0) p.down else p.up, size = HERO, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.12f)
-                }
-                T("USDT", p.mut, fade.padding(start = 7.dp, bottom = 7.dp), 15f, FontWeight.Medium)
+                T(signed(o.result), if (o.result < 0) p.down else p.up, size = HERO, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.12f)
+                T("USDT", p.mut, Modifier.padding(start = 7.dp, bottom = 7.dp), 15f, FontWeight.Medium)
             }
         }
-        Card(p, fade) {
+        Card(p) {
             T("Price, and where it closes", p.ink, size = 15f, weight = FontWeight.SemiBold)
             T("4-hour candles: hollow rose, filled fell", p.mut, Modifier.padding(top = 8.dp, bottom = 8.dp), 14f)
             Candles(p, o)
         }
         Spacer(Modifier.height(12.dp))
-        Card(p, fade) {
+        Card(p) {
             Fact(p, "Worth now", "${num(o.worth)} USDT")
             Fact(p, "Bought at", price(o.entry))
             T(o.why, p.mut, Modifier.padding(top = 8.dp), 14f)

@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -43,10 +44,15 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
+import axiom.lite.app.core.Store
 import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.floor
+import kotlin.math.ln
+import kotlin.math.log10
+import kotlin.math.pow
 import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
 
 /** Figures that roll digit by digit. Only a translation moves. */
 @Composable
@@ -79,27 +85,61 @@ fun DrawScope.words(m: TextMeasurer, t: String, x: Float, y: Float, c: Color, ri
 
 private fun DrawScope.dash(on: Float, off: Float): PathEffect = PathEffect.dashPathEffect(floatArrayOf(on.dp.toPx(), off.dp.toPx()))
 
-/** The balance line. A new period does not replace it, the same line becomes the new one. Slide a finger along it. */
+/** Lines of the grid: round numbers, about three of them; on the percent scale 1, 2, 5, 10 … */
+private fun grid(lo: Float, hi: Float, log: Boolean): List<Float> {
+    if (log) {
+        val out = mutableListOf<Float>()
+        var ten = 10f.pow(floor(log10(lo.coerceAtLeast(1f))))
+        while (ten < hi) {
+            for (k in listOf(1f, 2f, 5f)) if (k * ten > lo && k * ten < hi) out += k * ten
+            ten *= 10f
+        }
+        return if (out.size > 5) out.filterIndexed { i, _ -> (out.size - 1 - i) % 2 == 0 } else out
+    }
+    val raw = (hi - lo) / 3f
+    val ten = 10f.pow(floor(log10(raw.coerceAtLeast(0.01f))))
+    val step = ten * (listOf(1f, 2f, 2.5f, 5f, 10f).firstOrNull { it * ten >= raw } ?: 10f)
+    return generateSequence(ceil(lo / step) * step) { it + step }.takeWhile { it < hi }.toList()
+}
+
+/**
+ * The balance and, thin and grey beside it, the same money in Bitcoin. A new period does not replace the lines, the same lines become the new ones. Slide a finger
+ * along them: both are read at once.
+ */
 @Composable
 fun BalanceCard(p: Palette, period: Int, onPeriod: (Int) -> Unit, onTouch: (Int?) -> Unit) {
     val view = LocalView.current
+    val seen = Store.version      // the two switches are kept there
+    val coin = remember(seen) { Store.text("line.btc") != "off" }
+    val even = remember(seen) { Store.text("line.scale") == "percent" }
     val cur = Sample.curves[period]
     val t = remember { Animatable(1f) }
+    val b = remember { Animatable(if (coin) 1f else 0f) }
+    val g = remember { Animatable(0f) }
     var from by remember { mutableStateOf(cur.values) }
     var to by remember { mutableStateOf(cur.values) }
+    var fromB by remember { mutableStateOf(cur.btc) }
+    var toB by remember { mutableStateOf(cur.btc) }
     var touch by remember { mutableIntStateOf(-1) }
+    var why by remember { mutableStateOf(false) }
     LaunchedEffect(period) {
-        val next = Sample.curves[period].values
-        if (next !== to) {
+        val next = Sample.curves[period]
+        if (next.values !== to) {
             val k = t.value
             val a = from
-            val b = to
+            val c = to
+            val a2 = fromB
+            val c2 = toB
             t.snapTo(0f)
-            from = FloatArray(next.size) { a[it] + (b[it] - a[it]) * k }
-            to = next
+            from = FloatArray(a.size) { a[it] + (c[it] - a[it]) * k }
+            fromB = FloatArray(a2.size) { a2[it] + (c2[it] - a2[it]) * k }
+            to = next.values
+            toB = next.btc
             t.animateTo(1f, Springs.line())
         }
     }
+    LaunchedEffect(coin) { b.animateTo(if (coin) 1f else 0f, Springs.line()) }
+    LaunchedEffect(even, period) { g.animateTo(if (even && cur.real > 0) 1f else 0f, Springs.line()) }
     val m = rememberTextMeasurer()
     Card(p) {
         Choice(p, Sample.curves.map { it.name }, period, onPeriod)
@@ -107,14 +147,14 @@ fun BalanceCard(p: Palette, period: Int, onPeriod: (Int) -> Unit, onTouch: (Int?
             Modifier
                 .padding(top = 12.dp)
                 .fillMaxWidth()
-                .height(176.dp)
-                .semantics { contentDescription = "Balance ${cur.words}, now ${num(Sample.TOTAL)} USDT" }
+                .height(196.dp)
+                .semantics { contentDescription = "Balance ${cur.words}, now ${num(Sample.TOTAL)} USDT. ${if (coin) cur.beside(cur.values.size - 1) else ""}" }
                 .pointerInput(period) {
                     val right = 46.dp.toPx()
                     fun set(x: Float) {
                         val i = (x / (size.width - right) * (Sample.POINTS - 1)).roundToInt().coerceIn(0, Sample.POINTS - 1)
                         if (i != touch) {
-                            if (touch >= 0 && i % 3 == 0) Knock.tick(view)
+                            if (touch >= 0 && (i % 3 == 0 || i == cur.best)) Knock.tick(view)
                             touch = i
                             onTouch(i)
                         }
@@ -138,34 +178,93 @@ fun BalanceCard(p: Palette, period: Int, onPeriod: (Int) -> Unit, onTouch: (Int?
         ) {
             val w = size.width - 46.dp.toPx()
             val h = size.height - 28.dp.toPx()
-            val top = 6.dp.toPx()
+            val top = 10.dp.toPx()
             val q = t.value
+            val n = b.value
+            val e = g.value
             val v = FloatArray(from.size) { from[it] + (to[it] - from[it]) * q }
+            val c = FloatArray(fromB.size) { fromB[it] + (toB[it] - fromB[it]) * q }
             var lo = v.min()
             var hi = v.max()
+            lo += (minOf(lo, c.min()) - lo) * n
+            hi += (maxOf(hi, c.max()) - hi) * n
             val pad = (hi - lo) * 0.08f
-            lo -= pad
+            lo = if (cur.real > 0) lo * 0.9f else lo - pad
             hi += pad
-            fun y(a: Float): Float = top + (hi - a) / (hi - lo) * (h - top)
-            fun x(i: Int): Float = i / (v.size - 1f) * (w - 4.dp.toPx())
-            val step = if (hi - lo < 100f) 25f else if (hi - lo < 200f) 50f else 100f
-            var g = ceil(lo / step) * step
-            while (g < hi) {
-                drawLine(p.line, Offset(0f, y(g)), Offset(w, y(g)), 1.dp.toPx())
-                words(m, num(g.toDouble(), 0), size.width, y(g), p.mut, right = true)
-                g += step
+            val span = ln(hi / lo.coerceAtLeast(1f))
+            fun y(a: Float): Float {
+                val even1 = (hi - a) / (hi - lo)
+                val part = if (e == 0f) even1 else even1 + (ln(hi / a.coerceAtLeast(1f)) / span - even1) * e
+                return top + part * (h - top)
             }
-            drawLine(p.mut, Offset(0f, y(v[0])), Offset(w, y(v[0])), 1.5.dp.toPx(), pathEffect = dash(6f, 4f))
-            val path = Path()
-            for (i in v.indices) if (i == 0) path.moveTo(x(0), y(v[0])) else path.lineTo(x(i), y(v[i]))
-            drawPath(path, p.acc, style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            fun x(i: Int): Float = i / (v.size - 1f) * (w - 4.dp.toPx())
+            for (a in grid(lo, hi, e > 0.5f)) {
+                drawLine(p.line, Offset(0f, y(a)), Offset(w, y(a)), 1.dp.toPx())
+                words(m, num(a.toDouble(), 0), size.width, y(a), p.mut, right = true)
+            }
+            fun path(a: FloatArray, first: Int, last: Int) = Path().apply { for (i in first..last) if (i == first) moveTo(x(i), y(a[i])) else lineTo(x(i), y(a[i])) }
+            val end = v.size - 1
+            if (cur.real == 0) drawLine(p.mut, Offset(0f, y(v[0])), Offset(w, y(v[0])), 1.dp.toPx(), pathEffect = dash(2f, 5f), alpha = 0.7f)
+            if (n > 0.01f) {
+                drawPath(path(c, 0, end), p.mut, alpha = n, style = Stroke(1.3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+                val below = y(c[end]) >= y(v[end])
+                val ly = (y(c[end]) + (if (below) 12 else -12).dp.toPx()).coerceIn(8.dp.toPx(), h - 2.dp.toPx())
+                words(m, "Bitcoin", w - 8.dp.toPx(), ly, p.mut.copy(alpha = n), right = true)
+            }
+            if (cur.real > 0) {
+                drawPath(path(v, 0, cur.real), p.acc, alpha = 0.75f, style = Stroke(1.8.dp.toPx(), join = StrokeJoin.Round, pathEffect = dash(4f, 3f)))
+                drawLine(p.mut, Offset(x(cur.real), y(v[cur.real]) - 10.dp.toPx()), Offset(x(cur.real), y(v[cur.real]) + 10.dp.toPx()), 1.dp.toPx())
+                drawCircle(p.card, 5.dp.toPx(), Offset(x(cur.best), y(v[cur.best])))
+                drawCircle(p.acc, 3.dp.toPx(), Offset(x(cur.best), y(v[cur.best])))
+            }
+            drawPath(path(v, cur.real, end), p.acc, style = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
             words(m, cur.labels(0), 0f, size.height - 8.dp.toPx(), p.mut)
-            words(m, cur.labels(v.size - 1), w, size.height - 8.dp.toPx(), p.mut, right = true)
-            val e = if (touch >= 0) touch else v.size - 1
-            val o = Offset(x(e), y(v[e]))
-            if (touch >= 0) drawLine(p.ink, Offset(o.x, 0f), Offset(o.x, h), 1.dp.toPx())
-            drawCircle(p.card, 7.dp.toPx(), o)
-            drawCircle(p.acc, 5.dp.toPx(), o)
+            words(m, cur.labels(end), w, size.height - 8.dp.toPx(), p.mut, right = true)
+            val i = if (touch >= 0) touch else end
+            if (touch >= 0) {
+                drawLine(p.ink, Offset(x(i), 0f), Offset(x(i), h), 1.dp.toPx())
+                if (n > 0.5f) {
+                    drawCircle(p.card, 5.dp.toPx(), Offset(x(i), y(c[i])))
+                    drawCircle(p.mut, 3.5.dp.toPx(), Offset(x(i), y(c[i])))
+                }
+            }
+            drawCircle(p.card, 7.dp.toPx(), Offset(x(i), y(v[i])))
+            drawCircle(p.acc, 5.dp.toPx(), Offset(x(i), y(v[i])))
+        }
+        if (coin) T(cur.beside(if (touch >= 0) touch else cur.values.size - 1), p.ink, Modifier.padding(top = 10.dp), 14f)
+        if (cur.more.isNotEmpty()) T(cur.more, p.mut, Modifier.padding(top = 8.dp), 13f)
+        Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Switch(p, "Bitcoin", coin) { Store.put("line.btc", if (coin) "off" else "on") }
+            if (cur.real > 0) Switch(p, "Percent scale", even) { Store.put("line.scale", if (even) "amounts" else "percent") }
+            Box(
+                Modifier.size(44.dp).semantics { contentDescription = "What are these lines?" }.clickable(interactionSource = null, indication = null) { why = !why },
+                contentAlignment = Alignment.Center,
+            ) { Box(Modifier.size(24.dp).pill(p.soft, 12.dp), contentAlignment = Alignment.Center) { T("i", p.mut, size = 13f, weight = FontWeight.SemiBold) } }
+        }
+        if (why) {
+            T(
+                "Blue: your whole account. Grey: the same money at the start, all put into Bitcoin and left alone. Money that comes in or goes out without being a gain (a deposit, a withdrawal, " +
+                    "the first day of a coin) buys or sells Bitcoin in the grey line at that moment. Fees and funding are in your line, not in Bitcoin's." +
+                    (if (cur.real > 0) "\nPercent scale: the same height is the same percent, so the early years can be read too. Futures positions and loans do not run back into the past." else ""),
+                p.mut, Modifier.padding(top = 4.dp), 13f,
+            )
+        }
+    }
+}
+
+/** A small switch with its name: filled = on. Its sign says it too, so it does not depend on the colour. */
+@Composable
+private fun Switch(p: Palette, name: String, on: Boolean, flip: () -> Unit) {
+    val view = LocalView.current
+    Row(
+        Modifier.height(44.dp).semantics { contentDescription = "$name, ${if (on) "on" else "off"}" }.clickable(interactionSource = null, indication = null) {
+            Knock.tap(view)
+            flip()
+        },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(Modifier.height(32.dp).pill(if (on) p.accSoft else p.soft, 10.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            T(if (on) "\u2713 $name" else name, if (on) p.ink else p.mut, size = 13f, weight = FontWeight.Medium, lines = 1)
         }
     }
 }
@@ -190,7 +289,7 @@ fun Choice(p: Palette, names: List<String>, at: Int, onPick: (Int) -> Unit) {
                     },
                     contentAlignment = Alignment.Center,
                 ) {
-                    T(n, if (i == at) p.ink else p.mut, size = 14f, weight = if (i == at) FontWeight.SemiBold else FontWeight.Medium)
+                    T(n, if (i == at) p.ink else p.mut, size = 14f, weight = if (i == at) FontWeight.SemiBold else FontWeight.Medium, lines = 1)
                 }
             }
         }

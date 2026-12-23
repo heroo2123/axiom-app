@@ -39,6 +39,9 @@ object Springs {
     fun <T> snap(): AnimationSpec<T> = spring(dampingRatio = 0.83f, stiffness = 420f)
     fun <T> page(): AnimationSpec<T> = spring(dampingRatio = 0.89f, stiffness = 300f)
     fun <T> sheet(): AnimationSpec<T> = spring(dampingRatio = 0.85f, stiffness = 290f)
+    /** Between a row and its page: no overshoot, and it rests only when less than a pixel is left (the usual 0.01 would jump 23 pixels at the end). */
+    fun grow(): AnimationSpec<Float> = spring(dampingRatio = 1f, stiffness = 380f, visibilityThreshold = 0.0004f)
+    fun shrink(): AnimationSpec<Float> = spring(dampingRatio = 1f, stiffness = 520f, visibilityThreshold = 0.0004f)
     fun <T> line(): AnimationSpec<T> = spring(dampingRatio = 0.92f, stiffness = 170f)
     fun <T> soft(): AnimationSpec<T> = spring(dampingRatio = 0.96f, stiffness = 120f)
 }
@@ -79,8 +82,9 @@ fun T(
 }
 
 private val two = DecimalFormat("#,##0.00", DecimalFormatSymbols(Locale.US))
+private val one = DecimalFormat("#,##0.0", DecimalFormatSymbols(Locale.US))
 private val none = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US))
-fun num(v: Double, d: Int = 2): String = (if (v < 0) "\u2212" else "") + (if (d == 0) none else two).format(abs(v))
+fun num(v: Double, d: Int = 2): String = (if (v < 0) "\u2212" else "") + (if (d == 0) none else if (d == 1) one else two).format(abs(v))
 fun signed(v: Double, d: Int = 2): String = (if (v > 0.004) "+" else "") + num(v, d)
 fun price(v: Double): String = num(v, if (v < 1000) 2 else 0)
 
