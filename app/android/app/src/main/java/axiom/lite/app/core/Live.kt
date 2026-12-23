@@ -100,6 +100,7 @@ object Live {
                             lineMark = mark
                         }
                     }
+                    Pages.round(base, secret)
                     withContext(Dispatchers.Main) {
                         trouble = ""
                         if (home != null && Store.proof("real").first != true) Store.prove("real", true, "read from ${Store.text("axiom") ?: "your Axiom"}")
@@ -132,6 +133,7 @@ object Live {
         asked.clear()
         week = emptyList()
         Charts.clear()
+        Pages.clear()
     }
 
     /** The last days of a coin in 4-hour candles, for its page. */

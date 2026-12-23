@@ -95,6 +95,8 @@ import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Home
 import axiom.lite.app.core.Item
 import axiom.lite.app.core.Live
+import axiom.lite.app.core.Pages
+import axiom.lite.app.core.Section
 import axiom.lite.app.core.Store
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -249,7 +251,12 @@ private fun Inside(a: MainActivity, p: Palette) {
     val data = shown(connected, Live.home, Live.lines, Live.trouble)
     val all = data?.positions ?: emptyList()
     val inset = WindowInsets.safeDrawing.asPaddingValues()
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableStateOf(HOME) }                 // a sign of the bar: Home, what the server has (Pages.sections), Settings
+    val more = Pages.sections.orEmpty()
+    val section = more.firstOrNull { it.sign == tab }
+    LaunchedEffect(more, tab) { if (tab != HOME && tab != SETTINGS && section == null) tab = HOME }      // (after a way back to an older Axiom)
+    LaunchedEffect(connected) { if (!connected) Pages.sample(a.applicationContext) }      // while he looks around
+    LaunchedEffect(section == null) { if (section == null) Pages.look(emptySet()) }
     var check by rememberSaveable { mutableStateOf(false) }             // Settings: the page "Check this phone"
     var warm by remember { mutableStateOf<Position?>(null) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
@@ -354,16 +361,16 @@ private fun Inside(a: MainActivity, p: Palette) {
             }.clearAndSetSemantics { }, inset.calculateTopPadding(), inset.calculateBottomPadding(), true, onBack = { })
         }
 
-        BackHandler(enabled = tab == 1 && open == null && big == null) { if (check) check = false else tab = 0 }
+        BackHandler(enabled = tab != HOME && open == null && big == null) { if (check) check = false else tab = HOME }
 
         // ---- the board
         val rail = if (wide) 64.dp else 0.dp
-        if (tab == 0 && data == null) {
+        if (tab == HOME && data == null) {
             Column(Modifier.fillMaxSize().padding(start = rail + 24.dp, end = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 T(if (Live.trouble.isEmpty()) "Reading your account" else "No numbers yet", p.ink, size = 20f, weight = FontWeight.SemiBold, align = TextAlign.Center)
                 T(Live.trouble.ifEmpty { "A moment." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
             }
-        } else if (tab == 0 && data != null) {
+        } else if (tab == HOME && data != null) {
             if (wide) {
                 val come = remember { Animatable(1f) }
                 LaunchedEffect(Unit) {
@@ -402,7 +409,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                     ) { id ->
                         val o = all.firstOrNull { it.id == id }
                         if (o == null) {
-                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(a, p, data) { tab = 1 } }
+                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(a, p, data) { tab = SETTINGS } }
                         } else {
                             PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) }, onFull = {
                                 bigFrom = it
@@ -420,9 +427,11 @@ private fun Inside(a: MainActivity, p: Palette) {
                     }
                     Spacer(Modifier.height(12.dp))
                     Rows(p, all, rows, null) { show(it, false) }
-                    Beside(a, p, data) { tab = 1 }
+                    Beside(a, p, data) { tab = SETTINGS }
                 }
             }
+        } else if (section != null) {
+            SectionScreen(p, section, wide, half, rail, inset)
         } else if (check) {
             Checks(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = false }
         } else {
@@ -430,20 +439,20 @@ private fun Inside(a: MainActivity, p: Palette) {
         }
 
         // ---- above it: the header with the travelling number, and the two signs
-        Header(p, wide, tab == 0 && !wide && data != null, data?.total ?: 0.0, narrow, inset.calculateTopPadding(), Modifier.width(if (wide) half else maxWidth).padding(start = rail))
+        Header(p, wide, tab == HOME && !wide && data != null, data?.total ?: 0.0, narrow, inset.calculateTopPadding(), Modifier.width(if (wide) half else maxWidth).padding(start = rail))
         if (wide) {
             Column(Modifier.width(64.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
-                Signs(p, tab) { tab = it; check = false }
+                Signs(p, tab, more) { tab = it; check = false }
             }
         } else {
             Row(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(p.bg).padding(top = 6.dp, bottom = inset.calculateBottomPadding() + 6.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
-            ) { Signs(p, tab) { tab = it; check = false } }
+            ) { Signs(p, tab, more) { tab = it; check = false } }
         }
 
         // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
-        val o = if (wide || tab != 0) null else all.firstOrNull { it.id == open }
+        val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
         if (o != null) {
             val r = aim
             val head = inset.calculateTopPadding() + 60.dp
@@ -573,6 +582,8 @@ private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
 }
 
 private const val HERO = 42f
+private const val HOME = "home"
+private const val SETTINGS = "settings"
 private var heroAt by mutableStateOf(Rect.Zero)
 
 /** The big number travels into the header while he scrolls: only place, size and transparency change. */
@@ -604,11 +615,11 @@ private fun Header(p: Palette, wide: Boolean, home: Boolean, total: Double, scro
 }
 
 @Composable
-private fun Signs(p: Palette, at: Int, pick: (Int) -> Unit) {
+private fun Signs(p: Palette, at: String, more: List<Section>, pick: (String) -> Unit) {
     val view = LocalView.current
-    listOf("Home", "Settings").forEachIndexed { i, n ->
+    (listOf(HOME to "Home") + more.map { it.sign to it.name } + listOf(SETTINGS to "Settings")).forEach { (i, n) ->
         Column(
-            Modifier.size(72.dp, 56.dp).clickable(interactionSource = null, indication = null) {
+            Modifier.size(66.dp, 56.dp).clickable(interactionSource = null, indication = null) {
                 Knock.tap(view)
                 pick(i)
             },
@@ -621,13 +632,32 @@ private fun Signs(p: Palette, at: Int, pick: (Int) -> Unit) {
                 val ox = 16f * u
                 val oy = 3f * u
                 val path = Path()
-                if (i == 0) {
+                if (i == HOME) {
                     path.moveTo(ox + 4 * u, oy + 11 * u)
                     path.lineTo(ox + 12 * u, oy + 4 * u)
                     path.lineTo(ox + 20 * u, oy + 11 * u)
                     path.lineTo(ox + 20 * u, oy + 20 * u)
                     path.lineTo(ox + 4 * u, oy + 20 * u)
                     path.close()
+                } else if (i == "trades") {      // up and down
+                    path.moveTo(ox + 8 * u, oy + 20 * u)
+                    path.lineTo(ox + 8 * u, oy + 5 * u)
+                    path.moveTo(ox + 4 * u, oy + 9 * u)
+                    path.lineTo(ox + 8 * u, oy + 5 * u)
+                    path.lineTo(ox + 12 * u, oy + 9 * u)
+                    path.moveTo(ox + 16 * u, oy + 5 * u)
+                    path.lineTo(ox + 16 * u, oy + 20 * u)
+                    path.moveTo(ox + 12.5f * u, oy + 16 * u)
+                    path.lineTo(ox + 16 * u, oy + 20 * u)
+                    path.lineTo(ox + 20 * u, oy + 16 * u)
+                } else if (i == "money") {      // a wallet
+                    path.addRoundRect(RoundRect(ox + 3.5f * u, oy + 7 * u, ox + 20.5f * u, oy + 19.5f * u, CornerRadius(3 * u)))
+                    path.moveTo(ox + 5 * u, oy + 7 * u)
+                    path.lineTo(ox + 15.5f * u, oy + 4 * u)
+                    path.lineTo(ox + 15.5f * u, oy + 7 * u)
+                    drawCircle(c, 1.4f * u, Offset(ox + 16.5f * u, oy + 13.2f * u))
+                } else if (i != SETTINGS) {      // a sign this version does not know yet
+                    drawCircle(c, 5 * u, Offset(ox + 12 * u, oy + 12 * u), style = s)
                 } else {
                     path.moveTo(ox + 4 * u, oy + 8 * u)
                     path.lineTo(ox + 12.5f * u, oy + 8 * u)

@@ -1,0 +1,191 @@
+package axiom.lite.app.core
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
+
+// ==================================================================================== the parts a page is made of
+class Share(val name: String, val value: Double, val words: String, val tone: String)
+class Step(val price: Double, val amount: Double, val done: Boolean)
+class Mark(val name: String, val price: Double, val kind: String)
+class Band(val from: Int, val to: Int, val kind: String, val amount: Double)
+class Month(val name: String, val put: Double, val took: Double)
+class Spent(val done: Double, val of: Double, val left: String, val right: String)
+class Line(val title: String, val under: String, val value: String, val tone: String, val go: String, val bar: Spent?)
+class Fact(val name: String, val words: String, val under: String, val tone: String)
+
+sealed interface Drawing
+class Bars(val rows: List<Share>, val zero: Boolean) : Drawing
+class Ladder(val levels: List<Pair<Double, String>>, val now: Double?) : Drawing
+class Steps(val steps: List<Step>, val marks: List<Mark>) : Drawing
+class Stand(val from: Double, val to: Double, val now: Double?, val marks: List<Mark>) : Drawing
+class Bands(val rows: List<Band>, val now: Double?) : Drawing
+class Course(val points: List<Pair<Double, Double>>, val level: Mark?, val columns: List<Pair<Double, Double>>, val column: String) : Drawing
+class Months(val rows: List<Month>) : Drawing
+class Lines(val rows: List<Line>) : Drawing
+class Facts(val rows: List<Fact>) : Drawing
+class Answers(val rows: List<Pair<String, String>>) : Drawing
+
+/** One picture with its sentence. [drawing] null: only words, or a kind of picture this version of the app does not know yet; its sentence is shown all the same. */
+class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?)
+
+class Head(val caption: String, val value: Double?, val unit: String, val tone: String, val signed: Boolean, val chip: String)
+class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>)
+class Section(val name: String, val sign: String, val pages: List<Pair<String, String>>)
+
+/**
+ * The pages that are not Home: bots, pots, strategies, money, how things work. The server says which there are and what stands on them (axiomlite/app_pages.py); the app only
+ * knows how to draw a few kinds of pictures. So a new page or a better sentence comes with a version of Axiom, without a new app. In memory only, gone when the app locks.
+ */
+object Pages {
+    /** Null: this Axiom has no such pages (older than 2.23), or nothing has come yet. */
+    var sections by mutableStateOf<List<Section>?>(null)
+        private set
+    val pages = mutableStateMapOf<String, Page>()
+
+    /** Why a page is not here, by its key. */
+    val trouble = mutableStateMapOf<String, String>()
+
+    private var marks: Map<String, String> = emptyMap()
+    private var indexMark: String? = null
+    private val have = HashMap<String, String?>()
+    private var looks: Set<String> = emptySet()
+    private var made = false      // the made-up ones are in
+
+    fun clear() {
+        sections = null
+        pages.clear()
+        trouble.clear()
+        marks = emptyMap()
+        indexMark = null
+        have.clear()
+        looks = emptySet()
+        made = false
+    }
+
+    /** The made-up pages, while no Axiom is connected: the same code on the server made them. */
+    fun sample(c: Context) {
+        if (made) return
+        made = true
+        Api.scope.launch {
+            val j = JSONObject(c.assets.open("pages.json").use { String(it.readBytes()) })
+            val s = readSections(j.getJSONObject("index"))
+            val p = j.keys().asSequence().filter { it != "index" }.associateWith { readPage(j.getJSONObject(it)) }
+            withContext(Dispatchers.Main) {
+                if (made) {
+                    sections = s
+                    pages.putAll(p)
+                }
+            }
+        }
+    }
+
+    /** These pages are on the screen now: they are fetched if they are not here or have changed, and looked after while they are shown. */
+    fun look(keys: Set<String>) {
+        if (made || keys == looks) return
+        looks = keys
+        val base = Store.base ?: return
+        val secret = Vault.secret ?: return
+        Api.scope.launch { refresh(base, secret) }
+    }
+
+    /** With every round of [Live]: what there is, then the pages he looks at. An older Axiom answers 404: then there are none. */
+    suspend fun round(base: String, secret: String) {
+        try {
+            Api.news("$base/api/page/index", secret, indexMark)?.let { (j, mark) ->
+                val s = readSections(j)
+                val m = j.optJSONObject("marks")?.let { o -> o.keys().asSequence().associateWith { k -> o.optString(k) } }.orEmpty()
+                withContext(Dispatchers.Main) {
+                    if (Vault.secret == secret) {
+                        sections = s
+                        marks = m
+                        indexMark = mark
+                    }
+                }
+            }
+        } catch (e: Api.Refused) {
+            if (e.code != 404) throw e
+            withContext(Dispatchers.Main) { sections = null }
+            return
+        }
+        refresh(base, secret)
+    }
+
+    private suspend fun refresh(base: String, secret: String) {
+        val (want, m, had) = withContext(Dispatchers.Main) { Triple(looks, marks, HashMap(have)) }
+        for (k in want) {
+            if (had[k] != null && had[k] == m[k]) continue
+            if (m.isNotEmpty() && k !in m) {      // a bot that has ended meanwhile
+                withContext(Dispatchers.Main) {
+                    pages.remove(k)
+                    trouble[k] = "This is not there any more."
+                }
+                continue
+            }
+            try {
+                val (j, mark) = Api.news("$base/api/page/$k", secret, null) ?: continue
+                val p = readPage(j)
+                withContext(Dispatchers.Main) {
+                    if (Vault.secret == secret) {
+                        pages[k] = p
+                        trouble.remove(k)
+                        have[k] = mark?.trim('"')
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                withContext(Dispatchers.Main) { if (pages[k] == null) trouble[k] = if ((e as? Api.Refused)?.code == 404) "This is not there any more." else e.message ?: "no answer" }
+            }
+        }
+    }
+
+    // ================================================================================ reading the answers
+    private fun readSections(j: JSONObject): List<Section> = j.getJSONArray("sections").objects().map { s ->
+        Section(s.str("name"), s.str("sign"), s.getJSONArray("pages").lists().map { it.getString(0) to it.getString(1) })
+    }.filter { it.pages.isNotEmpty() }.take(3)
+
+    private fun readPage(j: JSONObject): Page {
+        val h = j.optJSONObject("head")
+        return Page(
+            j.str("key"), j.str("title"),
+            h?.let { Head(it.str("caption"), it.num("value"), it.str("unit"), it.str("tone"), it.optBoolean("signed"), it.str("chip")) },
+            j.getJSONArray("blocks").objects().map { b ->
+                Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull())
+            },
+        )
+    }
+
+    private fun drawing(b: JSONObject): Drawing? = when (b.str("type")) {
+        "bars" -> Bars(b.getJSONArray("rows").lists().map { Share(it.getString(0), it.number(1), it.getString(2), it.getString(3)) }, b.optBoolean("zero"))
+        "ladder" -> Ladder(b.getJSONArray("levels").lists().map { it.getDouble(0) to it.getString(1) }, b.num("now"))
+        "steps" -> Steps(b.getJSONArray("steps").lists().map { Step(it.getDouble(0), it.getDouble(1), it.getBoolean(2)) }, b.getJSONArray("marks").lists().map { Mark(it.getString(0), it.getDouble(1), "") })
+        "rail" -> Stand(b.getDouble("from"), b.getDouble("to"), b.num("now"), b.getJSONArray("marks").lists().map { Mark(it.getString(0), it.getDouble(1), it.getString(2)) })
+        "bands" -> Bands(b.getJSONArray("rows").lists().map { Band(it.getInt(0), it.getInt(1), it.getString(2), it.number(3)) }, b.num("now"))
+        "line" -> Course(
+            b.getJSONArray("points").lists().map { it.getDouble(0) to it.getDouble(1) }, b.optJSONArray("level")?.let { Mark(it.getString(0), it.getDouble(1), "") },
+            b.getJSONArray("columns").lists().map { it.getDouble(0) to it.getDouble(1) }, b.str("column"),
+        )
+        "columns" -> Months(b.getJSONArray("rows").lists().map { Month(it.getString(0), it.number(1), it.number(2)) })
+        "rows" -> Lines(b.getJSONArray("rows").objects().map { r ->
+            Line(r.str("title"), r.str("under"), r.str("value"), r.str("tone"), r.str("go"), r.optJSONArray("bar")?.let { Spent(it.number(0), it.number(1), it.getString(2), it.getString(3)) })
+        })
+        "facts" -> Facts(b.getJSONArray("rows").lists().map { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) })
+        "answers" -> Answers(b.getJSONArray("rows").lists().map { it.getString(0) to it.getString(1) })
+        else -> null
+    }
+
+    private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
+    private fun JSONArray.lists(): List<JSONArray> = (0 until length()).mapNotNull { optJSONArray(it) }
+    private fun JSONArray.number(i: Int): Double = if (isNull(i)) 0.0 else optDouble(i).takeIf { it.isFinite() } ?: 0.0
+    private fun JSONObject.num(k: String): Double? = if (isNull(k)) null else optDouble(k).takeIf { it.isFinite() }
+    private fun JSONObject.str(k: String): String = if (isNull(k)) "" else optString(k)
+}
