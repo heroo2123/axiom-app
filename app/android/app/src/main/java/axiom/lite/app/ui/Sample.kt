@@ -18,7 +18,7 @@ class Position(
     }
 }
 
-/** Made-up numbers, the same as in the prototype. No account of anybody. */
+/** Made-up numbers. Nothing here may ever come from a real account, not even rounded: this file is public. */
 private fun made(
     id: String, name: String, by: String, qty: Double, entry: Double, now: Double, stop: Double?, target: Double, short: Boolean, why: String, seed: Int, from: Double, at: Int, vol: Double,
 ): Position {
@@ -74,8 +74,8 @@ class Curve(
 }
 
 object Sample {
-    const val TOTAL = 5012.40
-    const val START = 4973.76
+    const val TOTAL = 12480.60
+    const val START = 12441.96
 
     val today: List<Pair<String, Double>> =
         listOf("Autopilot" to 34.50, "Evening ETH" to 9.20, "Carry" to 1.94, "BNB grid" to 1.65, "Fees" to -2.40, "By hand" to -6.25)
@@ -101,37 +101,37 @@ object Sample {
 
     private fun line(seed: Int, points: List<Pair<Int, Double>>, vol: Double): FloatArray {
         val d = bridge(seed, Curve.POINTS, points, vol)
-        return FloatArray(Curve.POINTS) { d[it].coerceAtLeast(150.0).toFloat() }
+        return FloatArray(Curve.POINTS) { d[it].coerceAtLeast(370.0).toFloat() }
     }
 
     private val months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
     val curves: List<Curve> = listOf(
         Curve(
-            "Today", "today", line(12, listOf(0 to START, 50 to 4942.56, 108 to 4996.0, 149 to TOTAL), 6.0),
-            line(19, listOf(0 to START, 60 to 4931.0, 149 to 4990.0), 7.0),
+            "Today", "today", line(12, listOf(0 to START, 50 to 12310.0, 108 to 12440.0, 149 to TOTAL), 15.0),
+            line(19, listOf(0 to START, 60 to 12280.0, 149 to 12420.0), 17.0),
         ) { i ->
             val min = i * 660 / 149
             String.format(Locale.US, "%02d:%02d", 3 + min / 60, min % 60)
         },
         Curve(
-            "Week", "in 7 days", line(77, listOf(0 to 4968.0, 70 to 4931.0, 149 to TOTAL), 9.0),
-            line(78, listOf(0 to 4968.0, 60 to 4870.0, 149 to 5061.0), 14.0),
+            "Week", "in 7 days", line(77, listOf(0 to 12370.0, 70 to 12280.0, 149 to TOTAL), 22.0),
+            line(78, listOf(0 to 12370.0, 60 to 12130.0, 149 to 12600.0), 35.0),
         ) { i -> "${16 + i * 7 / 149} Dec" },
         Curve(
-            "Month", "in 30 days", line(41, listOf(0 to 4871.0, 40 to 4910.0, 90 to 4838.0, 149 to TOTAL), 14.0),
-            line(42, listOf(0 to 4871.0, 45 to 5010.0, 95 to 4690.0, 149 to 5224.0), 24.0),
+            "Month", "in 30 days", line(41, listOf(0 to 12130.0, 40 to 12230.0, 90 to 12050.0, 149 to TOTAL), 35.0),
+            line(42, listOf(0 to 12130.0, 45 to 12470.0, 95 to 11680.0, 149 to 13010.0), 60.0),
         ) { i ->
             val d = 23 + i * 30 / 149
             if (d <= 30) "$d Nov" else "${d - 30} Dec"
         },
         Curve(
             "All time", "more than in Aug 2017",
-            line(63, listOf(0 to 310.0, 7 to 1180.0, 21 to 260.0, 44 to 720.0, 57 to 5900.0, 69 to 8940.0, 85 to 2140.0, 110 to 6300.0, 131 to 9610.0, 149 to TOTAL), 90.0),
-            line(64, listOf(0 to 310.0, 7 to 1060.0, 21 to 270.0, 44 to 760.0, 57 to 4700.0, 69 to 6500.0, 85 to 1850.0, 110 to 6700.0, 131 to 10900.0, 149 to 4640.0), 90.0),
+            line(63, listOf(0 to 770.0, 7 to 2940.0, 21 to 650.0, 44 to 1790.0, 57 to 14690.0, 69 to 22260.0, 85 to 5330.0, 110 to 15690.0, 131 to 23930.0, 149 to TOTAL), 224.0),
+            line(64, listOf(0 to 770.0, 7 to 2640.0, 21 to 670.0, 44 to 1890.0, 57 to 11700.0, 69 to 16180.0, 85 to 4610.0, 110 to 16680.0, 131 to 27140.0, 149 to 11550.0), 224.0),
             real = 143,
             more = "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Real since Jul 2026.\n" +
-                "Chainlink comes in on 16 Jan 2019 and Solana on 11 Aug 2020, their first days. Highest: 9,610 in Jun 2025. Deepest fall: 76%, from Oct 2021 to Dec 2022.",
+                "Chainlink comes in on 16 Jan 2019 and Solana on 11 Aug 2020, their first days. Highest: 23,930 in Jun 2025. Deepest fall: 76%, from Oct 2021 to Dec 2022.",
         ) { i ->
             val m = 7 + i * 112 / 149
             "${months[m % 12]} ${2017 + m / 12}"

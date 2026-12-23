@@ -214,7 +214,7 @@ object Charts {
         return (0L..3400L).map { i ->
             val t = (last - 3400 + i) * 86_400.0
             val b = 45_180 * exp(wave(t, 217) - wave(last * 86_400.0, 217) - (3400 - i) / 1500.0)
-            val v = 5012.4 * exp((wave(t, 217) - wave(last * 86_400.0, 217)) * 0.8 + (wave(t, 5) - wave(last * 86_400.0, 5)) * 0.4 - (3400 - i) / 1600.0)
+            val v = 12_480.6 * exp((wave(t, 217) - wave(last * 86_400.0, 217)) * 0.8 + (wave(t, 5) - wave(last * 86_400.0, 5)) * 0.4 - (3400 - i) / 1600.0)
             Day(t.toLong(), v, 0.0, i > 3300, b, b / 15, 0.0)
         }
     }
