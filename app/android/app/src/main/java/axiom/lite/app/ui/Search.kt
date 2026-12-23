@@ -2,6 +2,8 @@ package axiom.lite.app.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputConnection
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
@@ -31,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -38,9 +41,11 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.PlatformTextInputMethodRequest
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -77,6 +82,22 @@ internal fun fitting(all: List<Found>, asked: String): List<Found> {
         (if (t == words[0]) 0 else if (t.startsWith(words[0])) 1 else if (words[0] in t) 2 else 4) + if (f.go.isEmpty()) 1 else 0
     }.take(40)
 }
+
+/** What is typed inside is not to be learned by the keyboard: a bot's name shall not come back as a suggestion in another app. */
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun Unlearned(content: @Composable () -> Unit) = InterceptPlatformTextInput(
+    interceptor = { request, next ->
+        next.startInputMethod(object : PlatformTextInputMethodRequest {
+            override fun createInputConnection(outAttributes: EditorInfo): InputConnection {
+                val c = request.createInputConnection(outAttributes)
+                outAttributes.imeOptions = outAttributes.imeOptions or EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
+                return c
+            }
+        })
+    },
+    content = content,
+)
 
 /** Over everything: the question, what fits, and the page he opens from it. With nothing typed it lists how everything works. */
 @Composable
@@ -162,10 +183,12 @@ fun Search(p: Palette, inset: PaddingValues, settings: () -> Unit, close: () -> 
                 Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().height(48.dp).pill(p.soft, 14.dp).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f)) {
                         if (asked.isEmpty()) T("Search: a word or a bot", p.mut, size = 15f, lines = 1)
-                        BasicTextField(
-                            asked, { asked = it.take(60) }, Modifier.fillMaxWidth().focusRequester(field), textStyle = style(p.ink, 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
-                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                        )
+                        Unlearned {
+                            BasicTextField(
+                                asked, { asked = it.take(60) }, Modifier.fillMaxWidth().focusRequester(field), textStyle = style(p.ink, 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
+                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+                            )
+                        }
                     }
                     Box(
                         Modifier.size(48.dp).clickable(interactionSource = null, indication = null) { if (asked.isEmpty()) close() else asked = "" }.semantics { contentDescription = if (asked.isEmpty()) "Close" else "Empty the field" },
