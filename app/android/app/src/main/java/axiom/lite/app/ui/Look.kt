@@ -48,16 +48,16 @@ object Springs {
 
 class Palette(
     val bg: Color, val card: Color, val ink: Color, val mut: Color, val line: Color, val soft: Color,
-    val acc: Color, val accInk: Color, val accSoft: Color, val up: Color, val down: Color, val dark: Boolean,
+    val acc: Color, val accInk: Color, val accSoft: Color, val up: Color, val down: Color, val btc: Color, val dark: Boolean,
 )
 
 val Night = Palette(
     Color(0xFF0A0D10), Color(0xFF14191E), Color(0xFFEEF2F5), Color(0xFF98A4AF), Color(0xFF262E35), Color(0xFF1D242A),
-    Color(0xFF62A8FF), Color(0xFF06121F), Color(0xFF14283F), Color(0xFF5FE0B0), Color(0xFFF0555C), true,
+    Color(0xFF62A8FF), Color(0xFF06121F), Color(0xFF14283F), Color(0xFF5FE0B0), Color(0xFFF0555C), Color(0xFFF7931A), true,
 )
 val Day = Palette(
     Color(0xFFF2F4F6), Color(0xFFFFFFFF), Color(0xFF0E1216), Color(0xFF59636D), Color(0xFFDFE4E8), Color(0xFFE9EDF0),
-    Color(0xFF0B5FD0), Color(0xFFFFFFFF), Color(0xFFDBE8FA), Color(0xFF0C8259), Color(0xFFB3202C), false,
+    Color(0xFF0B5FD0), Color(0xFFFFFFFF), Color(0xFFDBE8FA), Color(0xFF0C8259), Color(0xFFB3202C), Color(0xFFC96A00), false,
 )
 
 @OptIn(ExperimentalTextApi::class)
@@ -76,9 +76,9 @@ fun style(
 @Composable
 fun T(
     text: String, c: Color, modifier: Modifier = Modifier, size: Float = 15f, weight: FontWeight = FontWeight.Normal,
-    align: TextAlign = TextAlign.Start, lines: Int = Int.MAX_VALUE, tight: Float = 0f, height: Float = 1.4f,
+    align: TextAlign = TextAlign.Start, lines: Int = Int.MAX_VALUE, tight: Float = 0f, height: Float = 1.4f, least: Int = 1,
 ) {
-    BasicText(text = text, modifier = modifier, style = style(c, size, weight, align, tight, height), overflow = TextOverflow.Ellipsis, maxLines = lines)
+    BasicText(text = text, modifier = modifier, style = style(c, size, weight, align, tight, height), overflow = TextOverflow.Ellipsis, maxLines = lines, minLines = least)
 }
 
 private val two = DecimalFormat("#,##0.00", DecimalFormatSymbols(Locale.US))
@@ -86,7 +86,9 @@ private val one = DecimalFormat("#,##0.0", DecimalFormatSymbols(Locale.US))
 private val none = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US))
 fun num(v: Double, d: Int = 2): String = (if (v < 0) "\u2212" else "") + (if (d == 0) none else if (d == 1) one else two).format(abs(v))
 fun signed(v: Double, d: Int = 2): String = (if (v > 0.004) "+" else "") + num(v, d)
-fun price(v: Double): String = num(v, if (v < 1000) 2 else 0)
+private val fine = DecimalFormat("#,##0.######", DecimalFormatSymbols(Locale.US))
+fun amount(v: Double): String = fine.format(v)
+fun price(v: Double): String = if (v < 1) fine.format(v) else num(v, if (v < 1000) 2 else 0)
 
 @Composable
 fun Card(p: Palette, modifier: Modifier = Modifier, pad: PaddingValues = PaddingValues(16.dp), content: @Composable ColumnScope.() -> Unit) {

@@ -4,16 +4,13 @@ import android.os.Build
 import axiom.lite.app.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.json.JSONObject
 import java.io.InputStream
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** Talking to one's own server: https only, short, no library. */
+/** Talking to one's own server: https only, short, no library. The secret goes only to the address it was given by (every caller takes both from the Store). */
 object Api {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
@@ -31,15 +28,16 @@ object Api {
         }
     }
 
-    private fun InputStream.few(max: Int = 200_000): String {
+    private fun InputStream.few(max: Int): ByteArray {
         val out = java.io.ByteArrayOutputStream()
-        val b = ByteArray(8192)
-        while (out.size() < max) {
+        val b = ByteArray(16 * 1024)
+        while (true) {
             val n = read(b)
             if (n < 0) break
+            require(out.size() + n <= max) { "the answer is too long" }
             out.write(b, 0, n)
         }
-        return out.toString("UTF-8")
+        return out.toByteArray()
     }
 
     fun post(url: String, body: JSONObject, secret: String? = null): JSONObject {
@@ -64,19 +62,24 @@ object Api {
         }
     }
 
-    /** A file, piece by piece; ``each`` gets what has arrived. */
-    fun file(url: String, secret: String, each: (ByteArray, Int) -> Unit) {
+    /** What has changed since the mark ``etag``: the answer and its new mark, or null when it is still the same. */
+    fun news(url: String, secret: String, etag: String?): Pair<JSONObject, String?>? {
+        val c = open(url, secret)
+        try {
+            if (etag != null) c.setRequestProperty("If-None-Match", etag)
+            if (c.responseCode == 304) return null
+            return answer(c) to c.getHeaderField("ETag")
+        } finally {
+            c.disconnect()
+        }
+    }
+
+    /** One piece of a file. */
+    fun piece(url: String, secret: String, max: Int): ByteArray {
         val c = open(url, secret)
         try {
             if (c.responseCode != 200) throw Refused(c.responseCode, "the server answered ${c.responseCode}")
-            c.inputStream.use { s ->
-                val b = ByteArray(64 * 1024)
-                while (true) {
-                    val n = s.read(b)
-                    if (n < 0) break
-                    each(b, n)
-                }
-            }
+            return c.inputStream.use { it.few(max) }
         } finally {
             c.disconnect()
         }
@@ -84,31 +87,16 @@ object Api {
 
     private fun answer(c: HttpURLConnection): JSONObject {
         val code = c.responseCode
-        val text = (if (code < 400) c.inputStream else c.errorStream)?.use { it.few() } ?: ""
+        val text = (if (code < 400) c.inputStream else c.errorStream)?.use { String(it.few(4_000_000)) } ?: ""
         val j = try {
             JSONObject(text)
         } catch (_: Exception) {
             JSONObject()
         }
-        if (code != 200) throw Refused(code, j.optString("error").ifEmpty { "the server answered $code" })
-        return j
-    }
-
-    // ---- the list of proofs, sent a moment after the last change, so that nobody has to read it aloud
-    private var waiting: Job? = null
-
-    fun report() {
-        val base = Store.base ?: return
-        waiting?.cancel()
-        waiting = scope.launch {
-            delay(1500)
-            val secret = Vault.secret ?: return@launch
-            try {
-                post("$base/api/report", Proofs.json(), secret)
-            } catch (_: Exception) {
-                // it goes with the next one
-            }
+        if (code != 200) {
+            throw Refused(code, j.optString("error").ifEmpty { if (code == 404) "Axiom does not know this phone any more" else "the server answered $code" })
         }
+        return j
     }
 }
 
@@ -117,27 +105,22 @@ object Proofs {
     val all = listOf(
         "connect" to "Connected from Telegram",
         "finger" to "Fingerprint",
+        "signed" to "Your finger proven to the server",
+        "real" to "Your real numbers",
         "push" to "Notification, app closed",
         "sleep" to "Notification while the phone sleeps",
         "update" to "Update from your server",
-        "silent" to "Second update without a question",
+        "silent" to "Update without a question",
         "fold" to "Folded and unfolded, nothing lost",
         "smooth" to "Smooth",
     )
 
+    val green: Boolean get() = all.all { (k, _) -> Store.proof(k).first == true }
+
     val phone: String get() = "${Build.MANUFACTURER} ${Build.MODEL}, Android ${Build.VERSION.RELEASE} (${Build.VERSION.SDK_INT}), app ${BuildConfig.VERSION_NAME}"
 
-    fun json() = JSONObject().apply {
-        put("phone", phone)
-        put("code", BuildConfig.VERSION_CODE)
-        all.forEach { (k, _) ->
-            val (ok, words) = Store.proof(k)
-            put(k, JSONObject().put("ok", ok ?: JSONObject.NULL).put("words", words))
-        }
-    }
-
-    fun text(): String = "Axiom test\n$phone\n" + all.joinToString("\n") { (k, t) ->
+    fun text(): String = "Axiom app\n$phone\n" + all.joinToString("\n") { (k, t) ->
         val (ok, w) = Store.proof(k)
         "${if (ok == true) "worked" else if (ok == false) "did not work" else "not yet"}: $t${if (w.isEmpty()) "" else " ($w)"}"
-    }
+    } + "\n" + Frames.names.joinToString("\n") { (k, t) -> "$t: ${Frames.line(k)}" }
 }

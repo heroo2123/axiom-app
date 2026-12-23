@@ -1,5 +1,6 @@
 package axiom.lite.app.push
 
+import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -72,18 +73,19 @@ class PushReceiver : PushService() {
         val sleeping = pm.isDeviceIdleMode
         val dark = !pm.isInteractive
         val late = System.currentTimeMillis() - j.optLong("at")
-        Notes.show(this, j.optInt("n", 1), j.optString("title", "Axiom"), j.optString("text"))
+        val shown = Notes.show(this, j.optInt("n", 1), j.optString("tier"), j.optString("title", "Axiom"), j.optString("text"), j.optBoolean("quiet"))
         val ack = j.optString("ack")
         val base = Store.base
-        if (base != null && Regex("[0-9a-f]{32}").matches(ack)) {
+        if (shown && base != null && Regex("[0-9a-f]{32}").matches(ack)) {      // not shown: no answer, so that Telegram gets the message
             Api.scope.launch {
                 try {
-                    Api.post("$base/ack/$ack", JSONObject().put("sleeping", sleeping).put("dark", dark).put("late_ms", late))
+                    Api.post("$base/ack/$ack", JSONObject().put("sleeping", sleeping))
                 } catch (_: Exception) {
                     // the server notices that no answer came
                 }
             }
         }
+        if (!shown) return
         val words = "after ${if (late in 0..3_600_000) "%.1f".format(Locale.US, late / 1000.0) else "?"} s, screen ${if (dark) "off" else "on"}${if (sleeping) ", deep sleep" else ""}"
         if (sleeping || (dark && j.optLong("wait") >= 600)) Store.prove("sleep", true, words)
         if (!MainActivity.visible) Store.prove("push", true, words)
@@ -94,24 +96,45 @@ class PushReceiver : PushService() {
     override fun onUnregistered(instance: String) = Store.put("endpoint", null as String?)
 }
 
+/**
+ * Three channels, the same three groups as Axiom's own; how each may sound is his choice in Android's settings. On the lock screen only the group is named, never what it says.
+ */
 object Notes {
-    private const val CH = "needs-you"
+    private class Kind(val id: String, val name: String, val about: String, val level: Int)
 
-    fun channel(c: Context) {
-        val ch = NotificationChannel(CH, "Needs you", NotificationManager.IMPORTANCE_HIGH)
-        ch.description = "What Axiom must tell you at once"
-        c.getSystemService(NotificationManager::class.java).createNotificationChannel(ch)
+    private val kinds = listOf(
+        Kind("needs-you", "Needs you", "What Axiom must tell you at once", NotificationManager.IMPORTANCE_HIGH),
+        Kind("good-to-know", "Good to know", "The evening summary, a new version, the agent wrote", NotificationManager.IMPORTANCE_DEFAULT),
+        Kind("routine", "Every day", "A trade opened or closed, a bot sold", NotificationManager.IMPORTANCE_LOW),
+    )
+
+    fun channels(c: Context) {
+        val m = c.getSystemService(NotificationManager::class.java)
+        for (k in kinds) {
+            val ch = NotificationChannel(k.id, k.name, k.level)
+            ch.description = k.about
+            ch.lockscreenVisibility = Notification.VISIBILITY_PRIVATE
+            m.createNotificationChannel(ch)
+        }
     }
 
-    fun show(c: Context, id: Int, title: String, text: String) {
+    /** Did it really appear? (He may have switched notifications, or this group, off.) */
+    fun show(c: Context, id: Int, tier: String, title: String, text: String, quiet: Boolean = false): Boolean {
+        val kind = kinds.firstOrNull { it.id == tier } ?: kinds[1]
         val open = PendingIntent.getActivity(c, 0, Intent(c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-        val n = NotificationCompat.Builder(c, CH).setSmallIcon(R.drawable.ic_note).setContentTitle(title).setContentText(text)
-            .setStyle(NotificationCompat.BigTextStyle().bigText(text)).setPriority(NotificationCompat.PRIORITY_HIGH)
-            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC).setAutoCancel(true).setContentIntent(open).build()
-        try {
-            NotificationManagerCompat.from(c).notify(id, n)
+        fun plain() = NotificationCompat.Builder(c, kind.id).setSmallIcon(R.drawable.ic_note).setContentTitle(title).setAutoCancel(true).setContentIntent(open)
+        val n = plain().setContentText(text).setStyle(NotificationCompat.BigTextStyle().bigText(text)).setSilent(quiet)
+            .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
+            .setPublicVersion(plain().build())
+            .build()
+        val m = NotificationManagerCompat.from(c)
+        val channel = c.getSystemService(NotificationManager::class.java).getNotificationChannel(kind.id)
+        if (!m.areNotificationsEnabled() || channel?.importance == NotificationManager.IMPORTANCE_NONE) return false
+        return try {
+            m.notify(id, n)
+            true
         } catch (_: SecurityException) {
-            Store.prove("push", false, "notifications are not allowed")
+            false
         }
     }
 }

@@ -8,6 +8,6 @@ class App : Application() {
     override fun onCreate() {
         super.onCreate()
         Store.open(this)
-        Notes.channel(this)
+        Notes.channels(this)
     }
 }

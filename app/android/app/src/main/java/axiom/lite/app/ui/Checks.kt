@@ -48,12 +48,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Api
+import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Proofs
 import axiom.lite.app.core.Store
 import axiom.lite.app.core.Vault
 import axiom.lite.app.push.Push
 import axiom.lite.app.update.Updater
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
@@ -81,8 +83,16 @@ fun Turned(a: MainActivity, wide: Boolean, page: Boolean, scroll: () -> Int) {
 fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset: PaddingValues) {
     val seen = Store.version      // draws again with every change
     val scope = rememberCoroutineScope()
-    var note by remember(seen) { mutableStateOf("") }
-    val connected = Store.connected
+    var note by remember { mutableStateOf("") }
+    var beat by remember { mutableIntStateOf(0) }
+    LaunchedEffect(Unit) {
+        Frames.prove()
+        while (true) {
+            delay(1000)
+            beat++
+        }
+    }
+    val connected = remember(seen) { Store.connected }
 
     fun test(wait: Int) {
         note = "Sending"
@@ -114,7 +124,7 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
             if (!connected) {
                 Card(p) {
                     T("Not connected yet", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    T("Go to the chat with your Axiom in Telegram and tap \u201cConnect this phone\u201d. If that does not open the app: tap \u201cCopy the code\u201d there, then Paste here.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
+                    T("Send /app to your Axiom in Telegram and tap \u201cConnect this phone\u201d. If that does not open the app: tap \u201cCopy the code\u201d there, then Paste here.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
                     Press(p, "Paste the code") {
                         val clip = a.getSystemService(ClipboardManager::class.java).primaryClip
                         a.offer(clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(a)?.toString() ?: "")
@@ -126,6 +136,17 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
                 Proofs.all.forEach { (k, t) ->
                     val (ok, w) = Store.proof(k)
                     Line(p, ok, t, w.ifEmpty { hint(k) })
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+            Card(p) {
+                T("How smooth it runs", p.ink, size = 15f, weight = FontWeight.SemiBold)
+                T("This screen can show ${Frames.rate} pictures a second. Late = a picture that came after its moment.", p.mut, Modifier.padding(top = 4.dp, bottom = 6.dp), 13f)
+                Frames.names.forEach { (k, t) ->
+                    Column(Modifier.padding(vertical = 5.dp)) {
+                        T(t, p.ink, size = 14f)
+                        T(if (beat >= 0) Frames.line(k) else "", p.mut, size = 13f)
+                    }
                 }
             }
             Spacer(Modifier.height(12.dp))
@@ -149,6 +170,8 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
                         }
                     }
                     if (note.isNotEmpty()) T(note, p.ink, Modifier.padding(top = 12.dp), 14f)
+                    T("Which messages come here is chosen in Telegram: /app, then Telegram, Both or App. How each group sounds is chosen in Android:", p.mut, Modifier.padding(top = 12.dp, bottom = 8.dp), 14f)
+                    Press(p, "Sounds and groups", quiet = true) { a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) }
                 }
                 Spacer(Modifier.height(12.dp))
                 Card(p) {
@@ -163,22 +186,32 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
                 }
                 Spacer(Modifier.height(12.dp))
             }
+            if (connected) {
+                Card(p) {
+                    T("Pictures of the screen", p.ink, size = 15f, weight = FontWeight.SemiBold)
+                    T(if (a.pictures) "Allowed until the app locks." else "Not possible while the app shows your numbers, so that nobody finds them in a picture.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
+                    Press(p, if (a.pictures) "Forbid them again" else "Allow until the app locks", quiet = true) { a.allowPictures() }
+                }
+                Spacer(Modifier.height(12.dp))
+            }
             Press(p, "Copy this list", quiet = true) {
                 a.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Axiom test", Proofs.text()))
                 note = "Copied. Paste it in Telegram."
             }
-            T("The list also goes to your server by itself while the app is open.", p.mut, Modifier.padding(top = 10.dp).fillMaxWidth(), 13f, align = TextAlign.Center)
+            T("The list and the numbers of the pictures. Nothing of your account is in it.", p.mut, Modifier.padding(top = 10.dp).fillMaxWidth(), 13f, align = TextAlign.Center)
         }
     }
 }
 
 private fun hint(k: String) = when (k) {
-    "connect" -> "Tap \u201cConnect this phone\u201d in Telegram"
+    "connect" -> "Send /app in Telegram, then tap \u201cConnect this phone\u201d"
+    "signed" -> "Comes with opening the app"
+    "real" -> "Comes with connecting"
     "finger" -> "Comes with connecting"
     "push" -> "Send one now, then close the app"
     "sleep" -> "Send one in 15 minutes, screen off"
     "update" -> "Update now"
-    "silent" -> "Update a second time"
+    "silent" -> "Comes with the version after the next"
     "fold" -> "Open a position, then open and close the phone twice"
     else -> "Use Home for a minute: scroll, open positions, slide along the line"
 }
@@ -217,7 +250,7 @@ private fun Line(p: Palette, ok: Boolean?, title: String, words: String) {
 }
 
 @Composable
-private fun Press(p: Palette, text: String, quiet: Boolean = false, go: () -> Unit) {
+fun Press(p: Palette, text: String, quiet: Boolean = false, go: () -> Unit) {
     val view = LocalView.current
     Box(
         Modifier.fillMaxWidth().height(52.dp).pill(if (quiet) p.soft else p.acc, 15.dp).clickable {

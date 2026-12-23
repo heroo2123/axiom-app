@@ -37,7 +37,9 @@ object Updater {
             if (code <= BuildConfig.VERSION_CODE) return say("This is the newest version (0.${BuildConfig.VERSION_CODE}).")
             val size = next.getLong("size")
             val want = next.getString("sha256").lowercase()
-            require(size in 1..60_000_000) { "a file of $size bytes" }
+            val each = next.getInt("piece")
+            val pieces = next.getInt("pieces")
+            require(size in 1..60_000_000 && each in 1..4_000_000 && pieces in 1..4000) { "a file of $size bytes" }
             val pi = c.packageManager.packageInstaller
             pi.mySessions.forEach { runCatching { pi.abandonSession(it.sessionId) } }
             val p = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL)
@@ -49,11 +51,12 @@ object Updater {
                 val sum = MessageDigest.getInstance("SHA-256")
                 var got = 0L
                 s.openWrite("axiom.apk", 0, size).use { out ->
-                    Api.file("$base/api/apk", secret) { b, n ->
-                        got += n
+                    for (k in 0 until pieces) {      // in pieces: a slow line never needs one long answer
+                        val b = Api.piece("$base/api/apk/$k", secret, each)
+                        got += b.size
                         require(got <= size) { "the file is longer than announced" }
-                        sum.update(b, 0, n)
-                        out.write(b, 0, n)
+                        sum.update(b)
+                        out.write(b)
                         say("Loading version 0.$code: ${got * 100 / size}%")
                     }
                     s.fsync(out)
@@ -118,6 +121,6 @@ class Replaced : BroadcastReceiver() {
     override fun onReceive(c: Context, i: Intent) {
         if (i.action != Intent.ACTION_MY_PACKAGE_REPLACED) return
         Updater.arrived()
-        Notes.show(c, 99, "Axiom is updated", "Version ${BuildConfig.VERSION_NAME}. Touch to open it.")
+        Notes.show(c, 99, "good-to-know", "Axiom is updated", "Version ${BuildConfig.VERSION_NAME}. Touch to open it.")
     }
 }

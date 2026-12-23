@@ -4,19 +4,38 @@ import android.content.Context
 import android.content.SharedPreferences
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.content.edit
 
-/** What the app keeps. Nothing here is secret: the phone's own secret lies in it only encrypted (see Vault). */
+/** What the app keeps. Nothing here is secret: the phone's own secret lies in it only encrypted (see Vault), and no number of the account is ever written down. */
 object Store {
     private lateinit var p: SharedPreferences
 
-    /** Goes up with every change, so that the screen draws again. */
+    /** Goes up with every change of a proof or the connection, so that the screen draws again. */
     var version by mutableIntStateOf(0)
+        private set
+
+    /** The two switches of the balance picture. */
+    var coin by mutableStateOf(true)
+        private set
+    var percent by mutableStateOf(false)
         private set
 
     fun open(c: Context) {
         p = c.getSharedPreferences("axiom", Context.MODE_PRIVATE)
+        coin = p.getBoolean("line.coin", true)
+        percent = p.getBoolean("line.percent", false)
+    }
+
+    fun flipCoin() {
+        coin = !coin
+        p.edit { putBoolean("line.coin", coin) }
+    }
+
+    fun flipPercent() {
+        percent = !percent
+        p.edit { putBoolean("line.percent", percent) }
     }
 
     fun text(k: String): String? = p.getString(k, null)
@@ -43,12 +62,11 @@ object Store {
     }
 
     fun prove(k: String, ok: Boolean, words: String) {
-        p.edit(commit = true) {
+        p.edit {
             putString("proof.$k", if (ok) "ok" else "no")
             putString("words.$k", words)
         }
         version++
-        Api.report()
     }
 
     val base: String? get() = text("base")
@@ -56,7 +74,7 @@ object Store {
 
     /** The phone is a stranger again. */
     fun forget() {
-        p.edit(commit = true) { listOf("base", "sealed", "iv", "vapid", "endpoint").forEach { remove(it) } }
+        p.edit(commit = true) { listOf("base", "sealed", "iv", "vapid", "endpoint", "endpoint.sent", "axiom").forEach { remove(it) } }
         version++
     }
 }
