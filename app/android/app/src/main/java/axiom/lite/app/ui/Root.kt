@@ -719,7 +719,10 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> U
         Card(p) {
             T(h.paused, p.ink, size = 15f, weight = FontWeight.Medium)
             T("Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 4.dp, bottom = if (h.can.isEmpty()) 0.dp else 12.dp), 14f)
-            h.can.forEach { c -> Press(p, c.words) { Acts.begin(c.ask) } }
+            h.can.forEachIndexed { i, c ->
+                if (i > 0) Spacer(Modifier.height(8.dp))
+                Press(p, c.words, quiet = i > 0) { Acts.begin(c.ask) }
+            }
         }
         Spacer(Modifier.height(12.dp))
     }
@@ -739,7 +742,7 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> U
     }
     if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots)
     if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages)
-    if (h.can.isEmpty()) Looks(p) else if (h.paused.isEmpty()) h.can.forEach { c -> Press(p, "${c.words} trading", quiet = true) { Acts.begin(c.ask) } }
+    if (h.can.isEmpty()) Looks(p) else if (h.paused.isEmpty()) Doing(p, h.can)
 }
 
 /** Said where he might look for a button: an older Axiom takes no action from the app. */
