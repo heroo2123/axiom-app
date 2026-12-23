@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ink">#0A0D10</color>
+    <color name="ground">#0E1216</color>
     <color name="paper">#EEF2F5</color>
     <style name="AxiomTheme" parent="@android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/ink</item>

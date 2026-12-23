@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The icon in the colours of the wallpaper: one colour, the point is a hole. From brand/make.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.05" android:scaleY="1.05" android:translateX="28.8" android:translateY="29.3">
+        <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M18.9 5H29.1L44 42H37.5L25.3 13.6V31H22.7V13.6L10.5 42H4ZM21.8 9.2A2.2 2.2 0 1 0 26.2 9.2A2.2 2.2 0 1 0 21.8 9.2Z" />
+        <path android:fillColor="#FFFFFF" android:fillType="nonZero" android:pathData="M24 42L19.83 36.67A5.3 5.3 0 1 1 28.17 36.67Z" />
+    </group>
+</vector>

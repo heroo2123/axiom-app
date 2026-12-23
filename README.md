@@ -1,7 +1,9 @@
 # Axiom for Android
 
-A native Android app for people who run their own Axiom, a personal trading bot. Early test version: one screen with made-up numbers, and a list
-that shows whether connecting, notifications, the fingerprint and updates work on a phone.
+<picture><source media="(prefers-color-scheme: dark)" srcset="brand/name-night.svg"><img src="brand/name-paper.svg" alt="Axiom" height="56"></picture>
+
+A native Android app for people who run their own Axiom, a personal trading bot. Reading only: the account, its line beside only
+Bitcoin, the positions with their charts, and notifications. Until it is connected it shows made-up numbers.
 
 - One app for everybody. It knows no server, no account and no person: it is connected to one's own Axiom by a one-time code from there.
 - It never holds an exchange key. What moves money is confirmed in Telegram.

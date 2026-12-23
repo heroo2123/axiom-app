@@ -123,15 +123,32 @@ fun Root(a: MainActivity) {
     }
 }
 
+/**
+ * Locked. Android's first picture is the frame of the sign in the middle of the screen; this takes over at the same place and size, the weight swings in and comes to rest,
+ * the sign rises a little and the words come under it: 0.7 seconds, and a touch or the finger works from the first moment.
+ */
 @Composable
 private fun Door(a: MainActivity, p: Palette) {
-    Column(
-        Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { a.unlock() }.padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-    ) {
-        Sign(p, 56)
-        T("Axiom", p.ink, Modifier.padding(top = 18.dp), 28f, FontWeight.SemiBold)
-        T(a.words.ifEmpty { "Locked. Touch here to open." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
+    val up = remember { Animatable(if (moves) 0f else 1f) }
+    LaunchedEffect(Unit) {
+        if (moves) up.animateTo(1f, tween(310, delayMillis = 370))
+    }
+    Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { a.unlock() }, contentAlignment = Alignment.Center) {
+        Box(Modifier.graphicsLayer {
+            translationY = -64.dp.toPx() * up.value
+            scaleX = mix(1f, 0.92f, up.value)
+            scaleY = scaleX
+        }) { Plumb(p, 96, enter = true) }
+        Column(
+            Modifier.padding(horizontal = 24.dp).graphicsLayer {
+                translationY = (56 + 10 * (1 - up.value)).dp.toPx()
+                alpha = up.value
+            },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            T("Axiom", p.ink, Modifier, 28f, FontWeight.SemiBold)
+            T(a.words.ifEmpty { "Locked. Touch here to open." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
+        }
     }
 }
 
@@ -143,7 +160,7 @@ private fun Question(p: Palette, q: Ask) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Sign(p, 56)
+            Plumb(p, 72)
             T(q.title, p.ink, Modifier.padding(top = 18.dp), 28f, FontWeight.SemiBold, align = TextAlign.Center, height = 1.2f)
             T(q.before, p.mut, Modifier.padding(top = 10.dp), 15f, align = TextAlign.Center)
             Box(Modifier.padding(vertical = 22.dp).fillMaxWidth().pill(p.card, 20.dp).padding(vertical = 22.dp, horizontal = 12.dp), contentAlignment = Alignment.Center) {
@@ -172,23 +189,6 @@ private fun shown(connected: Boolean, h: Home?, l: List<Curve>?, trouble: String
     val last = c.firstOrNull { it.empty.isEmpty() }?.values?.last()?.toDouble()
     val old = if (trouble.isEmpty()) "" else "Not up to date: $trouble"
     return Shown((if (last != null) "Whole account" else "Futures balance") + (if (h.label.isEmpty()) "" else " \u00b7 ${h.label}"), last ?: h.equity, h.quote, c, h.positions, h, old)
-}
-
-/** The app's sign. */
-@Composable
-fun Sign(p: Palette, size: Int) {
-    Canvas(Modifier.size(size.dp).pill(p.ink, (size * 0.3f).dp)) {
-        val u = this.size.width / 28f
-        val s = Stroke(2.2f * u, cap = StrokeCap.Round, join = StrokeJoin.Round)
-        val path = Path().apply {
-            moveTo(8f * u, 19.5f * u)
-            lineTo(14f * u, 8f * u)
-            lineTo(20f * u, 19.5f * u)
-            moveTo(10.8f * u, 15.6f * u)
-            lineTo(17.2f * u, 15.6f * u)
-        }
-        drawPath(path, p.bg, style = s)
-    }
 }
 
 @Composable
@@ -461,7 +461,7 @@ private fun Header(p: Palette, wide: Boolean, home: Boolean, total: Double, scro
     val gone by remember(home) { derivedStateOf { home && scroll.value > 2 } }      // (the scroll itself is read only while drawing)
     Box(modifier.height(top + 60.dp)) {
         Box(Modifier.matchParentSize().graphicsLayer { alpha = if (wide) 1f else (scroll.value / 24.dp.toPx()).coerceIn(0f, 1f) }.background(p.bg))
-        Row(Modifier.padding(top = top + 14.dp, start = 16.dp)) { Sign(p, 30) }
+        Row(Modifier.padding(top = top + 14.dp, start = 16.dp)) { Plumb(p, 32, busy = Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true) }
         if (gone && start != Rect.Zero) {
             T(
                 num(total), p.ink,

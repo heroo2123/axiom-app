@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Beside a notification and in the bar at the top. From brand/make.py. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-    <path android:pathData="M4,19.500 L12,4 L20,19.500 M7.800,14 H16.200" android:strokeColor="#FFFFFF" android:strokeWidth="2.400" android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <group android:scaleX="0.5" android:scaleY="0.5" android:translateX="0" android:translateY="0">
+        <path android:fillColor="#FFFFFF" android:fillType="nonZero" android:pathData="M19.5 4H28.5L45.5 44H37.5L24 11.5L10.5 44H2.5Z" />
+        <path android:fillColor="#FFFFFF" android:fillType="nonZero" android:pathData="M22.2 13.5H25.8V32H22.2Z" />
+        <path android:fillColor="#FFFFFF" android:fillType="nonZero" android:pathData="M24 44L19.05 36.80A6 6 0 1 1 28.95 36.80Z" />
+    </group>
 </vector>
