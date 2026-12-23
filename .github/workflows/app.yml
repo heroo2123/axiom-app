@@ -1,0 +1,103 @@
+# Builds the Android test app, unsigned, and hands it back on the branch app-build. It knows no key, no token of ours, no address and no person.
+# Runs only for the branch "main" and only when the app itself or this file changed. Nothing else in this repository is started by it.
+name: app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/android/**"
+      - ".github/workflows/app.yml"
+
+permissions: {}          # nothing, unless a job asks for it below
+
+concurrency:
+  group: app
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read     # this job runs code from Google, JetBrains and Maven: it may read, never write
+    env:
+      GRADLE: "9.9.4"
+      GRADLE_SHA256: "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"   # services.gradle.org, 10 Dec 2026
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1          # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: app/android
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880        # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Gradle, checked
+        run: |
+          set -eu
+          curl -fsSL -o "$RUNNER_TEMP/gradle.zip" "https://services.gradle.org/distributions/gradle-$GRADLE-bin.zip"
+          echo "$GRADLE_SHA256  $RUNNER_TEMP/gradle.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/gradle.zip" -d "$RUNNER_TEMP"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+      - name: Android 17 and the build tools
+        run: |
+          set -eu
+          S="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          (yes || true) | "$S" --licenses > /dev/null || true
+          "$S" "platforms;android-37.0" "build-tools;36.0.0" > /dev/null
+      - name: Three versions (to try the update twice)
+        working-directory: app/android
+        run: |
+          set -eu -o pipefail
+          O="$GITHUB_WORKSPACE/out"; G="$RUNNER_TEMP/gradle-$GRADLE/bin/gradle"
+          for c in 1 2 3; do
+            "$G" --no-daemon --stacktrace -PaxCode=$c :app:assembleRelease 2>&1 | tee -a "$O/build.log"
+            cp app/build/outputs/apk/release/app-release-unsigned.apk "$O/axiom-$c-unsigned.apk"
+          done
+          "$G" --no-daemon -q :app:dependencies --configuration releaseRuntimeClasspath > "$O/libraries.txt"
+          cp app/build/outputs/mapping/release/mapping.txt "$O/mapping.txt" || true
+          echo "$GITHUB_SHA" > "$O/commit.txt"
+          cd "$O" && sha256sum axiom-*-unsigned.apk > SHA256SUMS
+      - name: The hashes of every library (kept in the repository afterwards)
+        if: hashFiles('app/android/gradle/verification-metadata.xml') == ''
+        working-directory: app/android
+        continue-on-error: true
+        run: |
+          "$RUNNER_TEMP/gradle-$GRADLE/bin/gradle" --no-daemon -q --write-verification-metadata sha256 :app:assembleRelease
+          cp gradle/verification-metadata.xml "$GITHUB_WORKSPACE/out/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        if: always()
+        with:
+          name: out
+          path: out
+          retention-days: 3
+          if-no-files-found: ignore
+
+  hand-back:
+    needs: build
+    if: always() && needs.build.result != 'cancelled'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write    # only to put the result on app-build. This job takes the files, it starts none of them
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: out
+          path: out
+      - name: One commit on app-build, the older one goes
+        env:
+          TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.build.result }}
+        run: |
+          set -eu
+          cd out
+          echo "$RESULT, commit $GITHUB_SHA, $(date -u +%FT%TZ)" > RESULT.txt
+          if [ -f build.log ]; then grep -nE "^e: |error:|FAILURE|What went wrong|warning: unsupported|BUILD " build.log | head -200 > errors.txt || true; fi
+          git init -q -b app-build
+          git config user.name "app build"
+          git config user.email "app-build@users.noreply.github.com"
+          git add -A
+          git commit -q -m "App build of $GITHUB_SHA: $RESULT"
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY.git" app-build
