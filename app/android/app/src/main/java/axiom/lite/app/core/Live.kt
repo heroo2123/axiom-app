@@ -32,7 +32,7 @@ class Agent(val state: String, val words: String)
 class Home(
     val who: String, val real: Boolean, val label: String, val quote: String, val equity: Double, val paused: String, val positions: List<Position>, val bots: List<Item>,
     val messages: List<Item>, val agent: Agent?, val needs: Int, val at: Long, val zone: ZoneId, val marked: Set<String>, val dayBlocks: List<Int>,
-    val app: Int,
+    val app: Int, val parts: List<Pair<String, Double>>,
 )
 
 /**
@@ -212,6 +212,7 @@ object Live {
             j.optJSONArray("waiting")?.length() ?: 0, j.optLong("at"), zone,
             j.optJSONArray("marked")?.let { m -> (0 until m.length()).map { m.getString(it) } }.orEmpty().toSet(), j.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } }.orEmpty(),
             j.optInt("app"),
+            j.optJSONObject("whole")?.optJSONArray("parts")?.let { w -> (0 until w.length()).map { w.getJSONArray(it) }.map { it.getString(0) to it.getDouble(1) } }.orEmpty(),
         )
     }
 

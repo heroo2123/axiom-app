@@ -79,6 +79,8 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
@@ -531,6 +533,41 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
             T(if (i < 0) "  ${c.words}" else "  since ${c.labels(0)}", p.mut, size = 16f, lines = 1)
         } else {
             T(" ", p.mut, size = 16f)
+        }
+    }
+    Parts(p, data.home?.parts.orEmpty())
+}
+
+/** What the big number is made of, in the words of /status and the terminal. A touch shows where the money is. */
+@Composable
+private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
+    if (parts.isEmpty()) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    val view = LocalView.current
+    val line = "= " + parts.joinToString(" + ") { (k, v) -> "$k ${num(v, 0)}" }
+    Column(
+        Modifier.padding(bottom = 14.dp).fillMaxWidth().pill(p.card, 14.dp).clickable {
+            Knock.tap(view)
+            open = !open
+        }.semantics { contentDescription = "Whole account $line. Where the money is" }.padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        T(if (open) "Where the money is" else line, if (open) p.ink else p.mut, size = 14f, weight = if (open) FontWeight.SemiBold else FontWeight.Normal)
+        if (open) {
+            parts.forEach { (k, v) ->
+                Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        T(k.replaceFirstChar { it.uppercase() }, p.ink, size = 14f, weight = FontWeight.Medium)
+                        val about = when (k) {
+                            "futures" -> "Autopilot and the bots trade with this"
+                            "spot" -> "Coins and USDT; pots use this"
+                            "Earn" -> "Lent to Binance, earns interest"
+                            else -> ""
+                        }
+                        if (about.isNotEmpty()) T(about, p.mut, size = 13f)
+                    }
+                    T(num(v, 0), p.ink, size = 14f, weight = FontWeight.Medium)
+                }
+            }
         }
     }
 }
