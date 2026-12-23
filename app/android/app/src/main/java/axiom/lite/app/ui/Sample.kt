@@ -61,6 +61,7 @@ class Curve(
 
     /** The verdict in one sentence, at the end or where the finger is. */
     fun beside(i: Int, quote: String): String {
+        if (btc[i] <= 0f) return "This time cannot be compared with Bitcoin."
         val d = (values[i] - btc[i]).toDouble()
         val said = if (abs(d) < 1) "the same as just holding Bitcoin" else "${num(abs(d), 0)} $quote (${num(abs(d) * 100 / btc[i].coerceAtLeast(0.01f), 1)}%) ${if (d > 0) "ahead of" else "behind"} just holding Bitcoin"
         return if (real > 0) "Held all the time, this would be $said." else "In this time you are $said."

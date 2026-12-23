@@ -482,7 +482,10 @@ fun Sign(p: Palette, name: String, lines: List<List<Float>>, tap: () -> Unit) {
 }
 
 // ================================================================================================ the numbers behind the picture
-/** The days that are seen. Every comparison starts where his line starts in what is seen, with the same money; what comes in goes into it on its day (the server's one rule). */
+/**
+ * The days that are seen, and the same money in each coin from the first of them, by the server's rule (lifeline.py): money in or out moves every line by the same amount; where
+ * more goes out than a line holds, the same share leaves both; at the step from what-if to measured the lines keep their proportion. So no line can fall to zero or below.
+ */
 private fun points(days: List<Day>, l: Look): List<Point> {
     val week = Live.week
     if (week.size > 2 && l.span <= 9 * DAY && l.a >= week[0][0] - 0.6 * DAY) {      // the last week was measured every quarter of an hour
@@ -494,13 +497,26 @@ private fun points(days: List<Day>, l: Look): List<Point> {
     val out = ArrayList<Point>()
     val units = DoubleArray(3)
     val last = DoubleArray(3)
+    val begun = BooleanArray(3)
     var i = i0
     while (i < days.size && days[i].t <= l.b) {
         val d = days[i]
         val c = doubleArrayOf(d.btc, d.eth, d.sol)
+        val had = if (i > i0) days[i - 1].value else 0.0
+        val step = i > i0 && d.measured && !days[i - 1].measured
         for (k in 0..2) {
+            val was = last[k]
             if (c[k] > 0) last[k] = c[k]
-            if (last[k] > 0) units[k] = if (units[k] == 0.0) d.value / last[k] else max(0.0, units[k] + (if (i > i0) d.moved else 0.0) / last[k])
+            if (last[k] <= 0) continue
+            if (!begun[k]) {
+                units[k] = d.value / last[k]
+                begun[k] = true
+            } else if (step && had > 0) {
+                units[k] = units[k] * was / last[k] * d.value / had
+            } else if (i > i0 && d.moved != 0.0) {
+                val then = units[k] + d.moved / last[k]
+                units[k] = if (then >= 0) then else if (had > 0) units[k] * max(0.0, 1 + d.moved / had) else 0.0
+            }
         }
         out += Point(d.t.toDouble(), d.value, units[0] * last[0], units[1] * last[1], units[2] * last[2], if (i > i0) d.moved else 0.0, d.measured)
         i++
@@ -568,16 +584,19 @@ private fun read(s: Scene, width: Float, unit: Float, quote: String): List<Pair<
     if (s.coin.isEmpty()) {
         val o = s.points.minByOrNull { abs(it.t - t) } ?: return null
         val d = o.v - o.btc
+        val step = o.measured && s.points.getOrNull(s.points.indexOf(o) - 1)?.measured == false      // the first measured day: what differs is no money he moved
         return buildList {
             add(date(o.t, s.zone, if (s.look.span <= 9 * DAY) "d MMM yyyy, HH:mm" else "d MMM yyyy") to 0)
             add("You ${num(o.v)} $quote" to 1)
             if (s.on("btc") && o.btc > 0) {
                 add("Bitcoin ${num(o.btc)}" to 2)
                 add("${num(abs(d), 0)} ${if (d > 0) "ahead" else "behind"} (${num(abs(d) / o.btc * 100, 1)}%)" to 3)
+            } else if (s.on("btc")) {
+                add("Cannot be compared with Bitcoin here" to 3)
             }
             if (s.on("eth") && o.eth > 0) add("Ether ${num(o.eth, 0)}" to 3)
             if (s.on("sol") && o.sol > 0) add("Solana ${num(o.sol, 0)}" to 3)
-            if (abs(o.moved) >= 1) add((if (o.measured) "You moved ${signed(o.moved, 0)}" else "${num(o.moved, 0)} came in: a coin's first day") to 3)
+            if (abs(o.moved) >= 1 && !step) add((if (o.measured) "You moved ${signed(o.moved, 0)}" else "${num(o.moved, 0)} came in: a coin's first day") to 3)
             add((if (o.measured) "measured" else "what if: today's coins at that day's prices") to 3)
         }
     }

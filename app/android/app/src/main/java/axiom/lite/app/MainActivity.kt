@@ -20,6 +20,7 @@ import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
 import axiom.lite.app.core.Vault
+import axiom.lite.app.push.Notes
 import axiom.lite.app.push.Push
 import axiom.lite.app.ui.Root
 import axiom.lite.app.update.Updater
@@ -92,7 +93,10 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (!locked && Store.connected) Live.start()
+        if (!locked && Store.connected) {
+            Live.start()
+            Notes.seen(this)
+        }
         if (fresh && locked && ask == null) unlock()      // asked once each time the app comes up, not again after a "cancel"
         fresh = false
     }
@@ -256,6 +260,7 @@ class MainActivity : ComponentActivity() {
                 words = ""
                 Store.prove("finger", how == "finger", how)
                 Live.start()
+                Notes.seen(this)
                 opened()
                 Push.hand()
             } else {

@@ -118,6 +118,9 @@ object Notes {
         }
     }
 
+    /** He has opened the app: what waited on the phone is in front of him now ("Last messages"), and in Telegram if he chose Both. */
+    fun seen(c: Context) = NotificationManagerCompat.from(c).cancelAll()
+
     /** Did it really appear? (He may have switched notifications, or this group, off.) */
     fun show(c: Context, id: Int, tier: String, title: String, text: String, quiet: Boolean = false): Boolean {
         val kind = kinds.firstOrNull { it.id == tier } ?: kinds[1]
