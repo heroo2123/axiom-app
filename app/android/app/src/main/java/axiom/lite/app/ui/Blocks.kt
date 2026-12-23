@@ -71,7 +71,7 @@ fun BlockCard(p: Palette, b: Block, go: (String) -> Unit) {
     LaunchedEffect(Unit) { grow.animateTo(1f, Springs.soft()) }
     var about by rememberSaveable(b.title) { mutableStateOf(false) }
     val view = LocalView.current
-    Card(p, Modifier.fillMaxWidth(), if (list && b.title.isEmpty() && b.say.isEmpty()) PaddingValues(horizontal = 16.dp, vertical = 4.dp) else PaddingValues(16.dp)) {
+    Card(p, Modifier.fillMaxWidth(), if (list && d !is Answers && b.title.isEmpty() && b.say.isEmpty()) PaddingValues(horizontal = 16.dp, vertical = 4.dp) else PaddingValues(16.dp)) {
         if (b.title.isNotEmpty() || b.about.isNotEmpty()) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 T(b.title, p.ink, Modifier.weight(1f), 15f, FontWeight.SemiBold)
