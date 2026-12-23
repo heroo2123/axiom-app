@@ -1,20 +1,27 @@
 package axiom.lite.app
 
+import android.Manifest
+import android.content.ClipboardManager
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.HandlerThread
+import android.os.PowerManager
+import android.provider.Settings
 import android.view.Window
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.core.app.NotificationManagerCompat
 import axiom.lite.app.core.Api
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Live
@@ -29,8 +36,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import kotlin.math.roundToInt
 
-/** One question that fills the screen: two words that must be the same as in his chat. */
+/** One question that fills the screen. [words]: two words that must be the same as in his chat; empty: a plain question. */
 class Ask(val title: String, val before: String, val words: String, val after: String, val yes: String, val no: String, val onYes: () -> Unit, val onNo: () -> Unit)
 
 class MainActivity : ComponentActivity() {
@@ -53,6 +61,18 @@ class MainActivity : ComponentActivity() {
     /** Pictures of the screen are forbidden while it shows real numbers; he may allow them until the app locks. */
     var pictures by mutableStateOf(false)
         private set
+
+    /** He looks around with made-up numbers, before anything is connected. */
+    var tour by mutableStateOf(false)
+
+    /** May Android show Axiom's messages here? */
+    var notes by mutableStateOf(false)
+        private set
+
+    private val allow = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+        look()
+        if (notes) register()
+    }
 
     private var asking = false
     private var fresh = false
@@ -93,6 +113,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        look()
         if (!locked && Store.connected) {
             Live.start()
             Notes.seen(this)
@@ -128,14 +149,91 @@ class MainActivity : ComponentActivity() {
         cover()
     }
 
-    /** The highest rate this screen has at its present size (the two screens of a Fold are different ones). */
+    /** The highest rate this screen has at its present size is asked for (the two screens of a Fold are different ones); the phone may still refuse, and then the page "Check this phone" says why. */
     fun fastest() {
         @Suppress("DEPRECATION")
         val d = (if (Build.VERSION.SDK_INT >= 30) display else windowManager.defaultDisplay) ?: return
         val now = d.mode
-        val best = d.supportedModes.filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }.maxByOrNull { it.refreshRate } ?: now
-        Frames.rate = best.refreshRate.toInt().coerceAtLeast(30)
-        window.attributes = window.attributes.apply { preferredDisplayModeId = best.modeId }
+        val same = d.supportedModes.filter { it.physicalWidth == now.physicalWidth && it.physicalHeight == now.physicalHeight }.ifEmpty { listOf(now) }
+        val best = same.maxBy { it.refreshRate }
+        Frames.offered = same.map { it.refreshRate.roundToInt() }.distinct().sorted()
+        Frames.asked = best.refreshRate.roundToInt().coerceAtLeast(30)
+        Frames.held = when {
+            getSystemService(PowerManager::class.java).isPowerSaveMode -> "Battery saving is on: it holds the screen at 60."
+            Frames.asked < 90 -> "The phone offers no more now: Android's settings, Display, Motion smoothness, Adaptive."
+            else -> ""
+        }
+        window.attributes = window.attributes.apply {
+            preferredDisplayModeId = best.modeId
+            preferredRefreshRate = best.refreshRate
+        }
+    }
+
+    // ================================================================================ messages on this phone
+    private fun look() {
+        notes = NotificationManagerCompat.from(this).areNotificationsEnabled()
+        Api.notes = notes
+    }
+
+    fun register() {
+        Push.register(this)?.let { Store.prove("push", false, it) }
+        Push.hand()
+    }
+
+    /** One sentence, then Android's own question. Once by itself, right after connecting; later only from Settings. */
+    private fun offerNotes() {
+        if (notes || Build.VERSION.SDK_INT < 33 || Store.text("notes.asked") != null) return
+        ask = Ask(
+            "Messages on this phone?", "Axiom can tell you here when something needs you, or when a trade closes. Android asks you next whether it may.", "",
+            "Which messages come here you choose in Telegram: /app.", "Yes", "Not now",
+            onYes = {
+                ask = null
+                allowNotes()
+            },
+            onNo = {
+                ask = null
+                Store.put("notes.asked", "no")
+            },
+        )
+    }
+
+    /** Android's question; where it does not ask any more, its page of settings. */
+    fun allowNotes() {
+        val first = Store.text("notes.asked") != "yes"
+        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED &&
+            (first || shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS))
+        ) {
+            Store.put("notes.asked", "yes")
+            allow.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            sounds()
+        }
+    }
+
+    fun sounds() = startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, packageName))
+
+    /** This phone goes. The server forgets it, and so does the phone; without an answer the phone forgets all the same. */
+    fun leave() {
+        ask = Ask(
+            "Disconnect this phone?", "The app then shows nothing of ${Store.text("axiom") ?: "your Axiom"} any more. Axiom itself goes on as before. To connect again: /app in Telegram.", "", "",
+            "Disconnect", "Cancel",
+            onYes = {
+                val base = Store.base
+                val secret = Vault.secret
+                ask = null
+                Live.clear()
+                Vault.secret = null
+                Store.forget()
+                Notes.seen(this)
+                cover()
+                tour = false
+                ui.launch {
+                    val gone = base != null && secret != null && withContext(Dispatchers.IO) { runCatching { Api.post("$base/api/bye", JSONObject(), secret) }.isSuccess }
+                    words = if (gone) "Disconnected." else "This phone forgot your Axiom, but your server did not answer. Remove the phone there too: /app in Telegram."
+                }
+            },
+            onNo = { ask = null },
+        )
     }
 
     // ================================================================================ the way in
@@ -143,6 +241,11 @@ class MainActivity : ComponentActivity() {
         val u = i?.data ?: return
         i.data = null
         offer(u.toString())
+    }
+
+    fun paste() {
+        val clip = getSystemService(ClipboardManager::class.java).primaryClip
+        offer(clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(this)?.toString() ?: "")
     }
 
     /** axiomlite://pair?u=https://…&c=…&w=… , from the button or pasted. First the server is asked who it is; the code is not used up by that. */
@@ -238,7 +341,8 @@ class MainActivity : ComponentActivity() {
         Store.prove("finger", how == "finger", how)
         Live.start()
         opened()
-        Push.register(this)?.let { Store.prove("push", false, it) }
+        register()
+        offerNotes()
     }
 
     fun unlock() {
@@ -263,6 +367,7 @@ class MainActivity : ComponentActivity() {
                 Notes.seen(this)
                 opened()
                 Push.hand()
+                offerNotes()
             } else {
                 words = how
             }

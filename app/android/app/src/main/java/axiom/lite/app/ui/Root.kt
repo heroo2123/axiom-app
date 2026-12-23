@@ -1,6 +1,9 @@
 package axiom.lite.app.ui
 
+import android.os.Build
+import android.view.View
 import androidx.activity.BackEventCompat
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
@@ -75,6 +78,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Density
@@ -83,6 +87,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import axiom.lite.app.Ask
+import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Home
@@ -90,6 +95,7 @@ import axiom.lite.app.core.Item
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 private fun mix(a: Float, b: Float, q: Float) = a + (b - a) * q
@@ -117,9 +123,12 @@ internal class Seen(private val box: Rect, private val round: Float, private val
 @Composable
 fun Root(a: MainActivity) {
     val p = Night
+    Store.version      // (connected or not is read below: draws again when it changes)
+    val view = LocalView.current
+    LaunchedEffect(view) { if (Build.VERSION.SDK_INT >= 35) view.requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_HIGH }      // (counts only while something is drawn anew)
     Box(Modifier.fillMaxSize().background(p.bg)) {
         val ask = a.ask
-        if (ask != null) Question(p, ask) else if (a.locked) Door(a, p) else Inside(a, p)
+        if (ask != null) Question(p, ask) else if (a.locked) Door(a, p) else if (!Store.connected && !a.tour) Welcome(a, p) else Inside(a, p)
     }
 }
 
@@ -152,7 +161,45 @@ private fun Door(a: MainActivity, p: Palette) {
     }
 }
 
-/** Two words that must be the same here and in his chat. */
+/** The very first start, and whenever no Axiom is connected: the weight swings in, then what this app is, and the one thing to do. */
+@Composable
+private fun Welcome(a: MainActivity, p: Palette) {
+    val up = remember { Animatable(if (moves) 0f else 1f) }
+    LaunchedEffect(Unit) {
+        if (moves) up.animateTo(1f, tween(310, delayMillis = 370))
+    }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val rise = maxHeight * 0.27f
+        Box(Modifier.align(Alignment.Center).graphicsLayer {
+            translationY = -rise.toPx() * up.value
+            scaleX = mix(1f, 0.92f, up.value)
+            scaleY = scaleX
+        }) { Plumb(p, 96, enter = true) }
+        Column(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(maxHeight * 0.73f - 60.dp).graphicsLayer {
+                translationY = 14.dp.toPx() * (1 - up.value)
+                alpha = up.value
+            }.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                T("Axiom", p.ink, Modifier, 28f, FontWeight.SemiBold)
+                T("Your account on your phone. This app only looks: it cannot trade, move money or change a setting.", p.mut, Modifier.padding(top = 8.dp, bottom = 22.dp), 15f, align = TextAlign.Center)
+                if (a.words.isNotEmpty()) T(a.words, p.ink, Modifier.padding(bottom = 18.dp), 15f, FontWeight.Medium, TextAlign.Center)
+                Card(p, Modifier.fillMaxWidth()) {
+                    T("Connect it to your Axiom", p.ink, size = 15f, weight = FontWeight.SemiBold)
+                    T("In Telegram send /app to your Axiom and tap \u201cConnect this phone\u201d. There is nothing to type.", p.mut, Modifier.padding(top = 6.dp), 14f)
+                    T("It does not open the app? Tap \u201cCopy the code\u201d there, then:", p.mut, Modifier.padding(top = 10.dp, bottom = 12.dp), 14f)
+                    Press(p, "Paste the code") { a.paste() }
+                }
+                Spacer(Modifier.height(10.dp))
+                Press(p, "Look around with made-up numbers", quiet = true) { a.tour = true }
+            }
+        }
+    }
+}
+
+/** A question that fills the screen, with the two words that must be the same here and in his chat, if there are any. */
 @Composable
 private fun Question(p: Palette, q: Ask) {
     Column(
@@ -163,7 +210,8 @@ private fun Question(p: Palette, q: Ask) {
             Plumb(p, 72)
             T(q.title, p.ink, Modifier.padding(top = 18.dp), 28f, FontWeight.SemiBold, align = TextAlign.Center, height = 1.2f)
             T(q.before, p.mut, Modifier.padding(top = 10.dp), 15f, align = TextAlign.Center)
-            Box(Modifier.padding(vertical = 22.dp).fillMaxWidth().pill(p.card, 20.dp).padding(vertical = 22.dp, horizontal = 12.dp), contentAlignment = Alignment.Center) {
+            if (q.words.isEmpty()) Spacer(Modifier.height(10.dp))
+            else Box(Modifier.padding(vertical = 22.dp).fillMaxWidth().pill(p.card, 20.dp).padding(vertical = 22.dp, horizontal = 12.dp), contentAlignment = Alignment.Center) {
                 T(q.words, p.ink, size = 26f, weight = FontWeight.SemiBold, align = TextAlign.Center, height = 1.25f)
             }
             T(q.after, p.mut, Modifier.padding(bottom = 22.dp), 14f, align = TextAlign.Center)
@@ -199,7 +247,9 @@ private fun Inside(a: MainActivity, p: Palette) {
     val data = shown(connected, Live.home, Live.lines, Live.trouble)
     val all = data?.positions ?: emptyList()
     val inset = WindowInsets.safeDrawing.asPaddingValues()
-    var tab by rememberSaveable { mutableIntStateOf(if (Store.connected) 0 else 1) }
+    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var check by rememberSaveable { mutableStateOf(false) }             // Settings: the page "Check this phone"
+    var warm by remember { mutableStateOf<Position?>(null) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var period by rememberSaveable { mutableIntStateOf(0) }
     val q = remember { Animatable(if (open != null) 1f else 0f) }      // folded: 0 = the row, 1 = the page. One number drives everything
@@ -220,13 +270,18 @@ private fun Inside(a: MainActivity, p: Palette) {
             pull.snapTo(0f)
             q.snapTo(if (wide) 1f else 0f)
             aim = rows[id]
-            open = id
-            if (!wide) {
-                withFrameNanos { }      // the page is built and drawn first, still unseen; only then the movement begins
-                withFrameNanos { }
-                Frames.begin("open")
-                q.animateTo(1f, Springs.grow())
-                Frames.end()
+            Live.moving = !wide
+            try {
+                open = id
+                if (!wide) {
+                    withFrameNanos { }      // the page is built and drawn first, still unseen; only then the movement begins
+                    withFrameNanos { }
+                    Frames.begin(if (Frames.counts["first"] == null) "first" else "open")
+                    q.animateTo(1f, Springs.grow())
+                    Frames.end()
+                }
+            } finally {
+                Live.moving = false
             }
         }
     }
@@ -238,11 +293,16 @@ private fun Inside(a: MainActivity, p: Palette) {
                 hand.animateTo(0f, Springs.shrink())
             } else {
                 aim = open?.let { rows[it] }
-                Frames.begin("back")
-                q.animateTo(0f, Springs.shrink(), speed)      // caught on the way (another animateTo): the next lines are never reached
-                open = null
-                pull.snapTo(0f)
-                Frames.end()
+                Live.moving = true
+                try {
+                    Frames.begin("back")
+                    q.animateTo(0f, Springs.shrink(), speed)      // caught on the way (another animateTo): the next lines are never reached
+                    open = null
+                    pull.snapTo(0f)
+                    Frames.end()
+                } finally {
+                    Live.moving = false
+                }
             }
         }
     }
@@ -271,6 +331,28 @@ private fun Inside(a: MainActivity, p: Palette) {
                 throw c
             }
         }
+
+        // The first page of a position costs the most: its code has never run and its texts were never measured. So it is built once behind the board, as good as unseen,
+        // while nothing moves.
+        LaunchedEffect(data != null, all.isNotEmpty(), wide) {
+            val first = all.firstOrNull()
+            if (warmed || wide || first == null) return@LaunchedEffect
+            delay(900)
+            for (i in 0 until 20) if (first.candles.isEmpty() && Live.candles[first.id] == null) delay(200)
+            while (open != null || big != null || narrow.isScrollInProgress) delay(200)
+            warm = first
+            repeat(4) { withFrameNanos { } }
+            warm = null
+            warmed = true
+        }
+        warm?.let {
+            PositionPage(p, it, remember { ScrollState(0) }, Modifier.graphicsLayer {
+                compositingStrategy = CompositingStrategy.ModulateAlpha
+                alpha = 0.01f
+            }.clearAndSetSemantics { }, inset.calculateTopPadding(), inset.calculateBottomPadding(), true, onBack = { })
+        }
+
+        BackHandler(enabled = tab == 1 && open == null && big == null) { if (check) check = false else tab = 0 }
 
         // ---- the board
         val rail = if (wide) 64.dp else 0.dp
@@ -318,7 +400,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                     ) { id ->
                         val o = all.firstOrNull { it.id == id }
                         if (o == null) {
-                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(p, data) }
+                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(a, p, data) { tab = 1 } }
                         } else {
                             PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) }, onFull = {
                                 bigFrom = it
@@ -336,24 +418,26 @@ private fun Inside(a: MainActivity, p: Palette) {
                     }
                     Spacer(Modifier.height(12.dp))
                     Rows(p, all, rows, null) { show(it, false) }
-                    Beside(p, data)
+                    Beside(a, p, data) { tab = 1 }
                 }
             }
+        } else if (check) {
+            Checks(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = false }
         } else {
-            Checks(a, p, wide, Modifier.fillMaxSize().padding(start = rail), inset)
+            SettingsPage(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = true }
         }
 
         // ---- above it: the header with the travelling number, and the two signs
         Header(p, wide, tab == 0 && !wide && data != null, data?.total ?: 0.0, narrow, inset.calculateTopPadding(), Modifier.width(if (wide) half else maxWidth).padding(start = rail))
         if (wide) {
             Column(Modifier.width(64.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
-                Signs(p, tab) { tab = it }
+                Signs(p, tab) { tab = it; check = false }
             }
         } else {
             Row(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(p.bg).padding(top = 6.dp, bottom = inset.calculateBottomPadding() + 6.dp),
                 horizontalArrangement = Arrangement.SpaceEvenly,
-            ) { Signs(p, tab) { tab = it } }
+            ) { Signs(p, tab) { tab = it; check = false } }
         }
 
         // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
@@ -485,7 +569,7 @@ private fun Header(p: Palette, wide: Boolean, home: Boolean, total: Double, scro
 @Composable
 private fun Signs(p: Palette, at: Int, pick: (Int) -> Unit) {
     val view = LocalView.current
-    listOf("Home", "Test").forEachIndexed { i, n ->
+    listOf("Home", "Settings").forEachIndexed { i, n ->
         Column(
             Modifier.size(72.dp, 56.dp).clickable(interactionSource = null, indication = null) {
                 Knock.tap(view)
@@ -508,9 +592,16 @@ private fun Signs(p: Palette, at: Int, pick: (Int) -> Unit) {
                     path.lineTo(ox + 4 * u, oy + 20 * u)
                     path.close()
                 } else {
-                    path.moveTo(ox + 5 * u, oy + 12.5f * u)
-                    path.lineTo(ox + 10 * u, oy + 17.5f * u)
-                    path.lineTo(ox + 19.5f * u, oy + 7 * u)
+                    path.moveTo(ox + 4 * u, oy + 8 * u)
+                    path.lineTo(ox + 12.5f * u, oy + 8 * u)
+                    path.moveTo(ox + 17.5f * u, oy + 8 * u)
+                    path.lineTo(ox + 20 * u, oy + 8 * u)
+                    path.moveTo(ox + 4 * u, oy + 16 * u)
+                    path.lineTo(ox + 6.5f * u, oy + 16 * u)
+                    path.moveTo(ox + 11.5f * u, oy + 16 * u)
+                    path.lineTo(ox + 20 * u, oy + 16 * u)
+                    drawCircle(c, 2.5f * u, Offset(ox + 15 * u, oy + 8 * u), style = s)
+                    drawCircle(c, 2.5f * u, Offset(ox + 9 * u, oy + 16 * u), style = s)
                 }
                 drawPath(path, c, style = s)
             }
@@ -521,11 +612,22 @@ private fun Signs(p: Palette, at: Int, pick: (Int) -> Unit) {
 
 /** What stands beside the picture: on the right when the phone is open, below it when it is folded. */
 @Composable
-private fun Beside(p: Palette, data: Shown) {
+private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> Unit) {
     val h = data.home
     if (h == null) {
         TodayCard(p)
+        Spacer(Modifier.height(12.dp))
+        Press(p, "Connect your own Axiom") { a.tour = false }
+        Looks(p)
         return
+    }
+    if (h.app > BuildConfig.VERSION_CODE) {
+        Card(p) {
+            T("Version 0.${h.app} of this app is ready", p.ink, size = 15f, weight = FontWeight.SemiBold)
+            T("Your own server has it.", p.mut, Modifier.padding(top = 4.dp, bottom = 12.dp), 14f)
+            Press(p, "Update") { toSettings() }
+        }
+        Spacer(Modifier.height(12.dp))
     }
     if (h.paused.isNotEmpty()) {
         Card(p) { T(h.paused, p.ink, size = 15f, weight = FontWeight.Medium) }
@@ -547,7 +649,16 @@ private fun Beside(p: Palette, data: Shown) {
     }
     if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots)
     if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages)
+    Looks(p)
 }
+
+/** Said where he might look for a button. */
+@Composable
+private fun Looks(p: Palette) {
+    T("This app only looks. To trade or change something: Telegram or the terminal.", p.mut, Modifier.fillMaxWidth().padding(vertical = 10.dp), 13f, align = TextAlign.Center)
+}
+
+private var warmed = false
 
 @Composable
 private fun Items(p: Palette, title: String, list: List<Item>) {

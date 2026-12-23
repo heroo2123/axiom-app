@@ -13,6 +13,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
@@ -30,6 +32,7 @@ class Agent(val state: String, val words: String)
 class Home(
     val who: String, val real: Boolean, val label: String, val quote: String, val equity: Double, val paused: String, val positions: List<Position>, val bots: List<Item>,
     val messages: List<Item>, val agent: Agent?, val needs: Int, val at: Long, val zone: ZoneId, val marked: Set<String>, val dayBlocks: List<Int>,
+    val app: Int,
 )
 
 /**
@@ -51,6 +54,14 @@ object Live {
     var week by mutableStateOf<List<DoubleArray>>(emptyList())
         private set
 
+    /** A page is on its way: new numbers wait until it has arrived, so that nothing is built anew during the movement. */
+    @Volatile var moving = false
+
+    private suspend fun calm() {
+        for (i in 0 until 40) if (moving) delay(50) else return
+    }
+
+    private val one = Mutex()      // the server lets one request for prices in at a time
     private var job: Job? = null
     private var homeMark: String? = null
     private var lineMark: String? = null
@@ -70,13 +81,18 @@ object Live {
                 try {
                     Api.news("$base/api/home", secret, homeMark)?.let { (j, mark) ->
                         val h = home(j)
-                        withContext(Dispatchers.Main) { home = h }
+                        calm()
+                        withContext(Dispatchers.Main) {
+                            home = h
+                            h.positions.take(5).forEach { if (candles[it.id] == null) want(it.id) }      // there before he opens the page
+                        }
                         homeMark = mark
                     }
                     if (round % LINE_EVERY == 0 || lines == null) {
                         Api.news("$base/api/line", secret, lineMark)?.let { (j, mark) ->
                             val l = curves(j, home?.zone ?: ZoneId.systemDefault())
                             val w = points(j.getJSONObject("periods").getJSONObject("week").optJSONArray("points"))
+                            calm()
                             withContext(Dispatchers.Main) {
                                 lines = l
                                 week = w
@@ -132,10 +148,20 @@ object Live {
                 val list = ArrayList<Candle>()
                 for (n in listOf(block - 1, block)) {
                     if (n == block - 1 && now / 1000 % (size * 500) / size >= Position.CANDLES) continue      // the block of now holds enough
-                    val c = Api.get("$base/api/prices/$coin/4h/$n", secret).getJSONArray("c")
+                    val at = "$base/api/prices/$coin/4h/$n"
+                    val c = one.withLock {
+                        try {
+                            Api.get(at, secret)
+                        } catch (e: Api.Refused) {
+                            if (e.code != 429) throw e
+                            delay(2000)      // the full-screen chart was asking at that moment
+                            Api.get(at, secret)
+                        }
+                    }.getJSONArray("c")
                     for (i in 0 until c.length()) c.getJSONArray(i).let { list += Candle(it.getDouble(1), it.getDouble(4), it.getDouble(2), it.getDouble(3)) }
                 }
-                withContext(Dispatchers.Main) { candles[coin] = list.takeLast(Position.CANDLES) }
+                calm()
+                withContext(Dispatchers.Main) { if (Vault.secret == secret) candles[coin] = list.takeLast(Position.CANDLES) }      // (not after a lock)
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
@@ -185,6 +211,7 @@ object Live {
             a?.str("state")?.takeIf { it.isNotEmpty() && it != "OFF" }?.let { Agent(it, a.str("words")) },
             j.optJSONArray("waiting")?.length() ?: 0, j.optLong("at"), zone,
             j.optJSONArray("marked")?.let { m -> (0 until m.length()).map { m.getString(it) } }.orEmpty().toSet(), j.optJSONArray("days")?.let { d -> (0 until d.length()).map { d.getInt(it) } }.orEmpty(),
+            j.optInt("app"),
         )
     }
 

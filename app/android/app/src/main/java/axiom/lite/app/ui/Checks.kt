@@ -1,15 +1,7 @@
 package axiom.lite.app.ui
 
-import android.Manifest
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.content.Intent
-import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build
-import android.provider.Settings
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -52,8 +44,6 @@ import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Proofs
 import axiom.lite.app.core.Store
 import axiom.lite.app.core.Vault
-import axiom.lite.app.push.Push
-import axiom.lite.app.update.Updater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -80,7 +70,7 @@ fun Turned(a: MainActivity, wide: Boolean, page: Boolean, scroll: () -> Int) {
 }
 
 @Composable
-fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset: PaddingValues) {
+fun Checks(a: MainActivity, p: Palette, modifier: Modifier, inset: PaddingValues, onBack: () -> Unit) {
     val seen = Store.version      // draws again with every change
     val scope = rememberCoroutineScope()
     var note by remember { mutableStateOf("") }
@@ -106,32 +96,11 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
         }
     }
 
-    fun ready() {
-        Push.register(a)?.let { Store.prove("push", false, it) }
-        Push.hand()
-    }
-
-    val allow = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
-        if (ok) ready() else note = "Without this permission no notification can come. Tap again, or allow it in Android's settings."
-    }
-    val may = Build.VERSION.SDK_INT < 33 || a.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
-
     Column(modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 110.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 460.dp)) {
-            T("Test", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
+            T("\u2039 Settings", p.acc, Modifier.clickable(interactionSource = null, indication = null) { onBack() }.padding(top = 6.dp, bottom = 12.dp, end = 24.dp), 15f, FontWeight.Medium)
+            T("Check this phone", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
             T(Proofs.phone, p.mut, Modifier.padding(top = 4.dp, bottom = 14.dp), 14f)
-            if (a.words.isNotEmpty()) T(a.words, p.ink, Modifier.padding(bottom = 12.dp), 15f, FontWeight.Medium)
-            if (!connected) {
-                Card(p) {
-                    T("Not connected yet", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    T("Send /app to your Axiom in Telegram and tap \u201cConnect this phone\u201d. If that does not open the app: tap \u201cCopy the code\u201d there, then Paste here.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
-                    Press(p, "Paste the code") {
-                        val clip = a.getSystemService(ClipboardManager::class.java).primaryClip
-                        a.offer(clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(a)?.toString() ?: "")
-                    }
-                }
-                Spacer(Modifier.height(12.dp))
-            }
             Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
                 Proofs.all.forEach { (k, t) ->
                     val (ok, w) = Store.proof(k)
@@ -141,7 +110,7 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
             Spacer(Modifier.height(12.dp))
             Card(p) {
                 T("How smooth it runs", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                T("This screen can show ${Frames.rate} pictures a second. Late = a picture that came after its moment.", p.mut, Modifier.padding(top = 4.dp, bottom = 6.dp), 13f)
+                T((if (beat >= 0) Frames.screen else "") + " Late = a picture that came after its moment.", p.mut, Modifier.padding(top = 4.dp, bottom = 6.dp), 13f)
                 Frames.names.forEach { (k, t) ->
                     Column(Modifier.padding(vertical = 5.dp)) {
                         T(t, p.ink, size = 14f)
@@ -150,47 +119,16 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, modifier: Modifier, inset
                 }
             }
             Spacer(Modifier.height(12.dp))
-            if (connected) {
+            if (connected && a.notes) {
                 Card(p) {
-                    T("Notifications", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    if (!may && Build.VERSION.SDK_INT >= 33) {
-                        T("First allow them.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
-                        Press(p, "Allow notifications") { allow.launch(Manifest.permission.POST_NOTIFICATIONS) }
-                    } else {
-                        val sent = Store.text("endpoint.sent") != null
-                        T(if (sent) "This phone is known to your server." else "Not registered yet.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
-                        if (!sent) {
-                            Press(p, "Register this phone") { ready() }
-                        } else {
-                            Press(p, "Send one now") { test(0) }
-                            Spacer(Modifier.height(8.dp))
-                            Press(p, "Send one in 15 minutes", quiet = true) { test(900) }
-                            Spacer(Modifier.height(8.dp))
-                            Press(p, "Send one in 2 hours", quiet = true) { test(7200) }
-                        }
-                    }
+                    T("Try the notifications", p.ink, size = 15f, weight = FontWeight.SemiBold)
+                    T("The first with the app closed, the others with the screen off.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
+                    Press(p, "Send one now") { test(0) }
+                    Spacer(Modifier.height(8.dp))
+                    Press(p, "Send one in 15 minutes", quiet = true) { test(900) }
+                    Spacer(Modifier.height(8.dp))
+                    Press(p, "Send one in 2 hours", quiet = true) { test(7200) }
                     if (note.isNotEmpty()) T(note, p.ink, Modifier.padding(top = 12.dp), 14f)
-                    T("Which messages come here is chosen in Telegram: /app, then Telegram, Both or App. How each group sounds is chosen in Android:", p.mut, Modifier.padding(top = 12.dp, bottom = 8.dp), 14f)
-                    Press(p, "Sounds and groups", quiet = true) { a.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, a.packageName)) }
-                }
-                Spacer(Modifier.height(12.dp))
-                Card(p) {
-                    T("Update", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    val can = a.packageManager.canRequestPackageInstalls()
-                    T(Updater.words.ifEmpty { if (can) "Your server has the next version." else "Android asks once whether this app may update itself." }, p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
-                    if (can) {
-                        Press(p, "Update now") { scope.launch(Dispatchers.IO) { Updater.run(a.applicationContext) } }
-                    } else {
-                        Press(p, "Allow updates") { a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}"))) }
-                    }
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-            if (connected) {
-                Card(p) {
-                    T("Pictures of the screen", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    T(if (a.pictures) "Allowed until the app locks." else "Not possible while the app shows your numbers, so that nobody finds them in a picture.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
-                    Press(p, if (a.pictures) "Forbid them again" else "Allow until the app locks", quiet = true) { a.allowPictures() }
                 }
                 Spacer(Modifier.height(12.dp))
             }
@@ -208,9 +146,9 @@ private fun hint(k: String) = when (k) {
     "signed" -> "Comes with opening the app"
     "real" -> "Comes with connecting"
     "finger" -> "Comes with connecting"
-    "push" -> "Send one now, then close the app"
+    "push" -> "Allow notifications in Settings, send one now, then close the app"
     "sleep" -> "Send one in 15 minutes, screen off"
-    "update" -> "Update now"
+    "update" -> "Settings, Update"
     "silent" -> "Comes with the version after the next"
     "fold" -> "Open a position, then open and close the phone twice"
     else -> "Use Home for a minute: scroll, open positions, slide along the line"

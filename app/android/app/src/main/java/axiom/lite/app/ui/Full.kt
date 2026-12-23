@@ -79,6 +79,7 @@ import androidx.compose.ui.platform.LocalFontFamilyResolver
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontFamily
@@ -96,8 +97,12 @@ import axiom.lite.app.core.Day
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -156,12 +161,31 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
     var width by remember { mutableIntStateOf(1) }
     var side by rememberSaveable { mutableStateOf(false) }
     var glide by remember { mutableStateOf<Job?>(null) }
-    val m = rememberTextMeasurer(64)
+    val m = rememberTextMeasurer(8)
+    val ink = remember(m) { Ink(m) }
+    val memo = remember { Memo() }
     val density = LocalDensity.current
     val fonts = LocalFontFamilyResolver.current
     val sample = remember { if (Store.connected) emptyList() else Charts.sampleDays() }
-    val days = remember(Charts.news) { if (Store.connected) Charts.days() else sample }
-    val falls = remember(days) { deepest(days) }
+    var days by remember { mutableStateOf(if (Store.connected) Charts.days() else sample) }
+    var falls by remember { mutableStateOf<List<Triple<Double, Double, Double>>>(emptyList()) }
+    LaunchedEffect(Unit) {      // thousands of days are put together beside the main thread; pieces that come together are taken together
+        snapshotFlow { Charts.news }.conflate().collect {
+            if (coin == null) {
+                val (d, f) = withContext(Dispatchers.Default) { (if (Store.connected) Charts.days() else sample).let { it to deepest(it) } }
+                days = d
+                falls = f
+            }
+            delay(150)
+        }
+    }
+    var told by remember { mutableStateOf(look) }      // the words above follow the finger ten times a second, not with every picture
+    LaunchedEffect(Unit) {
+        snapshotFlow { look }.conflate().collect {
+            told = it
+            delay(100)
+        }
+    }
     val first = if (coin == null) days.firstOrNull()?.t?.toDouble() ?: FIRST else FIRST
 
     fun fit(span: Double): Int = Charts.sizes.indexOfFirst { span / it.s <= max(60f, width / density.density / 4.4f) }.let { if (it < 0) Charts.sizes.size - 1 else it }
@@ -217,16 +241,18 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
     LaunchedEffect(width) { if (coin != null && width > 1 && period.isNotEmpty()) pick(period, true) }
     LaunchedEffect(coin) {      // what he looks at before the loaded part is asked for while he drags
         if (coin == null) Charts.needDays() else Charts.needTrades(coin)
-        snapshotFlow { Triple(look, size, Charts.news) }.collect { (l, s, _) -> if (coin != null) Charts.need(coin, Charts.sizes[s], l.a.toLong(), l.b.toLong()) }
+        snapshotFlow { Triple(look, size, Charts.news) }.conflate().collect { (l, s, _) ->
+            if (coin != null) Charts.need(coin, Charts.sizes[s], l.a.toLong(), l.b.toLong())
+            delay(60)
+        }
     }
     BackHandler { if (share != null) share = null else if (menu) menu = false else leave() }
     DisposableEffect(Unit) { onDispose { a.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED } }
 
-    fun scene(hide: Boolean, c: Offset?): Scene {
-        val l = look
+    fun scene(hide: Boolean, c: Offset?, l: Look = look): Scene {
         val s = Charts.sizes[size]
         return Scene(
-            l, if (coin == null) points(days, l) else emptyList(), if (coin == null && on("falls")) falls else emptyList(),
+            l, if (coin == null) memo.points(days, l) else emptyList(), if (coin == null && on("falls")) falls else emptyList(),
             if (coin == null) emptyList() else Charts.bars(coin, s, (l.a - 200 * s.s * (if (on("averages")) 1 else 0) - s.s).toLong(), l.b.toLong()), s.s, pos, coin ?: "", zone,
             on(if (coin == null) "log.balance" else "log.coin"), hide, c, ::on,
         )
@@ -249,7 +275,10 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
             Row(Modifier.fillMaxWidth().height(if (low) 46.dp else 56.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Sign(p, "Close", CLOSE) { leave() }
                 val title = if (coin == null) "Account  ${num(total)}" else "${pos?.name ?: coin}  ${price(pos?.now ?: 0.0)}"
-                val part by remember(days, falls, pos, quote, coin) { derivedStateOf { result(scene(false, null), quote) } }
+                val part by remember(days, falls, pos, quote, coin) { derivedStateOf {
+                    Charts.news      // (a piece that has come changes the words too)
+                    result(scene(false, null, told), quote)
+                } }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
                     T(title, p.ink, size = 15f, weight = FontWeight.SemiBold, lines = 1, height = 1.25f)
                     T(part.second, if (part.first < 0) p.down else p.up, size = 13f, weight = FontWeight.Medium, lines = 1, height = 1.25f)
@@ -337,7 +366,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                     },
                 ) {
                     Charts.news      // (read here: a piece that has come draws the picture anew)
-                    paint(scene(false, cross), p, m)
+                    paint(scene(false, cross), p, ink)
                 }
                 said?.let { l ->
                     Column(Modifier.padding(end = AXIS.dp).pill(p.card.copy(alpha = 0.92f), 12.dp).padding(horizontal = 12.dp, vertical = 8.dp)) {
@@ -486,7 +515,7 @@ fun Sign(p: Palette, name: String, lines: List<List<Float>>, tap: () -> Unit) {
  * The days that are seen, and the same money in each coin from the first of them, by the server's rule (lifeline.py): money in or out moves every line by the same amount; where
  * more goes out than a line holds, the same share leaves both; at the step from what-if to measured the lines keep their proportion. So no line can fall to zero or below.
  */
-private fun points(days: List<Day>, l: Look): List<Point> {
+private fun reckon(days: List<Day>, l: Look): List<Point> {
     val week = Live.week
     if (week.size > 2 && l.span <= 9 * DAY && l.a >= week[0][0] - 0.6 * DAY) {      // the last week was measured every quarter of an hour
         return week.filter { it[0] in l.a - 3600..l.b }.map { Point(it[0], it[1], it[2], 0.0, 0.0, 0.0, true) }
@@ -550,7 +579,8 @@ private fun deepest(days: List<Day>): List<Triple<Double, Double, Double>> {
 
 private fun short(v: Double): String = num(v, if (abs(v) < 10) 2 else if (abs(v) < 200) 1 else 0)
 private fun percent(x: Double, d: Int = 1): String = (if (x > 0) "+" else "") + num(x * 100, d) + "%"
-private fun date(t: Double, zone: ZoneId, pattern: String): String = DateTimeFormatter.ofPattern(pattern, Locale.US).withZone(zone).format(Instant.ofEpochSecond(t.toLong()))
+private val clocks = HashMap<String, DateTimeFormatter>()
+private fun date(t: Double, zone: ZoneId, pattern: String): String = clocks.getOrPut("$pattern $zone") { DateTimeFormatter.ofPattern(pattern, Locale.US).withZone(zone) }.format(Instant.ofEpochSecond(t.toLong()))
 
 /** What happened in the part that is seen, for the line under the name. */
 private fun result(s: Scene, quote: String): Pair<Double, String> {
@@ -612,12 +642,59 @@ private fun read(s: Scene, width: Float, unit: Float, quote: String): List<Pair<
 }
 
 // ================================================================================================ the picture
-private fun DrawScope.word(m: TextMeasurer, t: String, x: Float, y: Float, c: Color, how: Int = 0, strong: Boolean = false) {
-    val l = m.measure(t, style(c, 12f, if (strong) FontWeight.SemiBold else FontWeight.Normal, height = 1.2f), softWrap = false, maxLines = 1)
-    drawText(l, topLeft = Offset(if (how == 0) x else if (how == 1) x - l.size.width / 2f else x - l.size.width, y - l.size.height / 2f))
+/**
+ * The words of the picture. Each is laid out once and kept; numbers that change with every picture are put together from single signs of equal width, so nothing is laid out
+ * while the finger moves.
+ */
+private class Ink(private val m: TextMeasurer) {
+    private val kept = object : LinkedHashMap<String, TextLayoutResult>(400, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, TextLayoutResult>?) = size > 300
+    }
+    private val plain = style(Color.White, 12f, FontWeight.Normal, height = 1.2f)
+    private val heavy = style(Color.White, 12f, FontWeight.SemiBold, height = 1.2f)
+
+    fun of(t: String, strong: Boolean): TextLayoutResult = kept.getOrPut(if (strong) "!$t" else t) { m.measure(t, if (strong) heavy else plain, softWrap = false, maxLines = 1) }
 }
 
-private fun DrawScope.paint(s: Scene, p: Palette, m: TextMeasurer) {
+private fun DrawScope.word(m: Ink, t: String, x: Float, y: Float, c: Color, how: Int = 0, strong: Boolean = false) {
+    val l = m.of(t, strong)
+    drawText(l, c, Offset(if (how == 0) x else if (how == 1) x - l.size.width / 2f else x - l.size.width, y - l.size.height / 2f))
+}
+
+/** A number that changes with every picture, its right end at [x]. */
+private fun DrawScope.running(m: Ink, t: String, x: Float, y: Float, c: Color) {
+    val signs = t.map { m.of(it.toString(), true) }
+    var at = x - signs.sumOf { it.size.width }
+    for (l in signs) {
+        drawText(l, c, Offset(at, y - l.size.height / 2f))
+        at += l.size.width
+    }
+}
+
+/** The days that are seen change only when another day comes in or goes out, not with every pixel. */
+private class Memo {
+    private var of: List<Day>? = null
+    private var from = -1
+    private var to = -1
+    private var week: Any? = null
+    private var was: List<Point> = emptyList()
+
+    fun points(days: List<Day>, l: Look): List<Point> {
+        val a = days.binarySearchBy(l.a.toLong()) { it.t }
+        val b = days.binarySearchBy(l.b.toLong()) { it.t }
+        if (l.span <= 9 * DAY) return reckon(days, l)
+        if (days !== of || a != from || b != to || week !== Live.week) {
+            was = reckon(days, l)
+            of = days
+            from = a
+            to = b
+            week = Live.week
+        }
+        return was
+    }
+}
+
+private fun DrawScope.paint(s: Scene, p: Palette, m: Ink) {
     val u = density
     val w = size.width - AXIS * u
     val balance = s.coin.isEmpty()
@@ -727,7 +804,7 @@ private fun DrawScope.paint(s: Scene, p: Palette, m: TextMeasurer) {
     val cy = c.y.coerceIn(top, low)
     drawLine(p.ink, Offset(0f, cy), Offset(w, cy), 1 * u, pathEffect = dash)
     drawRect(p.ink, Offset(w + 2 * u, cy - 9 * u), Size(AXIS * u - 2 * u, 18 * u))
-    word(m, label(back(l + (low - cy) / (low - top) * (h - l))), size.width - 5 * u, cy, p.bg, 2, true)
+    running(m, label(back(l + (low - cy) / (low - top) * (h - l))), size.width - 5 * u, cy, p.bg)
     if (balance) {
         s.points.minByOrNull { abs(it.t - want) }?.let { o ->
             if (s.on("btc") && o.btc > 0) {
@@ -738,6 +815,30 @@ private fun DrawScope.paint(s: Scene, p: Palette, m: TextMeasurer) {
             drawCircle(p.acc, 5 * u, Offset(x(o.t), y(o.v)))
         }
     }
+}
+
+/** Not more points than the picture can show: of each two dots of width the first, the highest and the lowest stay, so no top and no fall is lost. */
+private fun few(all: List<Point>, columns: Int, l: Look): List<Point> {
+    if (all.size <= columns * 2) return all
+    val out = ArrayList<Point>(columns * 4)
+    var i = 0
+    while (i < all.size) {
+        val c = floor((all[i].t - l.a) / l.span * columns)
+        var hi = i
+        var lo = i
+        var j = i + 1
+        var turn = -1
+        while (j < all.size && floor((all[j].t - l.a) / l.span * columns) == c) {
+            if (all[j].v > all[hi].v) hi = j
+            if (all[j].v < all[lo].v) lo = j
+            if (all[j].measured && !all[j - 1].measured) turn = j
+            j++
+        }
+        for (k in sortedSetOf(i, hi, lo).apply { if (turn >= 0) add(turn) }) out += all[k]
+        i = j
+    }
+    if (out.last() !== all.last()) out += all.last()
+    return out
 }
 
 /** Round numbers for the lines of the grid. */
@@ -761,7 +862,7 @@ private fun marks(lo: Double, hi: Double, n: Int, log: Boolean): List<Double> {
 }
 
 private fun DrawScope.lines(
-    s: Scene, p: Palette, m: TextMeasurer, u: Float, top: Float, low: Float, bottom: Float, w: Float, x: (Double) -> Float, y: (Double) -> Float,
+    s: Scene, p: Palette, m: Ink, u: Float, top: Float, low: Float, bottom: Float, w: Float, x: (Double) -> Float, y: (Double) -> Float,
 ) {
     for ((a, b, d) in s.falls) {
         val from = x(a)
@@ -770,8 +871,7 @@ private fun DrawScope.lines(
         drawRect(p.down, Offset(from, top), Size(max(2 * u, to - from), low - top), alpha = 0.13f)
         if (to - from > 28 * u) word(m, "\u2212${num(d * 100, 0)}%", ((from + to) / 2).coerceIn(30 * u, w - 30 * u), top + 9 * u, p.down, 1, true)
     }
-    val every = max(1, s.points.size / 900)
-    val seen = s.points.filterIndexed { i, o -> i % every == 0 || i == s.points.size - 1 || abs(o.moved) >= 1 }
+    val seen = few(s.points, max(1, (w / (2 * u)).toInt()), s.look)
     fun path(of: (Point) -> Double, on: (Point) -> Boolean = { true }): Path {
         val out = Path()
         var pen = false
@@ -845,7 +945,7 @@ private fun DrawScope.lines(
 }
 
 private fun DrawScope.candles(
-    s: Scene, all: List<Bar>, seen: List<Bar>, p: Palette, m: TextMeasurer, u: Float, vh: Float, bottom: Float, w: Float, x: (Double) -> Float, y: (Double) -> Float,
+    s: Scene, all: List<Bar>, seen: List<Bar>, p: Palette, m: Ink, u: Float, vh: Float, bottom: Float, w: Float, x: (Double) -> Float, y: (Double) -> Float,
 ) {
     val cw = (s.step / s.look.span).toFloat() * w
     if (vh > 0) {
@@ -933,7 +1033,7 @@ private fun picture(s: Scene, p: Palette, fonts: FontFamily.Resolver, unit: Floa
     CanvasDrawScope().draw(scale, LayoutDirection.Ltr, GraphicsCanvas(out), Size(w.toFloat(), h.toFloat())) {
         drawRect(p.bg)
         val k = this.density
-        val a = TextMeasurer(fonts, scale, LayoutDirection.Ltr, 32)      // the same letters, measured for the picture's own scale
+        val a = Ink(TextMeasurer(fonts, scale, LayoutDirection.Ltr, 32))      // the same letters, measured for the picture's own scale
         word(a, title, 14 * k, 18 * k, p.ink, 0, true)
         word(a, if (s.hide) "in percent" else "", size.width - 14 * k, 18 * k, p.mut, 2)
         word(a, "${date(max(s.look.a, FIRST), s.zone, "d MMM yyyy")} to ${date(min(s.look.b, System.currentTimeMillis() / 1000.0), s.zone, "d MMM yyyy")}", 14 * k, size.height - 14 * k, p.mut)

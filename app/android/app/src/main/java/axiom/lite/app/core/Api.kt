@@ -14,6 +14,9 @@ import java.net.URL
 object Api {
     val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
+    /** May this phone show Axiom's messages? The server's page can then say why none appears. Null: not known yet. */
+    @Volatile var notes: Boolean? = null
+
     class Refused(val code: Int, words: String) : Exception(words)
 
     private fun open(url: String, secret: String?): HttpURLConnection {
@@ -23,7 +26,7 @@ object Api {
             readTimeout = 20_000
             instanceFollowRedirects = false
             useCaches = false
-            setRequestProperty("User-Agent", "axiom-app/${BuildConfig.VERSION_CODE}")
+            setRequestProperty("User-Agent", "axiom-app/${BuildConfig.VERSION_CODE}" + (notes?.let { if (it) " notes=1" else " notes=0" } ?: ""))
             if (secret != null) setRequestProperty("Authorization", "Bearer $secret")
         }
     }
@@ -100,7 +103,7 @@ object Api {
     }
 }
 
-/** What this test has to show, in the order of the list. */
+/** What a phone has to show, in the order of the list. */
 object Proofs {
     val all = listOf(
         "connect" to "Connected from Telegram",
@@ -122,5 +125,5 @@ object Proofs {
     fun text(): String = "Axiom app\n$phone\n" + all.joinToString("\n") { (k, t) ->
         val (ok, w) = Store.proof(k)
         "${if (ok == true) "worked" else if (ok == false) "did not work" else "not yet"}: $t${if (w.isEmpty()) "" else " ($w)"}"
-    } + "\n" + Frames.names.joinToString("\n") { (k, t) -> "$t: ${Frames.line(k)}" }
+    } + "\nScreen: ${Frames.screen}\n" + Frames.names.joinToString("\n") { (k, t) -> "$t: ${Frames.line(k)}" }
 }
