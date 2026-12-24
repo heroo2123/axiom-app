@@ -165,6 +165,7 @@ private fun One(p: Palette, q: Field) {
         when (q.kind) {
             "slide" -> Slide(p, q)
             "text" -> Write(p, q)
+            "long" -> Sentences(p, q)
             else -> Picks(p, q)
         }
     }
@@ -219,6 +220,25 @@ private fun Write(p: Palette, q: Field) {
         }
     }
     Typed(p, if (q.options.isEmpty()) q.value else if (q.options.any { it.value == q.value }) "" else q.value, if (q.options.isEmpty()) "" else if (q.key == "symbol") "Another one: type its name" else "Another value: type it", false) { Forms.set(q.key, it) }
+}
+
+/** Whole sentences: words to the agent, an idea for the lab. */
+@Composable
+private fun Sentences(p: Palette, q: Field) {
+    var now by remember { mutableStateOf(q.value) }
+    LaunchedEffect(now) {      // the server hears it when he pauses, so the way to the card opens while the keyboard is still there
+        kotlinx.coroutines.delay(500)
+        if (now.trim() != q.value.trim()) Forms.set(q.key, now.trim())
+    }
+    Box(Modifier.fillMaxWidth().heightIn(min = 120.dp).pill(p.soft, 14.dp).padding(14.dp)) {
+        if (now.isEmpty()) T("Write here", p.mut, size = 16f)
+        Unlearned {
+            BasicTextField(
+                now, { now = it.take(900) }, Modifier.fillMaxWidth(), textStyle = style(p.ink, 16f), cursorBrush = SolidColor(p.acc),
+                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Text),
+            )
+        }
+    }
 }
 
 /** A field to type in. What was typed counts when he is done, not with each letter. */

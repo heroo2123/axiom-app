@@ -124,6 +124,7 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                             "done" -> "Done"
                             "part" -> "Only partly done"
                             "unknown" -> "Not certain"
+                            "told" -> "Axiom\u2019s answer"
                             "alarm" -> "This is not your phone's key"
                             else -> "Not done"
                         }, Acts.words,

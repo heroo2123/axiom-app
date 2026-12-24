@@ -46,7 +46,7 @@ object Acts {
         private set
     var words by mutableStateOf("")
         private set
-    /** How it ended, for the title: done, part (not all of it), unknown (nobody knows yet), alarm, or not done. */
+    /** How it ended, for the title: done, part (not all of it), unknown (nobody knows yet), told (Axiom's own answer stands here), alarm, or not done. */
     var ending by mutableStateOf("")
         private set
 
@@ -81,7 +81,7 @@ object Acts {
     }
 
     fun close() {
-        if (step == Step.END && ending == "done" && chosen.isNotEmpty()) Forms.close()      // the bot runs: the form has done its work
+        if (step == Step.END && (ending == "done" || ending == "told" && card != null) && chosen.isNotEmpty()) Forms.close()      // it is done: so is the form. After a look it stays
         job?.cancel()
         job = null
         step = Step.REST
@@ -262,6 +262,7 @@ object Acts {
                     step = Step.CARD
                     return
                 }
+                "read" -> return end("told", j.optString("words"))      // it only looked: no card, no finger
                 else -> return end("not", j.optString("words"))
             }
         }
@@ -329,7 +330,7 @@ object Acts {
                         delay(LATER)
                     }
                     else -> {
-                        end(j.optString("state").let { if (it == "done" || it == "part" || it == "unknown") it else "not" }, j.optString("words"))
+                        end(j.optString("state").let { if (it == "done" || it == "part" || it == "unknown" || it == "told") it else "not" }, j.optString("words"))
                         Live.stop()
                         Live.start()      // the new numbers at once
                         return@go
