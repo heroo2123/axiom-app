@@ -2,6 +2,7 @@
 
 | Version | File | What it is |
 |---|---|---|
+| 0.16, 24 December 2026 | [axiom-0.16.apk](0.16/axiom-0.16.apk) | the first version that acts, with the fingerprint as the yes: pause, resume, close, stop, new bots; comes with Axiom 2.23.0 |
 | 0.13, 24 December 2026 | [axiom-0.13.apk](0.13/axiom-0.13.apk) | the agent, results and risk as pictures, search, how everything works (these pages need the Axiom version after 2.22.1; not tried on a phone yet) |
 | 0.11, 24 December 2026 | [axiom-0.11.apk](0.11/axiom-0.11.apk) | bots, pots and money as pictures, and how each thing works (these pages need the Axiom version after 2.22.1; not tried on a phone yet) |
 | 0.10, 24 December 2026 | [axiom-0.10.apk](0.10/axiom-0.10.apk) | what the whole account is made of, and where the money is (needs Axiom 2.22.1 or later) |
@@ -10,5 +11,5 @@
 | 0.4 (test), 23 December 2026 | [axiom-test-0.4.apk](test-0.4/axiom-test-0.4.apk) | calmer movement, All time, a line for only Bitcoin; made-up numbers |
 | 0.1 (test), 23 December 2026 | [axiom-test-0.1.apk](test-0.1/axiom-test-0.1.apk) | the first test app: made-up numbers, and a list that shows what works on a phone |
 
-Every file is built by GitHub from the code on `main` (0.1: commit 3ec0e13, 0.4: commit 12a4373, 0.8: commit 66e0443, 0.9: commit 593a9ed, 0.10: commit 8bc2d59, 0.11: commit 9c59d5f, 0.13: commit 5e68837) and signed by the publisher. Checksums: `SHA256SUMS` beside each file. Signing certificate (SHA-256):
+Every file is built by GitHub from the code on `main` (0.1: commit 3ec0e13, 0.4: commit 12a4373, 0.8: commit 66e0443, 0.9: commit 593a9ed, 0.10: commit 8bc2d59, 0.11: commit 9c59d5f, 0.13: commit 5e68837, 0.16: commit bd7fbcc) and signed by the publisher. Checksums: `SHA256SUMS` beside each file. Signing certificate (SHA-256):
 `6A:91:B4:EE:26:0F:3D:F6:57:FD:BE:8A:DF:04:B0:91:22:20:4B:1F:49:DF:65:41:A8:55:77:09:34:62:C8:10`. Android accepts an update only with the same certificate.
