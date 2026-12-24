@@ -85,6 +85,13 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
         onDispose { a.guard(false) }
     }
     LaunchedEffect(step) { if (step == Acts.Step.END) if (Acts.ending == "done") Knock.yes(view) else Knock.no(view) }
+    val roll = rememberScrollState()
+    LaunchedEffect(Acts.page) {      // as in every chat: the newest is seen first
+        if (Acts.page != null) {
+            delay(80)
+            roll.animateScrollTo(roll.maxValue)
+        }
+    }
     BackHandler { Acts.close() }
     Box(
         Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.6f)).clickable(interactionSource = null, indication = null) { if (step != Acts.Step.SENT) Acts.close() },
@@ -93,7 +100,7 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
         Column(
             Modifier.widthIn(max = 460.dp).fillMaxWidth().graphicsLayer { translationY = (1f - up.value) * 120.dp.toPx() }
                 .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)).background(p.card).clickable(interactionSource = null, indication = null) { }
-                .verticalScroll(rememberScrollState()).padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = inset.calculateBottomPadding() + 20.dp),
+                .verticalScroll(roll).padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = inset.calculateBottomPadding() + 20.dp),
         ) {
             when (step) {
                 Acts.Step.REST -> Unit
@@ -118,7 +125,7 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                     Said(p, "Your \u2705 in Telegram", "The card is in your chat with Axiom, for five minutes. What came of it stands here then.")
                     Press(p, "Open Telegram") { openTelegram(a) }
                 }
-                Acts.Step.END -> {
+                Acts.Step.END -> if (Acts.page != null) Private(p) else {
                     Said(
                         p, when (Acts.ending) {
                             "done" -> "Done"
@@ -138,6 +145,19 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
             }
         }
     }
+}
+
+/** What only his finger opened: the page itself, in the place of an answer in words. */
+@Composable
+private fun Private(p: Palette) {
+    val page = Acts.page ?: return
+    T(page.title, p.ink, Modifier.padding(bottom = 12.dp), 22f, FontWeight.SemiBold, tight = -0.015f, height = 1.25f)
+    page.blocks.forEach {
+        BlockCard(p, it) { }
+        Spacer(Modifier.height(12.dp))
+    }
+    Doing(p, page.can)
+    Press(p, "Close", quiet = true) { Acts.close() }
 }
 
 @Composable

@@ -57,6 +57,10 @@ object Acts {
     var chat by mutableStateOf(false)
         private set
 
+    /** What only his finger opens, as a page of its own: here until he closes it, and kept nowhere. */
+    var page by mutableStateOf<Page?>(null)
+        private set
+
     /** Does his finger on this phone count as the yes? Null: not asked yet. */
     var may by mutableStateOf<Boolean?>(null)
         private set
@@ -79,6 +83,7 @@ object Acts {
         step = Step.REST
         card = null
         words = ""
+        page = null
         ending = ""
         alarmed = false
         may = null
@@ -93,6 +98,8 @@ object Acts {
         job = null
         step = Step.REST
         card = null
+        if (page != null) words = ""
+        page = null
     }
 
     /** One run after the other: what goes wrong on the way is said, never lost. */
@@ -163,11 +170,15 @@ object Acts {
 
     /** ["form", kind] leads to a form first; everything else to its card. */
     fun begin(ask: List<String>, with: Map<String, String> = emptyMap()) {
-        if (ask.firstOrNull() == "form") return Forms.start(ask.getOrElse(1) { "" })
+        if (ask.firstOrNull() == "form") {
+            if (step == Step.END) close()      // from a page that stands here: the form comes in its place
+            return Forms.start(ask.getOrElse(1) { "" })
+        }
         wanted = ask
         chosen = with
         words = ""
         card = null
+        page = null
         chat = false
         if (!Store.connected) return end("not", "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
         step = Step.MAKING
@@ -259,6 +270,22 @@ object Acts {
         }
     }
 
+    /** An answer that is still on its way (a question to the research room): the page is asked for again until it is there, while he looks at it. */
+    private suspend fun follow(base: String, secret: String, n: String) {
+        for (i in 0 until 240) {
+            delay(LATER)
+            val now = try {
+                get(base, secret, "asked/$n").optJSONObject("page") ?: return
+            } catch (_: java.io.IOException) {
+                continue
+            } catch (_: Api.Refused) {
+                return      // Axiom was started anew and does not know this card any more: the answer is in his chat
+            }
+            page = Pages.page(now)
+            if (!now.optBoolean("busy")) return
+        }
+    }
+
     private suspend fun make(base: String, secret: String) {
         step = Step.MAKING
         number = post(base, secret, "ask", JSONObject().put("do", JSONArray(wanted)).put("set", JSONObject(chosen))).getString("n")
@@ -347,9 +374,11 @@ object Acts {
                         delay(LATER)
                     }
                     else -> {
+                        page = j.optJSONObject("page")?.let { Pages.page(it) }
                         end(j.optString("state").let { if (it == "done" || it == "part" || it == "unknown" || it == "told") it else "not" }, j.optString("words"))
                         Live.stop()
                         Live.start()      // the new numbers at once
+                        if (j.optJSONObject("page")?.optBoolean("busy") == true) follow(base, secret, n)
                         return@go
                     }
                 }

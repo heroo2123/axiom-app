@@ -174,6 +174,9 @@ object Pages {
 
     private fun readFind(j: JSONObject): List<Found> = j.getJSONArray("rows").objects().map { Found(it.str("title"), it.str("under"), it.str("go"), it.str("words")) }
 
+    /** A page that is no part of the list: what he asked the research room. It came for his finger and is nowhere but on the screen. */
+    fun page(j: JSONObject): Page = readPage(j)
+
     private fun readPage(j: JSONObject): Page {
         val h = j.optJSONObject("head")
         return Page(
