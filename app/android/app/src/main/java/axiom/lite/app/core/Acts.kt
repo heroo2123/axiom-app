@@ -29,6 +29,9 @@ class ActCard(val raw: String) {
     val stop: Boolean = j.getString("tone") == "stop"
     val finger: Boolean = j.getString("last") == "finger"
 
+    /** Axiom starts anew for this: then nobody is there for a minute to say how it ended. */
+    val away: Boolean = j.optBoolean("restarts")
+
     /** How long it is good, by the server's clock; this phone's own clock may be wrong. */
     val seconds: Int = (j.getLong("until") - j.getLong("at")).toInt()
 }
@@ -48,6 +51,10 @@ object Acts {
         private set
     /** How it ended, for the title: done, part (not all of it), unknown (nobody knows yet), told (Axiom's own answer stands here), alarm, or not done. */
     var ending by mutableStateOf("")
+        private set
+
+    /** It goes on in his chat: the way there is offered. */
+    var chat by mutableStateOf(false)
         private set
 
     /** Does his finger on this phone count as the yes? Null: not asked yet. */
@@ -134,6 +141,8 @@ object Acts {
 
     private const val FOREIGN = "Your Axiom says that a finger counts here, but the key it knows is not this phone's. Somebody else may have put it there. Nothing was done. In Telegram send /app, remove this phone, and connect it again."
 
+    private const val AWAY = "Axiom is starting again, that takes about a minute. The app reads on by itself. How it ended stands in your Telegram chat, and on Home under Last messages."
+
     /** For the page of settings. An older Axiom does not know it: then nothing is said about acting. */
     fun look() {
         if (step != Step.REST) return
@@ -159,6 +168,7 @@ object Acts {
         chosen = with
         words = ""
         card = null
+        chat = false
         if (!Store.connected) return end("not", "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
         step = Step.MAKING
         go { base, secret ->
@@ -262,7 +272,11 @@ object Acts {
                     step = Step.CARD
                     return
                 }
-                "read" -> return end("told", j.optString("words"))      // it only looked: no card, no finger
+                "read" -> {
+                    // it only looked: no card, no finger
+                    chat = j.optBoolean("chat")
+                    return end("told", j.optString("words"))
+                }
                 else -> return end("not", j.optString("words"))
             }
         }
@@ -317,7 +331,10 @@ object Acts {
             while (true) {
                 val j = try {
                     get(base, secret, "asked/$n").also { silent = 0 }
-                } catch (e: java.io.IOException) {
+                } catch (e: Exception) {
+                    if (e is CancellationException) throw e
+                    if (card?.away == true && (e is Api.Refused || silent >= 2)) return@go end("told", AWAY)
+                    if (e !is java.io.IOException) throw e
                     if (++silent > 30) return@go end("unknown", "Your server does not answer. I do not know whether it was done: look at Telegram before you try again.")
                     delay(LATER)
                     continue

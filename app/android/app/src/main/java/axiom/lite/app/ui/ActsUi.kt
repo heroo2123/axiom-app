@@ -129,6 +129,10 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                             else -> "Not done"
                         }, Acts.words,
                     )
+                    if (Acts.chat) {
+                        Press(p, "Open Telegram") { openTelegram(a) }
+                        Spacer(Modifier.height(8.dp))
+                    }
                     Press(p, "Close", quiet = true) { Acts.close() }
                 }
             }

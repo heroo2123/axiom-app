@@ -101,9 +101,9 @@ internal fun Unlearned(content: @Composable () -> Unit) = InterceptPlatformTextI
 
 /** Over everything: the question, what fits, and the page he opens from it. With nothing typed it lists how everything works. */
 @Composable
-fun Search(p: Palette, inset: PaddingValues, settings: () -> Unit, close: () -> Unit) {
+fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit, close: () -> Unit) {
     var asked by rememberSaveable { mutableStateOf("") }
-    var path by rememberSaveable { mutableStateOf("") }
+    var path by rememberSaveable { mutableStateOf(start) }      // (from Home it opens with a page: then back leads home, not to the question)
     var copied by remember { mutableStateOf("") }
     val open = path.substringAfterLast('|')
     val field = remember { FocusRequester() }
@@ -127,8 +127,11 @@ fun Search(p: Palette, inset: PaddingValues, settings: () -> Unit, close: () -> 
         }
     }
     LaunchedEffect(open) { Pages.look(setOf(Pages.FIND, "learn", open).filter { it.isNotEmpty() }.toSet()) }
-    LaunchedEffect(Unit) { field.requestFocus() }
-    BackHandler { if (path.isNotEmpty()) path = path.substringBeforeLast('|', "") else close() }
+    LaunchedEffect(Unit) { if (path.isEmpty()) field.requestFocus() }
+    fun back() {
+        if (path.isEmpty() || start.isNotEmpty() && '|' !in path) close() else path = path.substringBeforeLast('|', "")
+    }
+    BackHandler { back() }
 
     Box(Modifier.fillMaxSize().background(p.bg).clickable(interactionSource = null, indication = null) {}, contentAlignment = Alignment.TopCenter) {
         Turning(open, if (path.isEmpty()) 0 else path.count { it == '|' } + 1, Modifier.fillMaxSize()) { k ->
@@ -139,7 +142,7 @@ fun Search(p: Palette, inset: PaddingValues, settings: () -> Unit, close: () -> 
             ) {
                 Column(Modifier.widthIn(max = 560.dp)) {
                     if (k.isNotEmpty()) {
-                        Title(p, Pages.pages[k]?.title ?: "") { path = path.substringBeforeLast('|', "") }
+                        Title(p, Pages.pages[k]?.title ?: "") { back() }
                         PageBody(p, k, Pages.pages[k], null) { go(it) }
                     } else if (asked.isBlank()) {
                         T("How everything works", p.ink, Modifier.padding(start = 2.dp, bottom = 12.dp), 20f, FontWeight.SemiBold)

@@ -254,6 +254,7 @@ private fun Inside(a: MainActivity, p: Palette) {
     val all = data?.positions ?: emptyList()
     val inset = WindowInsets.safeDrawing.asPaddingValues()
     var tab by rememberSaveable { mutableStateOf(HOME) }                 // a sign of the bar: Home, what the server has (Pages.sections), Settings
+    var seek by rememberSaveable { mutableStateOf("") }                // the page it opens with, from a line on Home
     var find by rememberSaveable { mutableStateOf(false) }              // the search lies over everything
     val more = Pages.sections.orEmpty()
     val section = more.firstOrNull { it.sign == tab }
@@ -412,7 +413,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                     ) { id ->
                         val o = all.firstOrNull { it.id == id }
                         if (o == null) {
-                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(a, p, data) { tab = SETTINGS } }
+                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(a, p, data, { seek = it; find = true }) { tab = SETTINGS } }
                         } else {
                             PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) }, onFull = {
                                 bigFrom = it
@@ -430,7 +431,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                     }
                     Spacer(Modifier.height(12.dp))
                     Rows(p, all, rows, null) { show(it, false) }
-                    Beside(a, p, data) { tab = SETTINGS }
+                    Beside(a, p, data, { seek = it; find = true }) { tab = SETTINGS }
                 }
             }
         } else if (section != null) {
@@ -454,7 +455,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             ) { Signs(p, tab, more) { tab = it; check = false } }
         }
 
-        if (more.isNotEmpty() && (wide || open == null)) Lens(p, Modifier.align(Alignment.TopEnd).padding(top = inset.calculateTopPadding() + 7.dp, end = 8.dp)) { find = true }
+        if (more.isNotEmpty() && (wide || open == null)) Lens(p, Modifier.align(Alignment.TopEnd).padding(top = inset.calculateTopPadding() + 7.dp, end = 8.dp)) { seek = ""; find = true }
 
         // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
         val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
@@ -518,7 +519,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             }
         }
         if (find) {
-            Search(p, inset, settings = {
+            Search(p, inset, seek, settings = {
                 find = false
                 check = false
                 tab = SETTINGS
@@ -700,7 +701,7 @@ private fun Signs(p: Palette, at: String, more: List<Section>, pick: (String) ->
 
 /** What stands beside the picture: on the right when the phone is open, below it when it is folded. */
 @Composable
-private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> Unit) {
+private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Unit, toSettings: () -> Unit) {
     val h = data.home
     if (h == null) {
         TodayCard(p)
@@ -726,6 +727,10 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, toSettings: () -> U
                 Press(p, c.words, quiet = i > 0) { Acts.begin(c.ask) }
             }
         }
+        Spacer(Modifier.height(12.dp))
+    }
+    if (h.next.isNotEmpty()) {      // what asks him, and the next day that matters
+        Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { h.next.forEachIndexed { i, r -> LineRow(p, r, i > 0, see) } }
         Spacer(Modifier.height(12.dp))
     }
     if (h.needs > 0) {

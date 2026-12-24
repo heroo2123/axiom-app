@@ -11,6 +11,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -23,6 +24,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -34,11 +37,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Page
 import axiom.lite.app.core.Pages
@@ -163,6 +168,13 @@ internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go:
         if (h.chip.isNotEmpty()) T(h.chip, p.ink, Modifier.pill(p.soft, 9.dp).padding(horizontal = 10.dp, vertical = 5.dp), 13f, FontWeight.Medium)
         Spacer(Modifier.height(14.dp))
     }
+    if (page.key == TALK) {      // a chat: what was said, then the place to write, then the rest
+        Blocks(p, page, 0..0, go)
+        Say(p)
+        Blocks(p, page, 1 until page.blocks.size, go)
+        Doing(p, page.can.filter { it.ask.firstOrNull() != "form" })
+        return
+    }
     if (page.can.isNotEmpty()) {
         Blocks(p, page, if (some == null) 0..0 else some, go)      // the first picture, what can be done, and then the rest
         Doing(p, page.can)
@@ -170,6 +182,26 @@ internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go:
     } else {
         Blocks(p, page, some, go)
     }
+}
+
+private const val TALK = "talk"
+
+/** His words to the agent. They go out after his finger, like everything the app does. */
+@Composable
+private fun Say(p: Palette) {
+    var now by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(Acts.step) { if (Acts.step == Acts.Step.END && Acts.ending == "told") now = "" }
+    Box(Modifier.fillMaxWidth().heightIn(min = 52.dp).pill(p.soft, 18.dp).padding(14.dp)) {
+        if (now.isEmpty()) T("Write to the agent", p.mut, size = 16f)
+        Unlearned {
+            BasicTextField(
+                now, { now = it.take(900) }, Modifier.fillMaxWidth(), textStyle = style(p.ink, 16f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+            )
+        }
+    }
+    Spacer(Modifier.height(8.dp))
+    if (now.isNotBlank()) Press(p, "Send") { Acts.begin(listOf("cmd", "agent"), mapOf("words" to now.trim())) }
+    Spacer(Modifier.height(12.dp))
 }
 
 @Composable

@@ -34,6 +34,10 @@ class Lines(val rows: List<Line>) : Drawing
 class Facts(val rows: List<Fact>) : Drawing
 class Answers(val rows: List<Pair<String, String>>) : Drawing
 
+/** One thing that was said: by him ([mine]) or by the agent, with who and when over it. */
+class Said(val mine: Boolean, val who: String, val words: String)
+class Talk(val rows: List<Said>) : Drawing
+
 /** One picture with its sentence. [drawing] null: only words, or a kind of picture this version of the app does not know yet; its sentence is shown all the same. */
 class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?)
 
@@ -180,6 +184,9 @@ object Pages {
         )
     }
 
+    /** A few lines outside of a page: what Home names. */
+    fun lines(a: JSONArray?): List<Line> = a?.objects().orEmpty().map { Line(it.str("title"), it.str("under"), it.str("value"), it.str("tone"), it.str("go"), null) }
+
     fun blocks(a: JSONArray): List<Block> = a.objects().map { b -> Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull()) }
 
     /** What can be done, as the server says it. An older Axiom says nothing: then there are no buttons. */
@@ -200,7 +207,10 @@ object Pages {
             Line(r.str("title"), r.str("under"), r.str("value"), r.str("tone"), r.str("go"), r.optJSONArray("bar")?.let { Spent(it.number(0), it.number(1), it.getString(2), it.getString(3)) })
         })
         "facts" -> Facts(b.getJSONArray("rows").lists().map { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) })
-        "answers" -> Answers(b.getJSONArray("rows").lists().map { it.getString(0) to it.getString(1) })
+        "answers" -> if (b.has("talk")) {
+            val who = b.getJSONArray("talk")
+            Talk(b.getJSONArray("rows").lists().mapIndexed { i, r -> Said(who.optString(i) == "you", r.getString(0), r.getString(1)) })
+        } else Answers(b.getJSONArray("rows").lists().map { it.getString(0) to it.getString(1) })
         else -> null
     }
 

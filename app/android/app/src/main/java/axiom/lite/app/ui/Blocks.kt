@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -57,6 +58,7 @@ import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Months
 import axiom.lite.app.core.Stand
 import axiom.lite.app.core.Steps
+import axiom.lite.app.core.Talk
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
@@ -67,6 +69,7 @@ import kotlin.math.sqrt
 @Composable
 fun BlockCard(p: Palette, b: Block, go: (String) -> Unit) {
     val d = b.drawing
+    if (d is Talk) return TalkView(p, d)
     val list = d is Lines || d is Facts || d is Answers
     val grow = remember { Animatable(if (moves) 0f else 1f) }
     LaunchedEffect(Unit) { grow.animateTo(1f, Springs.soft()) }
@@ -115,6 +118,7 @@ fun BlockCard(p: Palette, b: Block, go: (String) -> Unit) {
                             }
                         }
                     }
+                    is Talk -> Unit      // (it has no card around it)
                     is Answers -> Column {
                         d.rows.forEachIndexed { i, (q, a) ->
                             Column(Modifier.padding(top = if (i > 0) 14.dp else 0.dp)) {
@@ -132,8 +136,24 @@ fun BlockCard(p: Palette, b: Block, go: (String) -> Unit) {
 
 private fun hue(p: Palette, tone: String, other: Color) = if (tone == "up") p.up else if (tone == "down") p.down else other
 
+/** What was said, as in every chat: his words on the right, the agent's on the left. */
 @Composable
-private fun LineRow(p: Palette, r: Line, above: Boolean, go: (String) -> Unit) {
+private fun TalkView(p: Palette, d: Talk) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        d.rows.forEach { r ->
+            Column(Modifier.fillMaxWidth(), horizontalAlignment = if (r.mine) Alignment.End else Alignment.Start) {
+                T(r.who, p.mut, Modifier.padding(start = 6.dp, end = 6.dp, bottom = 3.dp), 12f)
+                Box(
+                    Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(18.dp, 18.dp, if (r.mine) 5.dp else 18.dp, if (r.mine) 18.dp else 5.dp)).background(if (r.mine) p.accSoft else p.card)
+                        .padding(horizontal = 14.dp, vertical = 10.dp),
+                ) { T(r.words, p.ink, size = 15f) }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun LineRow(p: Palette, r: Line, above: Boolean, go: (String) -> Unit) {
     val view = LocalView.current
     if (above) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
     val tap = if (r.go.isEmpty()) Modifier else Modifier.clickable(interactionSource = null, indication = null) {

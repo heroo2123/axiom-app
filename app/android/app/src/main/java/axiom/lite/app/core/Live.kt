@@ -33,6 +33,7 @@ class Home(
     val who: String, val real: Boolean, val label: String, val quote: String, val equity: Double, val paused: String, val positions: List<Position>, val bots: List<Item>,
     val messages: List<Item>, val agent: Agent?, val needs: Int, val at: Long, val zone: ZoneId, val marked: Set<String>, val dayBlocks: List<Int>,
     val app: Int, val parts: List<Pair<String, Double>>, val can: List<Can>, val canPos: Map<String, Pair<List<Can>, String>>,
+    val next: List<Line>,
 )
 
 /**
@@ -219,6 +220,7 @@ object Live {
             j.optJSONObject("whole")?.optJSONArray("parts")?.let { w -> (0 until w.length()).map { w.getJSONArray(it) }.map { it.getString(0) to it.getDouble(1) } }.orEmpty(),
             Pages.cans(j.optJSONObject("acts")?.optJSONArray("all")),
             j.optJSONObject("acts")?.optJSONObject("pos")?.let { o -> o.keys().asSequence().associate { k -> coin(k) to o.getJSONObject(k).let { Pages.cans(it.optJSONArray("do")) to it.str("note") } } }.orEmpty(),
+            Pages.lines(j.optJSONArray("next")),
         )
     }
 
