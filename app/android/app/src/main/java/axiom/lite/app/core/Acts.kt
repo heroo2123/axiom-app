@@ -38,7 +38,7 @@ class ActCard(val raw: String) {
  * The rules are all on the server; this only shows and signs.
  */
 object Acts {
-    enum class Step { REST, MAKING, OFFER, CODE, CARD, SENT, TELEGRAM, END }
+    enum class Step { REST, MAKING, OFFER, ALLOW, CARD, SENT, TELEGRAM, END }
 
     var step by mutableStateOf(Step.REST)
         private set
@@ -46,11 +46,8 @@ object Acts {
         private set
     var words by mutableStateOf("")
         private set
-    var good by mutableStateOf(false)
-        private set
-
-    /** Six digits that belong to this phone's new key; his message in Telegram must show the same. */
-    var code by mutableStateOf("")
+    /** How it ended, for the title: done, part (not all of it), unknown (nobody knows yet), alarm, or not done. */
+    var ending by mutableStateOf("")
         private set
 
     /** Does his finger on this phone count as the yes? Null: not asked yet. */
@@ -63,6 +60,8 @@ object Acts {
     private var number = ""
     private var job: Job? = null
 
+    private var alarmed = false
+
     private const val SOON = 400L
     private const val LATER = 2_000L
 
@@ -72,7 +71,8 @@ object Acts {
         step = Step.REST
         card = null
         words = ""
-        code = ""
+        ending = ""
+        alarmed = false
         may = null
         way = ""
         wanted = emptyList()
@@ -89,21 +89,23 @@ object Acts {
     /** One run after the other: what goes wrong on the way is said, never lost. */
     private fun go(work: suspend (String, String) -> Unit) {
         job?.cancel()
-        val base = Store.base ?: return end(false, "No Axiom is connected.")
-        val secret = Vault.secret ?: return end(false, "The app is locked.")
+        val base = Store.base ?: return end("not", "No Axiom is connected.")
+        val secret = Vault.secret ?: return end("not", "The app is locked.")
         job = Api.scope.launch(Dispatchers.Main) {
             try {
                 work(base, secret)
             } catch (e: CancellationException) {
                 throw e
+            } catch (_: Foreign) {
+                end("alarm", FOREIGN)
             } catch (e: Exception) {
-                end(false, e.message ?: "No answer from your server.")
+                end("not", e.message ?: "No answer from your server.")
             }
         }
     }
 
-    private fun end(ok: Boolean, t: String) {
-        good = ok
+    private fun end(how: String, t: String) {
+        ending = how
         words = t
         step = Step.END
     }
@@ -111,38 +113,57 @@ object Acts {
     private suspend fun get(base: String, secret: String, what: String): JSONObject = withContext(Dispatchers.IO) { Api.get("$base/api/$what", secret) }
     private suspend fun post(base: String, secret: String, what: String, body: JSONObject): JSONObject = withContext(Dispatchers.IO) { Api.post("$base/api/$what", body, secret) }
 
-    /** Does the server know this very key? A key that was made void by a new finger is given back at once: then the ✅ is in Telegram until he allows it again. */
+    private class Foreign : Exception()
+
+    /**
+     * Does the server know this very key? The whole of it is compared. Three things can be: it is this phone's key; it is this phone's earlier key, which a new finger made void (then
+     * he allows the new one); or it is a key this phone never had, and that is said loudly.
+     */
     private suspend fun look(base: String, secret: String) {
         val j = get(base, secret, "acting")
-        val mine = withContext(Dispatchers.IO) { Vault.actCode() }
-        val its = j.optBoolean("may")
-        if (its && (mine == null || mine != j.optString("key"))) {
-            post(base, secret, "actkey", JSONObject().put("key", ""))
-            may = false
-            way = "telegram"
-        } else {
-            may = its
-            way = j.optString("way")
-        }
+        val mine = withContext(Dispatchers.IO) { Vault.actDigest() }
+        val its = j.optString("key")
+        way = j.optString("way")
+        may = j.optBoolean("may") && its == mine
+        if (its.isNotEmpty() && its == mine && Store.text("act.allowed") != mine) Store.put("act.allowed", mine)      // (allowed in Telegram while the app was closed)
+        if (its.isEmpty() || its == mine || its == Store.text("act.allowed")) return
+        throw Foreign()
     }
+
+    private const val FOREIGN = "Your Axiom says that a finger counts here, but the key it knows is not this phone's. Somebody else may have put it there. Nothing was done. In Telegram send /app, remove this phone, and connect it again."
 
     /** For the page of settings. An older Axiom does not know it: then nothing is said about acting. */
     fun look() {
         if (step != Step.REST) return
         val base = Store.base ?: return
         val secret = Vault.secret ?: return
-        Api.scope.launch(Dispatchers.Main) { runCatching { look(base, secret) } }
+        Api.scope.launch(Dispatchers.Main) {
+            try {
+                look(base, secret)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Foreign) {
+                if (!alarmed) end("alarm", FOREIGN)
+                alarmed = true
+            } catch (_: Exception) {      // an older Axiom, or no answer: nothing is said about acting
+            }
+        }
     }
 
     fun begin(ask: List<String>) {
         wanted = ask
         words = ""
         card = null
-        if (!Store.connected) return end(false, "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
+        if (!Store.connected) return end("not", "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
         step = Step.MAKING
         go { base, secret ->
             look(base, secret)
-            if (may != true && Store.text("act.telegram") == null && withContext(Dispatchers.IO) { Vault.canAct() }) step = Step.OFFER else make(base, secret)
+            if (may != true && Store.text("act.telegram") == null && withContext(Dispatchers.IO) { Vault.canAct() }) {
+                if (Store.text("act.allowed") != null) words = "The fingers saved on this phone were changed, so your finger must be allowed once more."
+                step = Step.OFFER
+            } else {
+                make(base, secret)
+            }
         }
     }
 
@@ -153,39 +174,72 @@ object Acts {
         step = Step.OFFER
     }
 
-    /** He would rather say yes in Telegram each time. */
-    fun telegram() {
-        Store.put("act.telegram", "yes")
-        if (wanted.isEmpty()) return close()
-        step = Step.MAKING
-        go { base, secret -> make(base, secret) }
+    /** The key that opens the app proves that this phone itself asks: it works only for a moment after his finger or PIN. "" gives the right back. */
+    private suspend fun hand(base: String, secret: String, key: String) {
+        val n = post(base, secret, "actkey", JSONObject().put("key", key)).getString("number")
+        val signed = withContext(Dispatchers.IO) { Vault.sign("axiom-key:$n:$key") }
+        post(base, secret, "actkey", JSONObject().put("key", key).put("number", n).put("signed", signed))
     }
 
-    /** A new key in this phone; it counts only after one ✅ in Telegram, where the same six digits stand. */
-    fun allow() {
+    /** He would rather say yes in Telegram each time. A right that is still there is given back first. */
+    fun telegram(a: Activity) {
+        val had = Store.text("act.allowed") != null
+        fun on() {
+            Store.put("act.telegram", "yes")
+            if (wanted.isEmpty()) return close()
+            step = Step.MAKING
+            go { base, secret -> make(base, secret) }
+        }
+        if (!had) return on()
+        Vault.askAny(a, "Say yes in Telegram each time", "Your finger then no longer counts as the yes") { ok, how ->
+            if (!ok) {
+                words = how
+            } else {
+                go { base, secret ->
+                    step = Step.MAKING
+                    hand(base, secret, "")
+                    Store.put("act.allowed", null as String?)
+                    may = false
+                    way = "telegram"
+                    on()
+                }
+            }
+        }
+    }
+
+    /** A new key in this phone. It is offered with the signature of the key that opens the app, and counts after one yes in Telegram. */
+    fun allow(a: Activity) {
+        Vault.askAny(a, "Let your finger be the yes", "Then one yes in Telegram") { ok, how -> if (ok) offered() else words = how }
+    }
+
+    private fun offered() {
         step = Step.MAKING
         go { base, secret ->
             val key = withContext(Dispatchers.IO) { Vault.newActKey() }
             if (key == null) {
-                end(false, "This phone has no fingerprint that Android calls strong. Add one in Android's settings, or say yes in Telegram each time.")
+                end("not", "This phone has no fingerprint that Android calls strong. Add one in Android's settings, or say yes in Telegram each time.")
                 return@go
             }
-            post(base, secret, "actkey", JSONObject().put("key", key))
-            code = Vault.actCode() ?: ""
+            hand(base, secret, key)
+            val mine = withContext(Dispatchers.IO) { Vault.actDigest() }
             Store.put("act.telegram", null as String?)
-            step = Step.CODE
+            step = Step.ALLOW
             for (i in 0 until 150) {
                 delay(LATER)
                 val j = get(base, secret, "acting")
-                if (j.optBoolean("may") && j.optString("key") == code) {
+                if (j.optBoolean("may") && j.optString("key") == mine) {
+                    Store.put("act.allowed", mine)
                     may = true
                     way = j.optString("way")
-                    if (wanted.isEmpty()) end(true, "Your finger counts now. The app asks for it on every card.") else make(base, secret)
+                    if (wanted.isEmpty()) end("done", "Your finger counts now. The app asks for it on every card.") else make(base, secret)
                     return@go
                 }
-                if (j.optString("code") != code) break
+                if (!j.optBoolean("waiting")) {
+                    if (j.optString("key").let { it.isNotEmpty() && it != Store.text("act.allowed") }) throw Foreign()
+                    break
+                }
             }
-            end(false, "It was not allowed in Telegram, so nothing has changed.")
+            end("not", "It was not allowed in Telegram, so nothing has changed.")
         }
     }
 
@@ -202,15 +256,15 @@ object Acts {
                     step = Step.CARD
                     return
                 }
-                else -> return end(false, j.optString("words"))
+                else -> return end("not", j.optString("words"))
             }
         }
-        end(false, "Axiom was busy and made no card. Try again.")
+        end("not", "Axiom was busy and made no card. Try again.")
     }
 
     /** The two minutes are over while he looked at it. */
     fun old() {
-        if (step == Step.CARD) end(false, "A card is good for two minutes. Nothing was done.")
+        if (step == Step.CARD) end("not", "A card is good for two minutes. Nothing was done.")
     }
 
     /** His finger, then the signature of exactly this card goes to the server. */
@@ -222,11 +276,8 @@ object Acts {
             val s = Vault.toAct()
             if (s == null) {      // a finger was added or taken away while the app was open
                 may = false
-                go { base, secret ->
-                    post(base, secret, "actkey", JSONObject().put("key", ""))
-                    words = "The fingers saved on this phone were changed, so your finger must be allowed once more."
-                    step = Step.OFFER
-                }
+                words = "The fingers saved on this phone were changed, so your finger must be allowed once more."
+                step = Step.OFFER
                 return
             }
             Vault.askFinger(a, c.title, c.place, s) { sig, how -> done(sig?.let { Vault.signed(it, "axiom-act:${c.raw}") }, how) }
@@ -240,9 +291,17 @@ object Acts {
         val n = number
         go { base, secret ->
             try {
-                post(base, secret, "say", JSONObject().put("n", n).put("signed", signed))
+                for (i in 0 until 12) {
+                    try {
+                        post(base, secret, "say", JSONObject().put("n", n).put("signed", signed))
+                        break
+                    } catch (e: Api.Refused) {
+                        if (e.code != 503 || i == 11) throw e      // 503: the server was just checking another one and has not looked at this
+                        delay(SOON)
+                    }
+                }
             } catch (e: Api.Refused) {
-                end(false, e.message ?: "refused")
+                end("not", e.message ?: "refused")
                 return@go
             } catch (_: java.io.IOException) {
                 // no answer: it may have arrived. It is not sent again; the server is asked how the card stands
@@ -252,19 +311,19 @@ object Acts {
                 val j = try {
                     get(base, secret, "asked/$n").also { silent = 0 }
                 } catch (e: java.io.IOException) {
-                    if (++silent > 30) return@go end(false, "Your server does not answer. I do not know whether it was done: look at Telegram before you try again.")
+                    if (++silent > 30) return@go end("unknown", "Your server does not answer. I do not know whether it was done: look at Telegram before you try again.")
                     delay(LATER)
                     continue
                 }
                 when (j.optString("state")) {
-                    "card" -> return@go end(false, "It did not reach your server. Nothing was done.")
+                    "card" -> return@go end("not", "It did not reach your server. Nothing was done.")
                     "said", "running" -> delay(SOON)
                     "telegram" -> {
                         step = Step.TELEGRAM
                         delay(LATER)
                     }
                     else -> {
-                        end(j.optString("state") == "done", j.optString("words"))
+                        end(j.optString("state").let { if (it == "done" || it == "part" || it == "unknown") it else "not" }, j.optString("words"))
                         Live.stop()
                         Live.start()      // the new numbers at once
                         return@go

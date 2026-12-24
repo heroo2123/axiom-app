@@ -86,7 +86,7 @@ object Store {
 
     /** The phone is a stranger again. */
     fun forget() {
-        p.edit(commit = true) { listOf("base", "sealed", "iv", "vapid", "endpoint", "endpoint.sent", "axiom").forEach { remove(it) } }
+        p.edit(commit = true) { listOf("base", "sealed", "iv", "vapid", "endpoint", "endpoint.sent", "axiom", "act.allowed", "act.telegram").forEach { remove(it) } }
         version++
     }
 }

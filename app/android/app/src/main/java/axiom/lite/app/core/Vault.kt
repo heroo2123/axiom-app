@@ -111,17 +111,29 @@ object Vault {
             initialize(spec.build())
             generateKeyPair()
         }
-        Base64.encodeToString(pair.public.encoded, WEB)
+        if (inHardware(pair.private)) Base64.encodeToString(pair.public.encoded, WEB) else {
+            store().deleteEntry(name)
+            null
+        }
     } catch (_: Exception) {
         null
     }
 
-    /** Six digits that belong to this phone's key, made as the server makes them. Null: there is no such key. */
-    fun actCode(): String? = try {
-        store().getCertificate(ACT)?.publicKey?.encoded?.let {
-            val h = java.security.MessageDigest.getInstance("SHA-256").digest(Base64.encodeToString(it, WEB).toByteArray())
-            val n = h.take(6).fold(0L) { a, b -> a * 256 + (b.toInt() and 0xff) } % 1_000_000
-            String.format(java.util.Locale.US, "%03d %03d", n / 1000, n % 1000)
+    /** Does this key really lie in the phone's secure hardware? One that lies in software only is not used for acting. */
+    private fun inHardware(k: PrivateKey): Boolean {
+        val i = java.security.KeyFactory.getInstance(k.algorithm, "AndroidKeyStore").getKeySpec(k, android.security.keystore.KeyInfo::class.java)
+        if (Build.VERSION.SDK_INT >= 31) {
+            return i.securityLevel == KeyProperties.SECURITY_LEVEL_TRUSTED_ENVIRONMENT || i.securityLevel == KeyProperties.SECURITY_LEVEL_STRONGBOX ||
+                i.securityLevel == KeyProperties.SECURITY_LEVEL_UNKNOWN_SECURE
+        }
+        @Suppress("DEPRECATION")
+        return i.isInsideSecureHardware
+    }
+
+    /** The whole SHA-256 of this phone's key for acting, as the server names it. Null: there is no such key. */
+    fun actDigest(): String? = try {
+        store().getCertificate(ACT)?.publicKey?.encoded?.let { k ->
+            java.security.MessageDigest.getInstance("SHA-256").digest(Base64.encodeToString(k, WEB).toByteArray()).joinToString("") { "%02x".format(it) }
         }
     } catch (_: Exception) {
         null

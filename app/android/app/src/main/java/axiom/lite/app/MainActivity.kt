@@ -115,6 +115,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         look()
         if (!locked && Store.connected) {
+            goOnUpdating()
             Live.start()
             Notes.seen(this)
         }
@@ -142,6 +143,12 @@ class MainActivity : ComponentActivity() {
     /** Nothing of the account in the list of open apps, in pictures of the screen or in recordings. */
     private fun cover() {
         if (Store.connected && !pictures) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    /** While a card is open: other apps' windows are hidden (Android 12 and newer), and a touch that came through one is not taken. */
+    fun guard(on: Boolean) {
+        if (Build.VERSION.SDK_INT >= 31) window.setHideOverlayWindows(on)
+        window.decorView.filterTouchesWhenObscured = on
     }
 
     fun allowPictures() {
@@ -375,9 +382,18 @@ class MainActivity : ComponentActivity() {
     }
 
     /** Tells the server that he himself opened the app: it gives a number, and the key that works only after his finger signs it. A failure changes nothing for him. */
+    /** He has just allowed this app to update itself: then it does, without a second touch. */
+    private fun goOnUpdating() {
+        val want = Store.number("update.want")
+        if (want == 0L || !packageManager.canRequestPackageInstalls()) return
+        Store.put("update.want", 0L)
+        if (System.currentTimeMillis() - want < 300_000) Api.scope.launch { Updater.run(applicationContext) }
+    }
+
     private fun opened() {
         val base = Store.base ?: return
         val secret = Vault.secret ?: return
+        goOnUpdating()
         Api.scope.launch {
             val said = try {
                 val a = Api.post("$base/api/open", JSONObject(), secret)

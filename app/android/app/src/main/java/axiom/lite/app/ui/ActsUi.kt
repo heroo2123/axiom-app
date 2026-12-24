@@ -21,6 +21,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -68,7 +69,11 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
     val view = LocalView.current
     val up = remember { Animatable(if (moves) 0f else 1f) }
     LaunchedEffect(Unit) { up.animateTo(1f, Springs.sheet()) }
-    LaunchedEffect(step) { if (step == Acts.Step.END) if (Acts.good) Knock.yes(view) else Knock.no(view) }
+    DisposableEffect(Unit) {      // no other app may draw over a card, and no touch through another window counts
+        a.guard(true)
+        onDispose { a.guard(false) }
+    }
+    LaunchedEffect(step) { if (step == Acts.Step.END) if (Acts.ending == "done") Knock.yes(view) else Knock.no(view) }
     BackHandler { Acts.close() }
     Box(
         Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.6f)).clickable(interactionSource = null, indication = null) { if (step != Acts.Step.SENT) Acts.close() },
@@ -88,16 +93,12 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                         Acts.words.ifEmpty { "Then you touch the sensor on each card, and it is done at once. Telegram tells you each time." } +
                             "\n\nOnly your finger counts, not the phone's PIN. You allow it once in Telegram.",
                     )
-                    Press(p, "Use my finger") { Acts.allow() }
+                    Press(p, "Use my finger") { Acts.allow(a) }
                     Spacer(Modifier.height(8.dp))
-                    Press(p, "Say yes in Telegram each time", quiet = true) { Acts.telegram() }
+                    Press(p, "Say yes in Telegram each time", quiet = true) { Acts.telegram(a) }
                 }
-                Acts.Step.CODE -> {
-                    Said(p, "Allow it in Telegram", "Axiom has sent you a message. It must show this number:")
-                    Box(Modifier.padding(bottom = 18.dp).fillMaxWidth().pill(p.soft, 18.dp).padding(vertical = 18.dp), contentAlignment = Alignment.Center) {
-                        T(Acts.code, p.ink, size = 34f, weight = FontWeight.SemiBold, height = 1.2f)
-                    }
-                    T("Another number? Tap Not me there.", p.mut, Modifier.fillMaxWidth().padding(bottom = 16.dp), 14f, align = TextAlign.Center)
+                Acts.Step.ALLOW -> {
+                    Said(p, "One yes in Telegram", "Axiom has just asked you there whether your finger on this phone may count. Tap Yes, then come back.")
                     Press(p, "Open Telegram") { openTelegram(a) }
                 }
                 Acts.Step.CARD -> CardOf(a, p)
@@ -107,7 +108,15 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                     Press(p, "Open Telegram") { openTelegram(a) }
                 }
                 Acts.Step.END -> {
-                    Said(p, if (Acts.good) "Done" else "Not done", Acts.words)
+                    Said(
+                        p, when (Acts.ending) {
+                            "done" -> "Done"
+                            "part" -> "Only partly done"
+                            "unknown" -> "Not certain"
+                            "alarm" -> "This is not your phone's key"
+                            else -> "Not done"
+                        }, Acts.words,
+                    )
                     Press(p, "Close", quiet = true) { Acts.close() }
                 }
             }

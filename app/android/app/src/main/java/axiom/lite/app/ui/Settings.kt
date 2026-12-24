@@ -89,7 +89,7 @@ fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: Padding
                             scope.launch(Dispatchers.IO) { Updater.run(a.applicationContext) }
                         }
                     } else {
-                        Press(p, "Allow updates", quiet = next <= BuildConfig.VERSION_CODE) { a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}"))) }
+                        Press(p, "Allow updates", quiet = next <= BuildConfig.VERSION_CODE) { Store.put("update.want", System.currentTimeMillis()); a.startActivity(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${a.packageName}"))) }
                     }
                 }
                 Spacer(Modifier.height(12.dp))
