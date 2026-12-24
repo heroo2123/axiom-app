@@ -111,17 +111,17 @@ private fun Foot(p: Palette, f: Form, inset: PaddingValues) {
     Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = inset.calculateBottomPadding() + 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 560.dp)) {
             val trouble = Forms.trouble.ifEmpty { f.why }
-            if (trouble.isNotEmpty()) {
-                T(trouble, p.ink, Modifier.padding(vertical = 4.dp), 15f)
-            } else {
+            if (f.loseSay.isNotEmpty()) {      // also while nothing can be done yet; a new name has nothing to lose
                 Row(Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null) { say = !say }.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     T("The most it can lose", p.mut, Modifier.weight(1f), 14f)
                     T(if (f.lose == null) "no limit" else "about ${num(f.lose)} ${f.loseUnit}", p.down, size = 20f, weight = FontWeight.SemiBold)
                     T("i", p.mut, Modifier.padding(start = 12.dp), 14f, FontWeight.SemiBold)
                 }
                 if (say || f.lose == null) T(f.loseSay, p.mut, Modifier.padding(bottom = 10.dp), 14f)
-                if (Forms.behind || f.ask.isEmpty()) Press(p, "Working it out", quiet = true) { } else Press(p, f.yes) { Acts.begin(f.ask, f.chosen) }
             }
+            if (trouble.isNotEmpty()) T(trouble, p.ink, Modifier.padding(vertical = 4.dp), 15f)
+            else if (Forms.behind || f.ask.isEmpty()) Press(p, "Working it out", quiet = true) { }
+            else Press(p, f.yes) { Acts.begin(f.ask, f.chosen) }
         }
     }
 }
@@ -218,7 +218,7 @@ private fun Write(p: Palette, q: Field) {
             repeat(if (q.options.size > 4) 4 - four.size else 0) { Spacer(Modifier.weight(1f)) }
         }
     }
-    Typed(p, if (q.options.isEmpty()) q.value else if (q.options.any { it.value == q.value }) "" else q.value, if (q.options.isEmpty()) "" else "Another one: type its name", false) { Forms.set(q.key, it) }
+    Typed(p, if (q.options.isEmpty()) q.value else if (q.options.any { it.value == q.value }) "" else q.value, if (q.options.isEmpty()) "" else if (q.key == "symbol") "Another one: type its name" else "Another value: type it", false) { Forms.set(q.key, it) }
 }
 
 /** A field to type in. What was typed counts when he is done, not with each letter. */
