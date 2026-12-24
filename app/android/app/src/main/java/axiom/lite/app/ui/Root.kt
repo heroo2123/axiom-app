@@ -92,6 +92,7 @@ import axiom.lite.app.Ask
 import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Acts
+import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Home
 import axiom.lite.app.core.Item
@@ -528,8 +529,9 @@ private fun Inside(a: MainActivity, p: Palette) {
             val pos = all.firstOrNull { it.id == chart }
             if (chart.isEmpty() || pos != null) Full(a, p, chart.ifEmpty { null }, pos, data.total, data.quote, bigFrom) { big = null } else big = null
         }
+        if (Forms.open) FormPage(p, wide, inset)
         ActSheet(a, p, inset)
-        if (wide && big == null && Acts.step == Acts.Step.REST) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
+        if (wide && big == null && Acts.step == Acts.Step.REST && !Forms.open) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
     }
 }
 

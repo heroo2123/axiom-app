@@ -86,7 +86,7 @@ internal fun fitting(all: List<Found>, asked: String): List<Found> {
 /** What is typed inside is not to be learned by the keyboard: a bot's name shall not come back as a suggestion in another app. */
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
-private fun Unlearned(content: @Composable () -> Unit) = InterceptPlatformTextInput(
+internal fun Unlearned(content: @Composable () -> Unit) = InterceptPlatformTextInput(
     interceptor = { request, next ->
         next.startInputMethod(object : PlatformTextInputMethodRequest {
             override fun createInputConnection(outAttributes: EditorInfo): InputConnection {

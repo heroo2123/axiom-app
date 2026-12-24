@@ -175,18 +175,15 @@ object Pages {
         return Page(
             j.str("key"), j.str("title"),
             h?.let { Head(it.str("caption"), it.num("value"), it.str("unit"), it.str("tone"), it.optBoolean("signed"), it.str("chip")) },
-            j.getJSONArray("blocks").objects().map { b ->
-                Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull())
-            },
+            blocks(j.getJSONArray("blocks")),
             cans(j.optJSONArray("do")),
         )
     }
 
-    /** What can be done, as the server says it. An older Axiom says nothing: then there are no buttons. */
-    fun cans(a: JSONArray?): List<Can> = a?.objects().orEmpty().map { o -> Can(o.str("words"), o.getJSONArray("do").let { d -> (0 until d.length()).map { d.getString(it) } }, o.str("tone") == "stop") }.filter { it.ask.firstOrNull() !in LATER }
+    fun blocks(a: JSONArray): List<Block> = a.objects().map { b -> Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull()) }
 
-    /** What a newer Axiom offers and this version of the app cannot show yet: no button that leads nowhere. */
-    private val LATER = setOf(null, "form")
+    /** What can be done, as the server says it. An older Axiom says nothing: then there are no buttons. */
+    fun cans(a: JSONArray?): List<Can> = a?.objects().orEmpty().map { o -> Can(o.str("words"), o.getJSONArray("do").let { d -> (0 until d.length()).map { d.getString(it) } }, o.str("tone") == "stop") }
 
     private fun drawing(b: JSONObject): Drawing? = when (b.str("type")) {
         "bars" -> Bars(b.getJSONArray("rows").lists().map { Share(it.getString(0), it.number(1), it.getString(2), it.getString(3)) }, b.optBoolean("zero"))

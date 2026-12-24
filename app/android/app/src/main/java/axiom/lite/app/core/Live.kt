@@ -135,6 +135,7 @@ object Live {
         Charts.clear()
         Pages.clear()
         Acts.clear()
+        Forms.close()
     }
 
     /** The last days of a coin in 4-hour candles, for its page. */

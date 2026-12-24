@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -47,9 +48,19 @@ import kotlinx.coroutines.delay
 fun Doing(p: Palette, can: List<Can>, note: String = "") {
     if (can.isEmpty() && note.isEmpty()) return
     if (note.isNotEmpty()) T(note, p.mut, Modifier.fillMaxWidth().padding(bottom = 10.dp), 14f, align = TextAlign.Center)
-    can.forEach {
-        Press(p, it.words, quiet = true) { Acts.begin(it.ask) }
-        Spacer(Modifier.height(8.dp))
+    if (can.size > 3) {      // many ways to begin: two beside each other
+        can.chunked(2).forEach { two ->
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                two.forEach { c -> Box(Modifier.weight(1f)) { Press(p, c.words, quiet = true) { Acts.begin(c.ask) } } }
+                if (two.size == 1) Spacer(Modifier.weight(1f))
+            }
+            Spacer(Modifier.height(8.dp))
+        }
+    } else {
+        can.forEach {
+            Press(p, it.words, quiet = true) { Acts.begin(it.ask) }
+            Spacer(Modifier.height(8.dp))
+        }
     }
     Spacer(Modifier.height(4.dp))
 }

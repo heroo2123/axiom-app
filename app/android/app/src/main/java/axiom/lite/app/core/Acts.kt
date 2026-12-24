@@ -57,6 +57,7 @@ object Acts {
         private set
 
     private var wanted: List<String> = emptyList()
+    private var chosen: Map<String, String> = emptyMap()      // what he chose in a form; the server makes the card out of it
     private var number = ""
     private var job: Job? = null
 
@@ -80,6 +81,7 @@ object Acts {
     }
 
     fun close() {
+        if (step == Step.END && ending == "done" && chosen.isNotEmpty()) Forms.close()      // the bot runs: the form has done its work
         job?.cancel()
         job = null
         step = Step.REST
@@ -150,8 +152,11 @@ object Acts {
         }
     }
 
-    fun begin(ask: List<String>) {
+    /** ["form", kind] leads to a form first; everything else to its card. */
+    fun begin(ask: List<String>, with: Map<String, String> = emptyMap()) {
+        if (ask.firstOrNull() == "form") return Forms.start(ask.getOrElse(1) { "" })
         wanted = ask
+        chosen = with
         words = ""
         card = null
         if (!Store.connected) return end("not", "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
@@ -246,7 +251,7 @@ object Acts {
 
     private suspend fun make(base: String, secret: String) {
         step = Step.MAKING
-        number = post(base, secret, "ask", JSONObject().put("do", JSONArray(wanted))).getString("n")
+        number = post(base, secret, "ask", JSONObject().put("do", JSONArray(wanted)).put("set", JSONObject(chosen))).getString("n")
         for (i in 0 until 160) {
             val j = get(base, secret, "asked/$number")
             when (j.optString("state")) {
