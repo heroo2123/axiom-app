@@ -1,8 +1,11 @@
 package axiom.lite.app.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.PersistableBundle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -33,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -47,22 +51,38 @@ import kotlinx.coroutines.delay
 @Composable
 fun Doing(p: Palette, can: List<Can>, note: String = "") {
     if (can.isEmpty() && note.isEmpty()) return
+    val here = LocalContext.current
     if (note.isNotEmpty()) T(note, p.mut, Modifier.fillMaxWidth().padding(bottom = 10.dp), 14f, align = TextAlign.Center)
     if (can.size > 3) {      // many ways to begin: two beside each other
         can.chunked(2).forEach { two ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                two.forEach { c -> Box(Modifier.weight(1f)) { Press(p, c.words, quiet = true) { Acts.begin(c.ask) } } }
+                two.forEach { c -> Box(Modifier.weight(1f)) { Press(p, c.words, quiet = true) { tapped(here, c) } } }
                 if (two.size == 1) Spacer(Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
         }
     } else {
         can.forEach {
-            Press(p, it.words, quiet = true) { Acts.begin(it.ask) }
+            Press(p, it.words, quiet = true) { tapped(here, it) }
             Spacer(Modifier.height(8.dp))
         }
     }
     Spacer(Modifier.height(4.dp))
+}
+
+/** Two things the phone does by itself, only on a page that his finger opened: a text into the clipboard (marked as private, so Android does not show it), and a page of the web into his browser. */
+private fun tapped(c: Context, can: Can) {
+    val what = can.ask.getOrElse(1) { "" }
+    when (can.ask.firstOrNull()) {
+        "copy" -> c.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
+            ClipData.newPlainText("Axiom", what).apply { description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) } },
+        )
+        "open" -> if (what.startsWith("https://")) {
+            runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(what)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+            Acts.close()      // the way in works once
+        }
+        else -> Acts.begin(can.ask)
+    }
 }
 
 /** The chat with his Axiom; his own bot when its name is known. */
@@ -86,8 +106,9 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
     }
     LaunchedEffect(step) { if (step == Acts.Step.END) if (Acts.ending == "done") Knock.yes(view) else Knock.no(view) }
     val roll = rememberScrollState()
-    LaunchedEffect(Acts.page) {      // as in every chat: the newest is seen first
-        if (Acts.page != null) {
+    LaunchedEffect(Acts.page) {      // as in every chat: the newest is seen first; every other page begins at its beginning
+        if (Acts.page != null && Acts.page?.key != "room-talk") roll.scrollTo(0)
+        if (Acts.page?.key == "room-talk") {
             delay(80)
             roll.animateScrollTo(roll.maxValue)
         }

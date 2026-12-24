@@ -68,6 +68,28 @@ object Forms {
         ask()
     }
 
+    /** A picture goes to his own server first; the form then holds only its number. */
+    fun photo(key: String, jpeg: ByteArray?) {
+        val base = Store.base
+        val secret = Vault.secret
+        if (jpeg == null || base == null || secret == null) {
+            trouble = if (jpeg == null) "This picture could not be read. Choose another one." else "The app was locked meanwhile. Choose the picture once more."
+            return
+        }
+        trouble = ""
+        behind = true
+        Api.scope.launch(Dispatchers.Main) {
+            try {
+                set(key, withContext(Dispatchers.IO) { Api.picture("$base/api/picture", jpeg, secret) }.getString("id"))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                trouble = e.message ?: "The picture did not arrive."
+                behind = false
+            }
+        }
+    }
+
     private fun ask() {
         asked++
         behind = true

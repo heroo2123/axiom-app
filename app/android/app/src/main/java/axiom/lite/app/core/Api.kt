@@ -56,6 +56,21 @@ object Api {
         }
     }
 
+    /** A picture he chose, for the strategy lab: made small on the phone, one at a time, kept nowhere by the app. */
+    fun picture(url: String, jpeg: ByteArray, secret: String): JSONObject {
+        val c = open(url, secret)
+        try {
+            c.requestMethod = "POST"
+            c.doOutput = true
+            c.setFixedLengthStreamingMode(jpeg.size)
+            c.setRequestProperty("Content-Type", "image/jpeg")
+            c.outputStream.use { it.write(jpeg) }
+            return answer(c)
+        } finally {
+            c.disconnect()
+        }
+    }
+
     fun get(url: String, secret: String?): JSONObject {
         val c = open(url, secret)
         try {

@@ -302,7 +302,11 @@ object Acts {
                 "read" -> {
                     // it only looked: no card, no finger
                     chat = j.optBoolean("chat")
-                    return end("told", j.optString("words"))
+                    val p = j.optJSONObject("page")
+                    page = p?.let { Pages.page(it) }
+                    end("told", j.optString("words"))
+                    if (p?.optBoolean("busy") == true) follow(base, secret, number)
+                    return
                 }
                 else -> return end("not", j.optString("words"))
             }
@@ -375,6 +379,7 @@ object Acts {
                     }
                     else -> {
                         page = j.optJSONObject("page")?.let { Pages.page(it) }
+                        if (page != null && chosen.isNotEmpty()) Forms.close()      // his words were taken: the page stands in the place of the form
                         end(j.optString("state").let { if (it == "done" || it == "part" || it == "unknown" || it == "told") it else "not" }, j.optString("words"))
                         Live.stop()
                         Live.start()      // the new numbers at once

@@ -1,6 +1,13 @@
 package axiom.lite.app.ui
 
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.ImageDecoder
+import android.net.Uri
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -34,6 +41,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -44,6 +52,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -59,6 +68,10 @@ import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Form
 import axiom.lite.app.core.Forms
+import java.io.ByteArrayOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -166,6 +179,7 @@ private fun One(p: Palette, q: Field) {
             "slide" -> Slide(p, q)
             "text" -> Write(p, q)
             "long" -> Sentences(p, q)
+            "photo" -> Photo(p, q)
             else -> Picks(p, q)
         }
     }
@@ -193,6 +207,28 @@ private fun Picks(p: Palette, q: Field) {
             if (on) T("\u2713", p.acc, Modifier.padding(start = 10.dp), 16f, FontWeight.SemiBold)
         }
     }
+}
+
+/** A picture from the phone. Android's own chooser gives the app this one picture and no way to the others. */
+@Composable
+private fun Photo(p: Palette, q: Field) {
+    val c = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val choose = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri != null) scope.launch { Forms.photo(q.key, withContext(Dispatchers.IO) { runCatching { small(c, uri) }.getOrNull() }) }
+    }
+    if (q.value.isNotEmpty()) T("The picture is there.", p.up, Modifier.padding(bottom = 8.dp), 14f, FontWeight.Medium)
+    Press(p, if (q.value.isEmpty()) "Choose a picture" else "Another picture", quiet = true) { choose.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+}
+
+/** At most 1600 pixels at the longer side: enough to read a chart or a few lines of code, and small to send. Where and when it was taken is not in it any more. */
+private fun small(c: Context, uri: Uri): ByteArray {
+    val b = ImageDecoder.decodeBitmap(ImageDecoder.createSource(c.contentResolver, uri)) { d, info, _ ->
+        val most = maxOf(info.size.width, info.size.height)
+        if (most > 1600) d.setTargetSize((info.size.width * 1600L / most).toInt().coerceAtLeast(1), (info.size.height * 1600L / most).toInt().coerceAtLeast(1))
+        d.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+    }
+    return ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
 }
 
 /** Something to type, with a few answers offered first. */
