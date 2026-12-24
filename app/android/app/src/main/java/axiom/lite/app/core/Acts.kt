@@ -158,8 +158,9 @@ object Acts {
         step = Step.MAKING
         go { base, secret ->
             look(base, secret)
-            if (may != true && Store.text("act.telegram") == null && withContext(Dispatchers.IO) { Vault.canAct() }) {
-                if (Store.text("act.allowed") != null) words = "The fingers saved on this phone were changed, so your finger must be allowed once more."
+            val had = Store.text("act.allowed") != null      // the server still counts an earlier key of this phone, which is void now: he decides anew, also without any finger saved
+            if (may != true && (had || Store.text("act.telegram") == null && withContext(Dispatchers.IO) { Vault.canAct() })) {
+                if (had) words = "The fingers saved on this phone were changed, so your finger must be allowed once more."
                 step = Step.OFFER
             } else {
                 make(base, secret)
