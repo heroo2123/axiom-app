@@ -15,9 +15,10 @@ import org.json.JSONObject
 /** One choice of a question: what is sent, what is read, and a few words under it. */
 class Option(val value: String, val name: String, val under: String)
 
-/** One question of a form. [kind]: pick, slide or text. [more]: it stands under "More choices". */
+/** One question of a form. [kind]: pick, slide or text. [more]: it stands under "More choices". [group]: in the first setup, the thing it belongs to. */
 class Field(
     val key: String, val kind: String, val name: String, val say: String, val value: String, val more: Boolean, val options: List<Option>, val stops: List<Double>, val unit: String,
+    val group: String = "",
 )
 
 /** The whole form as the server worked it out: the questions, the picture, the most it can lose, why it cannot be started (or ""), and what the card is asked for with. */
@@ -132,7 +133,7 @@ object Forms {
         }
     }
 
-    private fun read(j: JSONObject): Form {
+    internal fun read(j: JSONObject): Form {
         val c = j.getJSONObject("set")
         val l = j.getJSONObject("lose")
         return Form(
@@ -141,7 +142,7 @@ object Forms {
                 Field(
                     f.getString("key"), f.getString("kind"), f.getString("name"), f.getString("say"), f.getString("value"), f.getBoolean("more"),
                     f.getJSONArray("options").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Option(it.getString(0), it.getString(1), it.getString(2)) } } },
-                    f.getJSONArray("stops").let { a -> (0 until a.length()).map { a.getDouble(it) } }, f.getString("unit"),
+                    f.getJSONArray("stops").let { a -> (0 until a.length()).map { a.getDouble(it) } }, f.getString("unit"), f.optString("group"),
                 )
             },
             Pages.blocks(j.getJSONArray("picture")), if (l.isNull("value")) null else l.getDouble("value"), l.getString("unit"), l.getString("say"), j.getString("why"),

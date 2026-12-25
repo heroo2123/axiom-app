@@ -67,7 +67,9 @@ object Acts {
     var way by mutableStateOf("")
         private set
 
-    private var wanted: List<String> = emptyList()
+    /** What was asked for: who began it can see that this ending is his. */
+    var wanted: List<String> = emptyList()
+        private set
     private var chosen: Map<String, String> = emptyMap()      // what he chose in a form; the server makes the card out of it
     private var number = ""
     private var job: Job? = null

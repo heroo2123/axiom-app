@@ -20,6 +20,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -99,6 +100,7 @@ import axiom.lite.app.core.Item
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Pages
 import axiom.lite.app.core.Section
+import axiom.lite.app.core.Setup
 import axiom.lite.app.core.Store
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -128,7 +130,14 @@ internal class Seen(private val box: Rect, private val round: Float, private val
 
 @Composable
 fun Root(a: MainActivity) {
-    val p = Night
+    // dark, as it always was; light, or like the phone, when he chose that in Settings
+    val dark = when (Store.text("look")) {
+        "light" -> false
+        "phone" -> isSystemInDarkTheme()
+        else -> true
+    }
+    val p = if (dark) Night else Day
+    LaunchedEffect(dark) { a.bars(dark) }
     Store.version      // (connected or not is read below: draws again when it changes)
     val view = LocalView.current
     LaunchedEffect(view) { if (Build.VERSION.SDK_INT >= 35) view.requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_HIGH }      // (counts only while something is drawn anew)
@@ -369,7 +378,16 @@ private fun Inside(a: MainActivity, p: Palette) {
 
         // ---- the board
         val rail = if (wide) 64.dp else 0.dp
-        if (tab == HOME && data == null) {
+        val home = Live.home
+        if (tab == HOME && connected && home != null && !home.known) {      // a new server without a key: no number is known, and none is shown as 0
+            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = rail + 24.dp, end = 24.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                Column(Modifier.widthIn(max = 460.dp)) {
+                    T("No numbers yet", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
+                    T(home.safe.ifEmpty { "Axiom does not reach your exchange." }, p.mut, Modifier.padding(top = 6.dp, bottom = 16.dp), 15f)
+                    SetupWaits(p, home)
+                }
+            }
+        } else if (tab == HOME && data == null) {
             Column(Modifier.fillMaxSize().padding(start = rail + 24.dp, end = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 T(if (Live.trouble.isEmpty()) "Reading your account" else "No numbers yet", p.ink, size = 20f, weight = FontWeight.SemiBold, align = TextAlign.Center)
                 T(Live.trouble.ifEmpty { "A moment." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
@@ -518,6 +536,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                 }
             }
         }
+        SetupOver(p, wide, inset) { seek = it; find = true }
         if (find) {
             Search(p, inset, seek, settings = {
                 find = false
@@ -532,7 +551,7 @@ private fun Inside(a: MainActivity, p: Palette) {
         }
         if (Forms.open) FormPage(p, wide, inset)
         ActSheet(a, p, inset)
-        if (wide && big == null && Acts.step == Acts.Step.REST && !Forms.open) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
+        if (wide && big == null && Acts.step == Acts.Step.REST && !Forms.open && !Setup.open) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
     }
 }
 
@@ -707,9 +726,12 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
         TodayCard(p)
         Spacer(Modifier.height(12.dp))
         Press(p, "Connect your own Axiom") { a.tour = false }
+        Spacer(Modifier.height(8.dp))
+        Press(p, "See the first setup", quiet = true) { Setup.look(a.applicationContext) }
         Looks(p)
         return
     }
+    SetupWaits(p, h)
     if (h.app > BuildConfig.VERSION_CODE) {
         Card(p) {
             T("Version 0.${h.app} of this app is ready", p.ink, size = 15f, weight = FontWeight.SemiBold)

@@ -34,7 +34,14 @@ class Home(
     val messages: List<Item>, val agent: Agent?, val needs: Int, val at: Long, val zone: ZoneId, val marked: Set<String>, val dayBlocks: List<Int>,
     val app: Int, val parts: List<Pair<String, Double>>, val can: List<Can>, val canPos: Map<String, Pair<List<Can>, String>>,
     val next: List<Line>,
+    /** false: there is no key yet, so no number is known; [safe] says why. */
+    val known: Boolean, val safe: String, val setup: Waits?,
+    /** Not real money yet, and this Axiom can start fresh. */
+    val ground: Boolean,
 )
+
+/** The first setup stands open at this step. */
+class Waits(val step: String, val n: Int, val of: Int, val title: String, val say: String)
 
 /**
  * The real numbers, read from one's own server while the app is open and unlocked, never in the background: a read there would be of no use to him. They are kept in
@@ -137,6 +144,7 @@ object Live {
         Pages.clear()
         Acts.clear()
         Forms.close()
+        Setup.clear()
     }
 
     /** The last days of a coin in 4-hour candles, for its page. */
@@ -221,6 +229,8 @@ object Live {
             Pages.cans(j.optJSONObject("acts")?.optJSONArray("all")),
             j.optJSONObject("acts")?.optJSONObject("pos")?.let { o -> o.keys().asSequence().associate { k -> coin(k) to o.getJSONObject(k).let { Pages.cans(it.optJSONArray("do")) to it.str("note") } } }.orEmpty(),
             Pages.lines(j.optJSONArray("next")),
+            j.num("equity") != null, j.str("safe"), j.optJSONObject("setup")?.let { Waits(it.str("step"), it.optInt("n", 1), it.optInt("of", 10), it.str("title"), it.str("say")) },
+            j.has("setup") && j.str("mode") != "live",
         )
     }
 

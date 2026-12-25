@@ -47,6 +47,13 @@ fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: Padding
             ActCardOfSettings(p)
             Spacer(Modifier.height(12.dp))
 
+            Card(p) {
+                val looks = listOf("dark", "light", "phone")
+                T("Dark or light", p.ink, Modifier.padding(bottom = 10.dp), 15f, FontWeight.SemiBold)
+                Choice(p, listOf("Dark", "Light", "Like the phone"), looks.indexOf(Store.text("look")).coerceAtLeast(0)) { Store.put("look", looks[it]) }
+            }
+            Spacer(Modifier.height(12.dp))
+
             if (!connected) {
                 Card(p) {
                     T("No Axiom is connected", p.ink, size = 15f, weight = FontWeight.SemiBold)

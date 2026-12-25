@@ -279,7 +279,7 @@ private fun Sentences(p: Palette, q: Field) {
 
 /** A field to type in. What was typed counts when he is done, not with each letter. */
 @Composable
-private fun Typed(p: Palette, value: String, hint: String, number: Boolean, done: (String) -> Unit) {
+internal fun Typed(p: Palette, value: String, hint: String, number: Boolean, done: (String) -> Unit) {
     var now by remember(value) { mutableStateOf(value) }
     val focus = LocalFocusManager.current
     fun take() {
@@ -304,7 +304,7 @@ private fun Typed(p: Palette, value: String, hint: String, number: Boolean, done
  * A slider that stands only where the server says it works. The number under the finger is there at once; the picture and the loss follow as soon as the server has answered.
  */
 @Composable
-private fun Slide(p: Palette, q: Field) {
+internal fun Slide(p: Palette, q: Field, big: Boolean = true, behind: Boolean = Forms.behind, put: (String, String) -> Unit = { k, v -> Forms.set(k, v) }) {
     if (q.stops.isEmpty()) return
     val view = LocalView.current
     val here = q.stops.indices.minByOrNull { abs(q.stops[it] - (q.value.toDoubleOrNull() ?: q.stops[0])) } ?: 0
@@ -312,19 +312,19 @@ private fun Slide(p: Palette, q: Field) {
     var at by remember { mutableFloatStateOf(0f) }
     var width by remember { mutableFloatStateOf(1f) }
     val i = if (held >= 0) held.coerceIn(0, q.stops.size - 1) else here
-    LaunchedEffect(q.value, Forms.behind) { if (!Forms.behind) held = -1 }
+    LaunchedEffect(q.value, behind) { if (!behind) held = -1 }
     fun to(k: Int) {
         val n = k.coerceIn(0, q.stops.size - 1)
         if (n == i) return
         held = n
         Knock.tick(view)
-        Forms.set(q.key, q.stops[n].let { if (it == Math.rint(it)) it.toLong().toString() else it.toString() })
+        put(q.key, q.stops[n].let { if (it == Math.rint(it)) it.toLong().toString() else it.toString() })
     }
     val latest by rememberUpdatedState<(Int) -> Unit> { to(it) }      // (the gestures live longer than one drawing)
     fun near(x: Float) = (x / width.coerceAtLeast(1f) * (q.stops.size - 1)).roundToInt()
     val v = q.stops[i]
     val special = q.options.firstOrNull { it.value.toDoubleOrNull() == v }?.name
-    T(
+    if (big) T(
         if (special != null) special else (if (q.key == "range") "\u00b1" else "") + (if (v == Math.rint(v)) num(v, 0) else amount(v)) + (if (q.unit == "%") "%" else " ${q.unit}"),
         p.ink, Modifier.padding(bottom = 4.dp), 28f, FontWeight.SemiBold, tight = -0.03f, height = 1.15f,
     )

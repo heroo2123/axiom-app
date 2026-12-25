@@ -131,6 +131,12 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    /** The clock and the battery of the phone stand readable on a light page too. */
+    fun bars(dark: Boolean) {
+        val s = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(s, s)
+    }
+
     private fun lock() {
         Vault.secret = null
         Live.clear()
