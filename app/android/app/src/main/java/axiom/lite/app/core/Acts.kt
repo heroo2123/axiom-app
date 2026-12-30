@@ -14,7 +14,10 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** Something that can be done here: the button's words and what is asked for. The server says which there are. */
-class Can(val words: String, val ask: List<String>, val stop: Boolean)
+class Can(val words: String, val ask: List<String>, val stop: Boolean) {
+    /** It closes, sells or takes something away: said in red. A pause only waits, and is undone with one touch. */
+    val red: Boolean get() = stop && !words.startsWith("Pause")
+}
 
 /** A card of the server, ready to read. [raw] is the text that is signed: exactly what is shown here comes out of it, and nothing else. */
 class ActCard(val raw: String) {
@@ -27,6 +30,7 @@ class ActCard(val raw: String) {
     val not: String = j.getString("not")
     val yes: String = j.getString("yes")
     val stop: Boolean = j.getString("tone") == "stop"
+    val red: Boolean get() = stop && !yes.startsWith("Pause")
     val finger: Boolean = j.getString("last") == "finger"
 
     /** Axiom starts anew for this: then nobody is there for a minute to say how it ended. */

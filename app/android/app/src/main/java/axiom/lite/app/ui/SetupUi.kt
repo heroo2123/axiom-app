@@ -97,6 +97,8 @@ private object Word {
     const val ON_WHAT = "What stands now"
     const val ACCOUNT = "See my account"
     const val MADE_UP = "Made-up numbers"
+    const val WHAT = "What they are"
+    const val HERE = "Your keys"
 }
 
 private const val STRATEGIES = "strategies"
@@ -402,11 +404,11 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
             if (note.isNotEmpty()) T(note, p.mut, Modifier.padding(top = 2.dp, bottom = 12.dp), 14f)
             picture.forEach { b ->
                 val d = b.drawing
-                if (d is Answers) Questions(p, d.rows, b.title) else if (d is Facts) FactsCard(p, b, d) else BlockCard(p, b) { }
+                if (d is Answers) Questions(p, d.rows, b.title.ifEmpty { if (s.step == "helpers") Word.WHAT else "" }) else if (d is Facts) FactsCard(p, b, d) else BlockCard(p, b) { }
                 Spacer(Modifier.height(12.dp))
             }
             val rest = if (s.step == "key" || s.step == "agent" || s.step == "welcome") emptyList() else s.ways      // (there the door stands at the button)
-            if (rest.isNotEmpty()) Ways(p, rest) { walk(it, see) }
+            if (rest.isNotEmpty()) Ways(p, rest, if (s.step == "helpers") Word.HERE else "") { walk(it, see) }
             Fine(p, s, put)
             val lose = s.f.lose
             if (s.f.loseSay.isNotEmpty() && lose != null) {
@@ -443,7 +445,7 @@ private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
             Big(p, "Go to that step") { Setup.go(there.first) }
         } else if (door != null && (s.step == "key" || s.step == "welcome")) {
             Big(p, door.words) { walk(door, see) }
-            if (s.step == "key") T(listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString(" "), p.mut, Modifier.fillMaxWidth().padding(top = 10.dp), 14f, align = TextAlign.Center)
+            if (s.step == "key") T(listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString("\n"), p.mut, Modifier.fillMaxWidth().padding(top = 10.dp), 14f, align = TextAlign.Center)
             else Big(p, "Come back later", quiet = true) { Setup.leave() }
         }
         return
@@ -686,7 +688,7 @@ private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Bool
         ThingSign(p, id, on)
         Column(Modifier.weight(1f)) {
             T(name, p.ink, size = 16f, weight = FontWeight.Medium)
-            T(say, p.mut, size = 14f, lines = 3, height = 1.35f)
+            T(say, p.mut, size = 14f, height = 1.35f)
         }
         end()
     }
@@ -723,7 +725,7 @@ private fun FactRow(p: Palette, f: Fact, above: Boolean) {
     if (above) Thin(p)
     val c = if (f.tone == "up") p.up else if (f.tone == "down") p.down else p.ink
     Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-        if (f.words.length <= 18) {
+        if (f.words.length <= 18 && (f.name.length + f.words.length) * LocalDensity.current.fontScale <= 27) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 T(f.name, p.ink, Modifier.weight(1f), 16f, FontWeight.Medium)
                 T(f.words, c, size = 16f, weight = FontWeight.Medium)
@@ -772,9 +774,10 @@ private fun Questions(p: Palette, rows: List<Pair<String, String>>, title: Strin
 }
 
 @Composable
-private fun Ways(p: Palette, all: List<Way>, go: (Way) -> Unit) {
+private fun Ways(p: Palette, all: List<Way>, title: String = "", go: (Way) -> Unit) {
     val view = LocalView.current
     Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) {
+        if (title.isNotEmpty()) T(title, p.mut, Modifier.padding(top = 10.dp), 14f)
         all.forEachIndexed { i, w ->
             if (i > 0) Thin(p)
             Row(

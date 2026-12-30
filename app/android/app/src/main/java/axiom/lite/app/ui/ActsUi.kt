@@ -14,6 +14,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -66,17 +67,16 @@ fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, l
     }
     val here = LocalContext.current
     if (note.isNotEmpty()) T(note, p.mut, Modifier.fillMaxWidth().padding(bottom = 10.dp), 14f, align = TextAlign.Center)
-    if (can.size > 3) {      // many ways to begin: two beside each other
+    if (can.size > 3) {      // many ways to begin: two beside each other and equally high, one that is left over as wide as both
         can.chunked(2).forEach { two ->
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                two.forEach { c -> Box(Modifier.weight(1f)) { Press(p, c.words, quiet = true) { tapped(here, c, his) } } }
-                if (two.size == 1) Spacer(Modifier.weight(1f))
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                two.forEach { c -> Box(Modifier.weight(1f).fillMaxHeight()) { Press(p, c.words, quiet = true, red = c.red, modifier = Modifier.fillMaxHeight()) { tapped(here, c, his) } } }
             }
             Spacer(Modifier.height(8.dp))
         }
     } else {
         can.forEach {
-            Press(p, it.words, quiet = !(first && it === can[0])) { tapped(here, it, his) }
+            Press(p, it.words, quiet = !(first && it === can[0]), red = it.red) { tapped(here, it, his) }
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -149,7 +149,7 @@ object Clip {
 }
 
 /** The chat with his Axiom; his own bot when its name is known. */
-private fun openTelegram(c: Context) {
+internal fun openTelegram(c: Context) {
     val name = Store.text("axiom")?.removePrefix("@")?.takeIf { Regex("[A-Za-z0-9_]{4,40}").matches(it) } ?: return
     val app = Intent(Intent.ACTION_VIEW, Uri.parse("tg://resolve?domain=$name")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     runCatching { c.startActivity(app) }.onFailure { runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$name")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
@@ -218,7 +218,7 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                             "told" -> "Axiom\u2019s answer"
                             "alarm" -> "This is not your phone's key"
                             else -> "Not done"
-                        }, Acts.words,
+                        }, plain(Acts.words),
                     )
                     if (Acts.chat) {
                         Press(p, "Open Telegram") { openTelegram(a) }
@@ -237,7 +237,7 @@ private fun Private(p: Palette) {
     val page = Acts.page ?: return
     T(page.title, p.ink, Modifier.padding(bottom = 12.dp), 22f, FontWeight.SemiBold, tight = -0.015f, height = 1.25f)
     page.blocks.forEach {
-        BlockCard(p, it) { }
+        BlockCard(p, it, whole = true) { }
         Spacer(Modifier.height(12.dp))
     }
     Doing(p, page.can, his = true)
@@ -269,7 +269,7 @@ private fun CardOf(a: MainActivity, p: Palette) {
     T(c.does, p.ink, Modifier.padding(top = 8.dp), 15f)
     T(c.not, p.mut, Modifier.padding(top = 6.dp, bottom = 16.dp), 15f)
     if (Acts.words.isNotEmpty()) T(Acts.words, p.down, Modifier.padding(bottom = 12.dp), 14f)
-    Press(p, c.yes) { Acts.yes(a) }
+    Press(p, c.yes, red = c.red) { Acts.yes(a) }
     Spacer(Modifier.height(8.dp))
     Press(p, "Cancel", quiet = true) { Acts.close() }
     Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {

@@ -77,7 +77,9 @@ fun Lens(p: Palette, modifier: Modifier, tap: () -> Unit) {
 internal fun fitting(all: List<Found>, asked: String): List<Found> {
     val words = asked.lowercase().split(' ', '/').filter { it.isNotBlank() }
     if (words.isEmpty()) return emptyList()
-    return all.filter { f -> words.all { it in f.all } }.sortedBy { f ->
+    val fit = all.filter { f -> words.all { it in f.all } }
+    val named = fit.filter { f -> words.all { it in f.title.lowercase() || it in f.under.lowercase() } }
+    return (if (named.size >= 5) named else fit).sortedBy { f ->      // what only mentions the word far down counts when little else has it
         val t = f.title.lowercase().removePrefix("/")
         (if (t == words[0]) 0 else if (t.startsWith(words[0])) 1 else if (words[0] in t) 2 else 4) + if (f.go.isEmpty()) 1 else 0
     }.take(40)
@@ -101,7 +103,7 @@ internal fun Unlearned(content: @Composable () -> Unit) = InterceptPlatformTextI
 
 /** Over everything: the question, what fits, and the page he opens from it. With nothing typed it lists how everything works. */
 @Composable
-fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit, close: () -> Unit) {
+fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit, home: () -> Unit, close: () -> Unit) {
     var asked by rememberSaveable { mutableStateOf("") }
     var path by rememberSaveable { mutableStateOf(start) }      // (from Home it opens with a page: then back leads home, not to the question)
     var copied by remember { mutableStateOf("") }
@@ -116,11 +118,13 @@ fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit
             Triple("Check this phone", "in Settings", "test smooth works"), Triple("Disconnect this phone", "in Settings", "remove forget"),
         ).map { Found(it.first, it.second, SETTINGS_KEY, it.third) }
     }
-    val hits = remember(asked, Pages.find) { fitting(Pages.find + own, asked) }
+    val hits = remember(asked, Pages.find) { fitting(Pages.find.map { onHome(it) } + own, asked) }
     fun go(k: String) {
         focus.clearFocus()
         if (k == SETTINGS_KEY) {
             settings()
+        } else if (k == HOME_KEY) {
+            home()
         } else {
             scrolls.remove(k)
             path = if (path.isEmpty()) k else "$path|$k"
@@ -175,7 +179,7 @@ fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit
                             }
                         }
                         Spacer(Modifier.height(10.dp))
-                        if (hits.any { it.go.isEmpty() }) T("What stands \u201cin Telegram\u201d the app cannot do. A touch copies the command; paste it in the chat with your Axiom.", p.mut, size = 13f)
+                        if (hits.any { it.go.isEmpty() }) T("\u201cIn Telegram\u201d: only the chat has it. A touch copies the command; paste it in the chat with your Axiom.", p.mut, size = 13f)
                     }
                 }
             }
@@ -209,3 +213,9 @@ fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit
 }
 
 private const val SETTINGS_KEY = ":settings"
+private const val HOME_KEY = ":home"
+private const val ON_HOME = "on Home: "
+
+/** What the buttons on Home do: the server names it with its command and says where it is, and a touch goes there. */
+private fun onHome(f: Found): Found =
+    if (f.go.isNotEmpty() || !f.under.startsWith(ON_HOME)) f else Found(f.under.removePrefix(ON_HOME).replaceFirstChar { it.uppercase() }, "on Home", HOME_KEY, "${f.title} ${f.all}")

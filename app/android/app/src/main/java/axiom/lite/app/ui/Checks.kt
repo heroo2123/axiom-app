@@ -98,9 +98,8 @@ fun Checks(a: MainActivity, p: Palette, modifier: Modifier, inset: PaddingValues
 
     Column(modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 110.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Column(Modifier.widthIn(max = 460.dp)) {
-            T("\u2039 Settings", p.acc, Modifier.clickable(interactionSource = null, indication = null) { onBack() }.padding(top = 6.dp, bottom = 12.dp, end = 24.dp), 15f, FontWeight.Medium)
-            T("Check this phone", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
-            T(Proofs.phone, p.mut, Modifier.padding(top = 4.dp, bottom = 14.dp), 14f)
+            Title(p, "Check this phone", onBack)
+            T(Proofs.phone, p.mut, Modifier.padding(bottom = 14.dp), 14f)
             Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
                 Proofs.all.forEach { (k, t) ->
                     val (ok, w) = Store.proof(k)
@@ -188,13 +187,13 @@ private fun Line(p: Palette, ok: Boolean?, title: String, words: String) {
 }
 
 @Composable
-fun Press(p: Palette, text: String, quiet: Boolean = false, on: Boolean = true, go: () -> Unit) {
+fun Press(p: Palette, text: String, quiet: Boolean = false, on: Boolean = true, red: Boolean = false, modifier: Modifier = Modifier, go: () -> Unit) {
     val view = LocalView.current
     Box(
-        Modifier.fillMaxWidth().height(52.dp).pill(if (quiet) p.soft else p.acc, 15.dp).clickable(enabled = on) {
+        Modifier.fillMaxWidth().then(modifier).heightIn(min = 52.dp).pill(if (quiet) p.soft else if (red) p.down else p.acc, 15.dp).clickable(enabled = on) {
             Knock.tap(view)
             go()
-        },
+        }.padding(horizontal = 12.dp, vertical = 7.dp),
         contentAlignment = Alignment.Center,
-    ) { T(text, if (!on) p.mut else if (quiet) p.ink else p.accInk, size = 15f, weight = FontWeight.SemiBold) }
+    ) { T(text, if (!on) p.mut else if (!quiet) p.accInk else if (red) p.down else p.ink, size = 15f, weight = FontWeight.SemiBold, align = TextAlign.Center, height = 1.3f) }
 }

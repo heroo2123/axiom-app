@@ -6,17 +6,28 @@ import android.view.View
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -89,6 +100,44 @@ fun signed(v: Double, d: Int = 2): String = (if (v > 0.004) "+" else "") + num(v
 private val fine = DecimalFormat("#,##0.######", DecimalFormatSymbols(Locale.US))
 fun amount(v: Double): String = fine.format(v)
 fun price(v: Double): String = if (abs(v) < 1) fine.format(v) else num(v, if (abs(v) < 1000) 2 else 0)
+
+
+/** A number at the side of a picture: as many digits as the picture is high, none for show. */
+fun axis(v: Double, span: Double): String {
+    if (span < 0.2) return price(v)
+    val d = if (span >= 20) 0 else if (span >= 2) 1 else 2
+    return if (abs(v) < (if (d == 0) 0.5 else if (d == 1) 0.05 else 0.005)) "0" else num(v, d)
+}
+
+/** The server's words without the signs that the chat puts before them. */
+fun plain(t: String): String = t.trimStart().dropWhile { !it.isLetterOrDigit() && it !in "+-\u2212\u00b1(/\"\u201c@$" }.ifEmpty { t }
+
+/** A name and its value beside each other. When both are long the value stands under its name, so none is squeezed into a word per line. */
+@Composable
+fun Named(p: Palette, name: String, words: String, c: Color, size: Float = 14f, weight: FontWeight = FontWeight.Medium, room: Int = 34) {
+    if (words.length > 10 && (name.length + words.length) * LocalDensity.current.fontScale > room) {
+        T(name, p.mut, size = size - 1f)
+        T(words, c, size = size, weight = FontWeight.Medium)
+    } else {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            T(name, p.ink, Modifier.weight(1f), size, weight)
+            T(words, c, size = size, weight = FontWeight.Medium, align = TextAlign.End)
+        }
+    }
+}
+
+/** A long text shows its beginning; the rest comes with one touch. */
+@Composable
+fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, size: Float = 15f, lines: Int = 5) {
+    if (text.length <= lines * 48) return T(text, c, modifier, size)
+    var all by rememberSaveable(text) { mutableStateOf(false) }
+    Column(modifier) {
+        T(text, c, size = size, lines = if (all) Int.MAX_VALUE else lines)
+        Box(Modifier.heightIn(min = 44.dp).clickable(interactionSource = null, indication = null) { all = !all }.padding(end = 24.dp), contentAlignment = Alignment.CenterStart) {
+            T(if (all) "Show less" else "Read all", p.acc, size = 14f, weight = FontWeight.Medium)
+        }
+    }
+}
 
 @Composable
 fun Card(p: Palette, modifier: Modifier = Modifier, pad: PaddingValues = PaddingValues(16.dp), content: @Composable ColumnScope.() -> Unit) {

@@ -178,9 +178,9 @@ private val BANK by lazy { line("M26 54h32M26 46h32M30 46V34M38 46V34M46 46V34M5
 internal fun LinkArt(p: Palette) {
     val c = come()
     Row(Modifier.widthIn(max = 290.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.size(84.dp).pill(p.card, 26.dp), contentAlignment = Alignment.Center) { Plumb(p, 48) }
+        Box(Modifier.size(74.dp).pill(p.card, 23.dp), contentAlignment = Alignment.Center) { Plumb(p, 42) }
         Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            T("looks, trades", p.ink, size = 14f, weight = FontWeight.Medium, lines = 1)
+            T("looks, trades", p.ink, size = 14f, weight = FontWeight.Medium, align = TextAlign.Center, height = 1.25f)
             Canvas(Modifier.fillMaxWidth().height(14.dp)) { drawLine(p.up, Offset(4f, center.y), Offset(4f + (size.width - 8f) * c.value.coerceIn(0f, 1f), center.y), 3.dp.toPx(), StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(0.1f, 9.dp.toPx()))) }
             Spacer(Modifier.height(12.dp))
             Canvas(Modifier.fillMaxWidth().height(14.dp)) {
@@ -191,9 +191,9 @@ internal fun LinkArt(p: Palette) {
                 drawLine(p.down, Offset(center.x - d, center.y - d), Offset(center.x + d, center.y + d), w, StrokeCap.Round)
                 drawLine(p.down, Offset(center.x + d, center.y - d), Offset(center.x - d, center.y + d), w, StrokeCap.Round)
             }
-            T("never takes out", p.mut, size = 14f, lines = 1)
+            T("never takes out", p.mut, size = 14f, align = TextAlign.Center, height = 1.25f)
         }
-        Canvas(Modifier.size(84.dp).pill(p.card, 26.dp)) { withTransform({ scale(size.width / 84f, size.width / 84f, Offset.Zero) }) { drawPath(BANK, p.ink, style = pen(3f)) } }
+        Canvas(Modifier.size(74.dp).pill(p.card, 23.dp)) { withTransform({ scale(size.width / 84f, size.width / 84f, Offset.Zero) }) { drawPath(BANK, p.ink, style = pen(3f)) } }
     }
 }
 

@@ -281,7 +281,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                 } }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
                     T(title, p.ink, size = 15f, weight = FontWeight.SemiBold, lines = 1, height = 1.25f)
-                    T(part.second, if (part.first < 0) p.down else p.up, size = 13f, weight = FontWeight.Medium, lines = 1, height = 1.25f)
+                    T(if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first < 0) p.down else p.up, size = 13f, weight = FontWeight.Medium, lines = 1, height = 1.25f)
                 }
                 if (!roomy || low) {
                     Sign(p, "Turn sideways", TURN) {
@@ -604,7 +604,7 @@ private fun result(s: Scene, quote: String): Pair<Double, String> {
     }
     val r = b - a - moved
     val year = date(t, s.zone, "yyyy") != date(System.currentTimeMillis() / 1000.0, s.zone, "yyyy")
-    return r to "${if (r > 0) "+" else ""}${short(r)}${if (s.coin.isEmpty()) " $quote" else ""} (${percent(r / a.coerceAtLeast(1e-9), if (abs(r / a) > 1) 0 else 1)}) since ${date(t, s.zone, if (year) "d MMM yyyy" else "d MMM")}"
+    return r to "${if (r > 0) "+" else ""}${short(r)} (${percent(r / a.coerceAtLeast(1e-9), if (abs(r / a) > 1) 0 else 1)}) since ${date(t, s.zone, if (year) "d MMM yyyy" else "d MMM")}"
 }
 
 /** All values where the finger is: words and their kind (0 plain, 1 his line, 2 Bitcoin's, 3 quiet). */

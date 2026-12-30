@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -268,7 +269,7 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
             }
             if (coin) Beside(p, cur, quote)
         }
-        if (!compact && cur.more.isNotEmpty()) T(cur.more, p.mut, Modifier.padding(top = 8.dp), 13f)
+        if (!compact && cur.more.isNotEmpty()) LongText(p, cur.more, p.mut, Modifier.padding(top = 8.dp), 13f, 3)
         Row(Modifier.fillMaxWidth().padding(top = if (compact) 2.dp else 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Switch(p, "Bitcoin", coin) { Store.flipCoin() }
             if (cur.real > 0) Switch(p, if (compact) "%" else "Percent scale", percent, "Percent scale") { Store.flipPercent() }
@@ -386,25 +387,45 @@ fun Choice(p: Palette, names: List<String>, at: Int, onPick: (Int) -> Unit) {
     val view = LocalView.current
     val x = remember { Animatable(at.toFloat()) }
     LaunchedEffect(at) { x.animateTo(at.toFloat(), Springs.snap()) }
-    Box(Modifier.fillMaxWidth().height(44.dp).pill(p.soft, 12.dp).padding(3.dp)) {
+    val m = rememberTextMeasurer(16)
+    BoxWithConstraints(Modifier.fillMaxWidth().height(44.dp).pill(p.soft, 12.dp).padding(3.dp)) {
+        val all = constraints.maxWidth.toFloat()
+        val density = LocalDensity.current
+        val (letters, wide) = remember(names, all, density) { roomFor(names, all, with(density) { 12.dp.toPx() }) { t, s -> m.measure(t, style(p.ink, s, FontWeight.SemiBold), softWrap = false, maxLines = 1).size.width.toFloat() } }
         Canvas(Modifier.matchParentSize()) {
-            val w = size.width / names.size
-            drawRoundRect(p.card, Offset(x.value * w, 0f), Size(w, size.height), CornerRadius(9.dp.toPx()))
+            val i = x.value.toInt().coerceIn(0, (names.size - 2).coerceAtLeast(0))
+            val q = x.value - i
+            val left = wide.take(i).sum()
+            val next = wide.getOrElse(i + 1) { wide[i] }
+            drawRoundRect(p.card, Offset(left + q * wide[i], 0f), Size((wide[i] + q * (next - wide[i])).coerceAtLeast(0f), size.height), CornerRadius(9.dp.toPx()))
         }
         Row(Modifier.matchParentSize()) {
             names.forEachIndexed { i, n ->
                 Box(
-                    Modifier.weight(1f).height(38.dp).clickable(interactionSource = null, indication = null) {
+                    Modifier.weight(wide[i].coerceAtLeast(1f)).height(38.dp).clickable(interactionSource = null, indication = null) {
                         Knock.tap(view)
                         onPick(i)
                     },
                     contentAlignment = Alignment.Center,
                 ) {
-                    T(n, if (i == at) p.ink else p.mut, size = 14f, weight = if (i == at) FontWeight.SemiBold else FontWeight.Medium, lines = 1)
+                    T(n, if (i == at) p.ink else p.mut, size = letters, weight = if (i == at) FontWeight.SemiBold else FontWeight.Medium, lines = 1)
                 }
             }
         }
     }
+}
+
+/** Equal parts as long as every word fits; then each word gets the room it needs, and only when that is not enough the letters get smaller. No word is cut. */
+internal fun roomFor(names: List<String>, all: Float, edge: Float, measure: (String, Float) -> Float): Pair<Float, List<Float>> {
+    var letters = 14f
+    var need = names.map { measure(it, letters) }
+    if (need.all { it + edge <= all / names.size }) return letters to names.map { all / names.size }
+    while (need.sum() + edge * names.size > all && letters > 9f) {
+        letters -= 0.5f
+        need = names.map { measure(it, letters) }
+    }
+    val rest = (all - need.sum()) / names.size
+    return letters to need.map { (it + rest).coerceAtLeast(1f) }
 }
 
 /** What made today: bars left and right of one zero line. */

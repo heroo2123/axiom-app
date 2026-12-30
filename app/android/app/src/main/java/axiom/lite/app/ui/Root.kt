@@ -77,6 +77,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -390,7 +391,11 @@ private fun Inside(a: MainActivity, p: Palette) {
         } else if (tab == HOME && data == null) {
             Column(Modifier.fillMaxSize().padding(start = rail + 24.dp, end = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                 T(if (Live.trouble.isEmpty()) "Reading your account" else "No numbers yet", p.ink, size = 20f, weight = FontWeight.SemiBold, align = TextAlign.Center)
-                T(Live.trouble.ifEmpty { "A moment." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
+                T(plain(Live.trouble).ifEmpty { "A moment." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
+                if (Live.trouble.isNotEmpty()) Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    T("Is this phone on the internet? Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = 18.dp), 14f, align = TextAlign.Center)
+                    Press(p, "Try again", quiet = true) { Live.again(only = true) }
+                }
             }
         } else if (tab == HOME && data != null) {
             if (wide) {
@@ -431,7 +436,10 @@ private fun Inside(a: MainActivity, p: Palette) {
                     ) { id ->
                         val o = all.firstOrNull { it.id == id }
                         if (o == null) {
-                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) { Beside(a, p, data, { seek = it; find = true }) { tab = SETTINGS } }
+                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) {
+                                Asks(p, data) { seek = it; find = true }
+                                Beside(a, p, data, { seek = it; find = true }) { tab = SETTINGS }
+                            }
                         } else {
                             PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) }, onFull = {
                                 bigFrom = it
@@ -443,6 +451,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             } else {
                 Column(Modifier.fillMaxSize().verticalScroll(narrow).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp)) {
                     Hero(p, data, period, narrow)
+                    Asks(p, data) { seek = it; find = true }
                     BalanceCard(p, data.curves, data.quote, period, { period = it }) {
                         bigFrom = it
                         big = ""
@@ -457,7 +466,7 @@ private fun Inside(a: MainActivity, p: Palette) {
         } else if (check) {
             Checks(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = false }
         } else {
-            SettingsPage(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = true }
+            SettingsPage(a, p, Modifier.fillMaxSize().padding(start = rail), inset, { seek = "settings"; find = true }) { check = true }
         }
 
         // ---- above it: the header with the travelling number, and the two signs
@@ -542,6 +551,9 @@ private fun Inside(a: MainActivity, p: Palette) {
                 find = false
                 check = false
                 tab = SETTINGS
+            }, home = {
+                find = false
+                tab = HOME
             }) { find = false }
         }
         val chart = big
@@ -573,7 +585,7 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
     Row(Modifier.padding(top = 4.dp, bottom = 14.dp)) {
         if (c.empty.isEmpty()) {
             T(signed(d), if (d < 0) p.down else p.up, size = 16f, weight = FontWeight.Medium)
-            T(if (i < 0) "  ${c.words}" else "  since ${c.labels(0)}", p.mut, size = 16f, lines = 1)
+            T(if (i < 0) "  ${c.words}" else "  since ${c.labels(0)}", p.mut, size = 16f, lines = 2)
         } else {
             T(" ", p.mut, size = 16f)
         }
@@ -587,14 +599,26 @@ private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
     if (parts.isEmpty()) return
     var open by rememberSaveable { mutableStateOf(false) }
     val view = LocalView.current
-    val line = "= " + parts.joinToString(" + ") { (k, v) -> "$k ${num(v, 0)}" }
+    val line = parts.joinToString(" \u00b7 ") { (k, v) -> "${k.replaceFirstChar { it.uppercase() }} ${num(v, 0)}" }
     Column(
         Modifier.padding(bottom = 14.dp).fillMaxWidth().pill(p.card, 14.dp).clickable {
             Knock.tap(view)
             open = !open
-        }.semantics { contentDescription = "Whole account $line. Where the money is" }.padding(horizontal = 14.dp, vertical = 12.dp),
+        }.semantics { contentDescription = "Whole account: $line. Where the money is" }.padding(horizontal = 14.dp, vertical = 12.dp),
     ) {
-        T(if (open) "Where the money is" else line, if (open) p.ink else p.mut, size = 14f, weight = if (open) FontWeight.SemiBold else FontWeight.Normal)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            T(if (open) "Where the money is" else line, if (open) p.ink else p.mut, Modifier.weight(1f), 14f, if (open) FontWeight.SemiBold else FontWeight.Normal)
+            Canvas(Modifier.padding(start = 10.dp).size(12.dp)) {      // it opens, and closes again
+                val y = if (open) size.height * 0.66f else size.height * 0.34f
+                val tip = if (open) size.height * 0.24f else size.height * 0.76f
+                val path = Path().apply {
+                    moveTo(size.width * 0.1f, y)
+                    lineTo(size.width * 0.5f, tip)
+                    lineTo(size.width * 0.9f, y)
+                }
+                drawPath(path, p.mut, style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+            }
+        }
         if (open) {
             parts.forEach { (k, v) ->
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -718,6 +742,35 @@ private fun Signs(p: Palette, at: String, more: List<Section>, pick: (String) ->
     }
 }
 
+/** What waits for him, before everything else: folded under the big number, unfolded at the top of the right half. */
+@Composable
+private fun Asks(p: Palette, data: Shown, see: (String) -> Unit) {
+    val h = data.home ?: return
+    if (h.setup != null) SetupWaits(p, h)
+    if (h.paused.isNotEmpty()) {
+        Card(p) {
+            T(plain(h.paused), p.ink, size = 15f, weight = FontWeight.Medium)
+            T("Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 4.dp, bottom = if (h.can.isEmpty()) 0.dp else 12.dp), 14f)
+            Doing(p, h.can, first = true)
+        }
+        Spacer(Modifier.height(12.dp))
+    }
+    val now = h.next.filter { it.value in ASKS }
+    if (now.isNotEmpty()) {
+        Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { now.forEachIndexed { i, r -> LineRow(p, r, i > 0, see) } }
+        Spacer(Modifier.height(12.dp))
+    }
+    if (h.needs > 0) {
+        val c = LocalContext.current
+        Card(p) {
+            T(if (h.needs == 1) "1 thing waits for your yes" else "${h.needs} things wait for your yes", p.ink, size = 15f, weight = FontWeight.SemiBold)
+            T(if (h.needs == 1) "The card is in Telegram." else "The cards are in Telegram.", p.mut, Modifier.padding(top = 4.dp, bottom = 12.dp), 14f)
+            Press(p, "Open Telegram", quiet = true) { openTelegram(c) }
+        }
+        Spacer(Modifier.height(12.dp))
+    }
+}
+
 /** What stands beside the picture: on the right when the phone is open, below it when it is folded. */
 @Composable
 private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Unit, toSettings: () -> Unit) {
@@ -728,10 +781,10 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
         Press(p, "Connect your own Axiom") { a.tour = false }
         Spacer(Modifier.height(8.dp))
         Press(p, "See the first setup", quiet = true) { Setup.look(a.applicationContext) }
-        Looks(p)
+        Looks(p, "Connected to your own Axiom, you trade and change everything from here.")
         return
     }
-    SetupWaits(p, h)
+    if (h.setup == null) SetupWaits(p, h)      // (the testing ground's card; a setup that waits stands above)
     if (h.app > BuildConfig.VERSION_CODE) {
         Card(p) {
             T("Version 0.${h.app} of this app is ready", p.ink, size = 15f, weight = FontWeight.SemiBold)
@@ -740,23 +793,9 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
         }
         Spacer(Modifier.height(12.dp))
     }
-    if (h.paused.isNotEmpty()) {
-        Card(p) {
-            T(h.paused, p.ink, size = 15f, weight = FontWeight.Medium)
-            T("Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 4.dp, bottom = if (h.can.isEmpty()) 0.dp else 12.dp), 14f)
-            Doing(p, h.can, first = true)
-        }
-        Spacer(Modifier.height(12.dp))
-    }
-    if (h.next.isNotEmpty()) {      // what asks him, and the next day that matters
-        Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { h.next.forEachIndexed { i, r -> LineRow(p, r, i > 0, see) } }
-        Spacer(Modifier.height(12.dp))
-    }
-    if (h.needs > 0) {
-        Card(p) {
-            T(if (h.needs == 1) "1 thing waits for your yes" else "${h.needs} things wait for your yes", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T("The card is in Telegram.", p.mut, Modifier.padding(top = 4.dp), 14f)
-        }
+    val later = h.next.filter { it.value !in ASKS }      // the next day that matters (what asks him stands above)
+    if (later.isNotEmpty()) {
+        Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { later.forEachIndexed { i, r -> LineRow(p, r, i > 0, see) } }
         Spacer(Modifier.height(12.dp))
     }
     h.agent?.let {
@@ -768,13 +807,13 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
     }
     if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots)
     if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages)
-    if (h.can.isEmpty()) Looks(p) else if (h.paused.isEmpty()) Doing(p, h.can)
+    if (h.can.isEmpty()) Looks(p, "To trade or change something: Telegram or the terminal, until your Axiom is updated.") else if (h.paused.isEmpty()) Doing(p, h.can)
 }
 
-/** Said where he might look for a button: an older Axiom takes no action from the app. */
+/** Said where he might look for a button: made-up numbers, or an older Axiom that takes no action from the app. */
 @Composable
-private fun Looks(p: Palette) {
-    T("To trade or change something: Telegram or the terminal.", p.mut, Modifier.fillMaxWidth().padding(vertical = 10.dp), 13f, align = TextAlign.Center)
+private fun Looks(p: Palette, words: String) {
+    T(words, p.mut, Modifier.fillMaxWidth().padding(vertical = 10.dp), 13f, align = TextAlign.Center)
 }
 
 private var warmed = false
@@ -786,7 +825,7 @@ private fun Items(p: Palette, title: String, list: List<Item>) {
         list.forEach {
             Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f).padding(end = 10.dp)) {
-                    T(it.title, p.ink, size = 14f, lines = 3)
+                    T(plain(it.title), p.ink, size = 14f, lines = 3)
                     T(it.under, p.mut, size = 13f, lines = 1)
                 }
                 if (it.value != null) T(signed(it.value), if (it.value < 0) p.down else p.up, size = 14f, weight = FontWeight.Medium)
@@ -913,7 +952,8 @@ private fun PositionPage(
             Fact(p, "Worth now", "${num(o.worth)} USDT")
             Fact(p, "Amount", "${amount(o.qty)} ${o.id}")
             Fact(p, if (o.short) "Sold at" else "Bought at", price(o.entry))
-            if (o.stop != null) Fact(p, "Stop", price(o.stop))
+            if (o.stop != null) Fact(p, "Stop", price(o.stop))      // (no row says "none": the server does not send every order that lies at the exchange)
+            if (o.target != null) Fact(p, "Target", price(o.target))
             if (o.why.isNotEmpty()) T(o.why, p.mut, Modifier.padding(top = 8.dp), 14f)
         }
         Live.home?.canPos?.get(o.id)?.let { (can, note) ->
@@ -925,6 +965,7 @@ private fun PositionPage(
 
 @Composable
 fun Fact(p: Palette, a: String, b: String) {
+    if (b.length > 10 && (a.length + b.length) * LocalDensity.current.fontScale > 32) return Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) { Named(p, a, b, p.ink, 15f, room = 0) }
     Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), horizontalArrangement = Arrangement.SpaceBetween) {
         T(a, p.ink, size = 15f)
         T(b, p.ink, size = 15f, weight = FontWeight.Medium)

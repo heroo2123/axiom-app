@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -25,14 +26,15 @@ import androidx.compose.ui.unit.dp
 import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Live
+import axiom.lite.app.core.Pages
 import axiom.lite.app.core.Store
 import axiom.lite.app.update.Updater
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-/** What concerns this phone only. Axiom's own settings are in Telegram and the terminal, and the page says so. */
+/** What concerns this phone, and at the top the way to Axiom's own settings: he looks for them here. */
 @Composable
-fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: PaddingValues, onCheck: () -> Unit) {
+fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: PaddingValues, onAxiom: () -> Unit, onCheck: () -> Unit) {
     Store.version      // draws again with every change
     val scope = rememberCoroutineScope()
     val connected = Store.connected
@@ -42,8 +44,12 @@ fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: Padding
     ) {
         Column(Modifier.widthIn(max = 460.dp)) {
             T("Settings", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
-            T("For this phone. Axiom's own settings are in Telegram and the terminal.", p.mut, Modifier.padding(top = 4.dp, bottom = 14.dp), 14f)
-
+            Spacer(Modifier.height(14.dp))
+            if (Pages.sections != null) {
+                Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { Way(p, "Axiom's settings", "Loss limits, Autopilot, pots, messages, time zone", "\u203a") { onAxiom() } }
+                Spacer(Modifier.height(12.dp))
+            }
+            T("This phone", p.mut, Modifier.padding(start = 4.dp, top = 6.dp, bottom = 8.dp), 14f)
             ActCardOfSettings(p)
             Spacer(Modifier.height(12.dp))
 
@@ -70,7 +76,7 @@ fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: Padding
                     } else {
                         val sent = Store.text("endpoint.sent") != null
                         T(
-                            if (sent) "On. Which messages come here you choose in Telegram: /app. How they sound you choose in Android." else "Allowed, but your server does not know this phone's address yet.",
+                            if (sent) "On. Which messages come to this phone: send /app in Telegram. How they sound: the button below." else "Allowed, but your server does not know this phone's address yet.",
                             p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f,
                         )
                         if (!sent) {
@@ -119,17 +125,20 @@ fun SettingsPage(a: MainActivity, p: Palette, modifier: Modifier, inset: Padding
 @Composable
 private fun Way(p: Palette, title: String, under: String, end: String, go: () -> Unit) {
     val view = LocalView.current
+    val tap = Modifier.clickable(interactionSource = null, indication = null) {
+        Knock.tap(view)
+        go()
+    }
+    val row = end.length == 1      // a page opens from the whole row; a word does something, so only the word itself is touched
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 60.dp).clickable(interactionSource = null, indication = null) {
-            Knock.tap(view)
-            go()
-        }.padding(vertical = 10.dp),
+        Modifier.fillMaxWidth().then(if (row) tap else Modifier).heightIn(min = 60.dp).padding(vertical = if (row) 10.dp else 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).padding(end = 10.dp)) {
             T(title, p.ink, size = 15f, weight = FontWeight.Medium)
             T(under, p.mut, size = 13f)
         }
-        T(end, p.acc, size = if (end.length == 1) 22f else 14f, weight = FontWeight.Medium)
+        if (row) T(end, p.mut, size = 20f)
+        else Box(tap.heightIn(min = 48.dp).padding(start = 14.dp), contentAlignment = Alignment.CenterEnd) { T(end, p.acc, size = 14f, weight = FontWeight.Medium) }
     }
 }

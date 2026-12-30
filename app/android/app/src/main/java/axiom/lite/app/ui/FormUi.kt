@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
@@ -96,7 +97,10 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
                     first.forEach { One(p, it) }
                     More(p, more)
                 }
-                Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 16.dp, bottom = 24.dp)) { Picture(p, f) }
+                Column(Modifier.weight(1f).fillMaxHeight()) {      // the way on stands under the picture, at the right thumb
+                    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 16.dp, bottom = 24.dp)) { Picture(p, f) }
+                    Foot(p, f, inset)
+                }
             }
         } else {
             Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, bottom = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -111,8 +115,8 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
                     More(p, more)
                 }
             }
+            Foot(p, f, inset)
         }
-        Foot(p, f, inset)
     }
 }
 
@@ -128,11 +132,14 @@ private fun Foot(p: Palette, f: Form, inset: PaddingValues) {
                 Row(Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null) { say = !say }.padding(bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     T("The most it can lose", p.mut, Modifier.weight(1f), 14f)
                     T(if (f.lose == null) "no limit" else "about ${num(f.lose)} ${f.loseUnit}", p.down, size = 20f, weight = FontWeight.SemiBold)
-                    T("i", p.mut, Modifier.padding(start = 12.dp), 14f, FontWeight.SemiBold)
+                    Box(Modifier.padding(start = 10.dp).size(24.dp).pill(p.soft, 12.dp), contentAlignment = Alignment.Center) { T("i", p.mut, size = 13f, weight = FontWeight.SemiBold) }
                 }
                 if (say || f.lose == null) T(f.loseSay, p.mut, Modifier.padding(bottom = 10.dp), 14f)
             }
-            if (trouble.isNotEmpty()) T(trouble, p.ink, Modifier.padding(vertical = 4.dp), 15f)
+            if (trouble.isNotEmpty()) Row(Modifier.padding(vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {      // what is still in the way
+                Box(Modifier.size(22.dp).pill(p.accSoft, 11.dp), contentAlignment = Alignment.Center) { T("!", p.acc, size = 14f, weight = FontWeight.SemiBold, height = 1f) }
+                T(trouble, p.ink, Modifier.weight(1f), 15f)
+            }
             else if (Forms.behind || f.ask.isEmpty()) Press(p, "Working it out", quiet = true) { }
             else Press(p, f.yes) { Acts.begin(f.ask, f.chosen) }
         }
@@ -329,6 +336,10 @@ internal fun Slide(p: Palette, q: Field, big: Boolean = true, behind: Boolean = 
         if (special != null) special else (if (q.key == "range") "\u00b1" else "") + (if (v == Math.rint(v)) num(v, 0) else amount(v)) + (if (q.unit == "%") "%" else " ${q.unit}"),
         p.ink, Modifier.padding(bottom = 4.dp), 28f, FontWeight.SemiBold, tight = -0.03f, height = 1.15f,
     )
+    if (q.stops.size == 1) {      // nothing to move
+        T("That is all that fits now.", p.mut, Modifier.padding(top = 4.dp), 14f)
+        return
+    }
     val drag = rememberDraggableState {
         at += it
         latest(near(at))

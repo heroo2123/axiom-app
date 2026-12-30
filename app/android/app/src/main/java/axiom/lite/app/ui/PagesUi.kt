@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Acts
+import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Page
 import axiom.lite.app.core.Pages
@@ -162,7 +163,7 @@ internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go:
         Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = 6.dp)) {
             val v = h.value
             val c = if (h.tone == "up") p.up else if (h.tone == "down") p.down else p.ink
-            T(if (v == null) "no price now" else if (h.signed) signed(v) else num(v, if (v >= 10_000) 0 else 2), c, size = if (v == null) 24f else 38f, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.15f, lines = 1)
+            T(if (v == null) "no price now" else if (h.signed) signed(v) else num(v, if (v >= 10_000 || h.unit == "%") 0 else 2), c, size = if (v == null) 24f else 38f, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.15f, lines = 1)
             if (v != null) T(h.unit, p.mut, Modifier.padding(start = 7.dp, bottom = 6.dp), 15f, FontWeight.Medium)
         }
         if (h.chip.isNotEmpty()) T(h.chip, p.ink, Modifier.pill(p.soft, 9.dp).padding(horizontal = 10.dp, vertical = 5.dp), 13f, FontWeight.Medium)
@@ -176,9 +177,12 @@ internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go:
         return
     }
     if (page.can.isNotEmpty()) {
-        Blocks(p, page, if (some == null) 0..0 else some, go)      // the first picture, what can be done, and then the rest
+        // the first picture with the rows that belong to it (a block without a title), what can be done, and then the rest
+        val second = page.blocks.getOrNull(1)
+        val top = if (second != null && second.title.isEmpty() && (second.drawing is Lines || second.drawing is Facts)) 1 else 0
+        Blocks(p, page, if (some == null) 0..top else some, go)
         Doing(p, page.can, late = Pages.late(key))
-        if (some == null) Blocks(p, page, 1 until page.blocks.size, go)
+        if (some == null) Blocks(p, page, top + 1 until page.blocks.size, go)
     } else {
         Blocks(p, page, some, go)
     }
