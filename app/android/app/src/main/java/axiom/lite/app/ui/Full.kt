@@ -292,7 +292,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                 Sign(p, "What is shown", "settings") { menu = !menu }
             }
             // ---- the picture
-            Box(Modifier.weight(1f).fillMaxWidth().padding(start = Std.PAGE)) {
+            Box(Modifier.weight(1f).fillMaxWidth().padding(start = Std.PAGE, end = Std.PAGE - 4.dp)) {      // (the numbers keep 4 more: 16 like everything)
                 val said by remember(days, falls, pos, quote, coin) { derivedStateOf { cross?.let { read(scene(false, it), width.toFloat(), density.density, quote) } } }
                 Canvas(
                     Modifier.fillMaxSize().semantics { contentDescription = "Chart. Drag to move, two fingers to zoom, hold to read." }.pointerInput(coin) {

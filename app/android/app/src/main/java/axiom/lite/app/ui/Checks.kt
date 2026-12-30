@@ -2,8 +2,8 @@ package axiom.lite.app.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -54,8 +54,10 @@ fun Turned(a: MainActivity, wide: Boolean, page: Boolean, scroll: () -> Int) {
     LaunchedEffect(page) { had = page }
 }
 
+/** The page "Check this phone". */
 @Composable
-fun Checks(a: MainActivity, p: Palette, wide: Boolean, inset: PaddingValues) {
+internal fun CheckCards(p: Palette) {
+    val a = LocalActivity.current as? MainActivity ?: return
     val seen = Store.version      // draws again with every change
     val scope = rememberCoroutineScope()
     var note by remember { mutableStateOf("") }
@@ -81,45 +83,42 @@ fun Checks(a: MainActivity, p: Palette, wide: Boolean, inset: PaddingValues) {
         }
     }
 
-    Two(wide, inset, true, left = {
-        RowCard(p, foot = Proofs.phone) {
-            Proofs.all.forEachIndexed { i, (k, t) ->
-                val (ok, w) = Store.proof(k)
-                if (i > 0) Rule(p, Std.SIGN + Std.SIGN_GAP)
-                RowOf(
-                    p, t, (if (ok == true) "Worked: " else if (ok == false) "Did not work: " else "Not yet. ") + w.ifEmpty { hint(k) },
-                    sign = if (ok == true) "ok" else if (ok == false) "close" else "past", signColor = if (ok == true) p.acc else if (ok == false) p.down else p.mut,
-                )
-            }
+    RowCard(p, foot = Proofs.phone) {
+        Proofs.all.forEachIndexed { i, (k, t) ->
+            val (ok, w) = Store.proof(k)
+            if (i > 0) Rule(p, Std.SIGN + Std.SIGN_GAP)
+            RowOf(
+                p, t, (if (ok == true) "Worked: " else if (ok == false) "Did not work: " else "Not yet. ") + w.ifEmpty { hint(k) },
+                sign = if (ok == true) "ok" else if (ok == false) "close" else "past", signColor = if (ok == true) p.acc else if (ok == false) p.down else p.mut,
+            )
         }
-        Spacer(Modifier.height(Std.GAP))
-    }, right = {
-        RowCard(p, "How smooth it runs", (if (beat >= 0) Frames.screen else "") + " Late: a picture that came after its moment.") {
-            Frames.names.forEachIndexed { i, (k, t) ->
-                if (i > 0) Rule(p)
-                RowOf(p, t, if (beat >= 0) Frames.line(k) else "")
-            }
+    }
+    Spacer(Modifier.height(Std.GAP))
+    RowCard(p, "How smooth it runs", (if (beat >= 0) Frames.screen else "") + " Late: a picture that came after its moment.") {
+        Frames.names.forEachIndexed { i, (k, t) ->
+            if (i > 0) Rule(p)
+            RowOf(p, t, if (beat >= 0) Frames.line(k) else "")
         }
-        Spacer(Modifier.height(Std.GAP))
-        if (connected && a.notes) {
-            Sheet(p) {
-                CardTitle(p, "Try the notifications")
-                Tx(Ty.TEXT, "The first with the app closed, the others with the screen off.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
-                Press(p, "Send one now") { test(0) }
-                Spacer(Modifier.height(Std.GAP))
-                Press(p, "Send one in 15 minutes", quiet = true) { test(900) }
-                Spacer(Modifier.height(Std.GAP))
-                Press(p, "Send one in 2 hours", quiet = true) { test(7200) }
-                if (note.isNotEmpty()) Tx(Ty.TEXT, note, p.ink, Modifier.padding(top = Std.TITLE))
-            }
+    }
+    Spacer(Modifier.height(Std.GAP))
+    if (connected && a.notes) {
+        Sheet(p) {
+            CardTitle(p, "Try the notifications")
+            Tx(Ty.TEXT, "The first with the app closed, the others with the screen off.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
+            Press(p, "Send one now") { test(0) }
             Spacer(Modifier.height(Std.GAP))
+            Press(p, "Send one in 15 minutes", quiet = true) { test(900) }
+            Spacer(Modifier.height(Std.GAP))
+            Press(p, "Send one in 2 hours", quiet = true) { test(7200) }
+            if (note.isNotEmpty()) Tx(Ty.TEXT, note, p.ink, Modifier.padding(top = Std.TITLE))
         }
-        Press(p, "Copy this list", quiet = true) {
-            a.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Axiom test", Proofs.text()))
-            note = "Copied. Paste it in Telegram."
-        }
-        Tx(Ty.NOTE, "The list and the numbers of the pictures. Nothing of your account is in it.", p.mut, Modifier.padding(vertical = Std.GAP).fillMaxWidth(), TextAlign.Center)
-    })
+        Spacer(Modifier.height(Std.GAP))
+    }
+    Press(p, "Copy this list", quiet = true) {
+        a.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Axiom test", Proofs.text()))
+        note = "Copied. Paste it in Telegram."
+    }
+    Tx(Ty.NOTE, "The list and the numbers of the pictures. Nothing of your account is in it.", p.mut, Modifier.padding(vertical = Std.GAP).fillMaxWidth(), TextAlign.Center)
 }
 
 private fun hint(k: String) = when (k) {

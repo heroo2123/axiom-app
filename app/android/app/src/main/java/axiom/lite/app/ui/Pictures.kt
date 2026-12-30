@@ -113,7 +113,7 @@ fun Rolling(text: String, p: Palette, size: Float, modifier: Modifier = Modifier
 private class Put(val text: TextLayoutResult, val at: Offset)
 
 private fun put(m: TextMeasurer, t: String, x: Float, y: Float, c: Color, right: Boolean = false, strong: Boolean = false, within: Float = 0f): Put {
-    val l = m.measure(t, style(c, 12f, if (strong) FontWeight.SemiBold else FontWeight.Normal, height = 1.2f), softWrap = false, maxLines = 1)
+    val l = m.measure(typo(t), style(c, 12f, if (strong) FontWeight.SemiBold else FontWeight.Normal, height = 1.2f), softWrap = false, maxLines = 1)
     val left = if (within > 0f) (x - l.size.width / 2f).coerceIn(0f, (within - l.size.width).coerceAtLeast(0f)) else if (right) x - l.size.width else x      // [within]: in the middle over x, and nowhere cut
     return Put(l, Offset(left, y - l.size.height / 2f))
 }
@@ -210,13 +210,6 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
             EndSign(p, "info", "What are these lines?", why) { why = !why }
             EndSign(p, "grow", "Fill the screen") { onFull(place[0]) }
         }
-        if (why) About(
-            p,
-            "Blue: your whole account. Orange: the same money at the start, all put into Bitcoin and left alone. Money that comes in or goes out without being a gain (a deposit, a withdrawal, " +
-                "the first day of a coin) buys or sells Bitcoin in the orange line at that moment. Fees and funding are in your line, not in Bitcoin's.\nThe two numbers are the highest and the lowest of your line. " +
-                "Slide a finger along it to read any other." +
-                (if (cur.real > 0) "\nPercent scale: the same height is the same percent, so the early years can be read too." else ""),
-        )
         Spacer(Modifier.height(Std.TITLE))
         Choice(p, curves.map { it.name }, period, onPeriod)
         val room = Modifier.padding(vertical = Std.GAP).fillMaxWidth().height(196.dp)
@@ -274,7 +267,11 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
                 Finger(p, cur) { size -> geo(size, from, to, fromB, toB, t.value, b.value, g.value, cur.real > 0) }
             }
         }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (LocalDensity.current.fontScale > 1.3f) {      // large letters: one under the other
+            Key(p, "Your account", p.acc, Modifier.fillMaxWidth())
+            Spacer(Modifier.height(8.dp))
+            Key(p, "Bitcoin", p.btc, Modifier.fillMaxWidth(), coin) { Store.flipCoin() }
+        } else Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Key(p, "Your account", p.acc, Modifier.weight(1f))
             Key(p, "Bitcoin", p.btc, Modifier.weight(1f), coin) { Store.flipCoin() }
         }
@@ -282,6 +279,12 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
             Spacer(Modifier.height(8.dp))
             Key(p, "Percent scale", null, Modifier.fillMaxWidth(), percent) { Store.flipPercent() }
         }
+        // the help stands under the picture that it explains
+        if (why) About(
+            p,
+            "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. " +
+                "Slide a finger along the line to read any day." + (if (cur.real > 0) " Percent scale: the same height is the same percent." else ""),
+        )
         if (coin && cur.empty.isEmpty()) {
             T(cur.beside(if (touched in cur.values.indices) touched else cur.values.size - 1, quote), p.mut, Modifier.padding(top = Std.TITLE), Ty.TEXT.size, least = 2, lines = 3, height = Ty.TEXT.line / Ty.TEXT.size)
         }
@@ -293,7 +296,7 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
 @Composable
 private fun Key(p: Palette, name: String, c: Color?, modifier: Modifier, on: Boolean = true, flip: (() -> Unit)? = null) {
     val tap = if (flip == null) Modifier else Modifier.touch(p, "$name, ${if (on) "on" else "off"}", go = flip)
-    Row(modifier.height(40.dp).pill(p.soft, Std.SMALL).then(tap), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
+    Row(modifier.height(Std.TOUCH).pill(p.soft, Std.SMALL).then(tap), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally), verticalAlignment = Alignment.CenterVertically) {
         if (c != null) Box(Modifier.size(16.dp, 3.dp).pill(if (on) c else p.mut, 2.dp))
         Tx(Ty.NOTE, name, if (on) p.ink else p.mut, lines = 1, weight = FontWeight.Medium)
         if (flip != null && on) SignOf("ok", p.ink, Modifier.size(16.dp))
@@ -500,13 +503,13 @@ fun Candles(p: Palette, o: Position, candles: List<Candle>, modifier: Modifier =
     )
 }
 
-/** Where a trade stands: stop on the left, target on the right, whatever its direction. Without a target there is nothing to draw. */
+/** Where a trade stands: stop on the left, target on the right, whatever its direction. The two prices stand in the chart above it. Without a target there is nothing to draw. */
 @Composable
 fun Rail(p: Palette, o: Position, modifier: Modifier = Modifier) {
     val target = o.target ?: return
-    val m = rememberTextMeasurer(8)
+    val said = if (o.stop == null) "It has no stop. Target ${price(target)}" else "Between the stop at ${price(o.stop)} and the target at ${price(target)}"
     Spacer(
-        modifier.fillMaxWidth().height(38.dp).drawWithCache {
+        modifier.fillMaxWidth().height(18.dp).semantics { contentDescription = said }.drawWithCache {
             val far = o.stop ?: (o.entry - (target - o.entry) * 2.2)
             val a = 4.dp.toPx()
             val b = size.width - a
@@ -517,7 +520,6 @@ fun Rail(p: Palette, o: Position, modifier: Modifier = Modifier) {
             val e = x(o.entry)
             val n = x(o.now)
             val dots = dash(2f, 5f)
-            val texts = listOf(put(m, if (o.stop != null) "stop ${price(o.stop)}" else "no stop", 0f, 28.dp.toPx(), p.mut), put(m, "target ${price(target)}", size.width, 28.dp.toPx(), p.mut, right = true))
             onDrawBehind {
                 if (o.stop != null) {
                     drawLine(p.soft, Offset(a, y), Offset(b, y), 4.dp.toPx(), StrokeCap.Round)
@@ -531,7 +533,6 @@ fun Rail(p: Palette, o: Position, modifier: Modifier = Modifier) {
                 drawLine(p.mut, Offset(e, y - 5.dp.toPx()), Offset(e, y + 5.dp.toPx()), 2.dp.toPx())
                 drawCircle(p.card, 8.dp.toPx(), Offset(n, y))
                 drawCircle(c, six, Offset(n, y))
-                show(texts)
             }
         },
     )

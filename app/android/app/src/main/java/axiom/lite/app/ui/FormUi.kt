@@ -102,12 +102,15 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
             Column(Modifier.fillMaxSize()) {
                 Box(Modifier.weight(1f)) {
                     val none = PaddingValues(top = inset.calculateTopPadding())      // (the bottom is the foot's)
-                    if (wide) Row(Modifier.fillMaxSize()) {
-                        Half(true, none, a, false) {
+                    if (wide) Row(Modifier.fillMaxSize()) {      // left what he is asked, right what it means and the way to the card
+                        Half(true, inset, a, false) {
                             first.forEach { One(p, it) }
                             More(p, more)
                         }
-                        Half(false, none, b, false) { Picture(p, f) }
+                        Column(Modifier.weight(1f).fillMaxHeight()) {
+                            Row(Modifier.weight(1f)) { Half(false, none, b, false) { Picture(p, f) } }
+                            Foot(p, f, true, inset)
+                        }
                     } else OnePage(none, a, false) {
                         // the picture stands right under the sliders that move it
                         val last = first.indexOfLast { it.kind == "slide" }
@@ -119,7 +122,7 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
                         More(p, more)
                     }
                 }
-                Foot(p, f, wide, inset)
+                if (!wide) Foot(p, f, false, inset)
             }
         }
         TopBar(p, inset.calculateTopPadding(), f?.title ?: if (!Store.connected) "Made-up numbers" else if (Forms.trouble.isEmpty()) "One moment" else "No answer", onLeft = { Forms.close() }, onFind = null)
@@ -131,7 +134,7 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
 private fun Foot(p: Palette, f: Form, wide: Boolean, inset: PaddingValues) {
     var say by remember { mutableStateOf(false) }
     val large = LocalDensity.current.fontScale > 1.15f
-    val trouble = Forms.trouble.ifEmpty { f.why }
+    val trouble = Forms.trouble.ifEmpty { if (taken(f.why) && f.fields.any { it.key == "symbol" }) "Choose another coin." else f.why }
     val lose: @Composable ColumnScope.() -> Unit = {
         if (f.loseSay.isNotEmpty()) {      // also while nothing can be done yet; a new name has nothing to lose
             Row(Modifier.fillMaxWidth().heightIn(min = Std.TOUCH).touch(p, out = 8.dp) { say = !say }, verticalAlignment = Alignment.CenterVertically) {
@@ -158,10 +161,7 @@ private fun Foot(p: Palette, f: Form, wide: Boolean, inset: PaddingValues) {
     Column(Modifier.fillMaxWidth().background(p.bg)) {
         Rule(p)
         val low = inset.calculateBottomPadding() + 8.dp
-        if (wide) Row(Modifier.fillMaxWidth().padding(start = Std.PAGE, end = Std.PAGE, top = 8.dp, bottom = low), horizontalArrangement = Arrangement.spacedBy(Std.PAGE), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), content = lose)
-            Column(Modifier.weight(1f), content = way)
-        } else Column(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 560.dp).padding(start = Std.PAGE, end = Std.PAGE, top = 8.dp, bottom = low)) {
+        Column(Modifier.align(Alignment.CenterHorizontally).widthIn(max = 560.dp).padding(start = if (wide) Std.PAGE / 2 else Std.PAGE, end = Std.PAGE, top = 8.dp, bottom = low)) {
             lose()
             way()
         }
@@ -185,6 +185,9 @@ private fun More(p: Palette, all: List<Field>) {
     if (open) all.forEach { One(p, it) }
 }
 
+/** The chosen coin is the trouble. */
+private fun taken(why: String) = why.contains("choose another coin", ignoreCase = true)
+
 /** One question with its answer. */
 @Composable
 private fun One(p: Palette, q: Field) {
@@ -199,9 +202,9 @@ private fun One(p: Palette, q: Field) {
             "photo" -> Photo(p, q)
             else -> Picks(p, q)
         }
-        // what is wrong with the coin stands at the coin too, not only at the bottom
+        // what is wrong with the coin stands at the coin; at the bottom only what to do
         val why = Forms.form?.why.orEmpty()
-        if (q.key == "symbol" && why.contains("choose another coin", ignoreCase = true)) Tx(Ty.TEXT, why, p.down, Modifier.padding(top = Std.TITLE))
+        if (q.key == "symbol" && taken(why)) Tx(Ty.TEXT, why, p.down, Modifier.padding(top = Std.TITLE))
     }
     Spacer(Modifier.height(Std.GAP))
 }
@@ -333,12 +336,16 @@ internal fun Slide(p: Palette, q: Field, big: Boolean = true, behind: Boolean = 
         put(q.key, q.stops[n].let { if (it == Math.rint(it)) it.toLong().toString() else it.toString() })
     }
     val latest by rememberUpdatedState<(Int) -> Unit> { to(it) }      // (the gestures live longer than one drawing)
-    fun near(x: Float) = (x / width.coerceAtLeast(1f) * (q.stops.size - 1)).roundToInt()
+    // a percent stands where it belongs on the way: 25% at a quarter. Where the stops lie too close for a finger (1, 2, 3, 5 ... 100) each has its equal step instead
+    val far = q.stops.last() - q.stops.first()
+    val real = q.unit == "%" && far > 0 && q.stops.zipWithNext().all { (a, b) -> (b - a) / far >= 0.03 }
+    fun place(k: Int): Float = if (q.stops.size < 2) 0f else if (real) ((q.stops[k] - q.stops.first()) / far).toFloat() else k.toFloat() / (q.stops.size - 1)
+    fun near(x: Float): Int = q.stops.indices.minByOrNull { abs(place(it) - x / width.coerceAtLeast(1f)) } ?: 0
     val v = q.stops[i]
     val special = q.options.firstOrNull { it.value.toDoubleOrNull() == v }?.name
     if (big) Tx(
         Ty.LARGE,
-        if (special != null) special else (if (q.key == "range") "\u00b1" else "") + (if (v == Math.rint(v)) num(v, 0) else amount(v)) + (if (q.unit == "%") "%" else " ${q.unit}"),
+        if (special != null) special else (if (q.key == "range") "\u00b1" else "") + (if (v == Math.rint(v)) num(v, 0) else exact(v)) + (if (q.unit == "%") "%" else " ${q.unit}"),
         p.ink, Modifier.fillMaxWidth(), align = TextAlign.Center,
     )
     if (q.stops.size == 1) {      // nothing to move
@@ -360,7 +367,7 @@ internal fun Slide(p: Palette, q: Field, big: Boolean = true, behind: Boolean = 
             },
     ) {
         width = size.width
-        val part = if (q.stops.size > 1) i.toFloat() / (q.stops.size - 1) else 0f
+        val part = place(i)
         val y = size.height / 2
         val h = 8.dp.toPx()
         val r = 13.dp.toPx()

@@ -36,6 +36,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import axiom.lite.app.R
+import java.math.BigDecimal
+import java.math.MathContext
+import java.math.RoundingMode
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -64,7 +67,7 @@ val Night = Palette(
 )
 val Day = Palette(
     Color(0xFFF2F4F6), Color(0xFFFFFFFF), Color(0xFF0E1216), Color(0xFF59636D), Color(0xFFDFE4E8), Color(0xFFE9EDF0),
-    Color(0xFF0B5FD0), Color(0xFFFFFFFF), Color(0xFFDBE8FA), Color(0xFF0C8259), Color(0xFFB3202C), Color(0xFFC96A00), false,
+    Color(0xFF0B5FD0), Color(0xFFFFFFFF), Color(0xFFDBE8FA), Color(0xFF0A7A53), Color(0xFFB3202C), Color(0xFFC96A00), false,
 )
 
 @OptIn(ExperimentalTextApi::class)
@@ -85,16 +88,28 @@ fun T(
     text: String, c: Color, modifier: Modifier = Modifier, size: Float = 15f, weight: FontWeight = FontWeight.Normal,
     align: TextAlign = TextAlign.Start, lines: Int = Int.MAX_VALUE, tight: Float = 0f, height: Float = 1.4f, least: Int = 1,
 ) {
-    BasicText(text = text, modifier = modifier, style = style(c, size, weight, align, tight, height), overflow = TextOverflow.Ellipsis, maxLines = lines, minLines = least)
+    BasicText(text = typo(text), modifier = modifier, style = style(c, size, weight, align, tight, height), overflow = TextOverflow.Ellipsis, maxLines = lines, minLines = least)
+}
+
+private val less = Regex("(?<![\\w)\\]\u2019'.:/-])-(?=[$\u20ac]?\\d)")
+private val mark = Regex("(?<=\\p{L})'(?=\\p{L})")
+
+/** The one way every word of the app is set, wherever it comes from: a real minus before a number and a round apostrophe. */
+fun typo(t: String): String {
+    val a = if ('-' in t) less.replace(t, "\u2212") else t
+    return if ('\'' in a) mark.replace(a, "\u2019") else a
 }
 
 private val two = DecimalFormat("#,##0.00", DecimalFormatSymbols(Locale.US))
 private val one = DecimalFormat("#,##0.0", DecimalFormatSymbols(Locale.US))
 private val none = DecimalFormat("#,##0", DecimalFormatSymbols(Locale.US))
-fun num(v: Double, d: Int = 2): String = (if (v < 0) "\u2212" else "") + (if (d == 0) none else if (d == 1) one else two).format(abs(v))
+fun num(v: Double, d: Int = 2): String = (if (v < (if (d == 0) -0.5 else if (d == 1) -0.05 else -0.005)) "\u2212" else "") + (if (d == 0) none else if (d == 1) one else two).format(abs(v))      // (nothing is never "-0")
 fun signed(v: Double, d: Int = 2): String = (if (v > 0.004) "+" else "") + num(v, d)
 private val fine = DecimalFormat("#,##0.######", DecimalFormatSymbols(Locale.US))
-fun amount(v: Double): String = fine.format(v)
+
+/** How much of a coin: four digits that say something are enough to read; the card that asks for his yes has all of them. */
+fun amount(v: Double): String = fine.format(if (abs(v) >= 1000 || !v.isFinite()) Math.rint(v) else BigDecimal(v).round(MathContext(4, RoundingMode.HALF_UP)).toDouble())
+fun exact(v: Double): String = fine.format(v)
 fun price(v: Double): String = if (abs(v) < 1) fine.format(v) else num(v, if (abs(v) < 1000) 2 else 0)
 
 
@@ -108,13 +123,15 @@ fun axis(v: Double, span: Double): String {
 /** The server's words without the signs that the chat puts before them. */
 fun plain(t: String): String = t.trimStart().dropWhile { !it.isLetterOrDigit() && it !in "+-\u2212\u00b1(/\"\u201c@$" }.ifEmpty { t }
 
-/** A long text shows its beginning; the rest comes with one touch. */
+/** A long text shows its beginning; the rest comes with one touch. [more]: what else there is to say, under it, also only after the touch. */
 @Composable
-fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, ty: Ty = Ty.TEXT, lines: Int = 6) {
-    if (text.length <= lines * 48) return Tx(ty, text, c, modifier)
+fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, ty: Ty = Ty.TEXT, lines: Int = 6, more: String = "") {
+    val long = text.length > lines * 48
+    if (!long && more.isEmpty()) return Tx(ty, text, c, modifier)
     var all by rememberSaveable(text) { mutableStateOf(false) }
     Column(modifier) {
-        Tx(ty, text, c, lines = if (all) Int.MAX_VALUE else lines)
+        Tx(ty, text, c, lines = if (all || !long) Int.MAX_VALUE else lines)
+        if (all && more.isNotEmpty()) Tx(ty, more, p.mut, Modifier.padding(top = 8.dp))
         Box(Modifier.padding(top = 8.dp), contentAlignment = Alignment.CenterStart) {      // as high as its words; what can be touched goes 12 further
             Box(Modifier.matchParentSize().requiredHeight(Std.TOUCH).touch(p, if (all) "Show less" else "Read all", out = 8.dp) { all = !all })
             Tx(Ty.ROW, if (all) "Show less" else "Read all", p.acc)

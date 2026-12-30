@@ -43,6 +43,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Answers
 import axiom.lite.app.core.Bands
 import axiom.lite.app.core.Bars
@@ -74,12 +75,15 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
     if (d is Lines || d is Facts) {
         RowCard(p, b.title, b.lead, b.say, signs, if (about) b.about else "") {
             if (d is Lines) {
-                val arrows = d.rows.any { it.go.isNotEmpty() }
+                val arrows = d.rows.any { it.go.isNotEmpty() || it.ask.isNotEmpty() }
                 val at = if (lit.isEmpty()) -1 else d.rows.indexOfFirst { it.go == lit }
-                d.rows.forEachIndexed { i, r -> LineRow(p, r, i > 0, arrows, i == at, if (i < d.shares.size) i to d.shares else null, go) }
+                d.rows.forEachIndexed { i, r ->
+                    if (i > 0) Rule(p, on = at < 0 || i != at && i != at + 1)
+                    LineRow(p, r, arrows, i == at, if (i < d.shares.size) i to d.shares else null, go)
+                }
             } else if (d is Facts) {
                 val scale = LocalDensity.current.fontScale
-                val below = d.rows.count { it.words.length * scale > Std.LONG } * 2 > d.rows.size      // one way for all rows of a card
+                val below = d.rows.count { it.words.length * scale > Std.LONG && (it.name.length + it.words.length) * scale > Std.BOTH } * 2 > d.rows.size      // one way for all rows of a card
                 d.rows.forEachIndexed { i, f ->
                     if (i > 0) Rule(p)
                     RowOf(p, f.name, f.under, f.words, hue(p, f.tone, p.ink), below = below)
@@ -92,7 +96,6 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
     Sheet(p) {
         if (titled) CardTitle(p, b.title, signs)
         if (b.lead.isNotEmpty()) Tx(Ty.TEXT, b.lead, p.mut, Modifier.padding(top = if (titled) 2.dp else 0.dp))
-        if (about) About(p, b.about)
         if (d != null) {
             val spoken = if (d is Answers || d is Bars) Modifier else Modifier.semantics { contentDescription = "Picture. ${b.lead}. ${b.say}" }
             Box(Modifier.fillMaxWidth().padding(top = if (titled || b.lead.isNotEmpty()) Std.TITLE else 0.dp).then(spoken)) {
@@ -116,14 +119,22 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
                 }
             }
         }
+        if (about) About(p, b.about)      // (under the picture that it explains, so the picture stays where it is)
         if (b.say.isNotEmpty()) {
             val top = Modifier.padding(top = if (d != null) Std.TITLE else if (titled) 4.dp else 0.dp)
-            if (d != null) Tx(Ty.NOTE, b.say, p.mut, top) else if (whole) Tx(Ty.TEXT, b.say, p.ink, top) else LongText(p, b.say, p.ink, top)
+            if (d != null) Tx(Ty.NOTE, b.say, p.mut, top) else if (whole) Tx(Ty.TEXT, b.say, p.ink, top) else LongText(p, b.say, p.ink, top, more = b.more)
         }
     }
 }
 
-private fun hue(p: Palette, tone: String, other: Color) = if (tone == "up") p.up else if (tone == "down") p.down else other
+/** Green and red are a gain and a loss, nothing else. What only stands so or so is blue ("acc") or grey ("mut"), and its word says it. */
+private fun hue(p: Palette, tone: String, other: Color) = when (tone) {
+    "up" -> p.up
+    "down" -> p.down
+    "acc" -> p.acc
+    "mut" -> p.mut
+    else -> other
+}
 
 /** What was said, as in every chat: his words on the right, the agent's on the left. */
 @Composable
@@ -146,12 +157,11 @@ internal val ASKS = setOf("asks you", "look", "needs you")
 
 /** One row of the server. [arrows]: another row of the card opens something. [share]: what it earned beside the others of the list, as a bar under it. */
 @Composable
-internal fun LineRow(p: Palette, r: Line, above: Boolean, arrows: Boolean, lit: Boolean = false, share: Pair<Int, List<Double>>? = null, go: (String) -> Unit) {
-    if (above) Rule(p)
+internal fun LineRow(p: Palette, r: Line, arrows: Boolean, lit: Boolean = false, share: Pair<Int, List<Double>>? = null, go: (String) -> Unit) {
     val ask = r.value in ASKS      // something waits for him: over the title, and not in the red of a loss
     RowOf(
         p, r.title, r.under, if (ask) "" else r.value, hue(p, r.tone, p.ink), ask = if (ask) r.value.replaceFirstChar { it.uppercase() } else "", arrows = arrows,
-        lit = lit, go = if (r.go.isEmpty()) null else ({ go(r.go) }),
+        lit = lit, go = if (r.ask.isNotEmpty()) ({ Acts.begin(r.ask) }) else if (r.go.isEmpty()) null else ({ go(r.go) }),
         more = if (r.bar == null && share == null) null else ({
             r.bar?.let { b ->
                 Canvas(Modifier.fillMaxWidth().height(8.dp)) {
@@ -165,29 +175,34 @@ internal fun LineRow(p: Palette, r: Line, above: Boolean, arrows: Boolean, lit: 
                     Tx(Ty.NOTE, b.right, p.mut)
                 }
             }
-            share?.let { (i, all) -> OneBar(p, all[i], min(0.0, all.min()), max(0.0, all.max()), zero = true, part = 1f) }
+            share?.let { (i, all) -> OneBar(p, all[i], min(0.0, all.min()), max(0.0, all.max()), zero = true, part = 1f, c = if (all[i] < 0) p.down else p.up) }
         }),
     )
 }
 
 // ================================================================================================ bars
-/** One bar, 8 high. [zero]: left of the common zero line a loss, right of it a gain; otherwise a part of the pale whole. */
+/**
+ * One bar, 8 high. [zero]: from the common zero line, which is drawn, to the left or to the right; nothing at zero. [track]: it is a part of the pale whole behind it. Without
+ * a track the bars are only compared with each other.
+ */
 @Composable
-private fun OneBar(p: Palette, v: Double, lo: Double, hi: Double, zero: Boolean, part: Float) {
+private fun OneBar(p: Palette, v: Double, lo: Double, hi: Double, zero: Boolean, part: Float, c: Color, track: Boolean = false) {
     val whole = (hi - lo).takeIf { it > 0 } ?: 1.0
     Canvas(Modifier.fillMaxWidth().height(8.dp)) {
         val round = CornerRadius(4.dp.toPx())
-        if (!zero) drawRoundRect(p.accSoft, size = size, cornerRadius = round)
+        if (track) drawRoundRect(p.accSoft, size = size, cornerRadius = round)
         val x = (-lo / whole).toFloat() * size.width
-        val long = max(4.dp.toPx(), (abs(v) / whole).toFloat() * size.width * part)
-        drawRoundRect(if (!zero) p.acc else if (v < 0) p.down else p.up, Offset(if (v < 0) x - long else x, 0f), Size(long, size.height), round)
+        val long = ((abs(v) / whole).toFloat().coerceAtMost(1f) * size.width * part).let { if (abs(v) < 1e-9) 0f else max(4.dp.toPx(), it) }
+        if (long > 0f) drawRoundRect(c, Offset(if (v < 0) x - long else x, 0f), Size(long, size.height), round)
+        if (zero && lo < 0) drawLine(p.mut, Offset(x, -2.dp.toPx()), Offset(x, size.height + 2.dp.toPx()), 1.5.dp.toPx())
     }
 }
 
 @Composable
 private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
-    val lo = if (d.zero) min(0.0, d.rows.minOfOrNull { it.value } ?: 0.0) else 0.0
-    val hi = if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else d.rows.maxOfOrNull { it.value } ?: 0.0
+    val far = if (d.calm) d.rows.maxOfOrNull { abs(it.value) } ?: 1.0 else 0.0      // no gain and no loss: the line stands in the middle
+    val lo = if (d.calm) -far else if (d.zero) min(0.0, d.rows.minOfOrNull { it.value } ?: 0.0) else 0.0
+    val hi = if (d.calm) far else if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else if (d.whole > 0) d.whole else d.rows.maxOfOrNull { it.value } ?: 0.0
     Column(verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
         d.rows.forEach { r ->
             Column {
@@ -195,7 +210,7 @@ private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
                     Tx(Ty.BODY, r.name, p.ink, Modifier.weight(1f))
                     Tx(Ty.ROW, r.words, hue(p, r.tone, p.ink), align = TextAlign.End)
                 }
-                OneBar(p, r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f))
+                OneBar(p, r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f), if (!d.zero || d.calm) p.acc else if (r.value < 0) p.down else p.up, track = d.whole > 0)
             }
         }
     }
@@ -205,7 +220,7 @@ private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
 private const val LABEL = 12f
 
 private fun DrawScope.word(m: TextMeasurer, t: String, x: Float, y: Float, c: Color, right: Boolean = false, middle: Boolean = false, strong: Boolean = false): Float {
-    val l = m.measure(t, style(c, LABEL, if (strong) FontWeight.SemiBold else FontWeight.Normal, height = 1.2f), softWrap = false, maxLines = 1)
+    val l = m.measure(typo(t), style(c, LABEL, if (strong) FontWeight.SemiBold else FontWeight.Normal, height = 1.2f), softWrap = false, maxLines = 1)
     val left = if (right) x - l.size.width else if (middle) (x - l.size.width / 2f).coerceIn(0f, max(0f, size.width - l.size.width)) else x
     drawText(l, topLeft = Offset(left, y - l.size.height / 2f))
     return l.size.width.toFloat()
@@ -334,7 +349,7 @@ private fun StepsView(p: Palette, d: Steps, grow: Animatable<Float, *>) {
                 drawRoundRect(p.card, at, Size(a, a), round)
                 drawRoundRect(p.acc, at, Size(a, a), round, style = Stroke(1.6.dp.toPx()))
             }
-            if (n <= 6 || i % ceil(n / 6f).toInt() == 0) word(m, if (n <= 4) "step ${i + 1}" else "${i + 1}", x, size.height - 8.dp.toPx(), p.mut, middle = true)
+            if (n <= 6 || i % ceil(n / 6f).toInt() == 0) word(m, if (n <= 4 && fontScale < 1.2f) "step ${i + 1}" else "${i + 1}", x, size.height - 8.dp.toPx(), p.mut, middle = true)
         }
     }
 }
@@ -512,7 +527,9 @@ private fun MonthsView(p: Palette, d: Months, grow: Animatable<Float, *>) {
         val wide = min(cell * 0.62f, 22.dp.toPx())
         val round = CornerRadius(3.dp.toPx())
         drawLine(p.mut, Offset(0f, zero), Offset(size.width, zero), 1.2.dp.toPx())
-        val skip = if (cell < 26.dp.toPx()) 2 else 1
+        // as many names as there is room for, and always the newest
+        val name = d.rows.maxOf { m.measure(it.name, style(p.mut, LABEL, height = 1.2f), softWrap = false, maxLines = 1).size.width } + 8.dp.toPx()
+        val skip = ceil(name / cell).toInt().coerceAtLeast(1)
         d.rows.forEachIndexed { i, r ->
             val x = cell * (i + 0.5f)
             if (r.put > 0) {
@@ -524,7 +541,7 @@ private fun MonthsView(p: Palette, d: Months, grow: Animatable<Float, *>) {
                 val h = max(3.dp.toPx(), r.took.toFloat() * k)
                 drawRoundRect(p.ink, Offset(x - wide / 2, zero), Size(wide, h), round, style = Stroke(1.6.dp.toPx()))
             }
-            if (i % skip == 0) word(m, r.name, x, size.height - 7.dp.toPx(), p.mut, middle = true)
+            if ((d.rows.size - 1 - i) % skip == 0) word(m, r.name, x, size.height - 7.dp.toPx(), p.mut, middle = true)
         }
     }
 }

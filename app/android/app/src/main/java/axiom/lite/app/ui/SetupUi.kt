@@ -88,7 +88,7 @@ private object Word {
     const val MORE = "Fine adjustment"
     const val STRATEGIES = "Tested strategies"
     const val STRATEGIES_SAY = "Each has a style of its own."
-    const val TOUCH = "You read it once more, then your finger is the yes."
+    const val TOUCH = "You read it once more, then you confirm with your finger."
     const val LOCKED_PAGE = "You type it on a locked page of your own server. It never passes through this app."
     const val ON = "Axiom is on"
     const val ON_SAY = "It works by the rules you chose, and writes to you when something happens. That can take days."

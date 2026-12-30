@@ -85,7 +85,8 @@ object Std {
     val PRESS = 52.dp       // a button with a colour of its own
     val ROUND = 20.dp       // the corner of a card
     val SMALL = 12.dp       // the corner of what stands inside a card
-    const val LONG = 18     // a value with more letters is a sentence: it stands under its name
+    const val LONG = 18     // a value with more letters is a sentence: it stands under its name,
+    const val BOTH = 34     // unless both fit on one line
     private const val MS = 250
 
     /** The one movement of pages, sheets and the menu; none when Android's movement is switched off. */
@@ -105,7 +106,7 @@ fun Tx(t: Ty, text: String, c: Color, modifier: Modifier = Modifier, align: Text
 /** A title on one line. Where it does not fit (large letters, a long name) it gets a little smaller before anything of it is cut. */
 @Composable
 fun OneLine(text: String, c: Color, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start) = BasicText(
-    text, modifier, style(c, Ty.TITLE.size, Ty.TITLE.weight, align, Ty.TITLE.tight, Ty.TITLE.line / Ty.TITLE.size), overflow = TextOverflow.Ellipsis, softWrap = false, maxLines = 1,
+    typo(text), modifier, style(c, Ty.TITLE.size, Ty.TITLE.weight, align, Ty.TITLE.tight, Ty.TITLE.line / Ty.TITLE.size), overflow = TextOverflow.Ellipsis, softWrap = false, maxLines = 1,
     autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = Ty.TITLE.size.sp, stepSize = 0.5.sp),
 )
 
@@ -178,19 +179,34 @@ object LineSigns {
         "grow" to "M9 4H4V9M15 4H20V9M9 20H4V15M15 20H20V15",
         "turn" to "M4 9V4H20V9M4 15V20H20V15M8 12H16M13 9L16 12L13 15",
         "power" to "M12 4V11.5M8 6.4A7.3 7.3 0 1 0 16 6.4",
+        "moon" to "M19.5 14.5A8 8 0 1 1 10 4.5A6.4 6.4 0 0 0 19.5 14.5",
+        "shield" to "M12 3.8L19 6.3V11.8Q19 17.3 12 20.3Q5 17.3 5 11.8V6.3Z",
+        "target" to "M4.5 12A7.5 7.5 0 1 0 19.5 12A7.5 7.5 0 1 0 4.5 12M8.7 12A3.3 3.3 0 1 0 15.3 12A3.3 3.3 0 1 0 8.7 12M12 12h.01",
+        "send" to "M12 19V5M6 11L12 5L18 11",
+        "look" to "M3.5 12Q12 4.5 20.5 12Q12 19.5 3.5 12M9.6 12A2.4 2.4 0 1 0 14.4 12A2.4 2.4 0 1 0 9.6 12",
+        "health" to "M3.5 12H8L10.5 6L13.5 18L16 12H20.5",
+        "none" to "",
         "info" to "M12 11V16M12 8h.01M4 12A8 8 0 1 0 20 12A8 8 0 1 0 4 12",
     )
 
-    /** A sign that a newer server names and this version does not know is the plain list. */
-    fun path(name: String): Path = drawn.getOrPut(name) { PathParser().parsePathString(lines[name] ?: lines.getValue("list")).toPath() }
+    /** A sign that a newer server names and this version does not know is an empty place: a wrong one would say something. */
+    fun path(name: String): Path = drawn.getOrPut(name) { PathParser().parsePathString(lines[name] ?: "").toPath() }
 
-    /** The sign of an action: from what it asks for, and where that says nothing, from its words. */
+    /** The sign of an action: from what it asks for, and where that says nothing, from its words. Empty: there is none that says it, and then none stands there. */
     fun of(c: Can): String {
         val what = c.ask.getOrElse(1) { "" }
         return when {
-            c.red -> "stop"
+            c.words.startsWith("Switch it") -> "power"
+            c.words.startsWith("Forget") -> "close"
+            c.red || c.words.startsWith("Stop") || c.words.startsWith("End ") -> "stop"
             c.words.startsWith("Pause") -> "pause"
             c.words.startsWith("Resume") || c.words.startsWith("Let it") -> "play"
+            what.startsWith("setstop") || what.endsWith("liq_alert_pct") -> "shield"
+            what.startsWith("settp") -> "target"
+            what == "cmd:quiet" -> "moon"
+            what == "cmd:alarm" -> "alarm"
+            what == "cmd:dates" || what == "cmd:absence" || what == "dates" -> "calendar"
+            what == "health" -> "health"
             what.startsWith("botedit") || what == "agent:words" || c.words.startsWith("Change") -> "pen"
             what.startsWith("botcopy") -> "copy"
             what.startsWith("botrename") || c.words.startsWith("Rename") -> "tag"
@@ -199,12 +215,11 @@ object LineSigns {
             "memory" in c.words -> "layers"
             "talks" in c.words -> "past"
             "level" in c.words -> "level"
-            c.words.startsWith("Switch it") -> "power"
             c.words.startsWith("Go") || c.words == "Start it" -> "play"
             c.words.startsWith("Another amount") || c.words == "How much" || c.words == "Give it real money" -> "money"
             c.words == "Another name" -> "tag"
             c.words.startsWith("Look for") || c.words == "Look now" -> "search"
-            c.words.startsWith("Send ") -> "agent"
+            c.words.startsWith("Send ") -> "send"
             c.words.startsWith("Add ") || c.words == "Give it another coin" -> "plus"
             c.words == "Another coin" -> "turn"
             c.words == "Leave it to me" -> "accounts"
@@ -212,9 +227,13 @@ object LineSigns {
             what.startsWith("lab:idea") -> "lab"
             what == "tradingview" || what == "alerts" -> "signal"
             what == "keys" || what == "addaccount" -> "lock"
-            what == "cmd:quiet" || "arn me" in c.words || what.endsWith("notify_level") -> "messages"
-            "back" in c.words || c.words.startsWith("Restart") -> "past"
-            else -> "list"
+            "arn me" in c.words || what.endsWith("notify_level") -> "messages"
+            what == "week" || what == "month" || what == "cmd:since" -> "calendar"
+            what == "cmd:statement" || what == "cmd:year" || what == "cmd:ledger" -> "papers"
+            c.words.startsWith("Show") || c.words.startsWith("Read") || c.words == "Look" -> "look"
+            c.words == "Count these places or not" -> "accounts"
+            "back" in c.words || c.words.startsWith("Restart") || c.words == "Count anew" -> "past"
+            else -> ""
         }
     }
 }
@@ -270,24 +289,24 @@ fun Sheet(p: Palette, modifier: Modifier = Modifier, content: @Composable Column
 @Composable
 fun RowCard(p: Palette, title: String = "", under: String = "", foot: String = "", signs: (@Composable () -> Unit)? = null, about: String = "", content: @Composable ColumnScope.() -> Unit) {
     val named = title.isNotEmpty() || signs != null || under.isNotEmpty()
-    Card(p, Modifier, PaddingValues(start = Std.INNER, end = Std.INNER, top = if (named) Std.INNER else Std.LIST, bottom = if (foot.isEmpty()) Std.LIST else Std.INNER)) {
+    Card(p, Modifier, PaddingValues(start = Std.INNER, end = Std.INNER, top = if (named) Std.INNER else Std.LIST, bottom = if (foot.isEmpty() && about.isEmpty()) Std.LIST else Std.INNER)) {
         if (named) {
             if (title.isNotEmpty() || signs != null) CardTitle(p, title, signs)
             if (under.isNotEmpty()) Tx(Ty.TEXT, under, p.mut, Modifier.padding(top = 2.dp))
-            if (about.isNotEmpty()) About(p, about)
             Spacer(Modifier.height(Std.TITLE - Std.ROW_V))
         }
         content()
-        if (foot.isNotEmpty()) Tx(Ty.NOTE, foot, p.mut, Modifier.padding(top = 4.dp))
+        if (about.isNotEmpty()) About(p, about)
+        if (foot.isNotEmpty()) Tx(Ty.NOTE, foot, p.mut, Modifier.padding(top = if (about.isEmpty()) 4.dp else Std.TITLE))
     }
 }
 
 @Composable
 fun About(p: Palette, words: String) = Tx(Ty.TEXT, words, p.ink, Modifier.padding(top = Std.TITLE).fillMaxWidth().pill(p.soft, Std.SMALL).padding(12.dp))
 
-/** The line between two rows; it begins where the words begin. */
+/** The line between two rows; it begins where the words begin. [on] false: beside the lit row there is none, only its place. */
 @Composable
-fun Rule(p: Palette, from: Dp = 0.dp) = Box(Modifier.padding(start = from).fillMaxWidth().height(1.dp).background(p.line))
+fun Rule(p: Palette, from: Dp = 0.dp, on: Boolean = true) = Box(Modifier.padding(start = from).fillMaxWidth().height(1.dp).background(if (on) p.line else Color.Transparent))
 
 /**
  * One row. Left a sign or a coin, then the name and what it is; right the value; behind it the arrow when the row opens something. [arrows]: another row of this card has an
@@ -299,8 +318,8 @@ fun RowOf(
     nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, lit: Boolean = false, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val scale = LocalDensity.current.fontScale
-    val sentence = value.isNotEmpty() && (below || value.length * scale > Std.LONG)
-    val low = under.isNotEmpty() && value.isNotEmpty() && !sentence && under.length * scale > 30      // a long word under a value gets the whole width
+    val sentence = value.isNotEmpty() && (below || value.length * scale > Std.LONG && (name.length + value.length) * scale > Std.BOTH)
+    val low = under.isNotEmpty() && value.isNotEmpty() && valueUnder.isEmpty() && coin.isEmpty() && !sentence      // the words under a value get the whole width: so the value stands on the line of the name in every row
     val end = if (arrows || arrow) Std.ARROW else 0.dp
     val on by animateFloatAsState(if (lit) 1f else 0f, tween(if (moves) 160 else 0), label = "lit")
     val glow = Modifier.drawBehind { if (on > 0f) drawRoundRect(p.accSoft, Offset(-8.dp.toPx(), 0f), Size(size.width + 16.dp.toPx(), size.height), CornerRadius(Std.SMALL.toPx()), alpha = on) }
@@ -327,7 +346,7 @@ fun RowOf(
             }
             if (end > 0.dp) Box(Modifier.width(end), contentAlignment = Alignment.CenterEnd) { if (arrow) Arrow(p) }
         }
-        if (low) Tx(Ty.NOTE, under, p.mut, Modifier.padding(end = end, bottom = Std.ROW_V))
+        if (low) Tx(Ty.NOTE, under, p.mut, Modifier.padding(start = if (sign.isEmpty()) 0.dp else Std.SIGN + Std.SIGN_GAP, end = end, bottom = Std.ROW_V))
         if (more != null) Column(Modifier.fillMaxWidth().padding(bottom = Std.ROW_V), content = more)
     }
 }
@@ -338,10 +357,12 @@ fun Actions(p: Palette, can: List<Can>, go: (Can) -> Unit) {
     val (red, other) = can.partition { it.red }
     for (part in listOf(other, red)) {
         if (part.isEmpty()) continue
+        val signs = part.map { LineSigns.of(it) }
+        val room = signs.any { it.isNotEmpty() }      // one of them has a sign: the words of the others stand under its words
         RowCard(p) {
             part.forEachIndexed { i, c ->
-                if (i > 0) Rule(p, Std.SIGN + Std.SIGN_GAP)
-                RowOf(p, c.words, sign = LineSigns.of(c), signColor = if (c.red) p.down else p.acc, nameColor = if (c.red) p.down else p.ink, arrow = false, go = { go(c) })
+                if (i > 0) Rule(p, if (room) Std.SIGN + Std.SIGN_GAP else 0.dp)
+                RowOf(p, c.words, c.under, sign = if (room) signs[i].ifEmpty { "none" } else "", signColor = if (c.red) p.down else p.acc, nameColor = if (c.red) p.down else p.ink, arrow = false, go = { go(c) })
             }
         }
         Spacer(Modifier.height(Std.GAP))

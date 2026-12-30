@@ -19,11 +19,13 @@ class Mark(val name: String, val price: Double, val kind: String)
 class Band(val from: Int, val to: Int, val kind: String, val amount: Double)
 class Month(val name: String, val put: Double, val took: Double)
 class Spent(val done: Double, val of: Double, val left: String, val right: String)
-class Line(val title: String, val under: String, val value: String, val tone: String, val go: String, val bar: Spent?)
+/** [go]: the page it opens; [ask]: what it starts at once, as a button would (then the card comes, or its form). */
+class Line(val title: String, val under: String, val value: String, val tone: String, val go: String, val bar: Spent?, val ask: List<String> = emptyList())
 class Fact(val name: String, val words: String, val under: String, val tone: String)
 
 sealed interface Drawing
-class Bars(val rows: List<Share>, val zero: Boolean) : Drawing
+/** [zero]: gains and losses from one common line. [whole]: what all of them are parts of; 0: they are only compared with each other. [calm]: left and right of the line are no gain and no loss. */
+class Bars(val rows: List<Share>, val zero: Boolean, val whole: Double = 0.0, val calm: Boolean = false) : Drawing
 class Ladder(val levels: List<Pair<Double, String>>, val now: Double?) : Drawing
 class Steps(val steps: List<Step>, val marks: List<Mark>) : Drawing
 class Stand(val from: Double, val to: Double, val now: Double?, val marks: List<Mark>) : Drawing
@@ -39,8 +41,8 @@ class Answers(val rows: List<Pair<String, String>>) : Drawing
 class Said(val mine: Boolean, val who: String, val words: String)
 class Talk(val rows: List<Said>) : Drawing
 
-/** One picture with its sentence. [drawing] null: only words, or a kind of picture this version of the app does not know yet; its sentence is shown all the same. */
-class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?)
+/** One picture with its sentence. [drawing] null: only words, or a kind of picture this version of the app does not know yet; its sentence is shown all the same. [more]: the long explanation behind "Read all". */
+class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?, val more: String = "")
 
 class Head(val caption: String, val value: Double?, val unit: String, val tone: String, val signed: Boolean, val chip: String)
 class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>, val can: List<Can>)
@@ -127,7 +129,8 @@ object Pages {
     }
 
     /** These pages are on the screen now: they are fetched if they are not here or have changed, and looked after while they are shown. */
-    fun look(keys: Set<String>) {
+    fun look(all: Set<String>) {
+        val keys = all.filter { it.isNotEmpty() && !it.startsWith(":") }.toSet()      // (what begins with ":" is the app's own)
         if (made || keys == looks) return
         looks = keys
         val base = Store.base ?: return
@@ -235,7 +238,7 @@ object Pages {
             val n = all.getOrNull(i + 1)
             val bars = b.drawing as? Bars
             val rows = (n?.drawing as? Lines)?.rows
-            if (bars != null && bars.zero && n != null && rows != null && n.title.isEmpty() && rows.map { it.title } == bars.rows.map { it.name }) {
+            if (bars != null && bars.zero && !bars.calm && n != null && rows != null && n.title.isEmpty() && rows.map { it.title } == bars.rows.map { it.name }) {
                 out += Block(b.title, b.lead, listOf(b.say, n.say).filter { it.isNotEmpty() }.joinToString(" "), b.about, Lines(rows, bars.rows.map { it.value }))
                 i += 2
             } else {
@@ -249,13 +252,13 @@ object Pages {
     /** A few lines outside of a page: what Home names. */
     fun lines(a: JSONArray?): List<Line> = a?.objects().orEmpty().map { Line(it.str("title"), it.str("under"), it.str("value"), it.str("tone"), it.str("go"), null) }
 
-    fun blocks(a: JSONArray): List<Block> = a.objects().map { b -> Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull()) }
+    fun blocks(a: JSONArray): List<Block> = a.objects().map { b -> Block(b.str("title"), b.str("lead"), b.str("say"), b.str("about"), runCatching { drawing(b) }.getOrNull(), b.str("more")) }
 
     /** What can be done, as the server says it. An older Axiom says nothing: then there are no buttons. */
-    fun cans(a: JSONArray?): List<Can> = a?.objects().orEmpty().map { o -> Can(o.str("words"), o.getJSONArray("do").let { d -> (0 until d.length()).map { d.getString(it) } }, o.str("tone") == "stop") }
+    fun cans(a: JSONArray?): List<Can> = a?.objects().orEmpty().map { o -> Can(o.str("words"), o.getJSONArray("do").let { d -> (0 until d.length()).map { d.getString(it) } }, o.str("tone") == "stop", o.str("under")) }
 
     private fun drawing(b: JSONObject): Drawing? = when (b.str("type")) {
-        "bars" -> Bars(b.getJSONArray("rows").lists().map { Share(it.getString(0), it.number(1), it.getString(2), it.getString(3)) }, b.optBoolean("zero"))
+        "bars" -> Bars(b.getJSONArray("rows").lists().map { Share(it.getString(0), it.number(1), it.getString(2), it.getString(3)) }, b.optBoolean("zero"), b.num("whole") ?: 0.0, b.optBoolean("calm"))
         "ladder" -> Ladder(b.getJSONArray("levels").lists().map { it.getDouble(0) to it.getString(1) }, b.num("now"))
         "steps" -> Steps(b.getJSONArray("steps").lists().map { Step(it.getDouble(0), it.getDouble(1), it.getBoolean(2)) }, b.getJSONArray("marks").lists().map { Mark(it.getString(0), it.getDouble(1), "") })
         "rail" -> Stand(b.getDouble("from"), b.getDouble("to"), b.num("now"), b.getJSONArray("marks").lists().map { Mark(it.getString(0), it.getDouble(1), it.getString(2)) })
@@ -266,7 +269,8 @@ object Pages {
         )
         "columns" -> Months(b.getJSONArray("rows").lists().map { Month(it.getString(0), it.number(1), it.number(2)) })
         "rows" -> Lines(b.getJSONArray("rows").objects().map { r ->
-            Line(r.str("title"), r.str("under"), r.str("value"), r.str("tone"), r.str("go"), r.optJSONArray("bar")?.let { Spent(it.number(0), it.number(1), it.getString(2), it.getString(3)) })
+            Line(r.str("title"), r.str("under"), r.str("value"), r.str("tone"), r.str("go"), r.optJSONArray("bar")?.let { Spent(it.number(0), it.number(1), it.getString(2), it.getString(3)) },
+                r.optJSONArray("do")?.let { d -> (0 until d.length()).map { i -> d.getString(i) } }.orEmpty())
         })
         "facts" -> Facts(b.getJSONArray("rows").lists().map { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) })
         "answers" -> if (b.has("talk")) {

@@ -7,6 +7,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -24,11 +25,13 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -36,6 +39,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -68,6 +73,9 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
@@ -89,6 +97,7 @@ import androidx.compose.ui.unit.toSize
 import axiom.lite.app.Ask
 import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
+import axiom.lite.app.core.Can
 import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Goal
@@ -256,7 +265,7 @@ private fun Inside(a: MainActivity, p: Palette) {
     val connected = remember(Store.version) { Store.connected }
     val data = shown(connected, Live.home, Live.lines, Live.trouble)
     val all = data?.positions ?: emptyList()
-    val inset = WindowInsets.safeDrawing.asPaddingValues()
+    val inset = WindowInsets.systemBars.union(WindowInsets.displayCutout).asPaddingValues()      // (without the keyboard: who writes over it says so himself)
     var tab by rememberSaveable { mutableStateOf(HOME) }                 // a sign of the bar: Home, what the server has (Pages.sections), Settings
     var start by rememberSaveable { mutableStateOf("") }               // the page a sign begins with, when the menu or a line on Home leads there
     var turn by rememberSaveable { mutableIntStateOf(0) }              // counts these ways, so that the same one works twice
@@ -268,8 +277,7 @@ private fun Inside(a: MainActivity, p: Palette) {
     val section = more.firstOrNull { it.sign == tab }
     LaunchedEffect(more, tab) { if (tab != HOME && tab != SETTINGS && section == null) tab = HOME }      // (after a way back to an older Axiom)
     LaunchedEffect(connected) { if (!connected) Pages.sample(a.applicationContext) }      // while he looks around
-    LaunchedEffect(section == null, find) { if (section == null && !find) Pages.look(emptySet()) }
-    var check by rememberSaveable { mutableStateOf(false) }             // Settings: the page "Check this phone"
+    LaunchedEffect(tab, find) { if (tab == HOME && !find) Pages.look(emptySet()) }
     var warm by remember { mutableStateOf<Position?>(null) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var period by rememberSaveable { mutableIntStateOf(0) }
@@ -296,6 +304,10 @@ private fun Inside(a: MainActivity, p: Palette) {
         if (k == HOME) {
             tab = HOME
             open = null
+        } else if (k == SETTINGS || k == PHONE || k == CHECK) {
+            start = if (k == SETTINGS) "" else k
+            turn++
+            tab = SETTINGS
         } else if (s == null) {
             search(k)
         } else {
@@ -303,11 +315,11 @@ private fun Inside(a: MainActivity, p: Palette) {
             turn++
             tab = s.sign
         }
-        check = false
     }
 
-    /** One of the five signs. The one he is at leads back to its beginning. */
+    /** One of the five signs. The one he is at leads back to its beginning, and so does every one while the search lies over the pages. */
     fun sign(i: String) {
+        find = false
         if (i != tab) {
             start = ""
             tab = i
@@ -320,7 +332,6 @@ private fun Inside(a: MainActivity, p: Palette) {
                 scope.launch { right.animateScrollTo(0) }
             }
         }
-        check = false
     }
 
     fun show(id: String, wide: Boolean) {
@@ -367,11 +378,16 @@ private fun Inside(a: MainActivity, p: Palette) {
         }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    val hidden = remember { Hides() }
+    BoxWithConstraints(Modifier.fillMaxSize().nestedScroll(hidden)) {
         val wide = maxWidth >= 600.dp && maxHeight >= 480.dp
         val half = maxWidth / 2
         val whole = Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
         Turned(a, wide, open != null) { narrow.value }
+        // a low window (the phone on its side): the signs go away while he scrolls down and come back when he scrolls up
+        val low = maxHeight < 480.dp
+        val down by animateFloatAsState(if (hidden.away && low) 1f else 0f, tween(if (moves) 200 else 0), label = "signs")
+        LaunchedEffect(tab, find, open) { hidden.away = false }
         LaunchedEffect(narrow) {
             snapshotFlow { narrow.isScrollInProgress }.collect { if (it) Frames.begin("scroll") else Frames.end() }
         }
@@ -412,7 +428,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             }.clearAndSetSemantics { }, inset, true, onBack = { }, onFind = { })
         }
 
-        BackHandler(enabled = tab != HOME && big == null && !find && !menu) { if (check) check = false else tab = HOME }
+        BackHandler(enabled = tab != HOME && big == null && !find && !menu) { tab = HOME }
 
         // ---- the board
         val home = Live.home
@@ -441,6 +457,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                 Row(Modifier.fillMaxSize()) {
                     Half(true, inset, left, true) {
                         Hero(p, data, period, null)
+                        Stops(p, data)
                         Account(p, data, period, { period = it }) {
                             bigFrom = it
                             big = ""
@@ -464,7 +481,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                                 Half(false, inset, right, true) {
                                     Asks(p, data, ::lead)
                                     Rows(p, all, rows) { show(it, true) }
-                                    Beside(a, p, data, ::lead) { sign(SETTINGS) }
+                                    Beside(a, p, data, ::lead)
                                 }
                             } else {
                                 Half(false, inset, pages.getOrPut(o.id) { ScrollState(0) }, true) {
@@ -486,32 +503,26 @@ private fun Inside(a: MainActivity, p: Palette) {
             } else {
                 OnePage(inset, narrow, true) {
                     Hero(p, data, period, narrow)
+                    Stops(p, data)
                     Asks(p, data, ::lead)
                     Account(p, data, period, { period = it }) {
                         bigFrom = it
                         big = ""
                     }
                     Rows(p, all, rows) { show(it, false) }
-                    Beside(a, p, data, ::lead) { sign(SETTINGS) }
+                    Beside(a, p, data, ::lead)
                 }
             }
-        } else if (section != null) {
-            SectionScreen(p, section, start, turn, again, wide, inset, !find, { menu = true }) { search("") }
-        } else if (check) {
-            Checks(a, p, wide, inset)
         } else {
-            SettingsPage(a, p, wide, inset, { lead("settings") }) { check = true }
+            SectionScreen(p, section ?: Section("Settings", SETTINGS, listOf(SETTINGS to "Settings")), start, turn, again, wide, inset, !find, { menu = true }) { search("") }
         }
 
-        // ---- above it: the header, on Home with the travelling number, and the five signs
-        if (section == null) {
-            val top = inset.calculateTopPadding()
+        // ---- above it: the header of Home with the travelling number
+        if (tab == HOME) {
             val look: (() -> Unit)? = if (more.isEmpty()) null else ({ search("") })
-            if (tab != HOME && check) TopBar(p, top, "Check this phone", onLeft = { check = false }, onFind = look)
-            else if (tab == HOME && !wide && data != null) HomeBar(p, inset, data.total, narrow, { menu = true }, look)
-            else TopBar(p, top, null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = tab == HOME, onLeft = { menu = true }, onFind = look)
+            if (!wide && data != null) HomeBar(p, inset, data.total, narrow, { menu = true }, look)
+            else TopBar(p, inset.calculateTopPadding(), null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true, onLeft = { menu = true }, onFind = look)
         }
-        BottomBar(p, inset, tab, more, Modifier.align(Alignment.BottomCenter), ::sign)
 
         // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
         val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
@@ -526,7 +537,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                         clip = true
                         shape = Seen(
                             boxOf(r, k, pull.value, whole), maxOf(4f * k * (1f - k), (pull.value / 200.dp.toPx()).coerceIn(0f, 1f) * k) * 26.dp.toPx(),
-                            if (narrow.value > 0) mix(head.toPx(), 0f, k) else 0f, mix(foot.toPx(), 0f, k),
+                            if (narrow.value > 0) mix(head.toPx(), 0f, k) else 0f, foot.toPx() * (1f - down),
                         )
                     }.drawBehind {
                         drawRect(p.card)
@@ -578,25 +589,26 @@ private fun Inside(a: MainActivity, p: Palette) {
         if (find) {
             Search(p, wide, inset, seek, settings = {
                 find = false
-                check = false
-                tab = SETTINGS
-            }, home = {
+                lead(it.ifEmpty { SETTINGS })
+            }, home = {      // to what the button on Home does: its beginning, where Pause and Close everything stand
                 find = false
-                tab = HOME
+                lead(HOME)
+                scope.launch { narrow.scrollTo(0) }
+                scope.launch { left.scrollTo(0) }
             }) { find = false }
         }
+        // ---- the five signs, over every page; a form, the setup, a full chart and the menu lie over them
+        if (!Setup.open) BottomBar(p, inset, if (!find) tab else if (seek.startsWith("set-")) SETTINGS else "", more, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = down * size.height }, ::sign)
         if (menu) {
             val (state, light) = nowOf(p, connected)
-            val old = more.map { Goal(it.pages[0].first, it.name, it.sign) } + if (more.isEmpty()) emptyList() else listOf(Goal("settings", "Settings of Axiom", "settings"))
-            val groups = Pages.menu.ifEmpty { listOf("Everyday" to old) }      // (an older Axiom names no menu: then the pages of the bar are it)
+            val old = more.map { Goal(it.pages[0].first, it.name, it.sign) }
+            // (an older Axiom names no menu: then the pages of the bar are it; the settings have their place at the foot of the menu)
+            val groups = Pages.menu.map { (n, rows) -> n to rows.filter { it.key != SETTINGS } }.filter { it.second.isNotEmpty() }.ifEmpty { listOf("Everyday" to old) }
             SideMenu(
                 p, inset, if (connected) Live.home?.label?.ifEmpty { null } ?: "Your Axiom" else "Made-up numbers", state, light,
                 listOf(groups[0].first to listOf(Goal(HOME, "Home", "home")) + groups[0].second) + groups.drop(1),
                 if (section != null) section.pages[0].first else if (tab == HOME) HOME else "", ::lead,
-                onSettings = {
-                    check = false
-                    tab = SETTINGS
-                }, onLock = if (connected) ({ a.lockNow() }) else null,
+                onSettings = { lead(SETTINGS) }, onLock = if (connected) ({ a.lockNow() }) else null,
             ) { menu = false }
         }
         val chart = big
@@ -640,7 +652,7 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
             val words = if (i < 0) c.words else "since ${c.labels(0)}"
             BasicText(
                 buildAnnotatedString {
-                    withStyle(SpanStyle(if (d < 0) p.down else p.up, fontWeight = FontWeight.Medium)) { append(signed(d)) }
+                    withStyle(SpanStyle(if (c.real > 0) p.ink else if (d < 0) p.down else p.up, fontWeight = FontWeight.Medium)) { append(signed(d)) }      // (all time is "what if": nobody earned it, so it is not green)
                     append(" $words")
                 }, style = style(p.mut, 15f, align = TextAlign.Center, height = 1.6f),
             )
@@ -704,7 +716,7 @@ private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
 
 private val SHADES = listOf(1f, 0.7f, 0.45f, 0.25f)
 private const val HOME = "home"
-private const val SETTINGS = "settings"
+
 private var heroAt by mutableStateOf(Rect.Zero)
 
 /** Home's header: the big number travels into its middle while he scrolls, and the sign makes room for it. Only place, size and transparency change. */
@@ -762,17 +774,20 @@ private fun Asks(p: Palette, data: Shown, see: (String) -> Unit) {
     val h = data.home ?: return
     if (h.setup != null) SetupWaits(p, h)
     if (h.paused.isNotEmpty()) {
-        val main = h.can.firstOrNull(::leads)
         Sheet(p) {
             CardTitle(p, plain(h.paused))
-            Tx(Ty.TEXT, "Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 2.dp, bottom = if (main == null) 0.dp else Std.TITLE))
-            if (main != null) Main(p, main)
+            Tx(Ty.TEXT, "Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 2.dp))
         }
         Spacer(Modifier.height(Std.GAP))
     }
     val now = h.next.filter { it.value in ASKS }
     if (now.isNotEmpty()) {
-        RowCard(p) { now.forEachIndexed { i, r -> LineRow(p, r, i > 0, now.any { it.go.isNotEmpty() }, go = see) } }
+        RowCard(p) {
+            now.forEachIndexed { i, r ->
+                if (i > 0) Rule(p)
+                LineRow(p, r, now.any { it.go.isNotEmpty() }, go = see)
+            }
+        }
         Spacer(Modifier.height(Std.GAP))
     }
     if (h.needs > 0) {
@@ -788,7 +803,7 @@ private fun Asks(p: Palette, data: Shown, see: (String) -> Unit) {
 
 /** What stands after the positions. */
 @Composable
-private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Unit, toSettings: () -> Unit) {
+private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Unit) {
     val h = data.home
     if (h == null) {
         TodayCard(p)
@@ -804,7 +819,7 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
         Sheet(p) {
             CardTitle(p, "Version 0.${h.app} of this app is ready")
             Tx(Ty.TEXT, "Your own server has it.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
-            Press(p, "Update") { toSettings() }
+            Press(p, "Update") { see(PHONE) }
         }
         Spacer(Modifier.height(Std.GAP))
     }
@@ -825,7 +840,32 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
     if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots) { see("bots") }
     if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages) { see("messages") }
     if (h.can.isEmpty()) Looks(p, "To trade or change something: Telegram or the terminal, until your Axiom is updated.")
-    else Doing(p, if (h.paused.isEmpty()) h.can else h.can.filter { !leads(it) })
+    else Doing(p, h.can.drop(2))      // (the first two stand under the number)
+}
+
+/** What he needs when it falls fast: under the number, before anything else. Two equal quiet buttons (with large letters one under the other); each leads to its card and his finger. */
+@Composable
+private fun Stops(p: Palette, data: Shown) {
+    val h = data.home
+    val can = if (h == null) listOf(Can("Pause trading", listOf("pause"), true), Can("Close everything", listOf("closeall"), true)) else h.can
+    if (can.isEmpty()) return
+    val large = LocalDensity.current.fontScale > 1.3f
+    can.take(2).chunked(if (large) 1 else 2).forEach { two ->
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(Std.GAP)) {
+            two.forEach { Box(Modifier.weight(1f).fillMaxHeight()) { Quick(p, it, Modifier.fillMaxHeight()) } }
+        }
+        Spacer(Modifier.height(Std.GAP))
+    }
+}
+
+/** Whether the five signs are away: he scrolls down. Only a low window asks. */
+private class Hides : NestedScrollConnection {
+    var away by mutableStateOf(false)
+
+    override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
+        if (available.y < -2f) away = true else if (available.y > 2f) away = false
+        return Offset.Zero
+    }
 }
 
 /** Said where he might look for a button: made-up numbers, or an older Axiom that takes no action from the app. */
@@ -886,7 +926,7 @@ private fun PositionPage(
     val drag = rememberDraggableState { onPull(it) }
     val held = Modifier.draggable(drag, Orientation.Vertical, enabled = grip, onDragStopped = { v -> onLet(v, far) })
     Box(modifier.fillMaxSize().ground { onCatch() }) {
-        OnePage(inset, scroll, false) {
+        OnePage(inset, scroll, true) {
             Box(held) { PositionFigure(p, o) }
             PositionBody(p, o, onFull)
         }

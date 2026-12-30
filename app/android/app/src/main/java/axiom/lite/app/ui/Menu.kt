@@ -131,7 +131,7 @@ fun SideMenu(
             }
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = inset.calculateBottomPadding() + 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Half(p, "phone", "App settings", Modifier.weight(1f)) { close(onSettings) }
+                Half(p, "settings", "Settings", Modifier.weight(1f)) { close(onSettings) }
                 if (onLock != null) Half(p, "lock", "Lock now", Modifier.weight(1f)) { close(onLock) }
             }
         }

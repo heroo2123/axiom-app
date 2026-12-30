@@ -13,8 +13,8 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** Something that can be done here: the button's words and what is asked for. The server says which there are. */
-class Can(val words: String, val ask: List<String>, val stop: Boolean) {
+/** Something that can be done here: the button's words, what is asked for, and what has to be known before a touch ([under]). The server says which there are. */
+class Can(val words: String, val ask: List<String>, val stop: Boolean, val under: String = "") {
     /** It closes, sells or takes something away: said in red. A pause only waits, and is undone with one touch. */
     val red: Boolean get() = stop && !words.startsWith("Pause")
 }

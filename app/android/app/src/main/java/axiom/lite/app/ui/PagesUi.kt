@@ -9,6 +9,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -16,16 +17,19 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -39,6 +43,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -79,18 +84,18 @@ internal fun RowScope.Half(left: Boolean, inset: PaddingValues, scroll: ScrollSt
     )
 }
 
-/** A page of the app itself: its two halves beside each other on the open phone, one after the other on the closed one. */
-@Composable
-internal fun Two(wide: Boolean, inset: PaddingValues, bar: Boolean, left: @Composable ColumnScope.() -> Unit, right: @Composable ColumnScope.() -> Unit) {
-    val a = rememberScrollState()
-    val b = rememberScrollState()
-    if (wide) Row(Modifier.fillMaxSize()) {
-        Half(true, inset, a, bar, content = left)
-        Half(false, inset, b, bar, content = right)
-    } else OnePage(inset, a, bar) {
-        left()
-        right()
-    }
+/** The two pages that the app itself has, beside those of the server: what concerns this phone, and whether everything works on it. */
+internal const val PHONE = ":phone"
+internal const val CHECK = ":check"
+internal const val SETTINGS = "settings"
+
+internal fun titleOf(k: String): String = if (k == PHONE) "This phone" else if (k == CHECK) "Check this phone" else Pages.pages[k]?.title.orEmpty()
+
+/** One page deeper: what is open, one key after the other. A page that is open already is not opened twice, the way leads back to it. */
+internal fun deeper(path: String, k: String): String {
+    val steps = path.split('|').filter { it.isNotEmpty() }
+    val at = steps.indexOf(k)
+    return (if (at >= 0) steps.take(at + 1) else steps + k).joinToString("|")
 }
 
 /** The name of what stands in the right column; as high as the choice of pages beside it. */
@@ -153,40 +158,51 @@ internal fun cut(page: Page): Int {
 }
 
 /**
- * The open phone. Left the page [key], right what was opened from it ([open]); until something is, the first thing of a list stands there, and a page to read goes on there.
- * [top]: what stands over the left page. [back]: the way out of what is open.
+ * The open phone. Left the page [key], and it stays there: a touch in it replaces what stands on the right ([path], one key after the other, the last one is seen), a touch on the
+ * right goes deeper. Until something is opened, the first thing of a list stands there, and a page to read goes on there. [top]: what stands over the left page.
  */
 @Composable
-internal fun Halves(
-    p: Palette, inset: PaddingValues, key: String, open: String, depth: Int, bar: Boolean, scroll: (String) -> ScrollState, back: (() -> Unit)?, top: @Composable ColumnScope.() -> Unit = {}, go: (String) -> Unit,
-) {
+internal fun Halves(p: Palette, inset: PaddingValues, key: String, path: String, bar: Boolean, scroll: (String) -> ScrollState, top: @Composable ColumnScope.() -> Unit = {}, go: (String) -> Unit) {
     val page = Pages.pages[key]
-    val first = remember(page) { firstOf(page) }
+    val first = remember(page, key) { firstOf(page).ifEmpty { if (key == SETTINGS) PHONE else "" } }
+    val open = path.substringAfterLast('|')
     val beside = open.ifEmpty { first }
+    val lit = path.substringBefore('|').ifEmpty { first }
     val n = remember(page) { if (page == null) 1 else cut(page) }
     if (beside.isEmpty() && n == 0) {
-        OnePage(inset, scroll(key), bar) {
-            top()
-            PageBody(p, key, page, go = go)
+        Written(p, inset, key, bar, scroll(key), Modifier.fillMaxSize()) {
+            OnePage(inset, scroll(key), bar) {
+                top()
+                PageBody(p, key, page, go = go)
+            }
         }
         return
     }
     Row(Modifier.fillMaxSize()) {
         Half(true, inset, scroll(key), bar) {
             top()
-            PageBody(p, key, page, if (beside.isEmpty()) Part.LEFT else Part.ALL, beside, go)
+            PageBody(p, key, page, if (beside.isEmpty()) Part.LEFT else Part.ALL, lit, go)
         }
         if (beside.isEmpty()) Half(false, inset, scroll("$key+"), bar) { PageBody(p, key, page, Part.RIGHT, "", go) }
-        else Turning(beside, depth, Modifier.weight(1f).fillMaxHeight()) { k ->
+        else Right(p, inset, beside, path.count { it == '|' }, bar, scroll, if ('|' in path || open.isNotEmpty() && first.isEmpty()) ({ go(path.substringBeforeLast('|', "")) }) else null) { k ->
+            go(if (k == key) "" else deeper(path.ifEmpty { beside }, k))
+        }
+    }
+}
+
+/** The right column of the open phone: one page, its name over it. */
+@Composable
+internal fun RowScope.Right(p: Palette, inset: PaddingValues, key: String, depth: Int, bar: Boolean, scroll: (String) -> ScrollState, back: (() -> Unit)?, go: (String) -> Unit) =
+    Turning(key, depth, Modifier.weight(1f).fillMaxHeight()) { k ->
+        Written(p, inset, k, bar, scroll(k), Modifier.fillMaxSize()) {
             Row(Modifier.fillMaxSize()) {
                 Half(false, inset, scroll(k), bar) {
-                    ColTitle(p, Pages.pages[k]?.title.orEmpty(), if (k == open) back else null)
+                    ColTitle(p, titleOf(k), back)
                     PageBody(p, k, Pages.pages[k], go = go)
                 }
             }
         }
     }
-}
 
 /**
  * One sign of the bar with its pages. Folded: a list, and what he taps comes over it. Unfolded: the list stays on the left, what he taps stands on the right; until he taps
@@ -196,18 +212,18 @@ internal fun Halves(
 @Composable
 fun SectionScreen(p: Palette, s: Section, start: String, turn: Int, again: Int, wide: Boolean, inset: PaddingValues, seen: Boolean, onMenu: () -> Unit, onFind: () -> Unit) {
     var at by rememberSaveable(s.sign, start, turn) { mutableIntStateOf(s.pages.indexOfFirst { it.first == start }.coerceAtLeast(0)) }
-    var path by rememberSaveable(s.sign, start, turn) { mutableStateOf("") }      // what is open, one key after the other, the last one is seen
+    var path by rememberSaveable(s.sign, start, turn) { mutableStateOf(if (start.isEmpty() || s.pages.any { it.first == start }) "" else start) }      // what is open, one key after the other, the last one is seen
     val key = s.pages[at.coerceIn(0, s.pages.size - 1)].first
     val open = path.substringAfterLast('|')
     val scrolls = remember { HashMap<String, ScrollState>() }
     fun scroll(k: String) = scrolls.getOrPut(if (wide) "w:$k" else k) { ScrollState(0) }      // folded and unfolded each keep their own place: a page is much shorter in two columns
-    fun go(k: String) {
-        path = if (path.isEmpty() || (wide && !k.startsWith("learn-"))) k else "$path|$k"
-        scrolls.remove(k)
-        scrolls.remove("w:$k")
-    }
-    fun back() {
-        path = path.substringBeforeLast('|', "")
+    fun show(new: String) {
+        val k = new.substringAfterLast('|')
+        if (k.isNotEmpty() && (new.length > path.length || k !in path.split('|'))) {      // a page that is opened begins at its top; one he comes back to stands where it was
+            scrolls.remove(k)
+            scrolls.remove("w:$k")
+        }
+        path = new
     }
     val counted = remember { intArrayOf(again) }
     LaunchedEffect(again) {
@@ -216,8 +232,8 @@ fun SectionScreen(p: Palette, s: Section, start: String, turn: Int, again: Int, 
         if (path.isEmpty()) scroll(key).animateScrollTo(0) else path = ""
     }
     val beside = if (wide) open.ifEmpty { firstOf(Pages.pages[key]) } else open
-    LaunchedEffect(key, beside, seen) { if (seen) Pages.look(setOf(key, beside).filter { it.isNotEmpty() }.toSet()) }
-    BackHandler(enabled = path.isNotEmpty()) { back() }
+    LaunchedEffect(key, beside, seen) { if (seen) Pages.look(setOf(key, beside)) }
+    BackHandler(enabled = path.isNotEmpty() && (!wide || '|' in path || firstOf(Pages.pages[key]).isEmpty())) { path = path.substringBeforeLast('|', "") }
 
     val choose: @Composable ColumnScope.() -> Unit = {
         if (s.pages.size > 1) {
@@ -229,18 +245,20 @@ fun SectionScreen(p: Palette, s: Section, start: String, turn: Int, again: Int, 
         }
     }
     if (wide) {
-        Halves(p, inset, key, open, path.count { it == '|' }, true, ::scroll, if (path.isEmpty()) null else ({ back() }), choose, ::go)
+        Halves(p, inset, key, path, true, ::scroll, choose, ::show)
     } else {
         Turning(open, if (path.isEmpty()) 0 else path.count { it == '|' } + 1, Modifier.fillMaxSize()) { k ->
             val here = k.ifEmpty { key }
-            OnePage(inset, scroll(here), true) {
-                if (k.isEmpty()) choose()
-                PageBody(p, here, Pages.pages[here], go = ::go)
+            Written(p, inset, here, true, scroll(here), Modifier.fillMaxSize()) {
+                OnePage(inset, scroll(here), true) {
+                    if (k.isEmpty()) choose()
+                    PageBody(p, here, Pages.pages[here]) { show(deeper(path, it)) }
+                }
             }
         }
     }
     val inner = !wide && path.isNotEmpty()
-    TopBar(p, inset.calculateTopPadding(), if (inner) Pages.pages[open]?.title.orEmpty() else null, onLeft = { if (inner) back() else onMenu() }, onFind = onFind)
+    TopBar(p, inset.calculateTopPadding(), if (inner) titleOf(open) else null, onLeft = { if (inner) path = path.substringBeforeLast('|', "") else onMenu() }, onFind = onFind)
 }
 
 /** From one page to the next: deeper comes from the right, back goes to the right. Short, and nothing with movement switched off. */
@@ -266,6 +284,12 @@ internal fun leads(c: Can): Boolean = c.words.startsWith("Write to it") || c.wor
 
 @Composable
 internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.ALL, lit: String = "", go: (String) -> Unit) {
+    if (key == PHONE) return PhoneCards(p)
+    if (key == CHECK) return CheckCards(p)
+    if (key == SETTINGS && part != Part.RIGHT) {
+        PhoneRows(p, lit, go)
+        if (Pages.sections == null) return      // (an older Axiom has no pages: then this phone is all there is to set)
+    }
     if (page == null) {
         val why = Pages.trouble[key]
         if (why == null) Skeleton(p, figure = part != Part.RIGHT)
@@ -275,11 +299,11 @@ internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.AL
         }
         return
     }
-    if (page.key == TALK) {      // a chat: what was said, then the place to write, then the rest
-        Blocks(p, page, 0..0, lit, go)
-        Say(p)
+    if (page.key == TALK) {      // a chat: what was said, the newest at the end, and the place to write under it (Written)
         Blocks(p, page, 1 until page.blocks.size, lit, go)
         Doing(p, page.can.filter { it.ask.firstOrNull() != "form" }, late = Pages.late(key))
+        Blocks(p, page, 0..0, lit, go)
+        Spacer(Modifier.height(Std.PRESS + lift(WindowInsets.navigationBars.asPaddingValues())))
         return
     }
     val main = page.can.firstOrNull(::leads)
@@ -325,23 +349,42 @@ internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.AL
 private const val TALK = "talk"
 private const val AGENT = "agent"
 
+/** How much higher than the five signs the keyboard is; 0 without one. */
+@Composable
+private fun lift(low: PaddingValues): Dp = (WindowInsets.ime.asPaddingValues().calculateBottomPadding() - low.calculateBottomPadding() - Std.BAR).coerceAtLeast(0.dp)
+
+/** A page in its place. The talk has the field to write in at its lower edge, over the five signs or over the keyboard, and it opens at the newest word. */
+@Composable
+internal fun Written(p: Palette, inset: PaddingValues, key: String, bar: Boolean, scroll: ScrollState, modifier: Modifier, content: @Composable () -> Unit) {
+    if (key != TALK || Pages.pages[TALK] == null) return Box(modifier) { content() }
+    LaunchedEffect(scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
+    Box(modifier) {
+        content()
+        Column(Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(p.bg).padding(start = Std.PAGE, end = Std.PAGE, top = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Say(p)
+            Spacer(Modifier.height(8.dp + inset.calculateBottomPadding() + (if (bar) Std.BAR else 0.dp) + lift(inset)))
+        }
+    }
+}
+
 /** His words to the agent. They go out after his finger, like everything the app does. */
 @Composable
 private fun Say(p: Palette) {
     var now by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Acts.step) { if (Acts.step == Acts.Step.END && Acts.ending == "told") now = "" }
-    Box(Modifier.fillMaxWidth().heightIn(min = Std.PRESS).pill(p.soft, 16.dp).padding(16.dp)) {
-        if (now.isEmpty()) Tx(Ty.TEXT, "Write to the agent", p.mut)
-        Unlearned {
-            BasicTextField(
-                now, { now = it.take(900) }, Modifier.fillMaxWidth().semantics { contentDescription = "Write to the agent" }, textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
-            )
+    val ready = now.isNotBlank()
+    Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().heightIn(min = Std.PRESS).pill(p.soft, 26.dp).padding(start = 20.dp, end = 2.dp), verticalAlignment = Alignment.Bottom) {
+        Box(Modifier.weight(1f).padding(vertical = 16.dp)) {
+            if (now.isEmpty()) Tx(Ty.TEXT, "Write to the agent", p.mut, lines = 1)
+            Unlearned {
+                BasicTextField(
+                    now, { now = it.take(900) }, Modifier.fillMaxWidth().semantics { contentDescription = "Write to the agent" }, textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false), maxLines = 5,
+                )
+            }
         }
-    }
-    Spacer(Modifier.height(Std.GAP))
-    if (now.isNotBlank()) {
-        Press(p, "Send") { Acts.begin(listOf("cmd", "agent"), mapOf("words" to now.trim())) }
-        Spacer(Modifier.height(Std.GAP))
+        Box(Modifier.padding(vertical = 2.dp).size(Std.TOUCH).touch(p, "Send", round = 24.dp, on = ready) { Acts.begin(listOf("cmd", "agent"), mapOf("words" to now.trim())) }, contentAlignment = Alignment.Center) {
+            Box(Modifier.size(36.dp).pill(if (ready) p.acc else Color.Transparent, 18.dp), contentAlignment = Alignment.Center) { SignOf("send", if (ready) p.accInk else p.mut, ink = true) }
+        }
     }
 }
 
