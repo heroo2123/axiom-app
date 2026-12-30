@@ -1,0 +1,349 @@
+package axiom.lite.app.ui
+
+import androidx.compose.animation.core.AnimationSpec
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import axiom.lite.app.core.Can
+
+/**
+ * The one layout of the app. Every measure is here, on a grid of 4; no screen sets its own. The same numbers draw the pictures that are measured before a version goes out
+ * (Axiom's own notes, APP_LAYOUT_027.md).
+ */
+object Std {
+    val PAGE = 16.dp        // left and right of a page, and between two columns
+    val GAP = 12.dp         // between two cards, and between a card and a button
+    val INNER = 20.dp       // inside a card, on all four sides
+    val TITLE = 16.dp       // from the title of a card to what follows
+    val ROW_V = 12.dp       // above and below the words of a row
+    val ROW = 48.dp         // a row is at least that high
+    val LIST = 8.dp         // what a card gives its rows above and below: with the row's own 12 it is 20 again
+    val SIGN = 24.dp        // a sign before a row, and 12 after it
+    val COIN = 36.dp
+    val SIGN_GAP = 12.dp
+    val ARROW = 20.dp       // the column of the arrows: its right edge is the inner margin of the card
+    val HEAD = 56.dp        // the header
+    val BAR = 64.dp         // the five signs
+    val TOUCH = 48.dp       // nothing that can be touched is smaller
+    val PRESS = 52.dp       // a button with a colour of its own
+    val ROUND = 20.dp       // the corner of a card
+    val SMALL = 12.dp       // the corner of what stands inside a card
+    const val LONG = 18     // a value with more letters is a sentence: it stands under its name
+    private const val MS = 250
+
+    /** The one movement of pages, sheets and the menu; none when Android's movement is switched off. */
+    fun <T> move(): AnimationSpec<T> = tween(if (moves) MS else 0)
+}
+
+/** The few sizes of letters there are. */
+enum class Ty(val size: Float, val line: Float, val weight: FontWeight, val tight: Float = 0f) {
+    FIGURE(40f, 48f, FontWeight.SemiBold, -0.03f), LARGE(28f, 36f, FontWeight.SemiBold, -0.02f), TITLE(17f, 24f, FontWeight.SemiBold, -0.01f),
+    ROW(15f, 24f, FontWeight.Medium), BODY(15f, 24f, FontWeight.Normal), TEXT(15f, 20f, FontWeight.Normal), NOTE(13f, 18f, FontWeight.Normal), TAB(11f, 16f, FontWeight.Medium),
+}
+
+@Composable
+fun Tx(t: Ty, text: String, c: Color, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start, lines: Int = Int.MAX_VALUE, weight: FontWeight = t.weight) =
+    T(text, c, modifier, t.size, weight, align, lines, t.tight, t.line / t.size)
+
+/** What can be touched: a knock, and as long as the finger lies on it, it is a little brighter (or darker in the light look). [out]: how far that light goes over its left and right edge. */
+@Composable
+fun Modifier.touch(p: Palette, name: String = "", round: Dp = Std.SMALL, out: Dp = 0.dp, on: Boolean = true, go: () -> Unit): Modifier {
+    val view = LocalView.current
+    val from = remember { MutableInteractionSource() }
+    val down by from.collectIsPressedAsState()
+    val lit by animateFloatAsState(if (down) 1f else 0f, tween(if (down || !moves) 0 else 180), label = "touched")
+    val shade = if (p.dark) Color.White else Color.Black
+    return this.drawBehind {
+        if (lit > 0f) drawRoundRect(shade, Offset(-out.toPx(), 0f), Size(size.width + 2 * out.toPx(), size.height), CornerRadius(round.toPx()), alpha = 0.07f * lit)
+    }.clickable(interactionSource = from, indication = null, enabled = on) {
+        Knock.tap(view)
+        go()
+    }.then(if (name.isEmpty()) Modifier else Modifier.semantics { contentDescription = name })
+}
+
+// ================================================================================================ signs
+/** One family: a grid of 24, a line of 1.7, round ends. */
+object LineSigns {
+    private val drawn = HashMap<String, Path>()
+    private val lines = mapOf(
+        "menu" to "M4 7H20M4 12H20M4 17H20",
+        "search" to "M4.5 10.5A6 6 0 1 0 16.5 10.5A6 6 0 1 0 4.5 10.5M15 15L20 20",
+        "back" to "M14.5 5L7.5 12L14.5 19",
+        "close" to "M6 6L18 18M18 6L6 18",
+        "ok" to "M5 12.5L10 17.5L19.5 7",
+        "home" to "M4 11L12 4L20 11V18.5Q20 20 18.5 20H5.5Q4 20 4 18.5Z",
+        "trades" to "M8 20V5M4 9L8 5L12 9M16 4V19M12 15L16 19L20 15",
+        "agent" to "M8 5H16Q20 5 20 9V12.5Q20 16.5 16 16.5H13L9 20V16.5H8Q4 16.5 4 12.5V9Q4 5 8 5M9.5 10.8h.01M14.5 10.8h.01",
+        "money" to "M6.5 7H17.5Q20.5 7 20.5 10V16.5Q20.5 19.5 17.5 19.5H6.5Q3.5 19.5 3.5 16.5V10Q3.5 7 6.5 7M5 7L15.5 4V7M16.5 13.2h.01",
+        "settings" to "M4 8H12.5M17.5 8H20M4 16H6.5M11.5 16H20M17.5 8A2.5 2.5 0 1 1 12.5 8A2.5 2.5 0 1 1 17.5 8M11.5 16A2.5 2.5 0 1 1 6.5 16A2.5 2.5 0 1 1 11.5 16",
+        "messages" to "M6 17V11A6 6 0 0 1 18 11V17L19.5 18.5H4.5ZM10 21H14",
+        "calendar" to "M6.5 5.5H17.5Q20 5.5 20 8V17.5Q20 20 17.5 20H6.5Q4 20 4 17.5V8Q4 5.5 6.5 5.5M8.5 3.5V7M15.5 3.5V7M4 10.5H20",
+        "lab" to "M9 4H15M10 4V10L4.8 18Q4 20 6 20H18Q20 20 19.2 18L14 10V4M7.5 15H16.5",
+        "research" to "M4 19V13M9.3 19V8M14.6 19V11M20 19V5",
+        "signal" to "M12 13.5h.01M8.5 17A5 5 0 0 1 8.5 10M15.5 10A5 5 0 0 1 15.5 17M5.5 20A9.3 9.3 0 0 1 5.5 7M18.5 7A9.3 9.3 0 0 1 18.5 20",
+        "alarm" to "M5 13A7 7 0 1 0 19 13A7 7 0 1 0 5 13M12 9V13L14.5 15M3.5 7.5L6.5 4.5M20.5 7.5L17.5 4.5",
+        "autopilot" to "M4 6H9V11H14V16H20",
+        "papers" to "M7 3.5H14L18.5 8V18.5Q18.5 20.5 16.5 20.5H7.5Q5.5 20.5 5.5 18.5V5.5Q5.5 3.5 7 3.5M14 3.5V8H18.5M9 13H15M9 16.5H13",
+        "accounts" to "M5.5 8.5A3.5 3.5 0 1 0 12.5 8.5A3.5 3.5 0 1 0 5.5 8.5M3 19.5Q3 14.5 9 14.5Q15 14.5 15 19.5M15.5 5.3A3.5 3.5 0 0 1 15.5 11.7M18 14.9Q21 15.9 21 19.5",
+        "server" to "M6 4.5H18Q20 4.5 20 6.5V9Q20 11 18 11H6Q4 11 4 9V6.5Q4 4.5 6 4.5M6 13H18Q20 13 20 15V17.5Q20 19.5 18 19.5H6Q4 19.5 4 17.5V15Q4 13 6 13M7.5 7.75h.01M7.5 16.25h.01",
+        "learn" to "M12 6.5Q9 4.5 4 5V18.5Q9 18 12 20Q15 18 20 18.5V5Q15 4.5 12 6.5V20",
+        "phone" to "M9 3.5H15Q17.5 3.5 17.5 6V18Q17.5 20.5 15 20.5H9Q6.5 20.5 6.5 18V6Q6.5 3.5 9 3.5M11 17.5H13",
+        "lock" to "M7 11H17Q19 11 19 13V18Q19 20 17 20H7Q5 20 5 18V13Q5 11 7 11M8 11V8A4 4 0 0 1 16 8V11",
+        "plus" to "M12 5V19M5 12H19",
+        "pen" to "M5 19L6 15L16 5L19 8L9 18ZM13.5 7.5L16.5 10.5",
+        "copy" to "M10.5 8.5H17.5Q19.5 8.5 19.5 10.5V17.5Q19.5 19.5 17.5 19.5H10.5Q8.5 19.5 8.5 17.5V10.5Q8.5 8.5 10.5 8.5M5.5 15.5Q4.5 15 4.5 13.5V6.5Q4.5 4.5 6.5 4.5H13.5Q15 4.5 15.5 5.5",
+        "tag" to "M4.5 5.5V12L12.5 20L20 12.5L12 4.5H5.5Q4.5 4.5 4.5 5.5M8.5 8.5h.01",
+        "keep" to "M7 4.5H17V20L12 16L7 20Z",
+        "pause" to "M9 6V18M15 6V18",
+        "play" to "M8 5.5L18.5 12L8 18.5Z",
+        "stop" to "M4 12A8 8 0 1 0 20 12A8 8 0 1 0 4 12M9.5 9.5H14.5V14.5H9.5Z",
+        "layers" to "M12 4L20 8.5L12 13L4 8.5ZM4 12.5L12 17L20 12.5M4 16.5L12 21L20 16.5",
+        "past" to "M5 12A7.5 7.5 0 1 0 7.5 6.5L5 9M5 5V9H9M12.5 8.5V12.5L15.5 14",
+        "level" to "M4.5 17A8.5 8.5 0 1 1 19.5 17M12 13.5L15.5 9.5",
+        "list" to "M9 6.5H20M9 12H20M9 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01",
+        "grow" to "M9 4H4V9M15 4H20V9M9 20H4V15M15 20H20V15",
+        "info" to "M12 11V16M12 8h.01M4 12A8 8 0 1 0 20 12A8 8 0 1 0 4 12",
+    )
+
+    /** A sign that a newer server names and this version does not know is the plain list. */
+    fun path(name: String): Path = drawn.getOrPut(name) { PathParser().parsePathString(lines[name] ?: lines.getValue("list")).toPath() }
+
+    /** The sign of an action: from what it asks for, and where that says nothing, from its words. */
+    fun of(c: Can): String {
+        val what = c.ask.getOrElse(1) { "" }
+        return when {
+            c.red -> "stop"
+            c.words.startsWith("Pause") -> "pause"
+            c.words.startsWith("Resume") || c.words.startsWith("Let it") -> "play"
+            what.startsWith("botedit") || what == "agent:words" || c.words.startsWith("Change") -> "pen"
+            what.startsWith("botcopy") -> "copy"
+            what.startsWith("botrename") || c.words.startsWith("Rename") -> "tag"
+            what.startsWith("botpreset") || c.words.startsWith("Keep") -> "keep"
+            c.words.startsWith("New ") || what == "buy" -> "plus"
+            "memory" in c.words -> "layers"
+            "talks" in c.words -> "past"
+            "level" in c.words -> "level"
+            else -> "list"
+        }
+    }
+}
+
+/** [ink]: without the empty room around it, so that its line and not its room stands on the margin (18 wide). */
+@Composable
+fun SignOf(name: String, c: Color, modifier: Modifier = Modifier, ink: Boolean = false) {
+    val path = remember(name) { LineSigns.path(name) }
+    Canvas(modifier.size(if (ink) 18.dp else 24.dp)) {
+        val k = size.width / (if (ink) 18f else 24f)
+        withTransform({
+            scale(k, k, Offset.Zero)
+            if (ink) translate(-3f, -3f)
+        }) { drawPath(path, c, style = Stroke(1.7f, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
+    }
+}
+
+/** A sign at the right end of a title. It is as high as the title, and still 48 by 48 can be touched: the room above it in the card, and 4 below. */
+@Composable
+fun EndSign(p: Palette, sign: String, name: String, lit: Boolean = false, go: () -> Unit) {
+    Box(Modifier.size(18.dp, 24.dp), contentAlignment = Alignment.Center) {
+        Box(Modifier.requiredSize(Std.TOUCH).offset(y = (-8).dp).touch(p, name, round = 24.dp, go = go))
+        SignOf(sign, if (lit) p.acc else p.mut, ink = true)
+    }
+}
+
+@Composable
+fun Arrow(p: Palette) {
+    Canvas(Modifier.size(6.dp, 11.dp)) {
+        val path = Path().apply {
+            moveTo(size.width * 0.14f, size.height * 0.08f)
+            lineTo(size.width * 0.86f, size.height * 0.5f)
+            lineTo(size.width * 0.14f, size.height * 0.92f)
+        }
+        drawPath(path, p.mut, style = Stroke(1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
+    }
+}
+
+// ================================================================================================ cards
+/** The title of a card: 24 high, whatever stands at its end. */
+@Composable
+fun CardTitle(p: Palette, title: String, signs: (@Composable () -> Unit)? = null) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Tx(Ty.TITLE, title, p.ink, Modifier.weight(1f))
+        if (signs != null) Row(horizontalArrangement = Arrangement.spacedBy(30.dp)) { signs() }
+    }
+}
+
+@Composable
+fun Sheet(p: Palette, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) = Card(p, modifier, PaddingValues(Std.INNER), content)
+
+/** A card of rows. [foot]: one plain sentence under them. */
+@Composable
+fun RowCard(p: Palette, title: String = "", under: String = "", foot: String = "", signs: (@Composable () -> Unit)? = null, about: String = "", content: @Composable ColumnScope.() -> Unit) {
+    val named = title.isNotEmpty() || signs != null
+    Card(p, Modifier, PaddingValues(start = Std.INNER, end = Std.INNER, top = if (named) Std.INNER else Std.LIST, bottom = if (foot.isEmpty()) Std.LIST else Std.INNER)) {
+        if (named) {
+            CardTitle(p, title, signs)
+            if (under.isNotEmpty()) Tx(Ty.TEXT, under, p.mut, Modifier.padding(top = 2.dp))
+            if (about.isNotEmpty()) About(p, about)
+            Spacer(Modifier.height(Std.TITLE - Std.ROW_V))
+        }
+        content()
+        if (foot.isNotEmpty()) Tx(Ty.NOTE, foot, p.mut, Modifier.padding(top = 4.dp))
+    }
+}
+
+@Composable
+fun About(p: Palette, words: String) = Tx(Ty.TEXT, words, p.ink, Modifier.padding(top = Std.TITLE).fillMaxWidth().pill(p.soft, Std.SMALL).padding(12.dp))
+
+/** The line between two rows; it begins where the words begin. */
+@Composable
+fun Rule(p: Palette, from: Dp = 0.dp) = Box(Modifier.padding(start = from).fillMaxWidth().height(1.dp).background(p.line))
+
+/**
+ * One row. Left a sign or a coin, then the name and what it is; right the value; behind it the arrow when the row opens something. [arrows]: another row of this card has an
+ * arrow, so the numbers of all of them stand on one line. A value that is a sentence stands under its name ([below]: all of this card do).
+ */
+@Composable
+fun RowOf(
+    p: Palette, name: String, under: String = "", value: String = "", c: Color = p.ink, valueUnder: String = "", sign: String = "", signColor: Color = p.mut, coin: String = "", ask: String = "",
+    nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null,
+) {
+    val scale = LocalDensity.current.fontScale
+    val sentence = value.isNotEmpty() && (below || value.length * scale > Std.LONG)
+    val low = under.isNotEmpty() && value.isNotEmpty() && !sentence && under.length * scale > 30      // a long word under a value gets the whole width
+    val end = if (arrows || arrow) Std.ARROW else 0.dp
+    Column(Modifier.fillMaxWidth().then(modifier).then(if (go == null) Modifier else Modifier.touch(p, out = 8.dp, go = go))) {
+        Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = Std.ROW).padding(top = Std.ROW_V, bottom = if (low) 0.dp else Std.ROW_V), verticalAlignment = Alignment.CenterVertically) {
+            if (coin.isNotEmpty()) {
+                Coin(p, coin)
+                Spacer(Modifier.width(Std.SIGN_GAP))
+            } else if (sign.isNotEmpty()) {
+                Box(Modifier.width(Std.SIGN)) { SignOf(sign, signColor, ink = true) }
+                Spacer(Modifier.width(Std.SIGN_GAP))
+            }
+            Column(Modifier.weight(1f)) {
+                if (ask.isNotEmpty()) Tx(Ty.NOTE, ask, p.acc, weight = FontWeight.SemiBold)
+                Tx(Ty.ROW, name, nameColor)
+                if (sentence) Tx(Ty.TEXT, value, c)
+                if (under.isNotEmpty() && !low) Tx(Ty.NOTE, under, p.mut)
+            }
+            if (value.isNotEmpty() && !sentence) {
+                Column(Modifier.padding(start = 12.dp), horizontalAlignment = Alignment.End) {
+                    Tx(Ty.ROW, value, c, align = TextAlign.End, lines = 1)
+                    if (valueUnder.isNotEmpty()) Tx(Ty.NOTE, valueUnder, p.mut, align = TextAlign.End, lines = 1)
+                }
+            }
+            if (end > 0.dp) Box(Modifier.width(end), contentAlignment = Alignment.CenterEnd) { if (arrow) Arrow(p) }
+        }
+        if (low) Tx(Ty.NOTE, under, p.mut, Modifier.padding(end = end, bottom = Std.ROW_V))
+        if (more != null) Column(Modifier.fillMaxWidth().padding(bottom = Std.ROW_V), content = more)
+    }
+}
+
+/** What can be done here: rows with a sign. What stops or closes something stands apart from them, last and in red. */
+@Composable
+fun Actions(p: Palette, can: List<Can>, go: (Can) -> Unit) {
+    val (red, other) = can.partition { it.red }
+    for (part in listOf(other, red)) {
+        if (part.isEmpty()) continue
+        RowCard(p) {
+            part.forEachIndexed { i, c ->
+                if (i > 0) Rule(p, Std.SIGN + Std.SIGN_GAP)
+                RowOf(p, c.words, sign = LineSigns.of(c), signColor = if (c.red) p.down else p.acc, nameColor = if (c.red) p.down else p.ink, arrow = false, go = { go(c) })
+            }
+        }
+        Spacer(Modifier.height(Std.GAP))
+    }
+}
+
+/** The number at the top of a page, in the middle like the sign above it. */
+@Composable
+fun Figure(p: Palette, caption: String, number: String, unit: String, c: Color, content: @Composable ColumnScope.() -> Unit = {}) {
+    Column(Modifier.fillMaxWidth().padding(top = Std.LIST, bottom = Std.INNER), horizontalAlignment = Alignment.CenterHorizontally) {
+        Tx(Ty.NOTE, caption, p.mut, align = TextAlign.Center)
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Tx(Ty.FIGURE, number, c, Modifier.alignByBaseline(), lines = 1)
+            if (unit.isNotEmpty()) Tx(Ty.ROW, unit, p.mut, Modifier.alignByBaseline(), lines = 1)
+        }
+        content()
+    }
+}
+
+@Composable
+fun Chip(p: Palette, words: String) = Tx(Ty.NOTE, words, p.ink, Modifier.padding(top = 4.dp).pill(p.soft, 14.dp).padding(horizontal = 12.dp, vertical = 5.dp), weight = FontWeight.Medium)
+
+/** While a page is read: its shape in grey, so nothing jumps when it comes. */
+@Composable
+fun Skeleton(p: Palette, figure: Boolean = true) {
+    val a = if (moves) {
+        val t = rememberInfiniteTransition(label = "reading")
+        t.animateFloat(0.45f, 1f, infiniteRepeatable(tween(900, easing = LinearEasing), RepeatMode.Reverse), label = "reading")
+    } else null
+    @Composable
+    fun bar(w: Dp, h: Dp) = Box(Modifier.size(w, h).pill(p.soft, h / 2))
+    Column(Modifier.fillMaxWidth().graphicsLayer { alpha = a?.value ?: 1f }.semantics { contentDescription = "Reading" }) {
+        if (figure) Column(Modifier.fillMaxWidth().padding(top = Std.LIST, bottom = Std.INNER), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            bar(140.dp, 12.dp)
+            bar(200.dp, 36.dp)
+        }
+        repeat(2) {
+            Sheet(p) {
+                bar(120.dp, 16.dp)
+                Spacer(Modifier.height(Std.TITLE + 4.dp))
+                Box(Modifier.fillMaxWidth().height(96.dp).pill(p.soft, Std.SMALL))
+                Spacer(Modifier.height(Std.TITLE))
+                bar(180.dp, 12.dp)
+            }
+            Spacer(Modifier.height(Std.GAP))
+        }
+    }
+}

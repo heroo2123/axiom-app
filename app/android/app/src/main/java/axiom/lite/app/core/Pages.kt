@@ -48,6 +48,9 @@ class Found(val title: String, val under: String, val go: String, val words: Str
     val all: String = "$title $under $words".lowercase()
 }
 
+/** One line of the menu: the page it opens, its name, and its sign. */
+class Goal(val key: String, val name: String, val sign: String)
+
 class Section(val name: String, val sign: String, val pages: List<Pair<String, String>>)
 
 /**
@@ -59,6 +62,10 @@ object Pages {
     var sections by mutableStateOf<List<Section>?>(null)
         private set
     val pages = mutableStateMapOf<String, Page>()
+
+    /** What the menu holds between Home and what belongs to this phone. Empty: an older Axiom; then Money still has its page "More". */
+    var menu by mutableStateOf<List<Pair<String, List<Goal>>>>(emptyList())
+        private set
 
     /** Everything there is, by name (the page "find"). */
     var find by mutableStateOf<List<Found>>(emptyList())
@@ -85,6 +92,7 @@ object Pages {
     fun clear() {
         old.clear()
         sections = null
+        menu = emptyList()
         find = emptyList()
         pages.clear()
         trouble.clear()
@@ -102,11 +110,13 @@ object Pages {
         Api.scope.launch {
             val j = JSONObject(c.assets.open("pages.json").use { String(it.readBytes()) })
             val s = readSections(j.getJSONObject("index"))
+            val g = readMenu(j.getJSONObject("index"))
             val p = j.keys().asSequence().filter { it != "index" && it != FIND }.associateWith { readPage(j.getJSONObject(it)) }
             val f = readFind(j.getJSONObject(FIND))
             withContext(Dispatchers.Main) {
                 if (made) {
                     sections = s
+                    menu = g
                     pages.putAll(p)
                     find = f
                 }
@@ -128,10 +138,12 @@ object Pages {
         try {
             Api.news("$base/api/page/index", secret, indexMark)?.let { (j, mark) ->
                 val s = readSections(j)
+                val g = readMenu(j)
                 val m = j.optJSONObject("marks")?.let { o -> o.keys().asSequence().associateWith { k -> o.optString(k) } }.orEmpty()
                 withContext(Dispatchers.Main) {
                     if (Vault.secret == secret) {
                         sections = s
+                        menu = g
                         marks = m
                         indexMark = mark
                     }
@@ -139,7 +151,10 @@ object Pages {
             }
         } catch (e: Api.Refused) {
             if (e.code != 404) throw e
-            withContext(Dispatchers.Main) { sections = null }
+            withContext(Dispatchers.Main) {
+                sections = null
+                menu = emptyList()
+            }
             return
         }
         refresh(base, secret, true)
@@ -185,6 +200,10 @@ object Pages {
     private fun readSections(j: JSONObject): List<Section> = j.getJSONArray("sections").objects().map { s ->
         Section(s.str("name"), s.str("sign"), s.getJSONArray("pages").lists().map { it.getString(0) to it.getString(1) })
     }.filter { it.pages.isNotEmpty() }.take(3)
+
+    private fun readMenu(j: JSONObject): List<Pair<String, List<Goal>>> = j.optJSONArray("menu")?.lists().orEmpty().map { g ->
+        g.getString(0) to g.getJSONArray(1).lists().map { Goal(it.getString(0), it.getString(1), it.getString(2)) }
+    }.filter { it.second.isNotEmpty() }
 
     private fun readFind(j: JSONObject): List<Found> = j.getJSONArray("rows").objects().map { Found(it.str("title"), it.str("under"), it.str("go"), it.str("words")) }
 
