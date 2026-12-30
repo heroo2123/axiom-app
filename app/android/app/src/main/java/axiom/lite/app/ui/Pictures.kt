@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Bars
 import axiom.lite.app.core.Block
 import axiom.lite.app.core.Frames
+import axiom.lite.app.core.Share
 import axiom.lite.app.core.Store
 import kotlin.math.abs
 import kotlin.math.ln

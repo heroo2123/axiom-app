@@ -378,8 +378,10 @@ private fun StandView(p: Palette, d: Stand, grow: Animatable<Float, *>) {
             val long = word(m, name, a - 9.dp.toPx(), places[i], if (kind == "now") p.ink else p.mut, right = true, strong = kind == "now")
             if (kind == "done") {      // it was reached
                 val k = 12.dp.toPx() / 24f
+                val x0 = a - 11.dp.toPx() - long - 12.dp.toPx()      // (no measure can be turned into pixels inside withTransform)
+                val y0 = places[i] - 6.dp.toPx()
                 withTransform({
-                    translate(a - 11.dp.toPx() - long - 12.dp.toPx(), places[i] - 6.dp.toPx())
+                    translate(x0, y0)
                     scale(k, k, Offset.Zero)
                 }) { drawPath(LineSigns.path("ok"), p.up, style = Stroke(3f, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
             }
