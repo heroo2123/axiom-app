@@ -72,9 +72,18 @@ object Pages {
     private var indexMark: String? = null
     private val have = HashMap<String, String?>()
     private var looks: Set<String> = emptySet()
+    private val old = mutableStateMapOf<String, Boolean>()      // read before something was done, and not looked at again since
     private var made = false      // the made-up ones are in
 
+    /** Something was done: every page that is here may show it as it was. */
+    fun doubt() {
+        pages.keys.forEach { old[it] = true }
+    }
+
+    fun late(key: String): Boolean = old[key] == true
+
     fun clear() {
+        old.clear()
         sections = null
         find = emptyList()
         pages.clear()
@@ -133,13 +142,17 @@ object Pages {
             withContext(Dispatchers.Main) { sections = null }
             return
         }
-        refresh(base, secret)
+        refresh(base, secret, true)
     }
 
-    private suspend fun refresh(base: String, secret: String) {
+    /** [sure]: the marks came a moment ago, so a page that still has its mark is as things stand now. */
+    private suspend fun refresh(base: String, secret: String, sure: Boolean = !Live.behind) {
         val (want, m, had) = withContext(Dispatchers.Main) { Triple(looks, marks, HashMap(have)) }
         for (k in want) {
-            if (had[k] != null && had[k] == m[k]) continue
+            if (had[k] != null && had[k] == m[k]) {
+                if (sure && old[k] == true) withContext(Dispatchers.Main) { old.remove(k) }
+                continue
+            }
             if (m.isNotEmpty() && k !in m) {      // a bot that has ended meanwhile
                 withContext(Dispatchers.Main) {
                     pages.remove(k)
@@ -157,6 +170,7 @@ object Pages {
                         if (f != null) find = f
                         trouble.remove(k)
                         have[k] = mark?.trim('"')
+                        old.remove(k)
                     }
                 }
             } catch (e: CancellationException) {

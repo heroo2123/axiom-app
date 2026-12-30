@@ -76,6 +76,11 @@ object Acts {
 
     private var alarmed = false
 
+    /** It is being done at this moment, whether he still looks at it or not. */
+    var running by mutableStateOf(false)
+        private set
+    private var unseen = false      // he closed the sheet while it was on its way: how it ends stands in his chat, and Home shows it
+
     private const val SOON = 400L
     private const val LATER = 2_000L
 
@@ -92,9 +97,17 @@ object Acts {
         way = ""
         wanted = emptyList()
         number = ""
+        running = false
+        unseen = false
     }
 
     fun close() {
+        if (step == Step.SENT || step == Step.TELEGRAM) {      // it goes on without the sheet
+            unseen = true
+            step = Step.REST
+            return
+        }
+        if (step == Step.END && card != null) Live.again(only = true)
         if (step == Step.END && (ending == "done" || ending == "told" && card != null) && chosen.isNotEmpty()) Forms.close()      // it is done: so is the form. After a look it stays
         job?.cancel()
         job = null
@@ -107,6 +120,8 @@ object Acts {
     /** One run after the other: what goes wrong on the way is said, never lost. */
     private fun go(work: suspend (String, String) -> Unit) {
         job?.cancel()
+        unseen = false
+        running = false
         val base = Store.base ?: return end("not", "No Axiom is connected.")
         val secret = Vault.secret ?: return end("not", "The app is locked.")
         job = Api.scope.launch(Dispatchers.Main) {
@@ -123,9 +138,18 @@ object Acts {
     }
 
     private fun end(how: String, t: String) {
+        running = false
+        if (unseen) {
+            unseen = false
+            if ((how == "done" || how == "told") && chosen.isNotEmpty()) Forms.close()
+            card = null
+            page = null
+            return Live.again()
+        }
         ending = how
         words = t
         step = Step.END
+        if (card != null) Live.again()      // what stands behind the sheet is new before he closes it
     }
 
     private suspend fun get(base: String, secret: String, what: String): JSONObject = withContext(Dispatchers.IO) { Api.get("$base/api/$what", secret) }
@@ -343,7 +367,9 @@ object Acts {
     private fun send(signed: String) {
         step = Step.SENT
         val n = number
+        val away = card?.away == true
         go { base, secret ->
+            running = true
             try {
                 for (i in 0 until 12) {
                     try {
@@ -366,7 +392,7 @@ object Acts {
                     get(base, secret, "asked/$n").also { silent = 0 }
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
-                    if (card?.away == true && (e is Api.Refused || silent >= 2)) return@go end("told", AWAY)
+                    if (away && (e is Api.Refused || silent >= 2)) return@go end("told", AWAY)
                     if (e !is java.io.IOException) throw e
                     if (++silent > 30) return@go end("unknown", "Your server does not answer. I do not know whether it was done: look at Telegram before you try again.")
                     delay(LATER)
@@ -374,18 +400,20 @@ object Acts {
                 }
                 when (j.optString("state")) {
                     "card" -> return@go end("not", "It did not reach your server. Nothing was done.")
-                    "said", "running" -> delay(SOON)
+                    "said", "running" -> {
+                        running = true
+                        delay(SOON)
+                    }
                     "telegram" -> {
-                        step = Step.TELEGRAM
+                        running = false      // nothing happens before his yes there
+                        if (!unseen) step = Step.TELEGRAM
                         delay(LATER)
                     }
                     else -> {
-                        page = j.optJSONObject("page")?.let { Pages.page(it) }
+                        page = if (unseen) null else j.optJSONObject("page")?.let { Pages.page(it) }
                         if (page != null && chosen.isNotEmpty()) Forms.close()      // his words were taken: the page stands in the place of the form
                         end(j.optString("state").let { if (it == "done" || it == "part" || it == "unknown" || it == "told") it else "not" }, j.optString("words"))
-                        Live.stop()
-                        Live.start()      // the new numbers at once
-                        if (j.optJSONObject("page")?.optBoolean("busy") == true) follow(base, secret, n)
+                        if (page != null && j.optJSONObject("page")?.optBoolean("busy") == true) follow(base, secret, n)
                         return@go
                     }
                 }

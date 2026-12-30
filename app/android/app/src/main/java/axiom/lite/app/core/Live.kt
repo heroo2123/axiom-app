@@ -58,6 +58,11 @@ object Live {
         private set
     val candles = mutableStateMapOf<String, List<Candle>>()
 
+    /** Something was done a moment ago, and what stands here is from before it. Until Home has come again, no button of it can be touched. */
+    var behind by mutableStateOf(false)
+        private set
+    @Volatile private var soon = 0      // that many rounds more follow quickly: what was done can have an effect a few seconds later
+
     /** The last week as it was measured, every quarter of an hour: [time, the account, the same money in Bitcoin]. */
     var week by mutableStateOf<List<DoubleArray>>(emptyList())
         private set
@@ -77,6 +82,19 @@ object Live {
 
     private const val HOME_MS = 15_000L
     private const val LINE_EVERY = 4
+    private const val SOON_MS = 3_000L
+
+    /** After every act, and when its sheet closes: everything is read again now, not in the next round. [only]: nothing has happened since the last look, so the buttons stay. */
+    fun again(only: Boolean = false) {
+        if (!Store.connected) return
+        if (!only) {
+            behind = true
+            soon = 2
+            Pages.doubt()
+        }
+        stop()
+        start()
+    }
 
     fun start() {
         if (job?.isActive == true) return
@@ -111,6 +129,7 @@ object Live {
                     Pages.round(base, secret)
                     withContext(Dispatchers.Main) {
                         trouble = ""
+                        behind = false
                         if (home != null && Store.proof("real").first != true) Store.prove("real", true, "read from ${Store.text("axiom") ?: "your Axiom"}")
                     }
                 } catch (e: CancellationException) {
@@ -119,7 +138,7 @@ object Live {
                     withContext(Dispatchers.Main) { trouble = e.message ?: "no answer" }
                 }
                 round++
-                delay(HOME_MS)
+                delay(if (behind || soon-- > 0) SOON_MS else HOME_MS)
             }
         }
     }
@@ -137,6 +156,8 @@ object Live {
         homeMark = null
         lineMark = null
         trouble = ""
+        behind = false
+        soon = 0
         candles.clear()
         asked.clear()
         week = emptyList()

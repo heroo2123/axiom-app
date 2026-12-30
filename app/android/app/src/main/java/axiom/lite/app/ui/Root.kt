@@ -744,10 +744,7 @@ private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Un
         Card(p) {
             T(h.paused, p.ink, size = 15f, weight = FontWeight.Medium)
             T("Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 4.dp, bottom = if (h.can.isEmpty()) 0.dp else 12.dp), 14f)
-            h.can.forEachIndexed { i, c ->
-                if (i > 0) Spacer(Modifier.height(8.dp))
-                Press(p, c.words, quiet = i > 0) { Acts.begin(c.ask) }
-            }
+            Doing(p, h.can, first = true)
         }
         Spacer(Modifier.height(12.dp))
     }

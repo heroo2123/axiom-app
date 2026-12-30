@@ -126,6 +126,7 @@ object Setup {
         if (sample) return clear()
         left = true
         open = false
+        Live.again()      // Home names the step that waits
         job?.cancel()
         job = null
         keeping = false
@@ -135,10 +136,7 @@ object Setup {
     /** From "Axiom is on" to his account. */
     fun finish() {
         clear()
-        if (Store.connected) {
-            Live.stop()
-            Live.start()
-        }
+        Live.again()
     }
 
     // ================================================================================ from step to step
@@ -227,8 +225,6 @@ object Setup {
             if (Acts.ending == "done") {
                 on = last
                 Acts.close()
-                Live.stop()
-                Live.start()
             }
         } else if (Acts.step == Acts.Step.REST && on == null && now != null) {
             again()

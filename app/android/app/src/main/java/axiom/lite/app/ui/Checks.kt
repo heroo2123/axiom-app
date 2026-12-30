@@ -188,13 +188,13 @@ private fun Line(p: Palette, ok: Boolean?, title: String, words: String) {
 }
 
 @Composable
-fun Press(p: Palette, text: String, quiet: Boolean = false, go: () -> Unit) {
+fun Press(p: Palette, text: String, quiet: Boolean = false, on: Boolean = true, go: () -> Unit) {
     val view = LocalView.current
     Box(
-        Modifier.fillMaxWidth().height(52.dp).pill(if (quiet) p.soft else p.acc, 15.dp).clickable {
+        Modifier.fillMaxWidth().height(52.dp).pill(if (quiet) p.soft else p.acc, 15.dp).clickable(enabled = on) {
             Knock.tap(view)
             go()
         },
         contentAlignment = Alignment.Center,
-    ) { T(text, if (quiet) p.ink else p.accInk, size = 15f, weight = FontWeight.SemiBold) }
+    ) { T(text, if (!on) p.mut else if (quiet) p.ink else p.accInk, size = 15f, weight = FontWeight.SemiBold) }
 }

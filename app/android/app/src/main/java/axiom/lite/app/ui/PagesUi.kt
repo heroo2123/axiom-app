@@ -172,12 +172,12 @@ internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go:
         Blocks(p, page, 0..0, go)
         Say(p)
         Blocks(p, page, 1 until page.blocks.size, go)
-        Doing(p, page.can.filter { it.ask.firstOrNull() != "form" })
+        Doing(p, page.can.filter { it.ask.firstOrNull() != "form" }, late = Pages.late(key))
         return
     }
     if (page.can.isNotEmpty()) {
         Blocks(p, page, if (some == null) 0..0 else some, go)      // the first picture, what can be done, and then the rest
-        Doing(p, page.can)
+        Doing(p, page.can, late = Pages.late(key))
         if (some == null) Blocks(p, page, 1 until page.blocks.size, go)
     } else {
         Blocks(p, page, some, go)

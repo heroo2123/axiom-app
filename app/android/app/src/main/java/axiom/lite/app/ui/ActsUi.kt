@@ -47,6 +47,7 @@ import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Api
 import axiom.lite.app.core.Can
+import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -56,8 +57,13 @@ import java.util.UUID
 
 /** The buttons for what can be done here. Each leads to a card first; nothing happens by touching one. [his]: this page came after his finger, so a button of it may copy a text or open the browser. */
 @Composable
-fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false) {
+fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, late: Boolean = false, first: Boolean = false) {
     if (can.isEmpty() && note.isEmpty()) return
+    if (can.isNotEmpty() && !his && (late || Live.behind || Acts.running)) {      // something was done a moment ago: the old buttons are not offered again
+        Press(p, "Updating\u2026", quiet = true, on = false) { }
+        Spacer(Modifier.height(12.dp))
+        return
+    }
     val here = LocalContext.current
     if (note.isNotEmpty()) T(note, p.mut, Modifier.fillMaxWidth().padding(bottom = 10.dp), 14f, align = TextAlign.Center)
     if (can.size > 3) {      // many ways to begin: two beside each other
@@ -70,7 +76,7 @@ fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false) {
         }
     } else {
         can.forEach {
-            Press(p, it.words, quiet = true) { tapped(here, it, his) }
+            Press(p, it.words, quiet = !(first && it === can[0])) { tapped(here, it, his) }
             Spacer(Modifier.height(8.dp))
         }
     }
