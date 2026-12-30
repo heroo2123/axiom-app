@@ -205,12 +205,13 @@ private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
     val hi = if (d.zero && d.calm) far else if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else if (d.whole > 0) d.whole else d.rows.maxOfOrNull { it.value } ?: 0.0
     Column(verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
         d.rows.forEach { r ->
+            val none = r.words.any { it.isDigit() } && r.words.none { it in '1'..'9' }      // it says 0: then no bar says anything else
             Column {
                 Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Tx(Ty.BODY, r.name, p.ink, Modifier.weight(1f))
                     Tx(Ty.ROW, r.words, hue(p, r.tone, p.ink), align = TextAlign.End)
                 }
-                OneBar(p, r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f), if (!d.zero || d.calm) p.acc else if (r.value < 0) p.down else p.up, track = d.whole > 0)
+                OneBar(p, if (none) 0.0 else r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f), if (!d.zero || d.calm) p.acc else if (r.value < 0) p.down else p.up, track = d.whole > 0)
             }
         }
     }
@@ -252,6 +253,27 @@ internal fun apart(at: List<Float>, room: Float, low: Float, high: Float): List<
         next = out[i]
     }
     return out.toList()
+}
+
+/** Where words of the width [wide] stand clear of a line that is drawn through [line]: above or under the height [at], as far left as can be. Else where the line crosses them least. */
+internal fun freeOf(line: List<Offset>, wide: Float, all: Float, at: Float, off: Float, half: Float): Pair<Float, Float> {
+    var best = 0f to at - off
+    var least = Int.MAX_VALUE
+    for (k in 0..8) {
+        val left = (all - wide).coerceAtLeast(0f) * k / 8f
+        for (y in listOf(at - off, at + off)) {
+            val hits = (1 until line.size).count { i ->
+                val a = line[i - 1]
+                val b = line[i]
+                b.x > left - half && a.x < left + wide + half && max(a.y, b.y) > y - half && min(a.y, b.y) < y + half
+            }
+            if (hits < least) {
+                least = hits
+                best = left to y
+            }
+        }
+    }
+    return best
 }
 
 // ================================================================================================ a grid's orders
@@ -316,7 +338,7 @@ private fun StepsView(p: Palette, d: Steps, grow: Animatable<Float, *>) {
         val dash = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
         val lines = d.marks.map { y(it.price) }
         val large = fontScale.coerceIn(1f, 1.4f)      // the two lines of a mark, the name and the price, keep their distance when the letters are large
-        val places = apart(lines, 29.dp.toPx() * large, top * large, bottom - 8.dp.toPx() * large)
+        val places = apart(lines, 33.dp.toPx() * large, top * large, bottom - 8.dp.toPx() * large)
         d.marks.forEachIndexed { i, k ->
             val now = k.name == "Now"
             val c = if (now) p.ink else if (k.name == "Stop") p.down else p.mut
@@ -483,12 +505,11 @@ private fun CourseView(p: Palette, d: Course, grow: Animatable<Float, *>) {
                 val at = y(it.price)
                 drawLine(p.acc, Offset(0f, at), Offset(w, at), 1.5.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx())))
                 // its words lie where the line is furthest away
-                val under = d.points.filter { q -> x(q.first) < w * 0.6f }.count { q -> q.second > it.price } * 2 > d.points.count { q -> x(q.first) < w * 0.6f }
                 val t = "${it.name} ${axis(it.price, hi - lo)}"
-                val mid = at + (if (under) 11 else -11).dp.toPx()
-                val wide = m.measure(t, style(p.acc, LABEL, FontWeight.SemiBold, height = 1.2f)).size.width.toFloat()
-                drawRoundRect(p.card, Offset(0f, mid - 8.dp.toPx()), Size(wide + 6.dp.toPx(), 16.dp.toPx()), CornerRadius(4.dp.toPx()), alpha = 0.88f)      // the price may run behind it
-                word(m, t, 0f, mid, p.acc, strong = true)
+                val wide = m.measure(typo(t), style(p.acc, LABEL, FontWeight.SemiBold, height = 1.2f), softWrap = false, maxLines = 1).size.width.toFloat()
+                val line = d.points.map { q -> Offset(x(q.first), y(q.second)) }
+                val (left, mid) = freeOf(line, wide, w, at, 11.dp.toPx(), 9.dp.toPx())
+                word(m, t, left, mid, p.acc, strong = true)
             }
         }
         if (d.columns.isNotEmpty()) {

@@ -237,10 +237,23 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
                         val fill = Brush.verticalGradient(listOf(p.acc.copy(alpha = if (p.dark) 0.16f else 0.12f), p.acc.copy(alpha = 0f)), 24.dp.toPx(), low)
                         /** The highest or the lowest value, beside its place, and beyond the other line where that runs close by. */
                         fun name(i: Int, up: Boolean): Put {
-                            val near = (maxOf(0, i - 12)..minOf(end, i + 12)).map { o.y(o.c[it]) }.takeIf { n > 0.5f }.orEmpty() + o.y(o.v[i])
-                            val y = if (up) near.min() - 13.dp.toPx() else near.max() + 13.dp.toPx()
-                            val v = o.v[i].toDouble()
-                            return put(m, num(v, if (o.v.max() < 10f) 2 else 0), o.x(i), y.coerceIn(8.dp.toPx(), low - 6.dp.toPx()), p.acc, strong = true, within = size.width)
+                            val t = num(o.v[i].toDouble(), if (o.v.max() < 10f) 2 else 0)
+                            fun at(y: Float) = put(m, t, o.x(i), y, p.acc, strong = true, within = size.width)
+                            val first = at(0f)
+                            val room = first.at.x - 4.dp.toPx()..first.at.x + first.text.size.width + 4.dp.toPx()
+                            val other = if (n > 0.5f) (1..end).filter { o.x(it) >= room.start && o.x(it - 1) <= room.endInclusive }.map { o.y(o.c[it - 1]) to o.y(o.c[it]) } else emptyList()
+                            val from = o.y(o.v[i]) + (if (up) -13 else 13).dp.toPx()
+                            val far = if (up) 8.dp.toPx() else low - 6.dp.toPx()
+                            val step = (if (up) -1 else 1).dp.toPx()
+                            var y = from.coerceIn(8.dp.toPx(), low - 6.dp.toPx())
+                            while (other.any { (a, b) -> maxOf(a, b) > y - 9.dp.toPx() && minOf(a, b) < y + 9.dp.toPx() }) {      // as near to its own point as the other line lets it
+                                if ((far - y) * step <= 0) {
+                                    y = from.coerceIn(8.dp.toPx(), low - 6.dp.toPx())      // the other line leaves no room at all: beside its own point it is still read best
+                                    break
+                                }
+                                y += step
+                            }
+                            return at(y)
                         }
                         val hi = o.v.indices.maxBy { o.v[it] }
                         val lo = o.v.indices.minBy { o.v[it] }
@@ -269,7 +282,7 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
                 Finger(p, cur) { size -> geo(size, from, to, fromB, toB, t.value, b.value, g.value, cur.real > 0) }
             }
         }
-        if (LocalDensity.current.fontScale > 1.3f) {      // large letters: one under the other
+        if (LocalDensity.current.fontScale > 1.2f) {      // large letters: one under the other
             Key(p, "Your account", p.acc, Modifier.fillMaxWidth())
             Spacer(Modifier.height(8.dp))
             Key(p, "Bitcoin", p.btc, Modifier.fillMaxWidth(), coin) { Store.flipCoin() }
@@ -471,7 +484,8 @@ fun Candles(p: Palette, o: Position, candles: List<Candle>, modifier: Modifier =
                 add(Mark("Now", o.now, true))
                 if (o.stop != null) add(Mark("Stop", o.stop, false))
             }.filter { it.at in lo..hi }.sortedByDescending { it.at }
-            val gap = 31.dp.toPx()
+            val large = fontScale.coerceIn(1f, 1.4f)      // the name and the price under it keep their distance when the letters are large
+            val gap = 33.dp.toPx() * large
             val ys = FloatArray(marks.size) { y(marks[it].at) }
             repeat(6) {
                 for (i in 1 until ys.size) {
@@ -483,8 +497,8 @@ fun Candles(p: Palette, o: Position, candles: List<Candle>, modifier: Modifier =
                 }
             }
             val texts = marks.flatMapIndexed { i, k ->
-                val ly = ys[i].coerceIn(14.dp.toPx(), size.height - 14.dp.toPx())
-                listOf(put(m, k.name, size.width, ly - 7.dp.toPx(), p.mut, right = true), put(m, price(k.at), size.width, ly + 7.dp.toPx(), if (k.now) p.acc else p.ink, right = true, strong = true))
+                val ly = ys[i].coerceIn(14.dp.toPx() * large, size.height - 14.dp.toPx() * large)
+                listOf(put(m, k.name, size.width, ly - 7.dp.toPx() * large, p.mut, right = true), put(m, price(k.at), size.width, ly + 7.dp.toPx() * large, if (k.now) p.acc else p.ink, right = true, strong = true))
             }
             val line = Stroke(1.2.dp.toPx())
             val dots = dash(1.5f, 4f)

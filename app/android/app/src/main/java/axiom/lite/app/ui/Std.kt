@@ -196,6 +196,7 @@ object LineSigns {
     fun of(c: Can): String {
         val what = c.ask.getOrElse(1) { "" }
         return when {
+            c.words == "Change it" -> "pen"
             c.words.startsWith("Switch it") -> "power"
             c.words.startsWith("Forget") -> "close"
             c.red || c.words.startsWith("Stop") || c.words.startsWith("End ") -> "stop"
@@ -222,16 +223,18 @@ object LineSigns {
             c.words.startsWith("Send ") -> "send"
             c.words.startsWith("Add ") || c.words == "Give it another coin" -> "plus"
             c.words == "Another coin" -> "turn"
-            c.words == "Leave it to me" -> "accounts"
+            c.words.startsWith("Leave ") -> "accounts"
             what.startsWith("lab:ask") -> "research"
             what.startsWith("lab:idea") -> "lab"
-            what == "tradingview" || what == "alerts" -> "signal"
-            what == "keys" || what == "addaccount" -> "lock"
+            what == "tradingview" || what == "alerts" || "TradingView" in c.words || " link" in c.words -> "signal"
+            what == "keys" || what == "addaccount" || c.words == "The keys" -> "lock"
             "arn me" in c.words || what.endsWith("notify_level") -> "messages"
             what == "week" || what == "month" || what == "cmd:since" -> "calendar"
             what == "cmd:statement" || what == "cmd:year" || what == "cmd:ledger" -> "papers"
             c.words.startsWith("Show") || c.words.startsWith("Read") || c.words == "Look" -> "look"
             c.words == "Count these places or not" -> "accounts"
+            "choices" in c.words || c.words.startsWith("Choose") || c.words == "How far is too far" -> "list"
+            c.words == "What it may cost" -> "money"
             "back" in c.words || c.words.startsWith("Restart") || c.words == "Count anew" -> "past"
             else -> ""
         }

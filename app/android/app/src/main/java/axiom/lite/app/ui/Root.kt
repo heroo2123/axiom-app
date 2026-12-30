@@ -205,7 +205,7 @@ private fun Welcome(a: MainActivity, p: Palette) {
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(maxHeight * 0.73f - 60.dp).graphicsLayer {
                 translationY = 14.dp.toPx() * (1 - up.value)
                 alpha = up.value
-            }.verticalScroll(rememberScrollState()).padding(horizontal = Std.PAGE).padding(bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 20.dp),
+            }.padding(bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding()).verticalScroll(rememberScrollState()).padding(horizontal = Std.PAGE).padding(bottom = Std.INNER),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -771,6 +771,7 @@ private fun HomeBar(p: Palette, inset: PaddingValues, total: Double, scroll: Scr
 /** The five signs, on the closed and on the open phone. */
 @Composable
 private fun BottomBar(p: Palette, inset: PaddingValues, at: String, more: List<Section>, modifier: Modifier, pick: (String) -> Unit) {
+    val tabs = (1.4f / LocalDensity.current.fontScale).coerceAtMost(1f)      // a fifth of the width is what a name has: beyond that its letters grow no more, and none is cut
     Column(modifier.fillMaxWidth().background(p.bg)) {
         Rule(p)
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = inset.calculateBottomPadding() + 4.dp)) {
@@ -783,7 +784,7 @@ private fun BottomBar(p: Palette, inset: PaddingValues, at: String, more: List<S
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                 ) {
                     Box(Modifier.size(56.dp, 30.dp).pill(if (i == at) p.accSoft else Color.Transparent, 15.dp), contentAlignment = Alignment.Center) { SignOf(i, if (i == at) p.ink else p.mut) }
-                    Tx(Ty.TAB, n, if (i == at) p.ink else p.mut, lines = 1)
+                    T(n, if (i == at) p.ink else p.mut, size = Ty.TAB.size * tabs, weight = Ty.TAB.weight, lines = 1, height = Ty.TAB.line / Ty.TAB.size)
                 }
             }
         }

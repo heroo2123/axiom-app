@@ -54,11 +54,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Canvas as GraphicsCanvas
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
@@ -97,12 +99,6 @@ import axiom.lite.app.core.Day
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.conflate
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.Instant
 import java.time.LocalDate
@@ -118,6 +114,12 @@ import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.pow
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val DAY = 86_400.0
 private const val FIRST = 1_502_928_000.0      // 17 Aug 2017: the first day there are prices for
@@ -780,7 +782,9 @@ private fun DrawScope.paint(s: Scene, p: Palette, m: Ink) {
         used += place
         drawRect(c, Offset(w + 2 * u, place - 8 * u), Size(AXIS * u - 2 * u, 16 * u))
         word(m, if (s.hide) percent(v / base - 1) else price(v), size.width - 5 * u, place, p.bg, 2, true)
-        word(m, name, 6 * u, at - 9 * u, c)
+        val wide = m.of(name, false).size.width
+        drawRoundRect(p.bg, Offset(2 * u, place - 18 * u), Size(wide + 8 * u, 16 * u), CornerRadius(4 * u), alpha = 0.85f)      // the candles run behind it
+        word(m, name, 6 * u, place - 10 * u, c)
     }
     if (above.isNotEmpty()) word(m, "\u25B2 ${above.joinToString(", ")} above", 6 * u, top + 2 * u, p.mut)
     if (below.isNotEmpty()) word(m, "\u25BC ${below.joinToString(", ")} below", 6 * u, low - 6 * u, p.mut)
