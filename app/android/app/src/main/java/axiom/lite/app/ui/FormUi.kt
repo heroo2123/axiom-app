@@ -75,7 +75,6 @@ import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Form
 import axiom.lite.app.core.Forms
-import axiom.lite.app.core.Store
 import java.io.ByteArrayOutputStream
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -127,7 +126,7 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
                 if (!wide) Foot(p, f, false, inset)
             }
         }
-        TopBar(p, inset.calculateTopPadding(), f?.title ?: if (!Store.connected) "Made-up numbers" else if (Forms.trouble.isEmpty()) "One moment" else "No answer", onLeft = { Forms.close() }, onFind = null)
+        TopBar(p, inset.calculateTopPadding(), f?.title ?: if (Forms.trouble.isEmpty()) "One moment" else "No answer", onLeft = { Forms.close() }, onFind = null)
     }
 }
 

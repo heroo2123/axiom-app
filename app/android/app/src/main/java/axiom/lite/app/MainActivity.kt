@@ -48,8 +48,14 @@ class MainActivity : ComponentActivity() {
         @Volatile
         var visible = false
 
-        /** Kept as long as the process: going back out of Home ends this window on some ways into the app, and a second touch too many is no wish to leave the made-up account. */
+        /** Kept as long as the process: going back out of Home ends this window on some ways into the app, and a second touch too many is no wish to leave the made-up account. It ends with a connection, and with everything that forgets one. */
         private var around by mutableStateOf(false)
+
+        /** Words from a server that is not known yet: on one line, without signs that turn or hide letters, and never so long that they push the app's own words away. */
+        private fun brief(s: String, max: Int): String {
+            val one = s.map { if (it.isSurrogate() || it.isISOControl() || Character.getType(it) == Character.FORMAT.toInt()) ' ' else it }.joinToString("").replace(Regex("\\s+"), " ").trim()
+            return if (one.length <= max) one else one.take(max - 1).trimEnd() + "\u2026"
+        }
     }
 
     private val ui = CoroutineScope(Dispatchers.Main)
@@ -71,6 +77,7 @@ class MainActivity : ComponentActivity() {
     var tour: Boolean
         get() = around
         set(on) {
+            if (on) words = ""
             around = on
         }
 
@@ -95,7 +102,7 @@ class MainActivity : ComponentActivity() {
         window.addOnFrameMetricsAvailableListener(listener, Handler(meter.looper))
         Updater.arrived()
         locked = Store.connected && Vault.secret == null
-        if (savedInstanceState?.getBoolean("tour") == true) tour = true      // Android built this window anew: he is still looking around
+        if (!Store.connected && savedInstanceState?.getBoolean("tour") == true) tour = true      // Android built this window anew: he is still looking around
         cover()
         setContent { Root(this) }
         take(intent)
@@ -265,13 +272,7 @@ class MainActivity : ComponentActivity() {
             onYes = {
                 val base = Store.base
                 val secret = Vault.secret
-                ask = null
-                Live.clear()
-                Vault.secret = null
-                Store.forget()
-                Notes.seen(this)
-                cover()
-                tour = false
+                forget("")
                 ui.launch {
                     val gone = base != null && secret != null && withContext(Dispatchers.IO) { runCatching { Api.post("$base/api/bye", JSONObject(), secret) }.isSuccess }
                     words = if (gone) "Disconnected." else "This phone forgot your Axiom, but your server did not answer. Remove the phone there too: /app in Telegram."
@@ -281,7 +282,40 @@ class MainActivity : ComponentActivity() {
         )
     }
 
+    /**
+     * The phone is a stranger again, whichever way it came to that: nothing of the account stays, and he lands on the first page with [why]. Never in the made-up account:
+     * its numbers could be taken for his own.
+     */
+    private fun forget(why: String) {
+        Live.clear()
+        Vault.secret = null
+        Store.forget()
+        tour = false
+        Notes.seen(this)
+        cover()
+        ask = null
+        locked = false
+        words = why
+    }
+
     // ================================================================================ the way in
+    /** Said where he sees it: on the first page (so he leaves the made-up account for it), on the locked page and under a question. While he is inside, on a page of its own. */
+    private fun say(w: String) {
+        if (!Store.connected) tour = false
+        if (Store.connected && !locked && ask == null) note("Nothing was changed", w) else words = w
+    }
+
+    /** Something he only has to read. What stood there before comes back afterwards. */
+    private fun note(title: String, text: String) {
+        val was = ask
+        if (was?.title == title) return
+        words = ""
+        ask = Ask(title, text, "", "", "OK", "", onYes = {
+            ask = was
+            if (was == null && locked) unlock()
+        }, onNo = { })
+    }
+
     private fun take(i: Intent?) {
         val u = i?.data ?: return
         i.data = null
@@ -299,31 +333,43 @@ class MainActivity : ComponentActivity() {
         val base = if (u.isHierarchical && u.scheme == "axiomlite") u.getQueryParameter("u")?.trimEnd('/') else null
         val code = if (base != null) u.getQueryParameter("c") else null
         if (base == null || code == null || !Regex("https://[A-Za-z0-9.-]+(:[0-9]+)?/t/[0-9a-f]{32}").matches(base) || !Regex("[0-9a-f]{32}").matches(code)) {
-            words = "That is not a code of an Axiom."
+            say("That is not a code of an Axiom.")
+            return
+        }
+        // Connected: a link of another server is not even asked who it is. Any page of the web can hold such a link, and one touch too many must not lead his app elsewhere.
+        val here = Store.base?.let { Uri.parse(it).host }
+        if (Store.connected && !here.equals(Uri.parse(base).host, ignoreCase = true)) {
+            note(
+                "This phone is connected already",
+                "The link leads to another Axiom, at ${brief(Uri.parse(base).host.orEmpty(), 60)}. Nothing was changed.\n\nYou want to change to that one? First open Settings, This phone, Disconnect this phone. Then tap the button in Telegram again.",
+            )
             return
         }
         val via = u.getQueryParameter("w") ?: "pasted"
+        if (!Store.connected) tour = false
         words = "Asking your Axiom"
         ui.launch {
             try {
                 val a = withContext(Dispatchers.IO) { Api.post("$base/api/look", JSONObject().put("code", code)) }
                 words = ""
-                val who = a.getString("axiom")
+                val who = brief(a.getString("axiom"), 40)
                 val other = if (Store.connected) "\n\nThis takes the place of the connection to ${Store.text("axiom") ?: "your present Axiom"}." else ""
                 ask = Ask(
-                    "Is this your Axiom?", "$who at ${Uri.parse(base).host}. The message with the button, in Telegram, must show these two words:", a.getString("words").uppercase(),
+                    "Is this your Axiom?", "$who at ${Uri.parse(base).host}. The message with the button, in Telegram, must show these two words:", brief(a.getString("words"), 40).uppercase(),
                     "Other words, or no message? Then it is not your Axiom.$other", "The same words", "Stop",
                     onYes = { connect(base, code, via, who) },
                     onNo = {
                         ask = null
-                        words = "Stopped. Nothing was connected."
+                        if (!Store.connected || locked) words = "Stopped. Nothing was connected."
                     },
                 )
             } catch (e: Exception) {
-                words = "Not connected: ${e.message ?: "no answer"}"
+                say(because(e))
             }
         }
     }
+
+    private fun because(e: Exception) = "Not connected: ${brief(e.message ?: "", 200).ifEmpty { "no answer" }}"
 
     /** His finger is the yes. Only then the code is used, and the answer is locked at once with the key his finger opened. */
     private fun connect(base: String, code: String, via: String, who: String) {
@@ -332,10 +378,11 @@ class MainActivity : ComponentActivity() {
             Vault.toSeal()
         } catch (_: Exception) {
             ask = null
-            words = "This phone has no screen lock. Set one in Android's settings, then tap the button again."
+            say("This phone has no screen lock. Set one in Android's settings, then tap the button again.")
             return
         }
         asking = true
+        words = ""
         Vault.ask(this, "Connect to your Axiom?", Uri.parse(base).host ?: "", c) { open, how ->
             asking = false
             if (open == null) {
@@ -352,27 +399,20 @@ class MainActivity : ComponentActivity() {
                     Vault.seal(open, a.getString("secret"))
                     Store.put("base", base)
                     Store.put("axiom", who)
+                    tour = false
                     Store.put("vapid", a.getString("vapid"))
                     Store.put("endpoint", null as String?)
                     Store.put("endpoint.sent", null as String?)      // this server does not know the push address yet
                     cover()
                     ask = Ask(
-                        "Connected", "Axiom has written in Telegram that a phone is connected. That message must show these two words:", a.getString("check").uppercase(),
+                        "Connected", "Axiom has written in Telegram that a phone is connected. That message must show these two words:", brief(a.getString("check"), 40).uppercase(),
                         "Other words? Then somebody else was faster: tap Not me in that message.", "The same words", "Not the same",
                         onYes = { done(via, how) },
-                        onNo = {
-                            Live.clear()
-                            Vault.secret = null
-                            Store.forget()
-                            cover()
-                            ask = null
-                            locked = false
-                            words = "This phone forgot the connection. In Telegram tap Not me, then send /app for a new button."
-                        },
+                        onNo = { forget("This phone forgot the connection. In Telegram tap Not me, then send /app for a new button.") },
                     )
                 } catch (e: Exception) {
                     ask = null
-                    words = "Not connected: ${e.message ?: "no answer"}"
+                    say(because(e))
                 }
             }
         }
@@ -394,11 +434,7 @@ class MainActivity : ComponentActivity() {
         if (asking || !Store.connected) return
         val c = Vault.toOpen()
         if (c == null) {
-            Store.forget()
-            Live.clear()
-            cover()
-            locked = false
-            words = "The phone's fingerprints were changed. Connect once more: /app in Telegram."
+            forget("The phone's fingerprints were changed. Connect once more: /app in Telegram.")
             return
         }
         asking = true

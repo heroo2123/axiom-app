@@ -338,6 +338,7 @@ object Setup {
         Api.scope.launch {
             val j = JSONObject(c.assets.open("setup.json").use { String(it.readBytes()) })
             withContext(Dispatchers.Main) {
+                if (Store.connected) return@withContext      // connected meanwhile: nothing made up any more
                 made = j
                 sample = true
                 shut = true

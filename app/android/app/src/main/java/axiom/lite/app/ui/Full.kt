@@ -273,7 +273,9 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
             }.background(p.bg).ground().padding(inset),
         ) {
             // ---- the head: what it is, and what happened in the part that is seen
-            Row(Modifier.fillMaxWidth().height(if (low) Std.TOUCH else Std.HEAD).padding(horizontal = 1.dp), verticalAlignment = Alignment.CenterVertically) {
+            val made = !Store.connected
+            val least = if (low) Std.TOUCH else Std.HEAD
+            Row(Modifier.fillMaxWidth().then(if (made) Modifier.heightIn(min = least).padding(vertical = 4.dp) else Modifier.height(least)).padding(horizontal = 1.dp), verticalAlignment = Alignment.CenterVertically) {
                 Sign(p, "Close", "close") { leave() }
                 val title = if (coin == null) "Account  ${num(total)}" else "${pos?.name ?: coin}  ${price(pos?.now ?: 0.0)}"
                 val part by remember(days, falls, pos, quote, coin, total) { derivedStateOf {
@@ -281,6 +283,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                     (if (coin == null) asOnHome(period, total) else null) ?: result(scene(false, null, told), quote)
                 } }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
+                    if (made) Mark(p)
                     OneLine(title, p.ink)
                     Tx(Ty.NOTE, if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first.isNaN()) p.ink else if (part.first < 0) p.down else p.up, lines = 1, weight = FontWeight.Medium)
                 }
@@ -1030,6 +1033,7 @@ private fun picture(s: Scene, p: Palette, fonts: FontFamily.Resolver, unit: Floa
         word(a, title, 14 * k, 18 * k, p.ink, 0, true)
         word(a, if (s.hide) "in percent" else "", size.width - 14 * k, 18 * k, p.mut, 2)
         word(a, "${date(max(s.look.a, FIRST), s.zone, "d MMM yyyy")} to ${date(min(s.look.b, System.currentTimeMillis() / 1000.0), s.zone, "d MMM yyyy")}", 14 * k, size.height - 14 * k, p.mut)
+        if (!Store.connected) word(a, MADE_UP, size.width - 14 * k, size.height - 14 * k, p.mut, 2)
         val inner = Size(size.width - 14 * k, size.height - 62 * k)
         drawContext.transform.translate(14 * k, 34 * k)
         val was = drawContext.size

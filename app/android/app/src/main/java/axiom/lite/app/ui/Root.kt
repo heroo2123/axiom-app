@@ -154,7 +154,7 @@ fun Root(a: MainActivity) {
     LaunchedEffect(view) { if (Build.VERSION.SDK_INT >= 35) view.requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_HIGH }      // (counts only while something is drawn anew)
     Box(Modifier.fillMaxSize().background(p.bg)) {
         val ask = a.ask
-        if (ask != null) Question(p, ask) else if (a.locked) Door(a, p) else if (!Store.connected && !a.tour) Welcome(a, p) else Inside(a, p)
+        if (ask != null) Question(p, ask, a.words) else if (a.locked) Door(a, p) else if (!Store.connected && !a.tour) Welcome(a, p) else Inside(a, p)
     }
 }
 
@@ -227,7 +227,7 @@ private fun Welcome(a: MainActivity, p: Palette) {
 
 /** A question that fills the screen, with the two words that must be the same here and in his chat, if there are any. */
 @Composable
-private fun Question(p: Palette, q: Ask) {
+private fun Question(p: Palette, q: Ask, said: String) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(WindowInsets.safeDrawing.asPaddingValues()).padding(horizontal = Std.PAGE, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
@@ -238,10 +238,13 @@ private fun Question(p: Palette, q: Ask) {
             Tx(Ty.TEXT, q.before, p.mut, Modifier.padding(top = 8.dp), TextAlign.Center)
             if (q.words.isEmpty()) Spacer(Modifier.height(8.dp))
             else Box(Modifier.padding(vertical = Std.INNER).fillMaxWidth().pill(p.card, Std.ROUND).padding(Std.INNER), contentAlignment = Alignment.Center) { Tx(Ty.LARGE, q.words, p.ink, align = TextAlign.Center) }
-            Tx(Ty.TEXT, q.after, p.mut, Modifier.padding(bottom = Std.INNER), TextAlign.Center)
+            if (q.after.isEmpty()) Spacer(Modifier.height(Std.INNER)) else Tx(Ty.TEXT, q.after, p.mut, Modifier.padding(bottom = Std.INNER), TextAlign.Center)
+            if (said.isNotEmpty()) Tx(Ty.ROW, said, p.ink, Modifier.padding(bottom = Std.INNER), TextAlign.Center)
             Press(p, q.yes) { q.onYes() }
-            Spacer(Modifier.height(Std.GAP))
-            Press(p, q.no, quiet = true) { q.onNo() }
+            if (q.no.isNotEmpty()) {
+                Spacer(Modifier.height(Std.GAP))
+                Press(p, q.no, quiet = true) { q.onNo() }
+            }
         }
     }
 }
@@ -249,7 +252,7 @@ private fun Question(p: Palette, q: Ask) {
 /** What Home draws: his own numbers, or the made-up ones while no Axiom is connected. */
 private class Shown(val caption: String, val total: Double, val quote: String, val curves: List<Curve>, val positions: List<Position>, val home: Home?, val note: String)
 
-private val example = Shown("Made-up numbers, until you connect", Sample.TOTAL, "USDT", Sample.curves, Sample.positions, null, "")
+private val example = Shown("Whole account", Sample.TOTAL, "USDT", Sample.curves, Sample.positions, null, "")
 
 private fun waiting(words: String) = listOf("Today", "Week", "Month", "All time").map { Curve(it, "", Curve.FLAT, Curve.FLAT, empty = words) { "" } }
 
@@ -748,6 +751,7 @@ private fun HomeBar(p: Palette, inset: PaddingValues, total: Double, scroll: Scr
     }
     val view = LocalView.current
     val top = inset.calculateTopPadding()
+    val made = !Store.connected
     TopBar(
         p, top, null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true, logo = Modifier.graphicsLayer { alpha = 1f - (way(64.dp.toPx()) * 1.6f).coerceIn(0f, 1f) }, onLeft = onMenu, onFind = onFind,
     ) {
@@ -761,7 +765,7 @@ private fun HomeBar(p: Palette, inset: PaddingValues, total: Double, scroll: Scr
                 scaleY = s
                 val middle = (top + Std.HEAD / 2).toPx()
                 translationX = mix(start.center.x - view.width / 2f, 0f, e)
-                translationY = mix((start.center.y - scroll.value).coerceAtLeast(middle) - middle, 0f, e)
+                translationY = mix((start.center.y - scroll.value).coerceAtLeast(middle) - middle, if (made) UNDER_MARK.toPx() else 0f, e)
             },
             Ty.FIGURE.size, FontWeight.SemiBold, lines = 1, tight = -0.04f, height = 1.12f,
         )

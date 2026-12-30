@@ -25,6 +25,8 @@ DPI = 420
 K = DPI / 160
 LOOKS = ("Dark", "Light", "Like the phone")      # not touched on the walk: it would change the look half-way
 SIGNS = ["Home", "Trades", "Agent", "Money", "Settings"]
+MADE = "Made-up numbers"      # stands above the title of every page while no Axiom is connected
+AROUND = "Look around with made-up numbers"
 MENU = ("Menu", "Close the menu", "Settings", "Lock now", "")      # what is in the open menu besides its rows
 LOOK = ("Settings", "This phone")      # where dark, light and the rest of this phone stand
 DEEP = 6      # so many touches from the start; further in, the same pages come again
@@ -119,7 +121,7 @@ class Look:
         tabs = self.signs = signs(self.nodes)
         self.bar = min((n.t for n in tabs), default=h - round(24 * K)) - (round(5 * K) if tabs else 0)
         self.tabs = len(tabs) == len(SIGNS)
-        title = [n for n in self.nodes if n.text and not n.tap and n.b <= self.head and n.t < self.head and n.l > 60 * K and n.r < w - 40 * K]
+        title = [n for n in self.nodes if n.text and n.text != MADE and not n.tap and n.b <= self.head and n.t < self.head and n.l > 60 * K and n.r < w - 40 * K]
         step = next((n.desc for n in self.nodes if n.desc.startswith("Step ")), "")
         self.title = title[0].text if title and self.back else step or ("The full chart" if any(n.label == "Close" and n.tap and n.t < self.head for n in self.nodes) else "")
         self.tab = next((n.label for n in tabs if n.selected), "")
@@ -283,7 +285,7 @@ class Phone:
                 l = self.look()
                 if l.tabs:      # it is there already
                     return
-                n = l.find("Look around with made-up numbers")
+                n = l.find(AROUND)
                 if n and n.b < self.h - 20 * K:
                     self.tap(n, 1.6)
                     return
@@ -317,6 +319,8 @@ def measure(l):
             x, y = min(a.r, b.r) - max(a.l, b.l), min(a.b, b.b) - max(a.t, b.t)
             if x > 4 * K and y > 5 * K:
                 out.append(f"touches on each other by {d(x)}x{d(y)}: {a.label[:30]} / {b.label[:30]}")
+    if l.nodes and not l.find(AROUND) and not any(n.text == MADE for n in l.nodes):
+        out.append("nothing says here that the numbers are made up")
     texts = [n for n in l.nodes if n.text and inside(n) and not n.cut]
     for n in texts:
         if n.l < -1 or n.r > l.w + 1:

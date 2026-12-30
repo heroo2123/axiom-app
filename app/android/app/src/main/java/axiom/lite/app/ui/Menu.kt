@@ -47,20 +47,35 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Goal
+import axiom.lite.app.core.Store
 import kotlinx.coroutines.launch
+
+/** How far the title goes down when the mark stands above it. */
+internal val UNDER_MARK = 8.dp
+internal const val MADE_UP = "Made-up numbers"
+
+/** On every page, form and full chart as long as no Axiom is connected, always above its title: nobody may take these numbers for his own. With large letters it grows as far as the header has room. */
+@Composable
+internal fun Mark(p: Palette, modifier: Modifier = Modifier) {
+    val k = (1.3f / LocalDensity.current.fontScale).coerceAtMost(1f)
+    T(MADE_UP, p.mut, modifier, Ty.TAB.size * k, Ty.TAB.weight, lines = 1, height = Ty.TAB.line / Ty.TAB.size)
+}
 
 /** The header, the same on both sides: menu (or back) left, the sign (or the page's title) exactly in the middle, the search right. [middle]: what else moves in it. */
 @Composable
 fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifier: Modifier = Modifier, enter: Boolean = false, logo: Modifier = Modifier, onLeft: () -> Unit, onFind: (() -> Unit)?, middle: @Composable BoxScope.() -> Unit = {}) {
+    Store.version      // (connected or not is read here: the mark comes and goes with it)
+    val under = if (Store.connected) 0.dp else UNDER_MARK
     val side = Std.PAGE - 15.dp      // the lines of a sign begin 15 inside of its 48: so they stand on the margin of the page
     Box(modifier.fillMaxWidth().background(p.bg).padding(top = inset).height(Std.HEAD)) {
         Box(Modifier.align(Alignment.CenterStart).offset(x = side).size(Std.TOUCH).touch(p, if (title == null) "Menu" else "Back", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) {
             SignOf(if (title == null) "menu" else "back", p.ink)
         }
         Box(Modifier.align(Alignment.Center).padding(horizontal = 64.dp), contentAlignment = Alignment.Center) {
-            if (title != null) OneLine(title, p.ink, align = TextAlign.Center)
-            else Box(Modifier.size(Std.TOUCH).touch(p, "Menu", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) { Box(logo) { Plumb(p, 32, busy = busy, enter = enter) } }
+            if (title != null) OneLine(title, p.ink, Modifier.offset(y = under), TextAlign.Center)
+            else Box(Modifier.size(Std.TOUCH).touch(p, "Menu", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) { Box(Modifier.offset(y = under).then(logo)) { Plumb(p, 32, busy = busy, enter = enter) } }
         }
+        if (!Store.connected) Mark(p, Modifier.align(Alignment.TopCenter).padding(top = 4.dp))
         middle()
         if (onFind != null) Box(Modifier.align(Alignment.CenterEnd).offset(x = -side).size(Std.TOUCH).touch(p, "Search", round = 24.dp, go = onFind), contentAlignment = Alignment.Center) { SignOf("search", p.ink) }
     }
