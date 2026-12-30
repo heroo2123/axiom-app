@@ -13,6 +13,7 @@ for x in sorted(p for p in d.iterdir() if p.is_dir() and not (p / "report.json")
 for f in sorted(d.rglob("report.json")):
     r = json.loads(f.read_text())
     out += [f"## {r['name']}", f"Android {r['android']}, {r['screen']}, {r['minutes']} minutes. Crashes: {len(r.get('crash', []))}, freezes: {len(r.get('freeze', []))}."]
+    out += [f"- Android's own window ({x['package']}): {' / '.join(x['words'])[:600]}; {x['did']} {x['file']}" for x in r.get("system", [])]
     if r.get("broke"):
         out += ["The walk itself broke off:", "```", r["broke"], "```"]
     for c in r.get("crash", []) + r.get("freeze", []):

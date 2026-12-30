@@ -19,7 +19,7 @@ concurrency:
 jobs:
   trial:                 # one phone first: does it start at all?
     runs-on: ubuntu-24.04
-    timeout-minutes: 25  # up to ten of them it waits for app.yml, when both were pushed together
+    timeout-minutes: 40  # up to ten of them it waits for app.yml, when both were pushed together, and it may have to try several ways of drawing
     permissions:
       contents: read
     steps:
@@ -44,7 +44,7 @@ jobs:
           set -eu
           mkdir -p out
           # shellcheck disable=SC2086
-          if app/shots/phone.sh $HOW "$GITHUB_WORKSPACE/out" > "$RUNNER_TEMP/log.txt" 2>&1; then R=notice; N=4; else R=error; N=50; fi
+          if app/shots/phone.sh $HOW "$GITHUB_WORKSPACE/out" > "$RUNNER_TEMP/log.txt" 2>&1; then R=notice; N=14; else R=error; N=50; fi
           cat "$RUNNER_TEMP/log.txt"
           # the end of it as a note at the run, readable for everybody (there is nothing secret here)
           echo "::$R title=$RUN::$({ grep "^== " "$RUNNER_TEMP/log.txt" || true; echo ...; tail -$N "$RUNNER_TEMP/log.txt"; } | cut -c1-400 | sed 's/%/%25/g' | tr -d '\r' | awk '{printf "%s%%0A", $0}')"
@@ -116,7 +116,7 @@ jobs:
           set -eu
           mkdir -p out
           # shellcheck disable=SC2086
-          if app/shots/phone.sh $HOW "$GITHUB_WORKSPACE/out" > "$RUNNER_TEMP/log.txt" 2>&1; then R=notice; N=4; else R=error; N=50; fi
+          if app/shots/phone.sh $HOW "$GITHUB_WORKSPACE/out" > "$RUNNER_TEMP/log.txt" 2>&1; then R=notice; N=14; else R=error; N=50; fi
           cat "$RUNNER_TEMP/log.txt"
           # the end of it as a note at the run, readable for everybody (there is nothing secret here)
           echo "::$R title=$RUN::$({ grep "^== " "$RUNNER_TEMP/log.txt" || true; echo ...; tail -$N "$RUNNER_TEMP/log.txt"; } | cut -c1-400 | sed 's/%/%25/g' | tr -d '\r' | awk '{printf "%s%%0A", $0}')"

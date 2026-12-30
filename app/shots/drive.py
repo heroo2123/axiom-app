@@ -71,7 +71,7 @@ class Look:
 
     def __init__(self, xml, w, h):
         self.w, self.h, self.ok = w, h, False
-        self.nodes, self.other = [], ""
+        self.nodes, self.other, self.foreign = [], "", []
         try:
             root = ET.fromstring(xml[xml.index("<?xml"):xml.rindex("</hierarchy>") + 12])
         except (ValueError, ET.ParseError):
@@ -80,6 +80,7 @@ class Look:
         self.nodes = [n for n in all_ if n.pack == APP]
         self.other = next((n.pack for n in all_ if n.pack and n.pack != APP), "") if not self.nodes else ""
         self.ok = bool(self.nodes)
+        self.foreign = [n for n in all_ if n.pack != APP and (n.text or n.desc)] if self.other else []
         left = next((n for n in self.nodes if n.tap and n.label in ("Menu", "Back") and n.t < h * 0.12), None)
         self.head = left.b + round(4 * K) if left else round(60 * K)      # the lower edge of the header
         self.back = left is not None and left.label == "Back"
@@ -112,7 +113,7 @@ def like(a, b):
 
 class Phone:
     def __init__(self, out, size):
-        self.out, self.n = out, 0
+        self.out, self.n, self.system = out, 0, []
         self.turn(size)
 
     def turn(self, size):
@@ -151,11 +152,26 @@ class Phone:
         (self.out / f).write_bytes(adb("exec-out", "screencap", "-p", raw=True))
         return f
 
+    def clear(self):
+        """A window of Android itself over the app when it starts: its words and what was touched go into the report, always; then its own button."""
+        for _ in range(4):
+            l = self.look()
+            if l.ok or not l.foreign:
+                return
+            words, all_ = [n.text or n.desc for n in l.foreign], [n for n in l.foreign if n.tap]
+            n = next((n for w in ("Wait", "Got it", "OK", "Continue", "Don't show again", "Close") for n in all_ if (n.text or n.desc).lower() == w.lower()), None)
+            did = f"touched “{n.text or n.desc}”" if n else "went back"
+            pic = self.shot("system window") if not self.system else ""
+            self.system.append({"package": l.other, "words": words[:20], "buttons": [n.text or n.desc for n in all_], "did": did, "file": pic})
+            print("SYSTEM WINDOW:", json.dumps(self.system[-1], ensure_ascii=False), flush=True)
+            self.tap(n, 1.5) if n else self.back()
+
     def start(self, tour=True, stop=True):
         if stop:
             sh(f"am force-stop {APP}")
         sh(f"am start -W -n {APP}/.MainActivity")
         time.sleep(1.6)
+        self.clear()
         if tour:
             for _ in range(4):
                 l = self.look()
@@ -646,8 +662,9 @@ def trial(ph):
     pic = ph.shot("welcome")
     size = (ph.out / pic).stat().st_size
     print(said[-1], f"picture of {size} bytes", flush=True)
+    said += [f"Android's own window: {x['words']}" for x in ph.system]
     if not l.ok or size < 5000:
-        raise RuntimeError(f"no screen of the app: other={l.other!r}, picture {size} bytes; " + sh(f"dumpsys activity activities | grep -m3 -i resumed; pm path {APP}; uiautomator dump /sdcard/w.xml; ls -l /sdcard/")[:1200])
+        raise RuntimeError(f"no screen of the app: other={l.other!r}, picture {size} bytes; " + sh(f"dumpsys activity activities | grep -m3 -i resumed; pm path {APP}; uiautomator dump /sdcard/w.xml; ls -l /sdcard/w.xml")[:1200])
     ph.start()
     for t in ("Trades", "Money", "Settings"):
         l = ph.look()
@@ -695,7 +712,7 @@ def main():
         print(r["broke"], file=sys.stderr)
     if o.mode == "walk":
         r["crash"], r["freeze"] = bad()
-    r |= {"mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
+    r |= {"system": ph.system, "mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
     (out / "report.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
     whole = {"trial": "said", "walk": "pages", "life": "rows", "monkey": "events"}[o.mode]
     print(f"done: {o.name}, {len(r[whole]) if isinstance(r.get(whole), list) else r.get(whole)} {whole}, {len(r.get('crash', []))} crashes, {len(r.get('freeze', []))} freezes, {r['minutes']} minutes", flush=True)
