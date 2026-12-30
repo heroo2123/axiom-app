@@ -3,7 +3,7 @@
 The real app, exactly as it is built, runs on an emulator on a GitHub machine, in "Look around with made-up numbers". It has no server, no key and no network. The result stands on the branch `app-shots`:
 
 - `REPORT.md`: what was found, by run. `trial` is the one phone that goes first; the others start only when it worked.
-- `<run>/001-….jpg`: the pictures in the order they were reached. `<run>` is the size of the Fold, the look and the letters: `closed-dark`, `closed-light`, `closed-big`, `open-dark`, `open-light`, in parts (`-1`, `-2`, `-3`, each at most 36 minutes); `life` (folding, turning, away and back) and `monkey-…` (random touches).
+- `<run>/001-….jpg`: the pictures in the order they were reached. `<run>` is the size of the Fold, the look and the letters: `closed-dark`, `closed-light`, `closed-big`, `open-dark`, `open-light`, in parts (`-1`, `-2`, …, each at most 36 minutes); `life` (folding, turning, away and back), `closed-17` and `life-17` (the same on Android 17, the others run on 16) and `monkey-…` (random touches).
 - `<run>/report.json`: for each picture `path`, the touches that lead there from the start. That is how to walk along: read the path, look at the picture, touch the next one.
 
 To see it: `git fetch origin app-shots`, then `git archive FETCH_HEAD | tar x -C SOME_FOLDER`.

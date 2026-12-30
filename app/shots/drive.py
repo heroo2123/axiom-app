@@ -9,9 +9,11 @@ It writes OUT/NAME/report.json and pictures. A page is known by its header, its 
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import traceback
 import xml.etree.ElementTree as ET
@@ -23,6 +25,9 @@ DPI = 420
 K = DPI / 160
 LOOKS = ("Dark", "Light", "Like the phone")      # not touched on the walk: it would change the look half-way
 SIGNS = ["Home", "Trades", "Agent", "Money", "Settings"]
+MENU = ("Menu", "Close the menu", "Settings", "Lock now", "")      # what is in the open menu besides its rows
+LOOK = ("Settings", "This phone")      # where dark, light and the rest of this phone stand
+DEEP = 6      # so many touches from the start; further in, the same pages come again
 START = time.time()
 TOLD = [0]
 
@@ -62,6 +67,16 @@ class Node:
         return " | ".join(x for n in self.all() for x in (n.desc, n.text) if x)[:200]
 
     @property
+    def cut(self):
+        """It reaches the edge of what scrolls around it: a part of it is out of sight, so its size says nothing."""
+        a = self.up
+        while a:
+            if a.scroll and (self.t <= a.t + 2 or self.b >= a.b - 2):
+                return True
+            a = a.up
+        return False
+
+    @property
     def mid(self):
         return (self.l + self.r) // 2, (self.t + self.b) // 2
 
@@ -81,10 +96,10 @@ class Look:
         self.other = next((n.pack for n in all_ if n.pack and n.pack != APP), "") if not self.nodes else ""
         self.ok = bool(self.nodes)
         self.foreign = [n for n in all_ if n.pack != APP and (n.text or n.desc)] if self.other else []
-        left = next((n for n in self.nodes if n.tap and n.label in ("Menu", "Back") and n.t < h * 0.12), None)
+        left = min((n for n in self.nodes if n.tap and n.label in ("Menu", "Back") and n.t < h * 0.12), key=lambda n: (n.t, n.l), default=None)      # (the open phone has a second Back, lower, over its right half)
         self.head = left.b + round(4 * K) if left else round(60 * K)      # the lower edge of the header
         self.back = left is not None and left.label == "Back"
-        tabs = [n for n in self.nodes if n.tap and n.label in SIGNS and n.t > h * 0.8]
+        tabs = [n for n in self.nodes if n.tap and n.label in SIGNS and self.low(n)]
         self.bar = min((n.t for n in tabs), default=h - round(24 * K)) - (round(5 * K) if tabs else 0)
         self.tabs = len(tabs) == 5
         title = [n for n in self.nodes if n.text and not n.tap and n.b <= self.head and n.t < self.head and n.l > 60 * K and n.r < w - 40 * K]
@@ -93,12 +108,25 @@ class Look:
         self.tab = next((n.label for n in tabs if n.selected), "")
         self.words = {t for n in self.nodes for t in (n.text, n.desc) if t and n.b > self.head and n.t < self.bar and not re.fullmatch(r"[\d:]{4,8}", t)}
 
+    def low(self, n):
+        """Down where the five signs stand, upright and on its side."""
+        return n.t > self.h - 110 * K
+
     @property
     def key(self):
         return self.title, self.tab
 
-    def taps(self):
+    def said(self, side=False):
+        """The words that stand here; [side]: only in the right half of the open phone."""
+        return self.half(False) if side else self.words
+
+    def half(self, left):
+        return {t for n in self.nodes for t in (n.text, n.desc) if t and n.b > self.head and n.t < self.bar and (n.mid[0] < self.w / 2) == left and n.r - n.l < self.w * 0.6}
+
+    def taps(self, side=False):
         """What can be touched between the header and the signs, from top to bottom, the left column first."""
+        if side:
+            return [n for n in self.taps() if n.mid[0] > self.w / 2 and n.label != "Back"]
         l = [n for n in self.nodes if n.tap and self.head + 4 < n.mid[1] < self.bar - 4 and n.r - n.l > 20 and not (n.r - n.l > self.w * 0.95 and n.b - n.t > self.h * 0.6)]
         return sorted(l, key=lambda n: (self.w > 1500 and n.mid[0] > self.w / 2, n.t, n.l))
 
@@ -139,16 +167,22 @@ class Phone:
         sh("input keyevent 4")
         time.sleep(0.5)
 
-    def down(self, look):
+    def down(self, look, side=False):
         """One screen further down, slowly, so that it does not run on. The two columns of the open phone move for themselves."""
         a, b = look.bar - round(30 * K), look.head + round(40 * K)
-        for x in ([self.w // 4, self.w * 3 // 4] if self.w > 1500 else [self.w // 2]):
+        for x in ([self.w * 3 // 4] if side else [self.w // 4, self.w * 3 // 4] if self.w > 1500 else [self.w // 2]):
             sh(f"input swipe {x} {a} {x} {b} 900")
         time.sleep(0.5)
 
     def shot(self, name):
         self.n += 1
         f = f"{self.n:03d}-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:48] + ".png"
+        if os.environ.get("SHOT") == "host":      # Android 17 on the emulator: the picture is taken from outside, always the whole open screen
+            with tempfile.TemporaryDirectory() as d:
+                adb("emu", "screenrecord", "screenshot", d)
+                got = sorted(Path(d).rglob("*.png"))
+                (self.out / f).write_bytes(got[-1].read_bytes() if got else b"")
+            return f
         (self.out / f).write_bytes(adb("exec-out", "screencap", "-p", raw=True))
         return f
 
@@ -173,16 +207,24 @@ class Phone:
         time.sleep(1.6)
         self.clear()
         if tour:
-            for _ in range(4):
+            for i in range(6):
                 l = self.look()
                 n = l.find("Look around with made-up numbers")
-                if n:
+                if n and n.b < self.h - 20 * K:
                     self.tap(n, 1.6)
                     return
+                if i and l.ok:      # large letters: it stands further down
+                    sh(f"input swipe {self.w // 2} {self.h * 7 // 10} {self.w // 2} {self.h * 3 // 10} 500")
                 time.sleep(1)
 
 
 # ---------------------------------------------------------------------------------------------- the measure, on what Android itself says about the screen
+def chain(n):
+    while n:
+        yield n
+        n = n.up
+
+
 def measure(l):
     """Everything in dp. Touches under 48, touches on each other, touches without a name, words outside, edges a little off, columns that are not equal."""
     out = []
@@ -192,16 +234,16 @@ def measure(l):
     for n in taps:
         if not n.label:
             out.append(f"no name for TalkBack: {d(n.l)},{d(n.t)} {d(n.r - n.l)}x{d(n.b - n.t)}")
-        if (inside(n) or n.b <= l.head) and (d(n.r - n.l) < 47.4 or d(n.b - n.t) < 47.4):
+        if (inside(n) and not n.cut or n.b <= l.head) and (d(n.r - n.l) < 47.4 or d(n.b - n.t) < 47.4):
             out.append(f"touch under 48: {d(n.r - n.l)}x{d(n.b - n.t)} {n.label[:50]}")
     for i, a in enumerate(taps):
         for b in taps[i + 1:]:
-            if not (inside(a) and inside(b)) or any(x is b for x in a.all()) or any(x is a for x in b.all()):
+            if not (inside(a) and inside(b)) or a.cut or b.cut or any(x is b for x in a.all()) or any(x is a for x in b.all()):
                 continue
             x, y = min(a.r, b.r) - max(a.l, b.l), min(a.b, b.b) - max(a.t, b.t)
             if x > 4 * K and y > 5 * K:
                 out.append(f"touches on each other by {d(x)}x{d(y)}: {a.label[:30]} / {b.label[:30]}")
-    texts = [n for n in l.nodes if n.text and inside(n)]
+    texts = [n for n in l.nodes if n.text and inside(n) and not n.cut]
     for n in texts:
         if n.l < -1 or n.r > l.w + 1:
             out.append(f"outside the screen: {n.text[:50]}")
@@ -213,9 +255,11 @@ def measure(l):
         col = [n for n in texts if a <= n.mid[0] < b]
         lefts = [d(n.l - a) for n in col]
         lines = [x for x in set(lefts) if lefts.count(x) >= 3]
+        first = lambda n: not any(m is not n and m.r <= n.l + 2 and min(m.b, n.b) - max(m.t, n.t) > 4 for m in col)      # noqa: E731 - nothing stands left of it: numbers and signs at the right have no left edge to keep
+        centred = lambda n: any(abs(n.mid[0] - x) < 6 * K for x in ((a + b) / 2, next((q.mid[0] for q in chain(n) if q.tap), n.mid[0] + 99 * K)))      # noqa: E731
         for n in col:      # a text beside a line that others stand on, but not on it
             x = d(n.l - a)
-            if any(0.8 < abs(x - z) < 7 for z in lines) and not any(abs(x - z) <= 0.8 for z in lines) and abs((n.l + n.r) / 2 - (a + b) / 2) > 6 * K:
+            if any(0.8 < abs(x - z) < 7 for z in lines) and not any(abs(x - z) <= 0.8 for z in lines) and first(n) and not centred(n) and not re.fullmatch(r"[\d.,:%+\-\u2212 ]+(?:[A-Z][a-z]{2})?", n.text):
                 out.append(f"left edge {x} beside {min(lines, key=lambda z: abs(z - x))}: {n.text[:40]}")
         rows = [n for n in taps if inside(n) and a <= n.mid[0] < b and n.r - n.l > (b - a) * 0.6]
         if rows:
@@ -264,32 +308,33 @@ class Walk:
         self.pages.append({"n": len(self.pages) + 1, "title": l.title or l.tab or name, "part": part, "path": [p[0] for p in path], "file": self.ph.shot(name + (f"-{part}" if part else "")), "problems": measure(l), "texts": raw(l)})
         print(f"{len(self.pages):4d} {'  ' * len(path)}{name} {part or ''}" + (f"  ! {len(self.pages[-1]['problems'])}" if self.pages[-1]["problems"] else ""), flush=True)
 
-    def explore(self, path, name, tapped=True):
-        tapped = tapped and len(path) < 9
+    def explore(self, path, name, tapped=True, side=False):
+        """[side]: on the open phone only the right half has changed: then only what stands there is touched and moved."""
+        tapped = tapped and len(path) < DEEP
         l = self.ph.look()
         if not l.ok:
             return
-        here = l.words
-        if any(k == l.key and like(w, here) > 0.92 for k, w in self.known):
+        here = l.said(side)
+        if any(k == (*l.key, side) and like(w, here) > 0.92 for k, w in self.known):
             return
-        self.known.append((l.key, here))
+        self.known.append(((*l.key, side), here))
         key, part = l.key, 0
         while not self.late():
             self.note(l, name, path, part)
-            todo = [(n.label, n.t) for n in l.taps()] if tapped else []
+            todo = [(n.label, n.t) for n in l.taps(side)] if tapped else []
             stand, moved = l, False
             count = {}
             for label, _ in todo:
                 again = count.get(label, 0)
                 count[label] = again + 1
-                mark = (label, again if label in ("What this shows",) else 0, l.title if len(label) < 24 else "")
+                mark = (label, again if label in ("What this shows",) else 0, (name if side else l.title) if len(label) < 24 else "")
                 if not label or label in LOOKS or mark in self.seen or self.late():
                     continue
                 self.seen.add(mark)
                 now = self.ph.last
                 n = now.find(label, again) if now.ok and now.key == key else None
                 if n is None or not (now.head - 4 < n.mid[1] < now.bar):
-                    now = self.home_to(path, stand, part)
+                    now = self.home_to(path, stand, part, side)
                     n = now.find(label, again) if now else None
                     if n is None or not (now.head - 4 < n.mid[1] < now.bar):
                         self.left.append([p[0] for p in path] + [label])
@@ -313,21 +358,24 @@ class Walk:
                     continue
                 if like(before, new.words) > 0.97 and new.key == key:
                     continue
+                if self.ph.w > 1500 and new.key == key and like(now.half(True), new.half(True)) > 0.9 and like(now.half(False), new.half(False)) < 0.7:
+                    self.explore(path + [(label, again, part)], label.split(" | ")[0], side=True)
+                    continue
                 if new.key == key and like(before, new.words) > 0.55:      # it opened in its place
                     self.note(new, f"{name} {label.split(' | ')[0]}", path + [(label, again, 0)], 0)
                     continue
                 self.explore(path + [(label, again, part)], label.split(" | ")[0])
             if moved:
                 now = self.ph.last
-                if not (now.ok and now.key == key and like(now.words, stand.words) > 0.8):
-                    now = self.home_to(path, stand, part)
+                if not (now.ok and now.key == key and like(now.said(side), stand.said(side)) > 0.8):
+                    now = self.home_to(path, stand, part, side)
                     if not now:
                         return
                 l = now
-            was = l.words
-            self.ph.down(l)
+            was = l.said(side)
+            self.ph.down(l, side)
             l = self.ph.look()
-            if not l.ok or l.key != key or like(was, l.words) > 0.98 or part > 24:
+            if not l.ok or l.key != key or like(was, l.said(side)) > 0.98 or part > 24:
                 return
             part += 1
 
@@ -338,13 +386,14 @@ class Walk:
             self.broke.append(traceback.format_exc()[-1500:])
             print(self.broke[-1], flush=True)
 
-    def home_to(self, path, stand, part):
+    def home_to(self, path, stand, part, side=False):
         """Back to where the page [stand] was seen: with Android's back, and if that leads elsewhere, along the way from the start."""
+        near = lambda l: like(l.said(side), stand.said(side))      # noqa: E731
         for _ in range(3):
             l = self.ph.last
-            if l.ok and l.key == stand.key and like(l.words, stand.words) > 0.8:
+            if l.ok and l.key == stand.key and near(l) > 0.8:
                 return l
-            if l.ok and l.key == stand.key and like(l.words, stand.words) > 0.3:
+            if l.ok and l.key == stand.key and near(l) > (0.3 if self.ph.w < 1500 else 0.75):
                 break
             if l.ok and not l.back and l.tab == "Home" and stand.tab != "Home":
                 break
@@ -356,9 +405,9 @@ class Walk:
         for _ in range(part + 2):
             if l is None or not l.ok:
                 return None
-            if like(l.words, stand.words) > 0.6:
+            if near(l) > 0.6:
                 return l
-            self.ph.down(l)
+            self.ph.down(l, side)
             l = self.ph.look()
         return l if l and l.key == stand.key else None
 
@@ -372,8 +421,9 @@ class Walk:
         ph.tap(menu, 0.8)
         l = ph.look()
         self.note(l, "menu", [("Menu", 0, 0)], 0)
-        rows = [n.label for n in l.nodes if n.tap and n.l < 20 * K and n.label not in ("Menu", "Close the menu", "")]
-        rows += [n.label for n in l.nodes if n.tap and n.label in ("App settings",)]
+        rows = [n.label for n in l.nodes if n.tap and n.l < 20 * K and n.label not in MENU and " | " not in n.label]
+        ph.down(l)      # (the menu itself can be longer than the screen)
+        rows += [n.label for n in ph.look().nodes if n.tap and n.l < 20 * K and n.label not in MENU and " | " not in n.label and n.label not in rows]
         ph.back()
         i, n = self.part      # the walk is long: several emulators share the beginnings
         begin = SIGNS + [r for r in rows if r not in SIGNS]
@@ -384,7 +434,7 @@ class Walk:
                 continue
             ph.start()
             l = ph.look()
-            n = next((x for x in l.nodes if x.tap and x.label == t and x.t > ph.h * 0.8), None)
+            n = next((x for x in l.nodes if x.tap and x.label == t and l.low(x)), None)
             if n is None:
                 self.left.append([t])
                 continue
@@ -397,8 +447,14 @@ class Walk:
                 continue
             ph.start()
             ph.tap(ph.look().find("Menu"), 0.8)
-            n = ph.look().find(r)
-            if n:
+            l = ph.look()
+            if not l.find(r) or l.find(r).cut:
+                ph.down(l)
+                l = ph.look()
+            n = l.find(r)
+            if n is None:
+                self.left.append(["Menu", r])
+            else:
                 ph.tap(n, 1.0)
                 self.whole([("Menu", 0, 0), (r, 0, 0)], r)
         ph.start()
@@ -458,7 +514,7 @@ class Life:
 
     def tab(self, t):
         l = self.ph.look()
-        self.ph.tap(next(n for n in l.nodes if n.tap and n.label == t and n.t > self.ph.h * 0.8), 0.9)
+        self.ph.tap(next(n for n in l.nodes if n.tap and n.label == t and l.low(n)), 0.9)
         return self.ph.look()
 
     def run(self):
@@ -500,9 +556,9 @@ class Life:
         def fold_menu():
             ph.tap(ph.look().find("Menu"), 0.8)
             ph.turn("open")
-            a = ph.look().find("App settings") is not None
+            a = ph.look().find("Close the menu") is not None
             ph.turn("closed")
-            b = ph.look().find("App settings") is not None
+            b = ph.look().find("Close the menu") is not None
             ph.back()
             return a and b, f"the menu stays: open {a}, closed again {b}"
 
@@ -529,10 +585,15 @@ class Life:
             ph.tap(next(n for n in ph.look().taps() if " | " in n.label), 0.9)
             inner = ph.look().title
             y = ph.h // 2
-            sh(f"input swipe 2 {y} {ph.w // 2} {y} 250")
-            time.sleep(1)
-            l = ph.look()
-            return bool(inner) and l.key == before, f"from “{inner}” back to {l.key}"
+            for i in range(3):      # (the emulator does not always take the first one for a gesture)
+                sh(f"input swipe 0 {y} {ph.w * 2 // 3} {y + 10} {250 + 150 * i}")
+                time.sleep(2)
+                l = ph.look()
+                if l.key == before:
+                    break
+            sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton")
+            time.sleep(2)
+            return bool(inner) and l.key == before, f"from “{inner}” back to {l.key}, at the {i + 1}. try"
 
         def away():
             ph.start()
@@ -580,7 +641,7 @@ class Life:
                 x, y = ph.look().find("Menu").mid
                 sh(f"input tap {x} {y}")
                 l = ph.look()
-                a = l.find("App settings") is not None
+                a = l.find("Close the menu") is not None
                 ph.shot("menu without movement")
                 ph.back()
                 self.tab("Trades")
@@ -624,7 +685,7 @@ class Life:
 
         def dark():
             ph.start()
-            self.go("Menu", "App settings", "Light")
+            self.go(*LOOK, "Light")
             ph.shot("light")
             self.go("Like the phone")
             sh("cmd uimode night no")
@@ -647,11 +708,20 @@ def monkey(ph, seed, count):
     ph.start()
     adb("logcat", "-c")
     adb("logcat", "-G", "16M")
-    t = sh(f"monkey -p {APP} -s {seed} --throttle 40 --pct-touch 55 --pct-motion 25 --pct-nav 5 --pct-majornav 5 --pct-appswitch 5 --pct-syskeys 0 --pct-anyevent 5 --kill-process-after-error -v {count}", wait=count // 8 + 600)
+    t, all_, stops, again = "", 0, [], 0
+    while all_ < count and again < 12:      # Android's monkey sometimes gives up by itself: then it goes on with another seed, and why it stopped is said
+        said = sh(f"monkey -p {APP} -s {seed + 1000 * again} --throttle 40 --pct-touch 55 --pct-motion 25 --pct-nav 5 --pct-majornav 5 --pct-appswitch 5 --pct-syskeys 0 --pct-anyevent 5 --kill-process-after-error -v {count - all_} 2>&1", wait=(count - all_) // 8 + 600)
+        done = re.search(r"Events injected: (\d+)", said)
+        n = int(done[1]) if done else 0
+        all_, t, again = all_ + n, t + said, again + 1
+        if all_ < count:
+            stops.append(f"after {all_}: " + " / ".join([x.strip() for x in said.splitlines() if x.strip().startswith("**") or "rror" in x or "xception" in x][-6:])[:600])
+            print("the monkey stopped", stops[-1], flush=True)
+            if not n or "CRASH" in said or "NOT RESPONDING" in said:
+                break
     crash, anr = bad()
     ph.shot("at the end")
-    done = re.search(r"Events injected: (\d+)", t)
-    return {"seed": seed, "events": int(done[1]) if done else 0, "crash": crash + ([t[-3500:]] if "CRASH" in t and not crash else []), "freeze": anr + [x for x in t.splitlines() if "NOT RESPONDING" in x][:3], "end": t[-600:]}
+    return {"seed": seed, "events": all_, "stopped": stops, "crash": crash + ([t[-3500:]] if "CRASH" in t and not crash else []), "freeze": anr + [x for x in t.splitlines() if "NOT RESPONDING" in x][:3], "end": t[-600:]}
 
 
 def trial(ph):
@@ -668,7 +738,7 @@ def trial(ph):
     ph.start()
     for t in ("Trades", "Money", "Settings"):
         l = ph.look()
-        n = next((x for x in l.nodes if x.tap and x.label == t and x.t > ph.h * 0.8), None)
+        n = next((x for x in l.nodes if x.tap and x.label == t and l.low(x)), None)
         if n is None:
             raise RuntimeError(f"no sign {t}; the screen says {sorted(l.words)[:8]}, touches {[x.label[:20] for x in l.nodes if x.tap][:12]}")
         ph.tap(n, 1)
@@ -703,9 +773,7 @@ def main():
     adb("logcat", "-G", "16M")
     try:
         if o.look == "light":
-            ph.tap(ph.look().find("Menu"), 0.8)
-            ph.tap(ph.look().find("App settings"), 1)
-            ph.tap(ph.look().find("Light"), 1)
+            Life(ph).go(*LOOK, "Light")
         r = trial(ph) if o.mode == "trial" else Walk(ph, o.minutes, tuple(int(x) for x in o.part.split("/"))).run() if o.mode == "walk" else Life(ph).run() if o.mode == "life" else monkey(ph, o.seed, o.count)
     except Exception:
         r = {"broke": traceback.format_exc()}

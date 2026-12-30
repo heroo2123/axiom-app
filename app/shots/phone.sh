@@ -23,22 +23,24 @@ git show "FETCH_HEAD:$F" > "$W/$F"
 echo "$BUILT $F $(sha256sum < "$W/$F" | cut -d' ' -f1)" | tee "$O/app.txt"
 
 S="$ANDROID_HOME/cmdline-tools/latest/bin"
+if [ "$1" = 17 ]; then GET="$IMAGE"; else GET="$OLDER"; fi
 stage "Google's emulator; free: $(df -h --output=avail "$RUNNER_TEMP" | tail -1), $(nproc) cores, $(free -g | awk '/Mem/ {print $2}') GB"
 (yes || true) | "$S/sdkmanager" --licenses > /dev/null || true
-"$S/sdkmanager" "emulator" "platform-tools" "build-tools;36.0.0" "$IMAGE" 2>&1 | tr '\r' '\n' | grep -v "^\[" | sort -u | tail -20 || true
-ls "$ANDROID_HOME/${IMAGE//;//}/package.xml"
+"$S/sdkmanager" "emulator" "platform-tools" "build-tools;36.0.0" "$GET" 2>&1 | tr '\r' '\n' | grep -v "^\[" | sort -u | tail -20 || true
+ls "$ANDROID_HOME/${GET//;//}/package.xml"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/build-tools/36.0.0:$PATH"
 
 keytool -genkeypair -keystore "$W/throwaway.jks" -storepass throwaway -keypass throwaway -alias a -keyalg RSA -keysize 2048 -validity 2 -dname "CN=throwaway" 2> /dev/null
 zipalign -f -P 16 4 "$W/$F" "$W/a.apk"
 apksigner sign --ks "$W/throwaway.jks" --ks-pass pass:throwaway --out "$W/app.apk" "$W/a.apk"
 
-avd() {      # an emulator of the size of the open Fold
+WIDE=1812; HIGH=2176      # the open Fold; a run that stays folded gets an emulator that is folded by nature (else Android draws its bar for large screens into it)
+case " $* " in *" life "*|*" trial "*) ;; *" --size closed "*) WIDE=904; HIGH=2316 ;; esac
+avd() {      # an emulator of that size
   echo no | "$S/avdmanager" create avd -n "$1" -k "$2" --force > /dev/null
   sed -i -E '/^(hw\.lcd\.(width|height|density)|hw\.ramSize|hw\.cpu\.ncore|hw\.keyboard|hw\.gpu\.enabled|disk\.dataPartition\.size)[ =]/d' "$ANDROID_AVD_HOME/$1.avd/config.ini"
-  printf '%s\n' hw.lcd.width=1812 hw.lcd.height=2176 hw.lcd.density=420 hw.ramSize=4096 hw.cpu.ncore=4 hw.keyboard=yes hw.gpu.enabled=yes disk.dataPartition.size=4G >> "$ANDROID_AVD_HOME/$1.avd/config.ini"
+  printf '%s\n' "hw.lcd.width=$WIDE" "hw.lcd.height=$HIGH" hw.lcd.density=420 hw.ramSize=4096 hw.cpu.ncore=4 hw.keyboard=yes hw.gpu.enabled=yes disk.dataPartition.size=4G >> "$ANDROID_AVD_HOME/$1.avd/config.ini"
 }
-avd fold "$IMAGE"
 ls -l /dev/kvm
 emulator -accel-check || true
 trap 'c=$?; [ $c = 0 ] || { echo "--- stopped with $c; the emulator said last"; tail -12 "$W/emulator.log"; adb devices; free -m | head -2; }' EXIT
@@ -55,31 +57,27 @@ boot() {      # starts the emulator; false: it did not come up
   echo "not up after 4 minutes"; return 1
 }
 down() { adb emu kill > /dev/null 2>&1 || true; for i in $(seq 1 15); do kill -0 $E 2> /dev/null || break; sleep 1; done; kill -9 $E 2> /dev/null || true; sleep 2; }
-# The newest image cannot be photographed with every way of drawing: the first way that gives a real picture is taken, and each is noted.
+# Android 37.2 cannot take a picture of itself on this emulator ("Assertion failed: hasReadColorBufferDma", 30 Dec 2026, four ways of drawing tried). So the walks run on 36, and a run
+# that begins with "17" on the newest one, photographed from outside.
 FOUND=""
-while read -r AVD WAY <&3; do
-  stage "way: $AVD $WAY"
-  if [ "$AVD" = fold36 ]; then
-    "$S/sdkmanager" "$OLDER" > /dev/null 2>&1 < /dev/null || { echo "no older image"; continue; }
-    avd fold36 "$OLDER"
-  fi
-  # shellcheck disable=SC2086
-  if boot "$AVD" $WAY; then
-    timeout 60 adb exec-out screencap -p > "$W/try.png" 2> /dev/null || true
-    if png "$W/try.png"; then FOUND="$AVD $WAY"; stage "a picture of $(stat -c %s "$W/try.png") bytes"; break; fi
-    stage "no picture: $(head -c 200 "$W/try.png" | tr -c '[:print:]' ' ')"
-    mkdir -p "$W/host"; timeout 30 adb emu screenrecord screenshot "$W/host" || true
-    stage "the host's own picture: $(find "$W/host" -type f -printf '%f %s bytes; ')"
-  fi
-  down
-done 3<< 'WAYS'
-fold -gpu swiftshader_indirect -feature -ReadColorBufferDma
-fold -gpu swangle_indirect
-fold -gpu swiftshader
-fold -gpu guest
-fold36 -gpu swiftshader_indirect
-WAYS
-[ -n "$FOUND" ] || { echo "no way gave a picture"; exit 1; }
+if [ "$1" = 17 ]; then
+  shift
+  stage "Android 17"
+  avd fold "$IMAGE"
+  if boot fold -gpu swiftshader_indirect; then FOUND="$IMAGE, pictures from outside"; export SHOT=host; fi
+else
+  stage "Android 16"
+  avd fold36 "$OLDER"
+  for i in 1 2; do
+    if boot fold36 -gpu swiftshader_indirect; then
+      timeout 60 adb exec-out screencap -p > "$W/try.png" 2> /dev/null || true
+      if png "$W/try.png"; then FOUND="$OLDER"; break; fi
+      stage "no picture: $(head -c 200 "$W/try.png" | tr -c '[:print:]' ' ')"
+    fi
+    down
+  done
+fi
+[ -n "$FOUND" ] || { echo "no emulator that can be photographed"; exit 1; }
 stage "installing"
 for i in 1 2 3; do adb install "$W/app.apk" && break; [ $i = 3 ] && exit 1; sleep 10; done
 stage "no network"

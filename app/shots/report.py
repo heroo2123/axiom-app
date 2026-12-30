@@ -1,6 +1,7 @@
 """python3 report.py DIR: all report.json below DIR in one readable page, REPORT.md."""
 import collections
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -8,6 +9,18 @@ d = Path(sys.argv[1])
 out = ["# The app on the emulator", ""]
 app = next(d.glob("*/app.txt"), None) or next(d.glob("app.txt"), None)
 out += [f"Built from: `{app.read_text().strip()}`", ""] if app else []
+# what was found, by its cause, over all runs: a cause that stands on every page is one thing to repair
+causes, where = collections.Counter(), collections.defaultdict(set)
+for f in sorted(d.rglob("report.json")):
+    r = json.loads(f.read_text())
+    for p in r.get("pages", []):
+        for x in p["problems"]:
+            kind, _, what = x.partition(": ")
+            k = (re.sub(r"[\d.]+", "N", kind), re.sub(r"[\d.,]+", "N", what)[:60])
+            causes[k] += 1
+            where[k].add(f"{r['name']}/{p['n']}")
+if causes:
+    out += ["## By cause", ""] + [f"- {n} x {a}: {b} ({', '.join(sorted(where[a, b])[:4])})" for (a, b), n in causes.most_common(120)] + [""]
 for x in sorted(p for p in d.iterdir() if p.is_dir() and not (p / "report.json").exists()):
     out += [f"## {x.name}", "Did not run. The end of its log:", "```", (x / "log.txt").read_text(errors="replace")[-3000:] if (x / "log.txt").exists() else "no log", "```", ""]
 for f in sorted(d.rglob("report.json")):
@@ -30,6 +43,6 @@ for f in sorted(d.rglob("report.json")):
         for x in r["rows"]:
             out += [f"- {'ok' if x['ok'] else 'FAILED'}: {x['name']}: {x['note']} ({x['file']})"] + [f"```\n{c}\n```" for c in x["crash"] + x["freeze"]]
     if r["mode"] == "monkey" and "events" in r:
-        out += [f"Seed {r['seed']}: {r['events']} random touches."]
+        out += [f"Seed {r['seed']}: {r['events']} random touches."] + [f"- It stopped {x}" for x in r.get("stopped", [])]
     out.append("")
 (d / "REPORT.md").write_text("\n".join(out))
