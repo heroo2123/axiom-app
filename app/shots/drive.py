@@ -551,7 +551,7 @@ class Walk:
         rows += [n.label for n in ph.look().nodes if n.tap and n.l < 20 * K and n.label not in MENU and " | " not in n.label and n.label not in rows]
         ph.back()
         i, n = self.part      # the walk is long: several emulators share the beginnings, and the longest ways have one of their own
-        long_ = {4: ["Home", "Trades"], 3: ["Trades"]}.get(n, [])
+        long_ = {6: ["Home", "Trades", "Settings"], 4: ["Home", "Trades"], 3: ["Trades"]}.get(n, [])
         rest = [r for r in SIGNS + [r for r in rows if r not in SIGNS] if r not in long_]
         mine = [long_[i - 1]] if i <= len(long_) else rest[i - 1 - len(long_)::n - len(long_)]
         for t in [x for x in mine if x in SIGNS]:      # first the five signs, then what only the menu has
