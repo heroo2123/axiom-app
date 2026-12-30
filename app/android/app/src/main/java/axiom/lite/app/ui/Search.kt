@@ -1,7 +1,5 @@
 package axiom.lite.app.ui
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import androidx.activity.compose.BackHandler
@@ -96,7 +94,7 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
     val focus = LocalFocusManager.current
     val scrolls = remember { HashMap<String, ScrollState>() }
     fun scroll(k: String) = scrolls.getOrPut(if (wide) "w:$k" else k) { ScrollState(0) }
-    val clip = LocalContext.current.getSystemService(ClipboardManager::class.java)
+    val here = LocalContext.current
     val own = remember {      // what only the app itself has
         listOf(
             Found("This phone", "in Settings", PHONE, "app settings disconnect remove forget pictures screen"), Found("Dark or light", "in Settings, This phone", PHONE, "look night day"),
@@ -163,7 +161,7 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
                     val lit = wide && !command && f.go == path.substringBefore('|')
                     RowOf(p, f.title, f.under, if (!command) "" else if (copied == f.title) "Copied" else "In Telegram", p.acc, arrows = true, arrow = !command, lit = lit, go = {
                         if (command) {
-                            clip.setPrimaryClip(ClipData.newPlainText("Axiom", f.title))
+                            Clip.put(here, f.title)
                             copied = f.title
                         } else {
                             show(if (wide) f.go else deeper(path, f.go))

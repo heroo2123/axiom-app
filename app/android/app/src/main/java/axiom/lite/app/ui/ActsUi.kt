@@ -132,16 +132,21 @@ private fun known(to: String): Boolean {
 /**
  * A bot's link carries its password, so it does not stay in the clipboard: after 75 seconds it is taken out, and when the app locks. Only if it is still this very text (known by a
  * name of its own, never by reading what somebody else copied). Android tells only the app in front what is in the clipboard; so when he is elsewhere then, it goes when he comes back.
+ * A command goes the same way. [stays]: nothing secret and needed for longer (his server's address): only marked as private, so that Android does not show it.
  */
 object Clip {
     private const val GOOD = 75_000L
     private var mark = ""
     private var due = 0L
 
-    fun put(c: Context, what: String) {
+    fun put(c: Context, what: String, stays: Boolean = false) {
         val m = c.getSystemService(ClipboardManager::class.java) ?: return
         val name = "Axiom ${UUID.randomUUID()}"
         m.setPrimaryClip(ClipData.newPlainText(name, what).apply { description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) } })
+        if (stays) {
+            mark = ""      // (what lay there before is gone with it)
+            return
+        }
         mark = name
         due = SystemClock.elapsedRealtime() + GOOD
         val app = c.applicationContext

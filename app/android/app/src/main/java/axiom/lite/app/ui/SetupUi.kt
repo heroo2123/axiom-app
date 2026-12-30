@@ -1,7 +1,5 @@
 package axiom.lite.app.ui
 
-import android.content.ClipData
-import android.content.ClipboardManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
@@ -99,7 +97,6 @@ private object Word {
     const val ON_SAY = "It works by the rules you chose, and writes to you when something happens. That can take days."
     const val ON_WHAT = "What stands now"
     const val ACCOUNT = "See my account"
-    const val MADE_UP = "Made-up numbers"
     const val WHAT = "What they are"
     const val HERE = "Your keys"
 }
@@ -207,8 +204,8 @@ private fun Top(p: Palette, inset: PaddingValues, s: SetupStep?, back: Boolean, 
         }
         if (s != null) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (Setup.sample) Mark(p)
                 Dots(p, s.names, s.n)
-                if (Setup.sample) Tx(Ty.TAB, Word.MADE_UP, p.mut)
             }
         }
         Box(Modifier.align(Alignment.CenterEnd).height(Std.TOUCH).touch(p, round = 24.dp) { Setup.leave() }.padding(horizontal = Std.PAGE), contentAlignment = Alignment.Center) {
@@ -692,7 +689,7 @@ private fun CopyRow(p: Palette, f: Fact) {
     var done by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().touch(p, out = 8.dp) {
-            c.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Axiom", f.words))
+            Clip.put(c, f.words, stays = true)
             done = true
         }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP),
