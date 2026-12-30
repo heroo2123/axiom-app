@@ -108,7 +108,7 @@ internal fun SetupWaits(p: Palette, h: Home) {
     if (w != null) {
         Sheet(p) {
             CardTitle(p, "The first setup waits")
-            Tx(Ty.TEXT, "Step ${w.n} of ${w.of}: ${w.title}. ${w.say}", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
+            Tx(Ty.TEXT, "Step ${w.n} of ${w.of}: ${w.title}${if (w.title.endsWith("?")) "" else "."} ${w.say}", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
             Press(p, "Go on") { Setup.open(w) }
         }
         Spacer(Modifier.height(Std.GAP))

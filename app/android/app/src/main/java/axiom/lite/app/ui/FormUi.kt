@@ -134,7 +134,7 @@ private fun Foot(p: Palette, f: Form, wide: Boolean, inset: PaddingValues) {
         if (f.loseSay.isNotEmpty()) {      // also while nothing can be done yet; a new name has nothing to lose
             Row(Modifier.fillMaxWidth().heightIn(min = Std.TOUCH).touch(p, out = 8.dp) { say = !say }, verticalAlignment = Alignment.CenterVertically) {
                 Tx(Ty.TEXT, "The most it can lose", p.mut, Modifier.weight(1f))
-                Tx(Ty.TITLE, if (f.lose == null) "No limit" else "About ${num(f.lose)} ${f.loseUnit}", p.down)
+                Tx(Ty.ROW, if (f.lose == null) "No limit" else "About ${num(f.lose)} ${f.loseUnit}", p.down, weight = FontWeight.SemiBold)
                 Spacer(Modifier.width(Std.GAP))
                 SignOf("info", if (say) p.acc else p.mut, ink = true)
             }
