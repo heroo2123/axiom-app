@@ -11,7 +11,6 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -201,12 +200,12 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
     val drag = rememberDraggableState { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } }
     val far = with(LocalDensity.current) { 90.dp.toPx() }
     Box(
-        Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).clickable(interactionSource = null, indication = null) { if (step != Acts.Step.SENT) leave() },
+        Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).ground { if (step != Acts.Step.SENT) leave() },
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
             Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(top = inset.calculateTopPadding() + 24.dp).graphicsLayer { translationY = (1f - up.value) * 120.dp.toPx() + pull.value }
-                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(p.card).clickable(interactionSource = null, indication = null) { },
+                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(p.card).ground(),
         ) {
             Box(
                 Modifier.fillMaxWidth().height(28.dp).draggable(drag, Orientation.Vertical, enabled = step != Acts.Step.SENT, onDragStopped = { v -> if (pull.value > far || v > 1500f) leave() else scope.launch { pull.animateTo(0f, Springs.page()) } }),
@@ -241,6 +240,7 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                             "done" -> "Done" to "ok"
                             "part" -> "Only partly done" to "info"
                             "unknown" -> "Not certain" to "info"
+                            "sample" -> "Made-up numbers" to "info"
                             "told" -> "Axiom\u2019s answer" to ""
                             "alarm" -> "This is not your phone's key" to "close"
                             else -> "Not done" to "close"

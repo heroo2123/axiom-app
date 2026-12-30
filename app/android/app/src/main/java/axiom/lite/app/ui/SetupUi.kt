@@ -154,7 +154,7 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
     }
     BackHandler(enabled = Acts.step == Acts.Step.REST) { back() }
 
-    Box(Modifier.fillMaxSize().background(p.bg).clickable(interactionSource = null, indication = null) { }.imePadding()) {
+    Box(Modifier.fillMaxSize().background(p.bg).ground().imePadding()) {
         val on = Setup.on
         if (on != null) {
             LaunchedEffect(Unit) { Knock.yes(view) }
@@ -342,6 +342,7 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
             middle = true
             val z = zone(s.own["time.zone"])
             picture = picture.filter { it !== first }
+            title = title.replace(Regex("[0-9]{1,2}:[0-9]{2}"), LocalTime.now(z ?: ZoneId.systemDefault()).format(CLOCK))      // asked for the time that the clock shows, not for the one when the step was sent
             art = { ClockArt(p, z) }
         }
         "money" -> {

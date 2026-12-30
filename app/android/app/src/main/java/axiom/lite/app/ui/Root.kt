@@ -282,6 +282,7 @@ private fun Inside(a: MainActivity, p: Palette) {
     var big by rememberSaveable { mutableStateOf<String?>(null) }       // the chart that fills the screen: "" the balance, or a coin
     var bigFrom by remember { mutableStateOf<Rect?>(null) }
     val narrow = rememberScrollState()
+    val left = rememberScrollState()      // unfolded: a column of its own, so that folding finds the place again
     val right = rememberScrollState()
 
     fun search(k: String) {
@@ -315,6 +316,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             if (i == HOME) {
                 open = null
                 scope.launch { narrow.animateScrollTo(0) }
+                scope.launch { left.animateScrollTo(0) }
                 scope.launch { right.animateScrollTo(0) }
             }
         }
@@ -437,7 +439,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                 // left what the account is worth, right what is open and what else there is; a position he taps takes the right column
                 val step = with(LocalDensity.current) { 12.dp.roundToPx() }
                 Row(Modifier.fillMaxSize()) {
-                    Half(true, inset, narrow, true) {
+                    Half(true, inset, left, true) {
                         Hero(p, data, period, null)
                         Account(p, data, period, { period = it }) {
                             bigFrom = it
@@ -883,7 +885,7 @@ private fun PositionPage(
     val far = with(LocalDensity.current) { 120.dp.toPx() }
     val drag = rememberDraggableState { onPull(it) }
     val held = Modifier.draggable(drag, Orientation.Vertical, enabled = grip, onDragStopped = { v -> onLet(v, far) })
-    Box(modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { onCatch() }) {
+    Box(modifier.fillMaxSize().ground { onCatch() }) {
         OnePage(inset, scroll, false) {
             Box(held) { PositionFigure(p, o) }
             PositionBody(p, o, onFull)

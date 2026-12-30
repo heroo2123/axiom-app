@@ -210,7 +210,7 @@ object Acts {
         card = null
         page = null
         chat = false
-        if (!Store.connected) return end("not", "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
+        if (!Store.connected) return end("sample", "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.")
         step = Step.MAKING
         go { base, secret ->
             look(base, secret)

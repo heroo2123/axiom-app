@@ -75,7 +75,8 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
         RowCard(p, b.title, b.lead, b.say, signs, if (about) b.about else "") {
             if (d is Lines) {
                 val arrows = d.rows.any { it.go.isNotEmpty() }
-                d.rows.forEachIndexed { i, r -> LineRow(p, r, i > 0, arrows, lit, if (i < d.shares.size) i to d.shares else null, go) }
+                val at = if (lit.isEmpty()) -1 else d.rows.indexOfFirst { it.go == lit }
+                d.rows.forEachIndexed { i, r -> LineRow(p, r, i > 0, arrows, i == at, if (i < d.shares.size) i to d.shares else null, go) }
             } else if (d is Facts) {
                 val scale = LocalDensity.current.fontScale
                 val below = d.rows.count { it.words.length * scale > Std.LONG } * 2 > d.rows.size      // one way for all rows of a card
@@ -145,12 +146,12 @@ internal val ASKS = setOf("asks you", "look", "needs you")
 
 /** One row of the server. [arrows]: another row of the card opens something. [share]: what it earned beside the others of the list, as a bar under it. */
 @Composable
-internal fun LineRow(p: Palette, r: Line, above: Boolean, arrows: Boolean, lit: String = "", share: Pair<Int, List<Double>>? = null, go: (String) -> Unit) {
+internal fun LineRow(p: Palette, r: Line, above: Boolean, arrows: Boolean, lit: Boolean = false, share: Pair<Int, List<Double>>? = null, go: (String) -> Unit) {
     if (above) Rule(p)
     val ask = r.value in ASKS      // something waits for him: over the title, and not in the red of a loss
     RowOf(
         p, r.title, r.under, if (ask) "" else r.value, hue(p, r.tone, p.ink), ask = if (ask) r.value.replaceFirstChar { it.uppercase() } else "", arrows = arrows,
-        lit = lit.isNotEmpty() && r.go == lit, go = if (r.go.isEmpty()) null else ({ go(r.go) }),
+        lit = lit, go = if (r.go.isEmpty()) null else ({ go(r.go) }),
         more = if (r.bar == null && share == null) null else ({
             r.bar?.let { b ->
                 Canvas(Modifier.fillMaxWidth().height(8.dp)) {
@@ -299,13 +300,14 @@ private fun StepsView(p: Palette, d: Steps, grow: Animatable<Float, *>) {
         fun y(v: Double) = if (hi > lo) low - ((v - lo) / (hi - lo)).toFloat() * (low - top) else (top + low) / 2
         val dash = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
         val lines = d.marks.map { y(it.price) }
-        val places = apart(lines, 29.dp.toPx(), top, bottom - 8.dp.toPx())
+        val large = fontScale.coerceIn(1f, 1.4f)      // the two lines of a mark, the name and the price, keep their distance when the letters are large
+        val places = apart(lines, 29.dp.toPx() * large, top * large, bottom - 8.dp.toPx() * large)
         d.marks.forEachIndexed { i, k ->
             val now = k.name == "Now"
             val c = if (now) p.ink else if (k.name == "Stop") p.down else p.mut
             drawLine(c, Offset(0f, lines[i]), Offset(w, lines[i]), (if (now) 1.5f else 1.2f).dp.toPx(), pathEffect = if (now) null else dash)
-            word(m, k.name, size.width, places[i] - 7.dp.toPx(), if (k.name == "Stop") p.down else p.mut, right = true)
-            word(m, price(k.price), size.width, places[i] + 7.dp.toPx(), p.ink, right = true, strong = true)
+            word(m, k.name, size.width, places[i] - 7.dp.toPx() * large, if (k.name == "Stop") p.down else p.mut, right = true)
+            word(m, price(k.price), size.width, places[i] + 7.dp.toPx() * large, p.ink, right = true, strong = true)
         }
         val n = d.steps.size
         val cell = w / n
@@ -362,7 +364,7 @@ private fun StandView(p: Palette, d: Stand, grow: Animatable<Float, *>) {
         val dash = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
         val names = d.marks.map { Triple(it.name, it.price, it.kind) } + (now?.let { listOf(Triple("Now", it, "now")) } ?: emptyList())
         val lines = names.map { y(it.second) }
-        val places = apart(lines, 17.dp.toPx(), 8.dp.toPx(), size.height - 8.dp.toPx())
+        val places = apart(lines, 17.dp.toPx() * fontScale.coerceIn(1f, 1.4f), 8.dp.toPx(), size.height - 8.dp.toPx())
         names.forEachIndexed { i, (name, cost, kind) ->
             val c = when (kind) {
                 "stop" -> p.down

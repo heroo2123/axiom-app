@@ -269,7 +269,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                 clip = true
                 shape = Seen(boxOf(from, k, 0f, whole), 4f * k * (1f - k) * 26.dp.toPx(), 0f, 0f)
                 alpha = (k * 5f).coerceIn(0f, 1f)
-            }.background(p.bg).clickable(interactionSource = null, indication = null) {}.padding(inset),
+            }.background(p.bg).ground().padding(inset),
         ) {
             // ---- the head: what it is, and what happened in the part that is seen
             Row(Modifier.fillMaxWidth().height(if (low) Std.TOUCH else Std.HEAD).padding(horizontal = 1.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -409,7 +409,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
             }
         }
         if (menu) {
-            Box(Modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { menu = false })
+            Box(Modifier.fillMaxSize().semantics { contentDescription = "Close" }.clickable(interactionSource = null, indication = null) { menu = false })
             Menu(
                 p, coin, Modifier.align(if (roomy || low) Alignment.BottomEnd else Alignment.BottomCenter).padding(inset).padding(8.dp).then(if (roomy || low) Modifier.width(400.dp) else Modifier.fillMaxWidth()), maxHeight - 90.dp,
                 day = {
@@ -429,8 +429,8 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
         }
         share?.let { hide ->
             val picture = remember(hide) { picture(scene(hide, null), p, fonts, density.density, if (coin == null) "Account beside only Bitcoin" else pos?.name ?: coin) }
-            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)).clickable(interactionSource = null, indication = null) { share = null })
-            Column(Modifier.align(Alignment.BottomCenter).padding(inset).padding(8.dp).widthIn(max = 460.dp).fillMaxWidth().pill(p.card, Std.ROUND).clickable(interactionSource = null, indication = null) {}.padding(Std.INNER)) {
+            Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)).semantics { contentDescription = "Close" }.clickable(interactionSource = null, indication = null) { share = null })
+            Column(Modifier.align(Alignment.BottomCenter).padding(inset).padding(8.dp).widthIn(max = 460.dp).fillMaxWidth().pill(p.card, Std.ROUND).ground().padding(Std.INNER)) {
                 CardTitle(p, "Share as a picture")
                 Image(picture, "Preview", Modifier.padding(vertical = Std.TITLE).fillMaxWidth().heightIn(max = 300.dp))
                 Option(p, "Without amounts", "Percent instead of $quote", hide) { share = !hide }
@@ -458,7 +458,7 @@ private fun Menu(p: Palette, coin: String?, modifier: Modifier, most: Dp, day: (
             Triple("averages", "Averages", "of 20, 50 and 200 candles"), Triple("log.coin", "Percent scale", "same height, same percent"),
         )
     }
-    Column(modifier.heightIn(max = most).pill(p.card, Std.ROUND).clickable(interactionSource = null, indication = null) {}.verticalScroll(rememberScrollState()).padding(Std.INNER)) {
+    Column(modifier.heightIn(max = most).pill(p.card, Std.ROUND).ground().verticalScroll(rememberScrollState()).padding(Std.INNER)) {
         CardTitle(p, "What the picture shows")
         Spacer(Modifier.height(Std.TITLE))
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 2) {

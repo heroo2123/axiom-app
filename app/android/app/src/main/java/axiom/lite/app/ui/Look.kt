@@ -116,7 +116,7 @@ fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, 
     Column(modifier) {
         Tx(ty, text, c, lines = if (all) Int.MAX_VALUE else lines)
         Box(Modifier.padding(top = 8.dp), contentAlignment = Alignment.CenterStart) {      // as high as its words; what can be touched goes 12 further
-            Box(Modifier.matchParentSize().requiredHeight(Std.TOUCH).touch(p, out = 8.dp) { all = !all })
+            Box(Modifier.matchParentSize().requiredHeight(Std.TOUCH).touch(p, if (all) "Show less" else "Read all", out = 8.dp) { all = !all })
             Tx(Ty.ROW, if (all) "Show less" else "Read all", p.acc)
         }
     }

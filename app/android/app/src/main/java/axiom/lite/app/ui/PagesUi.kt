@@ -41,6 +41,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -198,10 +200,11 @@ fun SectionScreen(p: Palette, s: Section, start: String, turn: Int, again: Int, 
     val key = s.pages[at.coerceIn(0, s.pages.size - 1)].first
     val open = path.substringAfterLast('|')
     val scrolls = remember { HashMap<String, ScrollState>() }
-    fun scroll(k: String) = scrolls.getOrPut(k) { ScrollState(0) }
+    fun scroll(k: String) = scrolls.getOrPut(if (wide) "w:$k" else k) { ScrollState(0) }      // folded and unfolded each keep their own place: a page is much shorter in two columns
     fun go(k: String) {
         path = if (path.isEmpty() || (wide && !k.startsWith("learn-"))) k else "$path|$k"
         scrolls.remove(k)
+        scrolls.remove("w:$k")
     }
     fun back() {
         path = path.substringBeforeLast('|', "")
@@ -331,7 +334,7 @@ private fun Say(p: Palette) {
         if (now.isEmpty()) Tx(Ty.TEXT, "Write to the agent", p.mut)
         Unlearned {
             BasicTextField(
-                now, { now = it.take(900) }, Modifier.fillMaxWidth(), textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+                now, { now = it.take(900) }, Modifier.fillMaxWidth().semantics { contentDescription = "Write to the agent" }, textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
             )
         }
     }
@@ -344,9 +347,10 @@ private fun Say(p: Palette) {
 
 @Composable
 private fun Blocks(p: Palette, page: Page, some: IntRange, lit: String, go: (String) -> Unit) {
+    val at = if (lit.isEmpty()) -1 else page.blocks.indexOfFirst { b -> (b.drawing as? Lines)?.rows?.any { it.go == lit } == true }      // two rows may lead to one page: one of them is lit
     page.blocks.forEachIndexed { i, b ->
         if (i in some) {
-            BlockCard(p, b, lit = lit, go = go)
+            BlockCard(p, b, lit = if (i == at) lit else "", go = go)
             Spacer(Modifier.height(Std.GAP))
         }
     }

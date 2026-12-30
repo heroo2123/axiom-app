@@ -93,7 +93,7 @@ fun SideMenu(
         Box(Modifier.fillMaxSize().graphicsLayer { alpha = out.value }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).semantics { contentDescription = "Close the menu" }.clickable(interactionSource = null, indication = null) { close() })
         Column(
             Modifier.width(wide).fillMaxHeight().graphicsLayer { translationX = -px * (1f - out.value) }
-                .clip(RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)).background(if (p.dark) Color(0xFF10151A) else p.card).clickable(interactionSource = null, indication = null) { },
+                .clip(RoundedCornerShape(topEnd = 24.dp, bottomEnd = 24.dp)).background(if (p.dark) Color(0xFF10151A) else p.card).ground(),
         ) {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = inset.calculateTopPadding() + 12.dp, bottom = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Plumb(p, 40)

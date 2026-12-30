@@ -11,6 +11,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -48,6 +50,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
@@ -105,6 +108,13 @@ fun OneLine(text: String, c: Color, modifier: Modifier = Modifier, align: TextAl
     text, modifier, style(c, Ty.TITLE.size, Ty.TITLE.weight, align, Ty.TITLE.tight, Ty.TITLE.line / Ty.TITLE.size), overflow = TextOverflow.Ellipsis, softWrap = false, maxLines = 1,
     autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = Ty.TITLE.size.sp, stepSize = 0.5.sp),
 )
+
+/** What lies over the page keeps its touches to itself, and does [go] where nothing else stands. It is no button: so TalkBack reads what stands on it piece by piece, not all of it as one. */
+@Composable
+fun Modifier.ground(go: () -> Unit = {}): Modifier {
+    val now by rememberUpdatedState(go)
+    return pointerInput(Unit) { detectTapGestures { now() } }
+}
 
 /** What can be touched: a knock, and as long as the finger lies on it, it is a little brighter (or darker in the light look). [out]: how far that light goes over its left and right edge. */
 @Composable
@@ -167,6 +177,7 @@ object LineSigns {
         "list" to "M9 6.5H20M9 12H20M9 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01",
         "grow" to "M9 4H4V9M15 4H20V9M9 20H4V15M15 20H20V15",
         "turn" to "M4 9V4H20V9M4 15V20H20V15M8 12H16M13 9L16 12L13 15",
+        "power" to "M12 4V11.5M8 6.4A7.3 7.3 0 1 0 16 6.4",
         "info" to "M12 11V16M12 8h.01M4 12A8 8 0 1 0 20 12A8 8 0 1 0 4 12",
     )
 
@@ -188,6 +199,21 @@ object LineSigns {
             "memory" in c.words -> "layers"
             "talks" in c.words -> "past"
             "level" in c.words -> "level"
+            c.words.startsWith("Switch it") -> "power"
+            c.words.startsWith("Go") || c.words == "Start it" -> "play"
+            c.words.startsWith("Another amount") || c.words == "How much" || c.words == "Give it real money" -> "money"
+            c.words == "Another name" -> "tag"
+            c.words.startsWith("Look for") || c.words == "Look now" -> "search"
+            c.words.startsWith("Send ") -> "agent"
+            c.words.startsWith("Add ") || c.words == "Give it another coin" -> "plus"
+            c.words == "Another coin" -> "turn"
+            c.words == "Leave it to me" -> "accounts"
+            what.startsWith("lab:ask") -> "research"
+            what.startsWith("lab:idea") -> "lab"
+            what == "tradingview" || what == "alerts" -> "signal"
+            what == "keys" || what == "addaccount" -> "lock"
+            what == "cmd:quiet" || "arn me" in c.words || what.endsWith("notify_level") -> "messages"
+            "back" in c.words || c.words.startsWith("Restart") -> "past"
             else -> "list"
         }
     }

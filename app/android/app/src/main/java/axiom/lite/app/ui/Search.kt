@@ -7,7 +7,6 @@ import android.view.inputmethod.InputConnection
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -40,6 +39,8 @@ import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Found
@@ -86,7 +87,7 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
     val field = remember { FocusRequester() }
     val focus = LocalFocusManager.current
     val scrolls = remember { HashMap<String, ScrollState>() }
-    fun scroll(k: String) = scrolls.getOrPut(k) { ScrollState(0) }
+    fun scroll(k: String) = scrolls.getOrPut(if (wide) "w:$k" else k) { ScrollState(0) }
     val clip = LocalContext.current.getSystemService(ClipboardManager::class.java)
     val own = remember {      // what only the app itself has
         listOf(
@@ -124,7 +125,7 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
                 if (asked.isEmpty()) Tx(Ty.TEXT, "A word, a page or a bot", p.mut, lines = 1)
                 Unlearned {
                     BasicTextField(
-                        asked, { asked = it.take(60) }, Modifier.fillMaxWidth().focusRequester(field), textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
+                        asked, { asked = it.take(60) }, Modifier.fillMaxWidth().focusRequester(field).semantics { contentDescription = "Search" }, textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
                         keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
                     )
                 }
@@ -161,7 +162,7 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
         Spacer(Modifier.height(Std.GAP))
     }
 
-    Box(Modifier.fillMaxSize().background(p.bg).clickable(interactionSource = null, indication = null) {}.imePadding()) {
+    Box(Modifier.fillMaxSize().background(p.bg).ground().imePadding()) {
         if (wide && left.isEmpty()) {      // the question, and beside it what he opened from it
             Row(Modifier.fillMaxSize()) {
                 Half(true, inset, scroll(""), false, content = list)

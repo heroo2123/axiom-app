@@ -10,7 +10,6 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.draggable
@@ -74,6 +73,7 @@ import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Form
 import axiom.lite.app.core.Forms
+import axiom.lite.app.core.Store
 import java.io.ByteArrayOutputStream
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -88,7 +88,7 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
     BackHandler(enabled = Acts.step == Acts.Step.REST) { Forms.close() }
     val a = rememberScrollState()
     val b = rememberScrollState()
-    Box(Modifier.fillMaxSize().background(p.bg).clickable(interactionSource = null, indication = null) { }.imePadding()) {
+    Box(Modifier.fillMaxSize().background(p.bg).ground().imePadding()) {
         if (f == null) {
             OnePage(inset, a, false) {
                 if (Forms.trouble.isEmpty()) Skeleton(p, figure = false) else Sheet(p) {
@@ -122,7 +122,7 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
                 Foot(p, f, wide, inset)
             }
         }
-        TopBar(p, inset.calculateTopPadding(), f?.title ?: "One moment", onLeft = { Forms.close() }, onFind = null)
+        TopBar(p, inset.calculateTopPadding(), f?.title ?: if (!Store.connected) "Made-up numbers" else if (Forms.trouble.isEmpty()) "One moment" else "No answer", onLeft = { Forms.close() }, onFind = null)
     }
 }
 
@@ -282,7 +282,7 @@ private fun Sentences(p: Palette, q: Field) {
         if (now.isEmpty()) Tx(Ty.BODY, "Write here", p.mut)
         Unlearned {
             BasicTextField(
-                now, { now = it.take(900) }, Modifier.fillMaxWidth(), textStyle = style(p.ink, 15f, height = 24f / 15f), cursorBrush = SolidColor(p.acc),
+                now, { now = it.take(900) }, Modifier.fillMaxWidth().semantics { contentDescription = q.name.ifEmpty { "Write here" } }, textStyle = style(p.ink, 15f, height = 24f / 15f), cursorBrush = SolidColor(p.acc),
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Text),
             )
         }
@@ -301,7 +301,7 @@ internal fun Typed(p: Palette, value: String, hint: String, number: Boolean, don
         if (now.isEmpty()) Tx(Ty.TEXT, hint, p.mut, lines = 1)
         Unlearned {
             BasicTextField(
-                now, { now = it.take(40) }, Modifier.fillMaxWidth().onFocusChanged { if (!it.isFocused) take() }, textStyle = style(p.ink, 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
+                now, { now = it.take(40) }, Modifier.fillMaxWidth().semantics { contentDescription = hint.ifEmpty { "Your value" } }.onFocusChanged { if (!it.isFocused) take() }, textStyle = style(p.ink, 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
                 keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = if (number) KeyboardType.Decimal else KeyboardType.Text, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = {
                     take()
