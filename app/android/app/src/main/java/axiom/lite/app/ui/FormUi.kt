@@ -56,6 +56,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -129,12 +130,17 @@ fun FormPage(p: Palette, wide: Boolean, inset: PaddingValues) {
 @Composable
 private fun Foot(p: Palette, f: Form, wide: Boolean, inset: PaddingValues) {
     var say by remember { mutableStateOf(false) }
+    val large = LocalDensity.current.fontScale > 1.15f
     val trouble = Forms.trouble.ifEmpty { f.why }
     val lose: @Composable ColumnScope.() -> Unit = {
         if (f.loseSay.isNotEmpty()) {      // also while nothing can be done yet; a new name has nothing to lose
             Row(Modifier.fillMaxWidth().heightIn(min = Std.TOUCH).touch(p, out = 8.dp) { say = !say }, verticalAlignment = Alignment.CenterVertically) {
-                Tx(Ty.TEXT, "The most it can lose", p.mut, Modifier.weight(1f))
-                Tx(Ty.ROW, if (f.lose == null) "No limit" else "About ${num(f.lose)} ${f.loseUnit}", p.down, weight = FontWeight.SemiBold)
+                val sum: @Composable () -> Unit = { Tx(Ty.ROW, if (f.lose == null) "No limit" else "About ${num(f.lose)} ${f.loseUnit}", p.down, weight = FontWeight.SemiBold) }
+                Column(Modifier.weight(1f)) {
+                    Tx(Ty.TEXT, "The most it can lose", p.mut)
+                    if (large) sum()      // large letters: the sum under the words, not beside them
+                }
+                if (!large) sum()
                 Spacer(Modifier.width(Std.GAP))
                 SignOf("info", if (say) p.acc else p.mut, ink = true)
             }
