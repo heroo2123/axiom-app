@@ -283,7 +283,12 @@ private fun Inside(a: MainActivity, p: Palette) {
     var find by rememberSaveable { mutableStateOf(false) }              // the search lies over everything
     val more = Pages.sections.orEmpty()
     val section = more.firstOrNull { it.sign == tab }
-    LaunchedEffect(more, tab) { if (tab != HOME && tab != SETTINGS && section == null) tab = HOME }      // (after a way back to an older Axiom)
+    val soon = tab != HOME && tab != SETTINGS && section == null      // Android ended the app in the background and built it anew: he is on a page of the server, and what the server has is not read yet
+    LaunchedEffect(more, soon) {
+        if (!soon) return@LaunchedEffect
+        if (more.isEmpty()) delay(6000)      // (it comes in a moment, and then this begins anew)
+        tab = HOME      // after a way back to an older Axiom
+    }
     LaunchedEffect(connected) { if (!connected) Pages.sample(a.applicationContext) }      // while he looks around
     LaunchedEffect(tab, find) { if (tab == HOME && !find) Pages.look(emptySet()) }
     var warm by remember { mutableStateOf<Position?>(null) }
@@ -526,6 +531,9 @@ private fun Inside(a: MainActivity, p: Palette) {
                         }
                     }
                 }
+            } else if (soon) {
+                OnePage(inset, rememberScrollState(), true) { Skeleton(p) }
+                TopBar(p, inset.calculateTopPadding(), null, true, onLeft = { menu = true }, onFind = null)
             } else {
                 SectionScreen(p, section ?: Section("Settings", SETTINGS, listOf(SETTINGS to "Settings")), start, turn, again, wide, inset, !find, { menu = true }) { search("") }
             }
