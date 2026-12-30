@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.PersistableBundle
+import android.os.SystemClock
+import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -43,27 +45,32 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Acts
+import axiom.lite.app.core.Api
 import axiom.lite.app.core.Can
 import axiom.lite.app.core.Store
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import java.net.URI
+import java.util.UUID
 
-/** The buttons for what can be done here. Each leads to a card first; nothing happens by touching one. */
+/** The buttons for what can be done here. Each leads to a card first; nothing happens by touching one. [his]: this page came after his finger, so a button of it may copy a text or open the browser. */
 @Composable
-fun Doing(p: Palette, can: List<Can>, note: String = "") {
+fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false) {
     if (can.isEmpty() && note.isEmpty()) return
     val here = LocalContext.current
     if (note.isNotEmpty()) T(note, p.mut, Modifier.fillMaxWidth().padding(bottom = 10.dp), 14f, align = TextAlign.Center)
     if (can.size > 3) {      // many ways to begin: two beside each other
         can.chunked(2).forEach { two ->
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                two.forEach { c -> Box(Modifier.weight(1f)) { Press(p, c.words, quiet = true) { tapped(here, c) } } }
+                two.forEach { c -> Box(Modifier.weight(1f)) { Press(p, c.words, quiet = true) { tapped(here, c, his) } } }
                 if (two.size == 1) Spacer(Modifier.weight(1f))
             }
             Spacer(Modifier.height(8.dp))
         }
     } else {
         can.forEach {
-            Press(p, it.words, quiet = true) { tapped(here, it) }
+            Press(p, it.words, quiet = true) { tapped(here, it, his) }
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -71,17 +78,67 @@ fun Doing(p: Palette, can: List<Can>, note: String = "") {
 }
 
 /** Two things the phone does by itself, only on a page that his finger opened: a text into the clipboard (marked as private, so Android does not show it), and a page of the web into his browser. */
-private fun tapped(c: Context, can: Can) {
+private fun tapped(c: Context, can: Can, his: Boolean) {
     val what = can.ask.getOrElse(1) { "" }
     when (can.ask.firstOrNull()) {
-        "copy" -> c.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(
-            ClipData.newPlainText("Axiom", what).apply { description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) } },
-        )
-        "open" -> if (what.startsWith("https://")) {
+        "copy" -> if (his) Clip.put(c, what) else refused(c)
+        "open" -> if (his && known(what)) {
             runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(what)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             Acts.close()      // the way in works once
+        } else {
+            refused(c)
         }
         else -> Acts.begin(can.ask)
+    }
+}
+
+private fun refused(c: Context) = Toast.makeText(c, "The app did not do this: it leads outside your Axiom.", Toast.LENGTH_LONG).show()
+
+/** Where the browser may be sent: his own server, and TradingView for its sign-in. Nowhere else, whoever asks. */
+private fun known(to: String): Boolean {
+    val u = runCatching { URI(to) }.getOrNull() ?: return false
+    val host = u.host?.lowercase() ?: return false
+    if (u.scheme != "https" || u.rawUserInfo != null) return false
+    val own = Store.base?.let { runCatching { URI(it) }.getOrNull() }
+    if (own != null && host == own.host?.lowercase() && u.port == own.port) return true
+    return u.port == -1 && (host == "tradingview.com" || host.endsWith(".tradingview.com"))
+}
+
+/**
+ * A bot's link carries its password, so it does not stay in the clipboard: after 75 seconds it is taken out, and when the app locks. Only if it is still this very text (known by a
+ * name of its own, never by reading what somebody else copied). Android tells only the app in front what is in the clipboard; so when he is elsewhere then, it goes when he comes back.
+ */
+object Clip {
+    private const val GOOD = 75_000L
+    private var mark = ""
+    private var due = 0L
+
+    fun put(c: Context, what: String) {
+        val m = c.getSystemService(ClipboardManager::class.java) ?: return
+        val name = "Axiom ${UUID.randomUUID()}"
+        m.setPrimaryClip(ClipData.newPlainText(name, what).apply { description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) } })
+        mark = name
+        due = SystemClock.elapsedRealtime() + GOOD
+        val app = c.applicationContext
+        Api.scope.launch(Dispatchers.Main) {
+            delay(GOOD + 100)
+            if (mark == name) look(app)
+        }
+    }
+
+    /** The app locks: the time is over at once. */
+    fun over() {
+        due = 0L
+    }
+
+    /** [front]: the app is in front, so an empty answer means an empty clipboard. */
+    fun look(c: Context, front: Boolean = false) {
+        if (mark.isEmpty() || SystemClock.elapsedRealtime() < due) return
+        val m = c.getSystemService(ClipboardManager::class.java) ?: return
+        val there = m.primaryClipDescription
+        if (there == null && !front) return
+        if (there?.label?.toString() == mark) runCatching { m.clearPrimaryClip() }
+        mark = ""
     }
 }
 
@@ -177,7 +234,7 @@ private fun Private(p: Palette) {
         BlockCard(p, it) { }
         Spacer(Modifier.height(12.dp))
     }
-    Doing(p, page.can)
+    Doing(p, page.can, his = true)
     Press(p, "Close", quiet = true) { Acts.close() }
 }
 

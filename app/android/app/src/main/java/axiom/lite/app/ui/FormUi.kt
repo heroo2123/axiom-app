@@ -215,7 +215,8 @@ private fun Photo(p: Palette, q: Field) {
     val c = LocalContext.current
     val scope = rememberCoroutineScope()
     val choose = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri != null) scope.launch { Forms.photo(q.key, withContext(Dispatchers.IO) { runCatching { small(c, uri) }.getOrNull() }) }
+        val of = Forms.turn
+        if (uri != null) scope.launch { Forms.photo(q.key, withContext(Dispatchers.IO) { runCatching { small(c, uri) }.getOrNull() }, of) }
     }
     if (q.value.isNotEmpty()) T("The picture is there.", p.up, Modifier.padding(bottom = 8.dp), 14f, FontWeight.Medium)
     Press(p, if (q.value.isEmpty()) "Choose a picture" else "Another picture", quiet = true) { choose.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }

@@ -29,6 +29,7 @@ import axiom.lite.app.core.Store
 import axiom.lite.app.core.Vault
 import axiom.lite.app.push.Notes
 import axiom.lite.app.push.Push
+import axiom.lite.app.ui.Clip
 import axiom.lite.app.ui.Root
 import axiom.lite.app.update.Updater
 import kotlinx.coroutines.CoroutineScope
@@ -137,8 +138,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge(s, s)
     }
 
+    /** In front again: what the app may not see while another one is there. */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) Clip.look(this, front = true)
+    }
+
     private fun lock() {
         Vault.secret = null
+        Clip.over()
         Live.clear()
         pictures = false
         java.io.File(cacheDir, "share").deleteRecursively()      // the last picture he shared

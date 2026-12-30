@@ -47,7 +47,12 @@ object Forms {
     private var asked = 0
     private var job: Job? = null
 
+    /** Which opening of a form this is: what comes late belongs to the form it was chosen in, and to no other. */
+    var turn = 0
+        private set
+
     fun start(kind: String, with: Map<String, String> = emptyMap()) {
+        turn++
         name = kind
         chosen = with
         form = null
@@ -57,6 +62,7 @@ object Forms {
     }
 
     fun close() {
+        turn++
         job?.cancel()
         job = null
         open = false
@@ -69,8 +75,9 @@ object Forms {
         ask()
     }
 
-    /** A picture goes to his own server first; the form then holds only its number. */
-    fun photo(key: String, jpeg: ByteArray?) {
+    /** A picture goes to his own server first; the form then holds only its number. [of]: the [turn] in which he chose it. */
+    fun photo(key: String, jpeg: ByteArray?, of: Int) {
+        if (of != turn) return
         val base = Store.base
         val secret = Vault.secret
         if (jpeg == null || base == null || secret == null) {
@@ -81,10 +88,12 @@ object Forms {
         behind = true
         Api.scope.launch(Dispatchers.Main) {
             try {
-                set(key, withContext(Dispatchers.IO) { Api.picture("$base/api/picture", jpeg, secret) }.getString("id"))
+                val id = withContext(Dispatchers.IO) { Api.picture("$base/api/picture", jpeg, secret) }.getString("id")
+                if (of == turn) set(key, id)      // (not taken, the server forgets it after ten minutes)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                if (of != turn) return@launch
                 trouble = e.message ?: "The picture did not arrive."
                 behind = false
             }
