@@ -47,6 +47,9 @@ class MainActivity : ComponentActivity() {
     companion object {
         @Volatile
         var visible = false
+
+        /** Kept as long as the process: going back out of Home ends this window on some ways into the app, and a second touch too many is no wish to leave the made-up account. */
+        private var around by mutableStateOf(false)
     }
 
     private val ui = CoroutineScope(Dispatchers.Main)
@@ -65,7 +68,11 @@ class MainActivity : ComponentActivity() {
         private set
 
     /** He looks around with made-up numbers, before anything is connected. */
-    var tour by mutableStateOf(false)
+    var tour: Boolean
+        get() = around
+        set(on) {
+            around = on
+        }
 
     /** May Android show Axiom's messages here? */
     var notes by mutableStateOf(false)
@@ -88,7 +95,7 @@ class MainActivity : ComponentActivity() {
         window.addOnFrameMetricsAvailableListener(listener, Handler(meter.looper))
         Updater.arrived()
         locked = Store.connected && Vault.secret == null
-        tour = savedInstanceState?.getBoolean("tour") == true      // Android built this window anew: he is still looking around
+        if (savedInstanceState?.getBoolean("tour") == true) tour = true      // Android built this window anew: he is still looking around
         cover()
         setContent { Root(this) }
         take(intent)
