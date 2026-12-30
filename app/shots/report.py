@@ -27,6 +27,9 @@ for f in sorted(d.rglob("report.json")):
     r = json.loads(f.read_text())
     out += [f"## {r['name']}", f"Android {r['android']}, {r['screen']}, {r['minutes']} minutes. Crashes: {len(r.get('crash', []))}, freezes: {len(r.get('freeze', []))}."]
     out += [f"- Android's own window ({x['package']}): {' / '.join(x['words'])[:600]}; {x['did']} {x['file']}" for x in r.get("system", [])]
+    if r.get("restarts") or r.get("Android fell"):
+        out += [f"- Android itself, not the app: {len(r.get('restarts', []))} times something else stood in front or nothing answered, {sum(x['Android itself began anew'] for x in r.get('restarts', []))} times its system had begun anew, {sum(x['crash of the app'] for x in r.get('restarts', []))} times the app had crashed. The app was started again each time." + (f" Its first fall: `{r['Android fell'][:240]}` (android-fell.txt)" if r.get("Android fell") else "")]
+    out += [f"- Of Android: `{x.splitlines()[0][:240]}`" for x in r.get("of Android", [])[:6]]
     if r.get("broke"):
         out += ["The walk itself broke off:", "```", r["broke"], "```"]
     for c in r.get("crash", []) + r.get("freeze", []):
@@ -41,7 +44,7 @@ for f in sorted(d.rglob("report.json")):
         out += ["", "Not reached:"] + [f"- {' > '.join(x)[:160]}" for x in r["not reached"][:200]] if r["not reached"] else []
     if r["mode"] == "life" and "rows" in r:
         for x in r["rows"]:
-            out += [f"- {'ok' if x['ok'] else 'FAILED'}: {x['name']}: {x['note']} ({x['file']})"] + [f"```\n{c}\n```" for c in x["crash"] + x["freeze"]]
+            out += [f"- {'not proven' if x['ok'] and 'NOT PROVEN' in x['note'] else 'ok' if x['ok'] else 'FAILED'}: {x['name']}: {x['note']} ({x['file']})"] + [f"```\n{c}\n```" for c in x["crash"] + x["freeze"]]
     if r["mode"] == "monkey" and "events" in r:
         out += [f"Seed {r['seed']}: {r['events']} random touches."] + [f"- It stopped {x}" for x in r.get("stopped", [])]
     out.append("")

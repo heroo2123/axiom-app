@@ -96,6 +96,7 @@ jobs:
           - { run: closed-big-2, how: "walk closed-big-2 --size closed --font 1.3 --minutes 36 --part 2/3" }
           - { run: closed-big-3, how: "walk closed-big-3 --size closed --font 1.3 --minutes 36 --part 3/3" }
           - { run: closed-17, how: "17 walk closed-17 --size closed --look dark --minutes 36 --part 1/4" }      # Android 17, photographed from outside
+          - { run: closed-17-3, how: "17 walk closed-17-3 --size closed --look light --minutes 36 --part 3/4" }
           - { run: life-17, how: "17 life life-17" }
           - { run: life, how: "life life" }
           - { run: monkey-1, how: "monkey monkey-1 --size closed --seed 11" }

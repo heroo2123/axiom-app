@@ -53,7 +53,7 @@ class Node:
         self.up, self.text, self.desc = up, e.get("text") or "", e.get("content-desc") or ""
         self.pack, self.cls = e.get("package") or "", (e.get("class") or "").split(".")[-1]
         self.tap = e.get("clickable") == "true"
-        self.scroll, self.selected, self.checkable = e.get("scrollable") == "true", e.get("selected") == "true", e.get("checkable") == "true"
+        self.scroll, self.selected, self.checkable = e.get("scrollable") == "true", "true" in (e.get("selected"), e.get("checked")), e.get("checkable") == "true"
         self.l, self.t, self.r, self.b = (int(x) for x in re.findall(r"-?\d+", e.get("bounds") or "[0,0][0,0]")[:4])
         self.kids = [Node(k, self) for k in e if k.tag == "node"]
 
@@ -76,6 +76,11 @@ class Node:
             a = a.up
         return False
 
+    def half_out(self, look):
+        """It reaches under the header or the signs (the last bit is glass and air), or the edge of what scrolls: what of it is out of sight Android does not name either."""
+        air = 8 * K
+        return self.cut or self.t <= look.head + air and self.b > look.head + 2 or self.b >= look.bar - air and self.t < look.bar - 2
+
     @property
     def mid(self):
         return (self.l + self.r) // 2, (self.t + self.b) // 2
@@ -97,7 +102,8 @@ class Look:
 
     def __init__(self, xml, w, h):
         self.w, self.h, self.ok = w, h, False
-        self.nodes, self.other, self.foreign = [], "", []
+        self.nodes, self.other, self.foreign, self.signs, self.words = [], "", [], [], set()
+        self.head, self.bar, self.title, self.tab, self.back, self.tabs = round(60 * K), h - round(24 * K), "", "", False, False      # also a screen that cannot be read has all of these
         try:
             root = ET.fromstring(xml[xml.index("<?xml"):xml.rindex("</hierarchy>") + 12])
         except (ValueError, ET.ParseError):
@@ -157,7 +163,9 @@ def like(a, b):
 
 class Phone:
     def __init__(self, out, size):
-        self.out, self.n, self.system = out, 0, []
+        self.out, self.n, self.system, self.restarts, self.watch, self.dying, self.tour = out, 0, [], [], True, "", True
+        self.last = Look("", *SIZE[size])
+        self.server = pid("system_server")
         self.turn(size)
 
     def turn(self, size):
@@ -169,12 +177,39 @@ class Phone:
         for i in range(tries):
             xml = sh("uiautomator dump /sdcard/w.xml > /dev/null 2>&1 && cat /sdcard/w.xml; rm -f /sdcard/w.xml")
             self.last = Look(xml, self.w, self.h)
-            if self.last.ok or self.last.other:
+            if self.watch and self.last.other == "android":      # a window of Android itself, "... keeps stopping": into the report with it, and on
+                self.watch = False
+                self.clear()
+                self.watch = True
+            if self.last.ok or self.last.other and not (self.watch and "launcher" in self.last.other):
                 return self.last
             time.sleep(0.7)
-        return self.last
+        return self.revive() if self.watch else self.last
+
+    def revive(self):
+        """Nothing of the app is to be seen, and nobody sent it away: Android's own start screen stands there, or Android does not answer at all. Said and counted by itself, then the app is started again."""
+        self.watch = False
+        try:
+            now = pid("system_server")
+            crash, anr, _ = bad(self)
+            self.restarts.append({"in front": self.last.other or "nothing that can be read", "words": [n.text or n.desc for n in self.last.foreign][:6], "Android itself began anew": bool(self.server and now != self.server), "crash of the app": bool(crash)})
+            print("ANDROID STANDS ELSEWHERE:", json.dumps(self.restarts[-1], ensure_ascii=False), flush=True)
+            if len(self.restarts) > 25:
+                raise RuntimeError("Android fell over more than 25 times")
+            for _ in range(40):      # after a fall it needs a minute or two
+                if sh("getprop sys.boot_completed", 20).strip() == "1" and "package:" in sh(f"pm path {APP}", 20):
+                    break
+                time.sleep(4)
+            self.server = pid("system_server")
+            sh("input keyevent 82; wm dismiss-keyguard")
+            self.start(self.tour)
+            return self.look()
+        finally:
+            self.watch = True
 
     def tap(self, n, wait=0.55):
+        if n is None:
+            raise LookupError(f"nothing to touch there; in front: {self.last.other or self.last.key}")
         x, y = n.mid
         sh(f"input tap {x} {y}")
         time.sleep(wait)
@@ -186,6 +221,12 @@ class Phone:
     def down(self, look, side=False):
         """One screen further down, slowly, so that it does not run on. The two columns of the open phone move for themselves."""
         a, b = look.bar - round(30 * K), look.head + round(40 * K)
+        for x in ([self.w * 3 // 4] if side else [self.w // 4, self.w * 3 // 4] if self.w > 1500 else [self.w // 2]):
+            sh(f"input swipe {x} {a} {x} {b} 900")
+        time.sleep(0.5)
+
+    def up(self, look, side=False):
+        a, b = look.head + round(40 * K), look.bar - round(30 * K)
         for x in ([self.w * 3 // 4] if side else [self.w // 4, self.w * 3 // 4] if self.w > 1500 else [self.w // 2]):
             sh(f"input swipe {x} {a} {x} {b} 900")
         time.sleep(0.5)
@@ -202,6 +243,20 @@ class Phone:
         (self.out / f).write_bytes(adb("exec-out", "screencap", "-p", raw=True))
         return f
 
+    def buttons(self):
+        """Can Android's own three buttons be seen? The darkest and the lightest point of the strip they stand in: nearly the same is white on white. None: not to be read here."""
+        if os.environ.get("SHOT") == "host" or self.w > 1500:      # (there the picture comes from outside; on the open emulator Android draws a bar of its own)
+            return None
+        raw_ = adb("exec-out", "screencap", raw=True)
+        if len(raw_) < 1000:
+            return None
+        w, h = int.from_bytes(raw_[:4], "little"), int.from_bytes(raw_[4:8], "little")
+        head = len(raw_) - w * h * 4
+        if not 0 <= head <= 64:
+            return None
+        light = [sum(raw_[i:i + 3]) // 3 for y in range(h - round(34 * K), h - round(10 * K), 2) for i in range(head + (y * w + w // 8) * 4, head + (y * w + w * 7 // 8) * 4, 8)]
+        return min(light), max(light)
+
     def clear(self):
         """A window of Android itself over the app when it starts: its words and what was touched go into the report, always; then its own button."""
         for _ in range(4):
@@ -209,7 +264,7 @@ class Phone:
             if l.ok or not l.foreign:
                 return
             words, all_ = [n.text or n.desc for n in l.foreign], [n for n in l.foreign if n.tap]
-            n = next((n for w in ("Wait", "Got it", "OK", "Continue", "Don't show again", "Close") for n in all_ if (n.text or n.desc).lower() == w.lower()), None)
+            n = next((n for w in ("Wait", "Got it", "OK", "Continue", "Don't show again", "Close", "Close app") for n in all_ if (n.text or n.desc).lower() == w.lower()), None)
             did = f"touched “{n.text or n.desc}”" if n else "went back"
             pic = self.shot("system window") if not self.system else ""
             self.system.append({"package": l.other, "words": words[:20], "buttons": [n.text or n.desc for n in all_], "did": did, "file": pic})
@@ -217,6 +272,7 @@ class Phone:
             self.tap(n, 1.5) if n else self.back()
 
     def start(self, tour=True, stop=True):
+        self.tour = tour
         if stop:
             sh(f"am force-stop {APP}")
         sh(f"am start -W -n {APP}/.MainActivity")
@@ -225,6 +281,8 @@ class Phone:
         if tour:
             for i in range(6):
                 l = self.look()
+                if l.tabs:      # it is there already
+                    return
                 n = l.find("Look around with made-up numbers")
                 if n and n.b < self.h - 20 * K:
                     self.tap(n, 1.6)
@@ -248,13 +306,13 @@ def measure(l):
     inside = lambda n: n.t > l.head + 2 and n.b < l.bar - 2      # what is cut by the header or the signs is not measured
     taps = [n for n in l.nodes if n.tap and not (n.r - n.l > l.w * 0.95 and n.b - n.t > l.h * 0.5)]
     for n in taps:
-        if not n.label:
+        if not n.label and not n.half_out(l):
             out.append(f"no name for TalkBack: {d(n.l)},{d(n.t)} {d(n.r - n.l)}x{d(n.b - n.t)}")
-        if (inside(n) and not n.cut or n.b <= l.head) and (d(n.r - n.l) < 47.4 or d(n.b - n.t) < 47.4):
+        if (inside(n) and not n.half_out(l) or n.b <= l.head) and (d(n.r - n.l) < 47.4 or d(n.b - n.t) < 47.4):
             out.append(f"touch under 48: {d(n.r - n.l)}x{d(n.b - n.t)} {n.label[:50]}")
     for i, a in enumerate(taps):
         for b in taps[i + 1:]:
-            if not (inside(a) and inside(b)) or a.cut or b.cut or any(x is b for x in a.all()) or any(x is a for x in b.all()):
+            if not (inside(a) and inside(b)) or a.half_out(l) or b.half_out(l) or any(x is b for x in a.all()) or any(x is a for x in b.all()):
                 continue
             x, y = min(a.r, b.r) - max(a.l, b.l), min(a.b, b.b) - max(a.t, b.t)
             if x > 4 * K and y > 5 * K:
@@ -321,8 +379,28 @@ class Walk:
         return self.ph.look()
 
     def note(self, l, name, path, part):
-        self.pages.append({"n": len(self.pages) + 1, "title": l.title or l.tab or name, "part": part, "path": [p[0] for p in path], "file": self.ph.shot(name + (f"-{part}" if part else "")), "problems": measure(l), "texts": raw(l)})
+        self.pages.append({"n": len(self.pages) + 1, "title": l.title or l.tab or name, "part": part, "path": [p[0] for p in path], "file": self.ph.shot(name + (f"-{part}" if part else "")), "problems": measure(l) + self.unseen(l), "texts": raw(l)})
         print(f"{len(self.pages):4d} {'  ' * len(path)}{name} {part or ''}" + (f"  ! {len(self.pages[-1]['problems'])}" if self.pages[-1]["problems"] else ""), flush=True)
+
+    def unseen(self, l):
+        b = self.ph.buttons()
+        return [f"Android's buttons hardly to be seen: from {b[0]} to {b[1]} of 255"] if b and b[1] - b[0] < 70 else []
+
+    def show(self, l, label, again, side):
+        """A touch of this page that is not in sight now: up to the top and down again, until it is."""
+        ok = lambda n: n is not None and l.head - 4 < n.mid[1] < l.bar      # noqa: E731
+        for way in (self.ph.up, self.ph.down):
+            for _ in range(16):
+                n = l.find(label, again) if l.ok else None
+                if ok(n):
+                    return n
+                was, key = l.said(side), l.key
+                way(l, side)
+                l = self.ph.look()
+                if not l.ok or l.key != key or like(was, l.said(side)) > 0.98:
+                    break
+        n = l.find(label, again) if l.ok else None
+        return n if ok(n) else None
 
     def explore(self, path, name, tapped=True, side=False):
         """[side]: on the open phone only the right half has changed: then only what stands there is touched and moved."""
@@ -351,8 +429,9 @@ class Walk:
                 n = now.find(label, again) if now.ok and now.key == key else None
                 if n is None or not (now.head - 4 < n.mid[1] < now.bar):
                     now = self.home_to(path, stand, part, side)
-                    n = now.find(label, again) if now else None
-                    if n is None or not (now.head - 4 < n.mid[1] < now.bar):
+                    n = self.show(now, label, again, side) if now else None
+                    now = self.ph.last
+                    if n is None:
                         self.left.append([p[0] for p in path] + [label])
                         continue
                 before = now.words
@@ -441,9 +520,10 @@ class Walk:
         ph.down(l)      # (the menu itself can be longer than the screen)
         rows += [n.label for n in ph.look().nodes if n.tap and n.l < 20 * K and n.label not in MENU and " | " not in n.label and n.label not in rows]
         ph.back()
-        i, n = self.part      # the walk is long: several emulators share the beginnings
-        begin = SIGNS + [r for r in rows if r not in SIGNS]
-        mine = begin[i - 1::n]
+        i, n = self.part      # the walk is long: several emulators share the beginnings, and the longest ways have one of their own
+        long_ = {4: ["Home", "Trades"], 3: ["Trades"]}.get(n, [])
+        rest = [r for r in SIGNS + [r for r in rows if r not in SIGNS] if r not in long_]
+        mine = [long_[i - 1]] if i <= len(long_) else rest[i - 1 - len(long_)::n - len(long_)]
         for t in [x for x in mine if x in SIGNS]:      # first the five signs, then what only the menu has
             if self.late():
                 self.left.append([t])
@@ -481,16 +561,32 @@ class Walk:
                 time.sleep(0.8)
             self.note(ph.look(), f"search {word}", [("Search", 0, 0)], 0)
             if word == "stop":
-                sh("input keycombination 113 29; input keyevent 67")
+                sh("input keyevent 123" + " 67" * 8)      # to the end of the field, and every letter away
         return {"broke": "\n".join(self.broke), "pages": self.pages, "not reached": self.left, "from the start again": self.lost}
 
 
 # ---------------------------------------------------------------------------------------------- life
-def bad():
-    """Crashes and freezes since the log was emptied."""
+def pid(name):
+    return sh(f"pidof {name}", 20).strip()
+
+
+FALL = re.compile(r"FATAL EXCEPTION IN SYSTEM PROCESS|FATAL EXCEPTION|Fatal signal|WATCHDOG KILLING|DeadSystem|Assertion failed", re.I)
+
+
+def bad(ph=None):
+    """Crashes and freezes of the app since the log was emptied, and what broke in Android itself: that is a third thing. The whole log around the first fall of Android is kept as a file, once."""
     log = adb("logcat", "-d", "-v", "brief", "-t", "20000", wait=90)
-    crash = [m.group(0)[:3500] for m in re.finditer(r"(?:.*FATAL EXCEPTION.*\n)(?:.*AndroidRuntime.*\n){1,60}", log) if APP in m.group(0)]
-    return crash, [x[:300] for x in log.splitlines() if f"ANR in {APP}" in x]
+    all_ = [m.group(0)[:3500] for m in re.finditer(r"(?:.*FATAL EXCEPTION.*\n)(?:.*AndroidRuntime.*\n){1,60}", log)]
+    own = [x for x in all_ if APP in x and "DeadSystemException" not in x]      # (that one says: Android died, and took everything with it)
+    system = [x[:1500] for x in all_ if x not in own] + [x[:300] for x in log.splitlines() if " ANR in " in x and APP not in x]
+    if ph and not ph.dying and (system or "system_server" in log and "Fatal signal" in log):
+        full = adb("logcat", "-d", "-b", "all", "-v", "threadtime", wait=120).splitlines()
+        at = next((i for i, x in enumerate(full) if FALL.search(x) and APP not in x), None)
+        if at is not None:
+            ph.dying = full[at][:300]
+            (ph.out / "android-fell.txt").write_text("\n".join(full[max(0, at - 6000):at + 3000]))
+            print("ANDROID ITSELF FELL:", ph.dying, flush=True)
+    return own, [x[:300] for x in log.splitlines() if f"ANR in {APP}" in x], system
 
 
 def frames():
@@ -504,14 +600,24 @@ class Life:
         self.ph, self.rows = ph, []
 
     def one(self, name, f):
-        adb("logcat", "-c")
-        try:
-            ok, note = f()
-        except Exception as e:      # a step that cannot be done is a result too
-            ok, note = False, f"{type(e).__name__}: {e}"
-        crash, anr = bad()
+        for again in (True, False):      # where Android itself fell over in the middle of it, the step is done once more
+            fell = len(self.ph.restarts)
+            adb("logcat", "-c")
+            try:
+                ok, note = f()
+            except Exception as e:      # a step that cannot be done is a result too
+                ok, note = False, f"{type(e).__name__}: {e}"
+            self.ph.watch = True
+            crash, anr, system = bad(self.ph)
+            if ok and not crash and not anr or not again:
+                break
+            self.ph.look()      # (it sees that Android stands elsewhere)
+            if crash or anr or len(self.ph.restarts) == fell and not system:
+                break
+        if len(self.ph.restarts) > fell:
+            note = f"Android itself stood elsewhere in the middle of it, this says nothing about the app: {note}"
         pic = self.ph.shot(name)
-        self.rows.append({"name": name, "ok": bool(ok) and not crash and not anr, "note": note, "file": pic, "crash": crash, "freeze": anr})
+        self.rows.append({"name": name, "ok": bool(ok) and not crash and not anr, "note": note, "file": pic, "crash": crash, "freeze": anr, "system": system})
         print(("ok   " if self.rows[-1]["ok"] else "FAIL ") + name, "-", note, flush=True)
 
     def go(self, *labels):
@@ -600,27 +706,61 @@ class Life:
 
         def gesture():
             sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.gestural")
-            time.sleep(3)
+            time.sleep(4)
+            try:
+                ph.start()
+                self.tab("Trades")
+                before = ph.look().key
+                ph.tap(next(n for n in ph.look().taps() if " | " in n.label), 0.9)
+                inner = ph.look()
+                y, taken = ph.h // 2, 0
+                for i, (x, ms) in enumerate(((2, 180), (1, 300), (ph.w - 2, 250), (4, 120))):      # from both edges, as with a thumb
+                    sh(f"input swipe {x} {y} {ph.w // 2} {y + 6} {ms}")
+                    time.sleep(1.5)
+                    l = ph.look()
+                    if l.key != inner.key:
+                        taken = i + 1
+                        break
+                if taken:
+                    return l.key == before, f"from “{inner.title}” back to {l.key}, at the {taken}. swipe"
+                ph.back()      # is it the emulator, or the app?
+                l = ph.look()
+                return l.key == before, f"NOT PROVEN: Android's gesture took none of 4 swipes on this emulator. The key for back leads from “{inner.title}” to {l.key}"
+            finally:
+                sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton")
+                time.sleep(3)
+
+        def out_and_in(times, first):
+            """Back so many times, quickly; and then in again, as from the start screen."""
             ph.start()
             self.tab("Trades")
-            before = ph.look().key
-            ph.tap(next(n for n in ph.look().taps() if " | " in n.label), 0.9)
-            inner = ph.look().title
-            y = ph.h // 2
-            for i in range(3):      # (the emulator does not always take the first one for a gesture)
-                sh(f"input swipe 0 {y} {ph.w * 2 // 3} {y + 10} {250 + 150 * i}")
+            if first:
+                ph.tap(next(n for n in ph.look().taps() if " | " in n.label), 0.9)
+            ph.watch = False
+            sh("; ".join(["input keyevent 4"] * times))
+            time.sleep(2)
+            l = ph.look()
+            gone = not l.ok
+            if gone:
+                sh(f"am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {APP}/.MainActivity")
                 time.sleep(2)
                 l = ph.look()
-                if l.key == before:
-                    break
-            sh("cmd overlay enable-exclusive --category com.android.internal.systemui.navbar.threebutton")
-            time.sleep(2)
-            return bool(inner) and l.key == before, f"from “{inner}” back to {l.key}, at the {i + 1}. try"
+            ph.watch = True
+            return gone, l
+
+        def back_twice():
+            gone, l = out_and_in(2, True)
+            return l.tabs, f"twice back, quickly, from a page of Trades: {'out of the app and in again: ' if gone else ''}{l.key if l.tabs else 'THE WELCOME PAGE ' + str(sorted(l.words)[:2])}"
+
+        def back_home():
+            gone, l = out_and_in(2, False)
+            return gone and l.tabs, f"back from Trades and from Home: {'it leaves the app' if gone else 'IT DOES NOT LEAVE'}; in again: {l.key if l.tabs else 'THE WELCOME PAGE'}"
 
         def away():
             ph.start()
             self.tab("Agent")
             was = ph.look()
+            ph.watch = False
             sh("input keyevent 3")
             time.sleep(4)
             sh(f"am start -W -n {APP}/.MainActivity")
@@ -631,6 +771,7 @@ class Life:
         def killed():
             ph.start()
             self.tab("Money")
+            ph.watch = False
             sh("input keyevent 3")
             time.sleep(2)
             sh(f"am kill {APP}")
@@ -639,19 +780,20 @@ class Life:
             sh(f"am start -W -n {APP}/.MainActivity")
             time.sleep(2.5)
             l = ph.look()
-            return gone and l.ok, f"the process was gone: {gone}; then: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
+            return gone and l.tabs, f"the process was gone: {gone}; then: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
 
         def none_kept():
             sh("settings put global always_finish_activities 1")
             try:
                 ph.start()
                 self.tab("Money")
+                ph.watch = False
                 sh("input keyevent 3")
                 time.sleep(3)
                 sh(f"am start -W -n {APP}/.MainActivity")
                 time.sleep(2.5)
                 l = ph.look()
-                return l.ok, f"with “don't keep activities”: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
+                return l.tabs, f"with “don't keep activities”: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
             finally:
                 sh("settings put global always_finish_activities 0")
 
@@ -707,26 +849,54 @@ class Life:
 
         def dark():
             ph.start()
+            seen = []
+
+            def strip(name):
+                b = ph.buttons()
+                seen.append(f"{name} {'cannot be read' if b is None else f'{b[0]} to {b[1]}'}" + ("" if b is None or b[1] - b[0] >= 70 else " HARDLY TO BE SEEN"))
             self.go(*LOOK, "Light")
             ph.shot("light")
+            strip("light, changed while open:")
+            said = sh("dumpsys window windows | grep -iE 'appearance|LIGHT_NAV' | sort | uniq -c | head -12; dumpsys activity service com.android.systemui | grep -iE 'mNavigationLight|mHasLightNavigationBar|mNavigationBarMode|mAppearance|mTransientShown' | head -20")
+            (ph.out / "bars-light.txt").write_text(said)
+            for t in SIGNS[:4]:
+                self.tab(t)
+                strip(t)
+            ph.tap(ph.look().find("Menu"), 0.8)
+            strip("menu")
+            ph.back()
+            self.tab("Home")
+            self.go("Fill the screen")
+            strip("full screen")
+            ph.back()
+            ph.look()
+            self.go(*LOOK)
             self.go("Like the phone")
             sh("cmd uimode night no")
             time.sleep(1.5)
             ph.shot("like the phone, by day")
+            strip("like the phone, by day")
             sh("cmd uimode night yes")
             time.sleep(1.5)
             ph.shot("like the phone, by night")
+            strip("by night")
             self.go("Dark")
-            return ph.look().ok, "dark, light and like the phone, without a new start"
+            return ph.look().ok and not any("HARDLY" in x for x in seen), "dark, light and like the phone, without a new start. Android's buttons, darkest to lightest point: " + "; ".join(seen)
 
-        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("on its side", rotate), ("back gesture", gesture), ("away and back", away), ("process killed", killed),
+        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
                         ("nothing kept in the background", none_kept), ("movement switched off", still), ("letters twice as large", letters), ("dark and light", dark), ("late pictures while scrolling", scrolling)):
             self.one(name, f)
         return {"rows": self.rows}
 
 
 # ---------------------------------------------------------------------------------------------- monkey
+def own(said):
+    """The app's own crashes and freezes in the words of Android's monkey; the others are Android's."""
+    return [x.strip() for x in said.splitlines() if re.match(rf"\s*// (?:CRASH|NOT RESPONDING): {re.escape(APP)}\b", x)]
+
+
 def monkey(ph, seed, count):
+    ph.watch = False      # it may go anywhere
     ph.start()
     adb("logcat", "-c")
     adb("logcat", "-G", "16M")
@@ -739,11 +909,14 @@ def monkey(ph, seed, count):
         if all_ < count:
             stops.append(f"after {all_}: " + " / ".join([x.strip() for x in said.splitlines() if x.strip().startswith("**") or "rror" in x or "xception" in x][-6:])[:600])
             print("the monkey stopped", stops[-1], flush=True)
-            if not n or "CRASH" in said or "NOT RESPONDING" in said:
+            if not n or own(said):
                 break
-    crash, anr = bad()
+            sh("input keyevent 82")
+            time.sleep(20)      # (Android puts itself together again)
+    crash, anr, system = bad(ph)
     ph.shot("at the end")
-    return {"seed": seed, "events": all_, "stopped": stops, "crash": crash + ([t[-3500:]] if "CRASH" in t and not crash else []), "freeze": anr + [x for x in t.splitlines() if "NOT RESPONDING" in x][:3], "end": t[-600:]}
+    return {"seed": seed, "events": all_, "stopped": stops, "crash": crash + [x for x in own(t) if "CRASH" in x and not crash], "freeze": anr + [x for x in own(t) if "NOT RESPONDING" in x][:3],
+            "of Android": system + sorted({x.strip()[:200] for x in t.splitlines() if re.match(r"\s*// (?:CRASH|NOT RESPONDING): ", x)} - set(own(t))), "end": t[-600:]}
 
 
 def trial(ph):
@@ -801,8 +974,8 @@ def main():
         r = {"broke": traceback.format_exc()}
         print(r["broke"], file=sys.stderr)
     if o.mode == "walk":
-        r["crash"], r["freeze"] = bad()
-    r |= {"system": ph.system, "mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
+        r["crash"], r["freeze"], r["of Android"] = bad(ph)
+    r |= {"system": ph.system, "restarts": ph.restarts, "Android fell": ph.dying, "mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
     (out / "report.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
     whole = {"trial": "said", "walk": "pages", "life": "rows", "monkey": "events"}[o.mode]
     print(f"done: {o.name}, {len(r[whole]) if isinstance(r.get(whole), list) else r.get(whole)} {whole}, {len(r.get('crash', []))} crashes, {len(r.get('freeze', []))} freezes, {r['minutes']} minutes", flush=True)
