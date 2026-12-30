@@ -35,7 +35,7 @@ zipalign -f -P 16 4 "$W/$F" "$W/a.apk"
 apksigner sign --ks "$W/throwaway.jks" --ks-pass pass:throwaway --out "$W/app.apk" "$W/a.apk"
 
 WIDE=1812; HIGH=2176      # the open Fold; a run that stays folded gets an emulator that is folded by nature (else Android draws its bar for large screens into it)
-case " $* " in *" life "*|*" trial "*) ;; *" --size closed "*) WIDE=904; HIGH=2316 ;; esac
+case " $* " in *" life "*) ;; *" --size closed "*|*" trial "*) WIDE=904; HIGH=2316 ;; esac
 avd() {      # an emulator of that size
   echo no | "$S/avdmanager" create avd -n "$1" -k "$2" --force > /dev/null
   sed -i -E '/^(hw\.lcd\.(width|height|density)|hw\.ramSize|hw\.cpu\.ncore|hw\.keyboard|hw\.gpu\.enabled|disk\.dataPartition\.size)[ =]/d' "$ANDROID_AVD_HOME/$1.avd/config.ini"

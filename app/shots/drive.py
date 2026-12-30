@@ -81,6 +81,17 @@ class Node:
         return (self.l + self.r) // 2, (self.t + self.b) // 2
 
 
+def signs(nodes):
+    """The row of the five signs, wherever it stands: the lowest row with at least four of them side by side. Under it there may be Android's own bar, on a large screen a high one."""
+    l, best = [n for n in nodes if n.tap and n.label in SIGNS and n.b > n.t], []
+    for a in l:
+        row = sorted((n for n in l if abs(n.mid[1] - a.mid[1]) < 4 * K), key=lambda n: n.l)
+        names = [n.label for n in row]
+        if len(row) >= 4 and names == [s for s in SIGNS if s in names] and all(x.r <= y.l + 2 for x, y in zip(row, row[1:])) and (not best or row[0].t > best[0].t):
+            best = row
+    return best
+
+
 class Look:
     """What stands on the screen now."""
 
@@ -99,18 +110,18 @@ class Look:
         left = min((n for n in self.nodes if n.tap and n.label in ("Menu", "Back") and n.t < h * 0.12), key=lambda n: (n.t, n.l), default=None)      # (the open phone has a second Back, lower, over its right half)
         self.head = left.b + round(4 * K) if left else round(60 * K)      # the lower edge of the header
         self.back = left is not None and left.label == "Back"
-        tabs = [n for n in self.nodes if n.tap and n.label in SIGNS and self.low(n)]
+        tabs = self.signs = signs(self.nodes)
         self.bar = min((n.t for n in tabs), default=h - round(24 * K)) - (round(5 * K) if tabs else 0)
-        self.tabs = len(tabs) == 5
+        self.tabs = len(tabs) == len(SIGNS)
         title = [n for n in self.nodes if n.text and not n.tap and n.b <= self.head and n.t < self.head and n.l > 60 * K and n.r < w - 40 * K]
         step = next((n.desc for n in self.nodes if n.desc.startswith("Step ")), "")
         self.title = title[0].text if title and self.back else step or ("The full chart" if any(n.label == "Close" and n.tap and n.t < self.head for n in self.nodes) else "")
         self.tab = next((n.label for n in tabs if n.selected), "")
         self.words = {t for n in self.nodes for t in (n.text, n.desc) if t and n.b > self.head and n.t < self.bar and not re.fullmatch(r"[\d:]{4,8}", t)}
 
-    def low(self, n):
-        """Down where the five signs stand, upright and on its side."""
-        return n.t > self.h - 110 * K
+    def sign(self, name):
+        """One of the five signs, not something else with the same name; None: they are not there now."""
+        return next((n for n in self.signs if n.label == name), None)
 
     @property
     def key(self):
@@ -133,6 +144,11 @@ class Look:
     def find(self, label, again=0):
         l = [n for n in self.nodes if n.tap and n.label == label]
         return l[min(again, len(l) - 1)] if l else None
+
+
+def places(l):
+    """Everything that can be touched and where, for a failure."""
+    return "touches " + ", ".join(f"{n.label[:24]!r} [{n.l},{n.t}][{n.r},{n.b}]" for n in l.nodes if n.tap)
 
 
 def like(a, b):
@@ -434,7 +450,7 @@ class Walk:
                 continue
             ph.start()
             l = ph.look()
-            n = next((x for x in l.nodes if x.tap and x.label == t and l.low(x)), None)
+            n = l.sign(t)
             if n is None:
                 self.left.append([t])
                 continue
@@ -514,7 +530,13 @@ class Life:
 
     def tab(self, t):
         l = self.ph.look()
-        self.ph.tap(next(n for n in l.nodes if n.tap and n.label == t and l.low(n)), 0.9)
+        if not l.sign(t):      # on its side they go away while one scrolls down: a little up, and they are there again
+            sh(f"input swipe {l.w // 4} {l.h * 45 // 100} {l.w // 4} {l.h * 65 // 100} 300")
+            time.sleep(0.6)
+            l = self.ph.look()
+        if not l.sign(t):
+            raise RuntimeError(f"no sign {t}; {places(l)}")
+        self.ph.tap(l.sign(t), 0.9)
         return self.ph.look()
 
     def run(self):
@@ -738,9 +760,9 @@ def trial(ph):
     ph.start()
     for t in ("Trades", "Money", "Settings"):
         l = ph.look()
-        n = next((x for x in l.nodes if x.tap and x.label == t and l.low(x)), None)
+        n = l.sign(t)
         if n is None:
-            raise RuntimeError(f"no sign {t}; the screen says {sorted(l.words)[:8]}, touches {[x.label[:20] for x in l.nodes if x.tap][:12]}")
+            raise RuntimeError(f"no sign {t}; the screen says {sorted(l.words)[:8]}, {places(l)}")
         ph.tap(n, 1)
         l = ph.look()
         ph.shot(t)
