@@ -1,5 +1,7 @@
 package axiom.lite.app.ui
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
@@ -50,6 +52,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
@@ -65,6 +68,7 @@ import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Answers
 import axiom.lite.app.core.Bars
 import axiom.lite.app.core.Block
+import axiom.lite.app.core.Fact
 import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Group
@@ -666,7 +670,35 @@ private fun Thing(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupStep,
 
 // ================================================================================================ rows
 @Composable
-private fun FactsCard(p: Palette, b: Block, d: Facts) = BlockCard(p, Block(b.title, "", b.say, "", d)) { }
+private fun FactsCard(p: Palette, b: Block, d: Facts) {
+    val copies = d.rows.filter { it.tone == "copy" }
+    if (copies.isEmpty()) return BlockCard(p, Block(b.title, "", b.say, "", d)) { }
+    RowCard(p, b.title) { copies.forEachIndexed { i, f -> if (i > 0) Rule(p); CopyRow(p, f) } }
+    val rest = d.rows - copies.toSet()
+    if (rest.isNotEmpty() || b.say.isNotEmpty()) BlockCard(p, Block("", "", b.say, "", Facts(rest))) { }
+}
+
+/** What he has to type somewhere else (the address of his server, nothing secret): a touch copies it. */
+@Composable
+private fun CopyRow(p: Palette, f: Fact) {
+    val c = LocalContext.current
+    var done by remember { mutableStateOf(false) }
+    Row(
+        Modifier.fillMaxWidth().touch(p, out = 8.dp) {
+            c.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Axiom", f.words))
+            done = true
+        }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Tx(Ty.NOTE, f.name, p.mut)
+            Tx(Ty.ROW, f.words, p.ink)
+            if (f.under.isNotEmpty()) Tx(Ty.NOTE, f.under, p.mut)
+        }
+        if (done) Tx(Ty.NOTE, "Copied", p.mut)
+        SignOf(if (done) "ok" else "copy", p.acc, Modifier.size(20.dp))
+    }
+}
 
 /** Questions; a touch shows the answer. So the page stays calm, and nothing is left out. */
 @Composable

@@ -13,6 +13,7 @@ import kotlinx.coroutines.withContext
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.exp
 import kotlin.math.floor
+import kotlin.math.ln
 import kotlin.math.max
 import kotlin.math.min
 
@@ -173,7 +174,6 @@ object Charts {
 
     // ================================================================================ made-up prices, while no Axiom is connected
     private val waves = listOf(2160.0 to 0.55, 720.0 to 0.3, 200.0 to 0.16, 60.0 to 0.075, 18.0 to 0.04, 5.0 to 0.02, 1.3 to 0.009)
-    private val end = mapOf("BTC" to 45_180.0, "ETH" to 3004.1, "LINK" to 14.31, "SOL" to 99.90)
 
     private fun noise(n: Long, seed: Int): Double {
         var a = (n xor 0x9e3779b9L) * 0x85ebca6bL + seed * 0xc2b2ae35L
@@ -191,31 +191,69 @@ object Charts {
         w.second * (noise(n.toLong(), seed * 31 + i) * (1 - e) + noise(n.toLong() + 1, seed * 31 + i) * e)
     }
 
+    /** A made-up line that goes exactly through [knots] (days ago, value) and moves a little between them, more where they are far apart. */
+    private class Road(knots: List<Pair<Double, Double>>, private val seed: Int, private val last: Double) {
+        private val at = DoubleArray(knots.size) { -knots[it].first }      // (rising: the oldest first)
+        private val v = DoubleArray(knots.size) { ln(knots[it].second) }
+        private val w = DoubleArray(knots.size) { wave(last + at[it] * DAY, seed) }
+
+        fun value(t: Double): Double {
+            val d = ((t - last) / DAY).coerceIn(at.first(), at.last())
+            val i = at.binarySearch(d).let { if (it < 0) -it - 2 else it }.coerceIn(0, at.size - 2)
+            val u = (d - at[i]) / (at[i + 1] - at[i])
+            return exp(v[i] + (v[i + 1] - v[i]) * u + (wave(last + d * DAY, seed) - w[i] - (w[i + 1] - w[i]) * u) * (if (at[i + 1] - at[i] > 1.5) 0.35 else 0.5))
+        }
+    }
+
+    private const val DAY = 86_400.0
+    private const val SOLANA = 1_597_104_000L      // 11 Aug 2020: its first day
+    private val roads = ConcurrentHashMap<String, Road>()
+
+    /** The prices of the made-up account (SampleNumbers); before its first measured day every coin goes as Bitcoin went. */
+    private fun road(coin: String): Road = roads.getOrPut(coin) {
+        val days = SampleNumbers.closes[coin] ?: doubleArrayOf(10.0, 10.0)
+        val k = days.last() / SampleNumbers.closes.getValue("BTC").last()
+        Road(SampleNumbers.past.map { (d, _, b) -> d.toDouble() to b * k } + days.indices.reversed().map { it.toDouble() to days[it] }, coin.sumOf { it.code }, now().toDouble())
+    }
+
+    private fun candle(coin: String, s: Size, t: Long, last: Long): Bar {
+        val r = road(coin)
+        val p = (0..6).map { r.value(min(last.toDouble(), t + s.s * it / 6.0)) }
+        return Bar(t, p.first(), p.max(), p.min(), p.last(), 1 + noise(t / 900, 77))
+    }
+
     private fun made(coin: String, s: Size, from: Long, to: Long) {
         val last = now()
-        val seed = coin.sumOf { it.code }
-        val price = { t: Double -> (end[coin] ?: 10.0) * exp(wave(t, seed) - wave(last.toDouble(), seed) - (last - t) / 86_400 / 1500) }
         var new = false
         for (n in block(s, from) - 1..block(s, min(to, last))) {
             val key = "$coin/${s.id}/$n"
             if (blocks[key] != null) continue
             val start = begins(s) + n * BLOCK * s.s
-            blocks[key] = (0 until BLOCK).map { start + it * s.s }.filter { it <= last }.map { t ->
-                val p = (0..6).map { price(min(last.toDouble(), t + s.s * it / 6.0)) }
-                Bar(t, p.first(), p.max(), p.min(), p.last(), 1 + noise(t / 900, 77))
-            }
+            blocks[key] = (0 until BLOCK).map { start + it * s.s }.filter { it <= last }.map { candle(coin, s, it, last) }
             new = true
         }
         if (new) news++
     }
 
+    /** The last [n] made-up candles of 4 hours: the same that the full screen shows. */
+    fun sampleBars(coin: String, n: Int): List<Bar> {
+        val s = sizes.first { it.id == "4h" }
+        val last = now()
+        return (n - 1 downTo 0).map { candle(coin, s, (last / s.s - it) * s.s, last) }
+    }
+
+    /** Every day of the made-up account: measured from [SampleNumbers.REAL] days ago on, before that what today's coins were worth. */
     fun sampleDays(): List<Day> {
-        val last = now() / 86_400
-        return (0L..3400L).map { i ->
-            val t = (last - 3400 + i) * 86_400.0
-            val b = 45_180 * exp(wave(t, 217) - wave(last * 86_400.0, 217) - (3400 - i) / 1500.0)
-            val v = 12_480.6 * exp((wave(t, 217) - wave(last * 86_400.0, 217)) * 0.8 + (wave(t, 5) - wave(last * 86_400.0, 5)) * 0.4 - (3400 - i) / 1600.0)
-            Day(t.toLong(), v, 0.0, i > 3300, b, b / 15, 0.0)
+        val today = now() / 86_400 * 86_400
+        val real = SampleNumbers.REAL
+        val past = SampleNumbers.past
+        val old = Road(past.map { (d, v, _) -> d.toDouble() to v }, 217, today.toDouble())
+        val before = past.last().second
+        return (past.first().first downTo 0).map { i ->
+            val t = today - i * 86_400L
+            fun close(coin: String) = SampleNumbers.closes.getValue(coin).let { if (i < it.size) it[i] else road(coin).value(now() - i * DAY) }
+            val moved = if (i == real) SampleNumbers.worth[i] - before else SampleNumbers.moved[i] ?: 0.0      // (the first measured day begins with what was really there)
+            Day(t, if (i <= real) SampleNumbers.worth[i] else old.value(t.toDouble()), moved, i <= real, close("BTC"), close("ETH"), if (t < SOLANA) 0.0 else close("SOL"))
         }
     }
 }

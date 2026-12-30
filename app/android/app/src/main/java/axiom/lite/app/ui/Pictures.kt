@@ -419,7 +419,7 @@ internal fun roomFor(names: List<String>, all: Float, edge: Float, measure: (Str
 @Composable
 fun TodayCard(p: Palette) = BlockCard(
     p, Block(
-        "What made today", "Together ${signed(Sample.TOTAL - Sample.START)} USDT", "Autopilot brought the most; your own trade in SOL cost the most.", "",
+        "What made today", "Together ${signed(Sample.TOTAL - Sample.START)} USDT", "${Sample.today.maxBy { it.second }.first} brought the most, a trade ${Sample.today.minBy { it.second }.first.lowercase()} cost the most.", "",
         Bars(Sample.today.map { (n, v) -> Share(n, v, signed(v), if (v < 0) "down" else "up") }, true),
     ),
 ) { }

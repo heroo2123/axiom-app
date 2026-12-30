@@ -1,8 +1,15 @@
 package axiom.lite.app.ui
 
-import axiom.lite.app.core.SampleDays
+import androidx.compose.runtime.getValue
+import axiom.lite.app.core.Charts
+import axiom.lite.app.core.Day
+import axiom.lite.app.core.SampleNumbers
+import java.time.Instant
+import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.random.Random
 
 class Candle(val open: Double, val close: Double, val high: Double, val low: Double)
@@ -17,21 +24,6 @@ class Position(
     companion object {
         const val CANDLES = 48
     }
-}
-
-/** Made-up numbers. Nothing here may ever come from a real account, not even rounded: this file is public. */
-private fun made(
-    id: String, name: String, by: String, qty: Double, entry: Double, now: Double, stop: Double?, target: Double, short: Boolean, why: String, seed: Int, from: Double, at: Int, vol: Double,
-): Position {
-    val n = Position.CANDLES
-    val close = bridge(seed, n + 1, listOf(0 to from, at to entry, n to now), vol)
-    val r = Random(seed + 9)
-    val candles = List(n) { i ->
-        val a = close[i]
-        val b = close[i + 1]
-        Candle(a, b, maxOf(a, b) + r.nextDouble() * vol * 0.28, minOf(a, b) - r.nextDouble() * vol * 0.28)
-    }
-    return Position(id, name, by, qty, entry, now, stop, target, short, why, (now - entry) * qty * (if (short) -1.0 else 1.0), candles)
 }
 
 /** A made-up path through fixed points. */
@@ -74,65 +66,52 @@ class Curve(
     }
 }
 
+/** The made-up account while no Axiom is connected. Its numbers stand in SampleNumbers, which the made-up pages are written from too. Nothing here may ever come from a real account, not even rounded: this file is public. */
 object Sample {
-    const val TOTAL = 12480.60
-    const val START = 12441.96
+    const val TOTAL = SampleNumbers.TOTAL
+    const val START = SampleNumbers.START
 
-    val today: List<Pair<String, Double>> =
-        listOf("Autopilot" to 34.50, "Evening ETH" to 9.20, "Carry" to 1.94, "BNB grid" to 1.65, "Fees" to -2.40, "By hand" to -6.25)
+    val today: List<Pair<String, Double>> = SampleNumbers.today
 
-    val positions: List<Position> = listOf(
-        made(
-            "BTC", "Bitcoin", "Autopilot", 0.018, 44210.0, 45180.0, 42600.0, 48900.0, false,
-            "The trend turned up on the 12-hour chart, so Autopilot bought.", 5, 46300.0, 21, 620.0,
-        ),
-        made(
-            "ETH", "Ether", "Evening ETH", 0.21, 2948.57, 3004.1, null, 3037.0, false,
-            "A DCA bot. It has no stop: when the price falls it buys the next step.", 8, 3052.0, 29, 44.0,
-        ),
-        made(
-            "LINK", "Chainlink", "Autopilot, short", 21.0, 14.62, 14.31, 15.40, 13.10, true,
-            "Autopilot sold it short: it earns when the price falls.", 23, 14.2, 24, 0.33,
-        ),
-        made(
-            "SOL", "Solana", "By hand", 4.2, 102.10, 99.90, 95.0, 112.0, false,
-            "You opened this trade yourself.", 31, 98.0, 32, 2.2,
-        ),
-    )
-
-    private fun line(seed: Int, points: List<Pair<Int, Double>>, vol: Double): FloatArray {
-        val d = bridge(seed, Curve.POINTS, points, vol)
-        return FloatArray(Curve.POINTS) { d[it].coerceAtLeast(370.0).toFloat() }
+    val positions: List<Position> by lazy {
+        SampleNumbers.positions.map { s ->
+            Position(s.id, s.name, s.by, s.qty, s.entry, s.now, s.stop, s.target, false, s.why, (s.now - s.entry) * s.qty, Charts.sampleBars(s.id, Position.CANDLES).map { Candle(it.open, it.close, it.high, it.low) })
+        }
     }
 
-    private val months = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    private val day = DateTimeFormatter.ofPattern("d MMM", Locale.US).withZone(ZoneOffset.UTC)
+    private val month = DateTimeFormatter.ofPattern("MMM yyyy", Locale.US).withZone(ZoneOffset.UTC)
+    private fun DateTimeFormatter.of(t: Double): String = format(Instant.ofEpochSecond(t.toLong()))
 
-    val curves: List<Curve> = listOf(
-        Curve(
-            "Today", "today", line(12, listOf(0 to START, 50 to 12310.0, 108 to 12440.0, 149 to TOTAL), 15.0),
-            line(19, listOf(0 to START, 60 to 12280.0, 149 to 12420.0), 17.0),
-        ) { i ->
-            val min = i * 660 / 149
-            String.format(Locale.US, "%02d:%02d", 3 + min / 60, min % 60)
-        },
-        Curve(
-            "Week", "in 7 days", line(77, listOf(0 to 12370.0, 70 to 12280.0, 149 to TOTAL), 22.0),
-            line(78, listOf(0 to 12370.0, 60 to 12130.0, 149 to 12600.0), 35.0),
-        ) { i -> SampleDays.say(SampleDays.today().minusDays(7L - i * 7 / 149)) },
-        Curve(
-            "Month", "in 30 days", line(41, listOf(0 to 12130.0, 40 to 12230.0, 90 to 12050.0, 149 to TOTAL), 35.0),
-            line(42, listOf(0 to 12130.0, 45 to 12470.0, 95 to 11680.0, 149 to 13010.0), 60.0),
-        ) { i -> SampleDays.say(SampleDays.today().minusDays(30L - i * 30 / 149)) },
-        Curve(
-            "All time", "more than in Aug 2017",
-            line(63, listOf(0 to 770.0, 7 to 2940.0, 21 to 650.0, 44 to 1790.0, 57 to 14690.0, 69 to 22260.0, 85 to 5330.0, 110 to 15690.0, 131 to 23930.0, 149 to TOTAL), 224.0),
-            line(64, listOf(0 to 770.0, 7 to 2640.0, 21 to 670.0, 44 to 1890.0, 57 to 11700.0, 69 to 16180.0, 85 to 4610.0, 110 to 16680.0, 131 to 27140.0, 149 to 11550.0), 224.0),
-            real = 143,
-            more = "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Real since Jul 2026.\n" +
-                "Chainlink comes in on 16 Jan 2019 and Solana on 11 Aug 2020, their first days. Highest: 23,930 in Jun 2025. Deepest fall: 76%, from Oct 2021 to Dec 2022.",
-        ) { i ->
-            val m = 7 + i * 112 / 149
-            "${months[m % 12]} ${2017 + m / 12}"
-        },
-    )
+    /** The last [n] days, as the full screen reckons them, with a little movement between two days. */
+    private fun last(days: List<Day>, name: String, n: Int, vol: Double): Curve {
+        val pts = reckon(days, Look(days[days.size - 1 - n].t.toDouble(), days.last().t.toDouble()))
+        fun line(seed: Int, v: (Point) -> Double): FloatArray = bridge(seed, Curve.POINTS, pts.mapIndexed { i, p -> i * (Curve.POINTS - 1) / n to v(p) }, vol).let { d -> FloatArray(d.size) { d[it].toFloat() } }
+        return Curve(name, "in $n days", line(77 + n) { it.v }, line(78 + n) { it.btc }, moved = pts.sumOf { it.moved }) { i -> day.of(pts[i * n / (Curve.POINTS - 1)].t) }
+    }
+
+    val curves: List<Curve> by lazy {
+        val days = Charts.sampleDays()
+        val btc = SampleNumbers.closes.getValue("BTC")
+        val all = reckon(days, Look(days.first().t.toDouble(), days.last().t.toDouble()))
+        val at = IntArray(Curve.POINTS) { it * (all.size - 1) / (Curve.POINTS - 1) }
+        val top = all.maxBy { it.v }
+        val fall = deepest(days).first()
+        val real = all.first { it.measured }
+        fun line(seed: Int, points: List<Pair<Int, Double>>) = bridge(seed, Curve.POINTS, points, 9.0).let { d -> FloatArray(d.size) { d[it].toFloat() } }
+        listOf(
+            Curve("Today", "today", line(12, listOf(0 to START, 50 to START - 14, 108 to START + 9, 149 to TOTAL)), line(19, listOf(0 to START, 60 to START - 21, 149 to START * btc[0] / btc[1]))) { i ->
+                val min = i * 660 / 149
+                String.format(Locale.US, "%02d:%02d", min / 60, min % 60)
+            },
+            last(days, "Week", 7, 14.0),
+            last(days, "Month", 30, 16.0),
+            Curve(
+                "All time", "more than in ${month.of(all.first().t)}", FloatArray(at.size) { all[at[it]].v.toFloat() }, FloatArray(at.size) { all[at[it]].btc.toFloat() }, real = at.indexOfFirst { all[it].measured },
+                more = "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since ${day.of(real.t)} ${month.of(real.t).takeLast(4)}.\n" +
+                    "Solana came in on 11 Aug 2020, its first day. Highest: ${num(top.v, 0)} in ${month.of(top.t)}. Deepest fall: ${(fall.third * 100).roundToInt()}%, from ${month.of(fall.first)} to ${month.of(fall.second)}.",
+                moved = all.sumOf { it.moved },
+            ) { i -> month.of(all[at[i]].t) },
+        )
+    }
 }

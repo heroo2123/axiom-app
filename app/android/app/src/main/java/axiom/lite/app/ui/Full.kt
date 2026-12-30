@@ -124,12 +124,12 @@ private const val FIRST = 1_502_928_000.0      // 17 Aug 2017: the first day the
 private const val AXIS = 58f
 
 /** What is seen: from [a] to [b], in seconds. */
-private class Look(val a: Double, val b: Double) {
+internal class Look(val a: Double, val b: Double) {
     val span get() = b - a
 }
 
 /** One line of the balance picture at one moment. */
-private class Point(val t: Double, val v: Double, val btc: Double, val eth: Double, val sol: Double, val moved: Double, val measured: Boolean)
+internal class Point(val t: Double, val v: Double, val btc: Double, val eth: Double, val sol: Double, val moved: Double, val measured: Boolean)
 
 /** Everything one picture needs, so that the same picture can be drawn on the screen and into a file to share. */
 private class Scene(
@@ -275,13 +275,13 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
             Row(Modifier.fillMaxWidth().height(if (low) Std.TOUCH else Std.HEAD).padding(horizontal = 1.dp), verticalAlignment = Alignment.CenterVertically) {
                 Sign(p, "Close", "close") { leave() }
                 val title = if (coin == null) "Account  ${num(total)}" else "${pos?.name ?: coin}  ${price(pos?.now ?: 0.0)}"
-                val part by remember(days, falls, pos, quote, coin) { derivedStateOf {
+                val part by remember(days, falls, pos, quote, coin, total) { derivedStateOf {
                     Charts.news      // (a piece that has come changes the words too)
-                    result(scene(false, null, told), quote)
+                    (if (coin == null) asOnHome(period, total) else null) ?: result(scene(false, null, told), quote)
                 } }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
                     OneLine(title, p.ink)
-                    Tx(Ty.NOTE, if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first < 0) p.down else p.up, lines = 1, weight = FontWeight.Medium)
+                    Tx(Ty.NOTE, if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first.isNaN()) p.ink else if (part.first < 0) p.down else p.up, lines = 1, weight = FontWeight.Medium)
                 }
                 if (!roomy || low) {
                     Sign(p, "Turn sideways", "turn") {
@@ -497,7 +497,7 @@ fun Sign(p: Palette, name: String, sign: String, tap: () -> Unit) {
  * The days that are seen, and the same money in each coin from the first of them, by the server's rule (lifeline.py): money in or out moves every line by the same amount; where
  * more goes out than a line holds, the same share leaves both; at the step from what-if to measured the lines keep their proportion. So no line can fall to zero or below.
  */
-private fun reckon(days: List<Day>, l: Look): List<Point> {
+internal fun reckon(days: List<Day>, l: Look): List<Point> {
     val week = Live.week
     if (week.size > 2 && l.span <= 9 * DAY && l.a >= week[0][0] - 0.6 * DAY) {      // the last week was measured every quarter of an hour
         return week.filter { it[0] in l.a - 3600..l.b }.map { Point(it[0], it[1], it[2], 0.0, 0.0, 0.0, true) }
@@ -536,7 +536,7 @@ private fun reckon(days: List<Day>, l: Look): List<Point> {
 }
 
 /** The three deepest falls, from the top to the deepest day, without the money that moved: (from, to, how deep). */
-private fun deepest(days: List<Day>): List<Triple<Double, Double, Double>> {
+internal fun deepest(days: List<Day>): List<Triple<Double, Double, Double>> {
     val out = ArrayList<Triple<Double, Double, Double>>()
     var index = 1.0
     var top = 1.0
@@ -563,6 +563,14 @@ private fun short(v: Double): String = num(v, if (abs(v) < 10) 2 else if (abs(v)
 private fun percent(x: Double, d: Int = 1): String = (if (x > 0) "+" else "") + num(x * 100, d) + "%"
 private val clocks = HashMap<String, DateTimeFormatter>()
 private fun date(t: Double, zone: ZoneId, pattern: String): String = clocks.getOrPut("$pattern $zone") { DateTimeFormatter.ofPattern(pattern, Locale.US).withZone(zone) }.format(Instant.ofEpochSecond(t.toLong()))
+
+/** Home shows a week, a month and all time too: while one of them is picked here, the very same numbers stand here. Not a number (ink instead of green): "what if", nobody earned it. */
+private fun asOnHome(period: String, total: Double): Pair<Double, String>? {
+    val c = (if (Store.connected) Live.lines else Sample.curves)?.getOrNull(mapOf("1W" to 1, "1M" to 2, "All" to 3)[period] ?: return null)?.takeIf { it.empty.isEmpty() } ?: return null
+    val r = total - c.values[0] - c.moved
+    val part = r / c.values[0].toDouble().coerceAtLeast(1e-9)
+    return (if (c.real > 0) Double.NaN else r) to "${if (r > 0) "+" else ""}${short(r)} (${percent(part, if (abs(part) > 1) 0 else 1)}) since ${c.labels(0).substringBefore(",")}"
+}
 
 /** What happened in the part that is seen, for the line under the name. */
 private fun result(s: Scene, quote: String): Pair<Double, String> {
