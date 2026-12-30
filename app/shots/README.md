@@ -12,3 +12,5 @@ To see it: `git fetch origin app-shots`, then `git archive FETCH_HEAD | tar x -C
 Not in the pictures, because made-up numbers do not open them: the lock, the page to enter a key, and forms and cards that belong to a connected Axiom.
 
 It starts by hand (Actions, "shots") or when something in this folder changes. Nothing here becomes part of the app.
+
+The phones start by themselves only when something in `app/shots/` changes. After a change of the app alone, touch a file here (or start the workflow `shots` by hand).
