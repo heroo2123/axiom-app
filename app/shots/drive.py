@@ -152,6 +152,18 @@ class Look:
         l = [n for n in self.nodes if n.tap and n.label == label]
         return l[min(again, len(l) - 1)] if l else None
 
+    def again(self, label, again=0):
+        """The same touch, seen once more. A row that lay half under the signs gave only a part of its words the first time, and a button that says what is chosen now says another thing later."""
+        n = self.find(label, again)
+        if n:
+            return n
+        first, parts = label.split(" | ")[0].split(", now ")[0], set(label.split(" | "))
+        for n in self.nodes:
+            other = n.label.split(" | ")
+            if n.tap and other[0].split(", now ")[0] == first and (", now " in label or parts <= set(other) or set(other) <= parts):
+                return n
+        return None
+
 
 def places(l):
     """Everything that can be touched and where, for a failure."""
@@ -378,8 +390,8 @@ class Walk:
         for label, again, _ in path:
             l = self.ph.look()
             for _ in range(14):
-                n = l.find(label, again)
-                if n and (n.t > l.head - 4 or n.b <= l.head) and (n.mid[1] < l.bar or n.t >= l.bar):
+                n = l.again(label, again)
+                if n and (n.t > l.head - 4 or n.b <= l.head and n.label in HEAD) and (n.mid[1] < l.bar or n in l.signs):      # (a row can lie behind Android's own buttons: a touch there leads out of the app)
                     break
                 was = l.words
                 self.ph.down(l)
@@ -407,7 +419,7 @@ class Walk:
         ok = lambda n: n is not None and l.head - 4 < n.mid[1] < l.bar      # noqa: E731
         for way in (self.ph.up, self.ph.down):
             for _ in range(16):
-                n = l.find(label, again) if l.ok else None
+                n = l.again(label, again) if l.ok else None
                 if ok(n):
                     return n
                 was, key = l.said(side), l.key
@@ -415,7 +427,7 @@ class Walk:
                 l = self.ph.look()
                 if not l.ok or l.key != key or like(was, l.said(side)) > 0.98:
                     break
-        n = l.find(label, again) if l.ok else None
+        n = l.again(label, again) if l.ok else None
         return n if ok(n) else None
 
     def explore(self, path, name, tapped=True, side=False):
@@ -443,7 +455,7 @@ class Walk:
                     continue
                 self.seen.add(mark)
                 now = self.ph.last
-                n = now.find(label, again) if now.ok and now.key == key else None
+                n = now.again(label, again) if now.ok and now.key == key else None
                 if n is None or not (now.head - 4 < n.mid[1] < now.bar):
                     now = self.home_to(path, stand, part, side)
                     n = self.show(now, label, again, side) if now else None

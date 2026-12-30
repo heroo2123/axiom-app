@@ -83,7 +83,7 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
                 }
             } else if (d is Facts) {
                 val scale = LocalDensity.current.fontScale
-                val below = d.rows.count { it.words.length * scale > Std.LONG && (it.name.length + it.words.length) * scale > Std.BOTH } * 2 > d.rows.size      // one way for all rows of a card
+                val below = d.rows.count { Std.long(it.name, it.words, scale) } * 2 > d.rows.size      // one way for all rows of a card
                 d.rows.forEachIndexed { i, f ->
                     if (i > 0) Rule(p)
                     RowOf(p, f.name, f.under, f.words, hue(p, f.tone, p.ink), below = below)
@@ -509,6 +509,7 @@ private fun CourseView(p: Palette, d: Course, grow: Animatable<Float, *>) {
                 val wide = m.measure(typo(t), style(p.acc, LABEL, FontWeight.SemiBold, height = 1.2f), softWrap = false, maxLines = 1).size.width.toFloat()
                 val line = d.points.map { q -> Offset(x(q.first), y(q.second)) }
                 val (left, mid) = freeOf(line, wide, w, at, 11.dp.toPx(), 9.dp.toPx())
+                drawRoundRect(p.card, Offset(left - 2.dp.toPx(), mid - 7.dp.toPx()), Size(wide + 4.dp.toPx(), 14.dp.toPx()), CornerRadius(3.dp.toPx()))      // where the line has to cross them, it goes behind them
                 word(m, t, left, mid, p.acc, strong = true)
             }
         }

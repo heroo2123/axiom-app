@@ -87,6 +87,13 @@ object Std {
     val SMALL = 12.dp       // the corner of what stands inside a card
     const val LONG = 18     // a value with more letters is a sentence: it stands under its name,
     const val BOTH = 34     // unless both fit on one line
+
+    /** Whether [value] stands under its [name]; a capital letter takes more room than a small one. */
+    fun long(name: String, value: String, scale: Float): Boolean {
+        fun room(t: String) = (t.length + 0.3f * t.count { it.isUpperCase() }) * scale
+        return room(value) > LONG && room(name) + room(value) > BOTH
+    }
+
     private const val MS = 250
 
     /** The one movement of pages, sheets and the menu; none when Android's movement is switched off. */
@@ -208,7 +215,7 @@ object LineSigns {
             what == "cmd:alarm" -> "alarm"
             what == "cmd:dates" || what == "cmd:absence" || what == "dates" -> "calendar"
             what == "health" -> "health"
-            what.startsWith("botedit") || what == "agent:words" || c.words.startsWith("Change") -> "pen"
+            what.startsWith("botedit") || what == "agent:words" || c.words.startsWith("Change") || c.words == "Say how it should be" || c.words == "Answer" -> "pen"
             what.startsWith("botcopy") -> "copy"
             what.startsWith("botrename") || c.words.startsWith("Rename") -> "tag"
             what.startsWith("botpreset") || c.words.startsWith("Keep") -> "keep"
@@ -216,7 +223,7 @@ object LineSigns {
             "memory" in c.words -> "layers"
             "talks" in c.words -> "past"
             "level" in c.words -> "level"
-            c.words.startsWith("Go") || c.words == "Start it" -> "play"
+            c.words.startsWith("Go") || c.words.startsWith("Start") || c.words == "Copy again" || c.words == "Let Axiom trade here" -> "play"
             c.words.startsWith("Another amount") || c.words == "How much" || c.words == "Give it real money" -> "money"
             c.words == "Another name" -> "tag"
             c.words.startsWith("Look for") || c.words == "Look now" -> "search"
@@ -227,9 +234,11 @@ object LineSigns {
             what.startsWith("lab:ask") -> "research"
             what.startsWith("lab:idea") -> "lab"
             what == "tradingview" || what == "alerts" || "TradingView" in c.words || " link" in c.words -> "signal"
-            what == "keys" || what == "addaccount" || c.words == "The keys" -> "lock"
+            what == "keys" || what == "addaccount" || c.words == "The keys" || c.words == "A new key" -> "lock"
             "arn me" in c.words || what.endsWith("notify_level") -> "messages"
-            what == "week" || what == "month" || what == "cmd:since" -> "calendar"
+            what == "week" || what == "month" || what == "cmd:since" || c.words == "Its last 30 days" -> "calendar"
+            c.words == "Its settings" -> "settings"
+            c.words == "Mark as invoiced" || c.words.startsWith("Say yes") -> "ok"
             what == "cmd:statement" || what == "cmd:year" || what == "cmd:ledger" -> "papers"
             c.words.startsWith("Show") || c.words.startsWith("Read") || c.words == "Look" -> "look"
             c.words == "Count these places or not" -> "accounts"
@@ -321,7 +330,7 @@ fun RowOf(
     nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, lit: Boolean = false, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val scale = LocalDensity.current.fontScale
-    val sentence = value.isNotEmpty() && (below || value.length * scale > Std.LONG && (name.length + value.length) * scale > Std.BOTH)
+    val sentence = value.isNotEmpty() && (below || Std.long(name, value, scale))
     val low = under.isNotEmpty() && value.isNotEmpty() && valueUnder.isEmpty() && coin.isEmpty() && !sentence      // the words under a value get the whole width: so the value stands on the line of the name in every row
     val end = if (arrows || arrow) Std.ARROW else 0.dp
     val on by animateFloatAsState(if (lit) 1f else 0f, tween(if (moves) 160 else 0), label = "lit")

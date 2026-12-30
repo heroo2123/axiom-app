@@ -68,6 +68,7 @@ fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifie
     val under = if (Store.connected) 0.dp else UNDER_MARK
     val side = Std.PAGE - 15.dp      // the lines of a sign begin 15 inside of its 48: so they stand on the margin of the page
     Box(modifier.fillMaxWidth().background(p.bg).padding(top = inset).height(Std.HEAD)) {
+        if (!Store.connected) Mark(p, Modifier.align(Alignment.TopCenter).padding(top = 4.dp))      // before the sign: what stands later is touched first, and the whole of the sign opens the menu
         Box(Modifier.align(Alignment.CenterStart).offset(x = side).size(Std.TOUCH).touch(p, if (title == null) "Menu" else "Back", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) {
             SignOf(if (title == null) "menu" else "back", p.ink)
         }
@@ -75,7 +76,6 @@ fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifie
             if (title != null) OneLine(title, p.ink, Modifier.offset(y = under), TextAlign.Center)
             else Box(Modifier.size(Std.TOUCH).touch(p, "Menu", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) { Box(Modifier.offset(y = under).then(logo)) { Plumb(p, 32, busy = busy, enter = enter) } }
         }
-        if (!Store.connected) Mark(p, Modifier.align(Alignment.TopCenter).padding(top = 4.dp))
         middle()
         if (onFind != null) Box(Modifier.align(Alignment.CenterEnd).offset(x = -side).size(Std.TOUCH).touch(p, "Search", round = 24.dp, go = onFind), contentAlignment = Alignment.Center) { SignOf("search", p.ink) }
     }

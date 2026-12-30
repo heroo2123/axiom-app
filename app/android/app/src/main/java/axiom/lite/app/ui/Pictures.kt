@@ -114,9 +114,9 @@ fun Rolling(text: String, p: Palette, size: Float, modifier: Modifier = Modifier
 /** A text that is measured already, with its place. */
 private class Put(val text: TextLayoutResult, val at: Offset)
 
-private fun put(m: TextMeasurer, t: String, x: Float, y: Float, c: Color, right: Boolean = false, strong: Boolean = false, within: Float = 0f): Put {
+private fun put(m: TextMeasurer, t: String, x: Float, y: Float, c: Color, right: Boolean = false, strong: Boolean = false): Put {
     val l = m.measure(typo(t), style(c, 12f, if (strong) FontWeight.SemiBold else FontWeight.Normal, height = 1.2f), softWrap = false, maxLines = 1)
-    val left = if (within > 0f) (x - l.size.width / 2f).coerceIn(0f, (within - l.size.width).coerceAtLeast(0f)) else if (right) x - l.size.width else x      // [within]: in the middle over x, and nowhere cut
+    val left = if (right) x - l.size.width else x
     return Put(l, Offset(left, y - l.size.height / 2f))
 }
 
@@ -235,25 +235,43 @@ fun BalanceCard(p: Palette, curves: List<Curve>, quote: String, period: Int, onP
                             close()
                         }
                         val fill = Brush.verticalGradient(listOf(p.acc.copy(alpha = if (p.dark) 0.16f else 0.12f), p.acc.copy(alpha = 0f)), 24.dp.toPx(), low)
-                        /** The highest or the lowest value, beside its place, and beyond the other line where that runs close by. */
-                        fun name(i: Int, up: Boolean): Put {
-                            val t = num(o.v[i].toDouble(), if (o.v.max() < 10f) 2 else 0)
-                            fun at(y: Float) = put(m, t, o.x(i), y, p.acc, strong = true, within = size.width)
-                            val first = at(0f)
-                            val room = first.at.x - 4.dp.toPx()..first.at.x + first.text.size.width + 4.dp.toPx()
-                            val other = if (n > 0.5f) (1..end).filter { o.x(it) >= room.start && o.x(it - 1) <= room.endInclusive }.map { o.y(o.c[it - 1]) to o.y(o.c[it]) } else emptyList()
-                            val from = o.y(o.v[i]) + (if (up) -13 else 13).dp.toPx()
-                            val far = if (up) 8.dp.toPx() else low - 6.dp.toPx()
-                            val step = (if (up) -1 else 1).dp.toPx()
-                            var y = from.coerceIn(8.dp.toPx(), low - 6.dp.toPx())
-                            while (other.any { (a, b) -> maxOf(a, b) > y - 9.dp.toPx() && minOf(a, b) < y + 9.dp.toPx() }) {      // as near to its own point as the other line lets it
-                                if ((far - y) * step <= 0) {
-                                    y = from.coerceIn(8.dp.toPx(), low - 6.dp.toPx())      // the other line leaves no room at all: beside its own point it is still read best
-                                    break
+                        /**
+                         * The highest or the lowest value, close to its own point and on no line. Never beyond the other line, where it would read as the other's value; unless both run so close
+                         * together that this says nothing wrong. Without such a place, and for the value of now, which is the large number of the page and has its dot here, there is none.
+                         */
+                        fun name(i: Int, up: Boolean): Put? {
+                            if (o.v[i] == o.v[end]) return null
+                            val t = put(m, num(o.v[i].toDouble(), if (o.v.max() < 10f) 2 else 0), 0f, 0f, p.acc, strong = true)
+                            val wide = t.text.size.width.toFloat()
+                            val half = t.text.size.height / 2f
+                            val me = Offset(o.x(i), o.y(o.v[i]))
+                            val dot = Offset(o.x(end), o.y(o.v[end]))
+                            val air = 2.dp.toPx()
+                            val lines = if (n > 0.5f) listOf(o.v, o.c) else listOf(o.v)
+                            fun free(r: Rect) = !r.inflate(8.dp.toPx()).contains(dot) && lines.none { a -> (1..end).any { o.x(it) >= r.left && o.x(it - 1) <= r.right && maxOf(o.y(a[it - 1]), o.y(a[it])) > r.top && minOf(o.y(a[it - 1]), o.y(a[it])) < r.bottom } }
+                            var best: Rect? = null
+                            var least = Float.MAX_VALUE
+                            for ((k, left) in listOf((me.x - wide / 2).coerceIn(0f, (size.width - wide).coerceAtLeast(0f)), me.x - wide - 8.dp.toPx(), me.x + 8.dp.toPx()).withIndex()) {
+                                if (left < 0f || left + wide > size.width) continue
+                                for (step in 0..16) {
+                                    val away = (if (k == 0) half + 6.dp.toPx() else 0f) + step * 2.dp.toPx()
+                                    val y = if (up) me.y - away else me.y + away
+                                    if (y < 8.dp.toPx() || y > low - 6.dp.toPx()) break
+                                    val r = Rect(left, y - half, left + wide, y + half)
+                                    if (!free(r.inflate(air))) continue
+                                    val near = Offset(me.x.coerceIn(r.left, r.right), me.y.coerceIn(r.top, r.bottom))
+                                    val far = (near - me).getDistance()
+                                    val beside = (near.x / (o.x(end) / end)).roundToInt().coerceIn(0, end)
+                                    val beyond = n > 0.5f && (o.y(o.c[i]) - me.y) * (o.y(o.c[beside]) - near.y) < 0f
+                                    if (beyond && far > 16.dp.toPx()) continue
+                                    val cost = far + (if (beyond) 40.dp.toPx() else 0f) + (if (k > 0) 4.dp.toPx() else 0f)
+                                    if (cost < least) {
+                                        least = cost
+                                        best = r
+                                    }
                                 }
-                                y += step
                             }
-                            return at(y)
+                            return best?.let { Put(t.text, it.topLeft) }
                         }
                         val hi = o.v.indices.maxBy { o.v[it] }
                         val lo = o.v.indices.minBy { o.v[it] }

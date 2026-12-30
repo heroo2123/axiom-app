@@ -92,7 +92,7 @@ private object Word {
     const val STRATEGIES = "Tested strategies"
     const val STRATEGIES_SAY = "Each has a style of its own."
     const val TOUCH = "You read it once more, then you confirm with your finger."
-    const val LOCKED_PAGE = "You type it on a locked page of your own server. It never passes through this app."
+    const val LOCKED_PAGE = "That page is on your own server. A key never passes through this app."
     const val ON = "Axiom is on"
     const val ON_SAY = "It works by the rules you chose, and writes to you when something happens. That can take days."
     const val ON_WHAT = "What stands now"
@@ -415,7 +415,7 @@ private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
             Big(p, "Go to that step") { Setup.go(there.first) }
         } else if (door != null && (s.step == "key" || s.step == "welcome")) {
             Big(p, door.words) { walk(door, see) }
-            if (s.step == "key") Tx(Ty.NOTE, listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString("\n"), p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
+            if (s.step == "key") Tx(Ty.NOTE, listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString(" "), p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
             else Big(p, "Come back later", quiet = true) { Setup.leave() }
         }
         return
