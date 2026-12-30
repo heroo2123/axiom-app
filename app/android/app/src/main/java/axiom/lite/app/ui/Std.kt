@@ -29,6 +29,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -52,8 +54,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import axiom.lite.app.core.Can
 
 /**
@@ -94,6 +98,13 @@ enum class Ty(val size: Float, val line: Float, val weight: FontWeight, val tigh
 @Composable
 fun Tx(t: Ty, text: String, c: Color, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start, lines: Int = Int.MAX_VALUE, weight: FontWeight = t.weight) =
     T(text, c, modifier, t.size, weight, align, lines, t.tight, t.line / t.size)
+
+/** A title on one line. Where it does not fit (large letters, a long name) it gets a little smaller before anything of it is cut. */
+@Composable
+fun OneLine(text: String, c: Color, modifier: Modifier = Modifier, align: TextAlign = TextAlign.Start) = BasicText(
+    text, modifier, style(c, Ty.TITLE.size, Ty.TITLE.weight, align, Ty.TITLE.tight, Ty.TITLE.line / Ty.TITLE.size), overflow = TextOverflow.Ellipsis, softWrap = false, maxLines = 1,
+    autoSize = TextAutoSize.StepBased(minFontSize = 11.sp, maxFontSize = Ty.TITLE.size.sp, stepSize = 0.5.sp),
+)
 
 /** What can be touched: a knock, and as long as the finger lies on it, it is a little brighter (or darker in the light look). [out]: how far that light goes over its left and right edge. */
 @Composable

@@ -54,7 +54,7 @@ fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifie
             SignOf(if (title == null) "menu" else "back", p.ink)
         }
         Box(Modifier.align(Alignment.Center).padding(horizontal = 64.dp), contentAlignment = Alignment.Center) {
-            if (title != null) Tx(Ty.TITLE, title, p.ink, align = TextAlign.Center, lines = 1)
+            if (title != null) OneLine(title, p.ink, align = TextAlign.Center)
             else Box(Modifier.size(Std.TOUCH).touch(p, "Menu", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) { Box(logo) { Plumb(p, 32, busy = busy, enter = enter) } }
         }
         middle()

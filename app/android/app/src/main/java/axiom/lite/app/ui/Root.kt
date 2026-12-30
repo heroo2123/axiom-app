@@ -662,9 +662,9 @@ private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
     var open by rememberSaveable { mutableStateOf(false) }
     val all = parts.sortedByDescending { it.second }
     val few = if (all.size > 4) all.take(3) + ("Other" to all.drop(3).sumOf { it.second }) else all
-    Sheet(p) {
+    Card(p, pad = PaddingValues(start = Std.INNER, end = Std.INNER, top = Std.INNER, bottom = if (open) Std.LIST else Std.INNER)) {      // (a row brings room of its own)
         CardTitle(p, "Where the money is") { EndSign(p, if (open) "less" else "more", if (open) "Show less" else "Show all of it") { open = !open } }
-        Canvas(Modifier.padding(top = Std.TITLE, bottom = Std.TITLE).fillMaxWidth().height(12.dp)) {
+        Canvas(Modifier.padding(top = Std.TITLE, bottom = if (open) Std.TITLE - Std.ROW_V else Std.TITLE).fillMaxWidth().height(12.dp)) {
             val room = size.width - (few.size - 1) * 3.dp.toPx()
             var x = 0f
             few.forEachIndexed { i, (_, v) ->

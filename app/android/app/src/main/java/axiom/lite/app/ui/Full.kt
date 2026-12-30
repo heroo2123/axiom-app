@@ -280,7 +280,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                     result(scene(false, null, told), quote)
                 } }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
-                    Tx(Ty.TITLE, title, p.ink, lines = 1)
+                    OneLine(title, p.ink)
                     Tx(Ty.NOTE, if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first < 0) p.down else p.up, lines = 1, weight = FontWeight.Medium)
                 }
                 if (!roomy || low) {
@@ -390,7 +390,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                 Box(Modifier.weight(1f)) { Choice(p, periods.map { it.first }, periods.indexOfFirst { it.first == period }) { pick(periods[it].first) } }
                 if (coin != null) {
                     Column(
-                        Modifier.width(64.dp).height(Std.TOUCH).pill(p.soft, 14.dp).touch(p, "Candle size, now ${Charts.sizes[size].name}") {
+                        Modifier.width(52.dp).height(Std.TOUCH).pill(p.soft, 14.dp).touch(p, "Candle size, now ${Charts.sizes[size].name}") {
                             size = (size + 1) % Charts.sizes.size
                             val s = Charts.sizes[size].s
                             val n = look.span / s

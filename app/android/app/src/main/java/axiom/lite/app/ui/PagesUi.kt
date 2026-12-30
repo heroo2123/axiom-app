@@ -96,7 +96,7 @@ internal fun Two(wide: Boolean, inset: PaddingValues, bar: Boolean, left: @Compo
 internal fun ColTitle(p: Palette, title: String, back: (() -> Unit)?) {
     Box(Modifier.fillMaxWidth().height(Std.TOUCH), contentAlignment = Alignment.Center) {
         if (back != null) Box(Modifier.align(Alignment.CenterStart).offset(x = (-15).dp).size(Std.TOUCH).touch(p, "Back", round = 24.dp, go = back), contentAlignment = Alignment.Center) { SignOf("back", p.ink) }
-        Tx(Ty.TITLE, title, p.ink, Modifier.padding(horizontal = 36.dp), TextAlign.Center, 1)
+        OneLine(title, p.ink, Modifier.padding(horizontal = 36.dp), TextAlign.Center)
     }
     Spacer(Modifier.height(Std.GAP))
 }
