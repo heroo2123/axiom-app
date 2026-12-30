@@ -15,7 +15,7 @@ public class Small {
             if (!f.toString().endsWith(".png")) { Files.copy(f, o, StandardCopyOption.REPLACE_EXISTING); continue; }
             BufferedImage p = null;
             try { p = ImageIO.read(f.toFile()); } catch (Exception e) { System.err.println(f + ": " + e); }
-            if (p == null) continue;
+            if (p == null) { if (Files.size(f) > 0) Files.copy(f, o, StandardCopyOption.REPLACE_EXISTING); continue; }      // better a large picture than none
             int w = p.getWidth() * 3 / 5, h = p.getHeight() * 3 / 5;
             BufferedImage s = new BufferedImage(w, h, BufferedImage.TYPE_INT_RGB);
             var g = s.createGraphics();

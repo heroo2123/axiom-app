@@ -1,5 +1,6 @@
 """Drives the real app on an emulator, in its made-up "look around" mode: python3 drive.py MODE NAME OUT [options]. Nothing but adb and Python; the emulator has no network.
 
+trial   the start, three pages, one picture: does it work at all on this machine?
 walk    opens everything that can be touched, takes a picture of each page, and measures the real places of texts and touches
 life    folds, turns, goes back, away and comes again, is killed, stands still, and measures the start and the scrolling
 monkey  random touches; every crash and every freeze with its trace
@@ -23,13 +24,18 @@ K = DPI / 160
 LOOKS = ("Dark", "Light", "Like the phone")      # not touched on the walk: it would change the look half-way
 SIGNS = ["Home", "Trades", "Agent", "Money", "Settings"]
 START = time.time()
+TOLD = [0]
 
 
 def adb(*a, wait=60, raw=False):
     try:
         r = subprocess.run(["adb", *a], capture_output=True, timeout=wait)
     except subprocess.TimeoutExpired:
+        print("no answer:", " ".join(a)[:120], flush=True)
         return b"" if raw else ""
+    if r.returncode and b"device" in r.stderr and TOLD[0] < 20:      # the emulator is gone or does not answer: that belongs into the log
+        TOLD[0] += 1
+        print("adb:", " ".join(a)[:60], r.stderr.decode("utf-8", "replace").strip()[:200], flush=True)
     return r.stdout if raw else r.stdout.decode("utf-8", "replace")
 
 
@@ -632,15 +638,39 @@ def monkey(ph, seed, count):
     return {"seed": seed, "events": int(done[1]) if done else 0, "crash": crash + ([t[-3500:]] if "CRASH" in t and not crash else []), "freeze": anr + [x for x in t.splitlines() if "NOT RESPONDING" in x][:3], "end": t[-600:]}
 
 
+def trial(ph):
+    said = []
+    ph.start(tour=False)
+    l = ph.look()
+    said.append(f"first screen: {sorted(l.words)[:4]} {l.other}")
+    pic = ph.shot("welcome")
+    size = (ph.out / pic).stat().st_size
+    print(said[-1], f"picture of {size} bytes", flush=True)
+    if not l.ok or size < 5000:
+        raise RuntimeError(f"no screen of the app: other={l.other!r}, picture {size} bytes; " + sh(f"dumpsys activity activities | grep -m3 -i resumed; pm path {APP}; uiautomator dump /sdcard/w.xml; ls -l /sdcard/")[:1200])
+    ph.start()
+    for t in ("Trades", "Money", "Settings"):
+        l = ph.look()
+        n = next((x for x in l.nodes if x.tap and x.label == t and x.t > ph.h * 0.8), None)
+        if n is None:
+            raise RuntimeError(f"no sign {t}; the screen says {sorted(l.words)[:8]}, touches {[x.label[:20] for x in l.nodes if x.tap][:12]}")
+        ph.tap(n, 1)
+        l = ph.look()
+        ph.shot(t)
+        said.append(f"{t}: {len(l.words)} words, {len(l.taps())} touches, {len(measure(l))} findings")
+        print(said[-1], flush=True)
+    return {"said": said}
+
+
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("mode", choices=["walk", "life", "monkey"])
+    a.add_argument("mode", choices=["trial", "walk", "life", "monkey"])
     a.add_argument("name")
     a.add_argument("out")
     a.add_argument("--size", default="closed", choices=SIZE)
     a.add_argument("--look", default="dark", choices=["dark", "light"])
     a.add_argument("--font", type=float, default=1.0)
-    a.add_argument("--minutes", type=int, default=90)
+    a.add_argument("--minutes", type=int, default=36)
     a.add_argument("--part", default="1/1")
     a.add_argument("--seed", type=int, default=1)
     a.add_argument("--count", type=int, default=10000)
@@ -650,15 +680,16 @@ def main():
     for c in (f"wm density {DPI}", "settings put global window_animation_scale 1", "settings put system screen_off_timeout 1800000", "settings put secure show_ime_with_hard_keyboard 0", f"settings put system font_scale {o.font}", "svc power stayon true"):
         sh(c)
     ph = Phone(out, o.size)
-    ph.start()
-    if o.look == "light":
-        ph.tap(ph.look().find("Menu"), 0.8)
-        ph.tap(ph.look().find("App settings"), 1)
-        ph.tap(ph.look().find("Light"), 1)
+    if o.mode != "trial":
+        ph.start()
     adb("logcat", "-c")
     adb("logcat", "-G", "16M")
     try:
-        r = Walk(ph, o.minutes, tuple(int(x) for x in o.part.split("/"))).run() if o.mode == "walk" else Life(ph).run() if o.mode == "life" else monkey(ph, o.seed, o.count)
+        if o.look == "light":
+            ph.tap(ph.look().find("Menu"), 0.8)
+            ph.tap(ph.look().find("App settings"), 1)
+            ph.tap(ph.look().find("Light"), 1)
+        r = trial(ph) if o.mode == "trial" else Walk(ph, o.minutes, tuple(int(x) for x in o.part.split("/"))).run() if o.mode == "walk" else Life(ph).run() if o.mode == "life" else monkey(ph, o.seed, o.count)
     except Exception:
         r = {"broke": traceback.format_exc()}
         print(r["broke"], file=sys.stderr)
@@ -666,6 +697,10 @@ def main():
         r["crash"], r["freeze"] = bad()
     r |= {"mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
     (out / "report.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
+    whole = {"trial": "said", "walk": "pages", "life": "rows", "monkey": "events"}[o.mode]
+    print(f"done: {o.name}, {len(r[whole]) if isinstance(r.get(whole), list) else r.get(whole)} {whole}, {len(r.get('crash', []))} crashes, {len(r.get('freeze', []))} freezes, {r['minutes']} minutes", flush=True)
+    if not r.get(whole) or not adb("get-state").strip():
+        sys.exit("it broke off before it had anything" if not r.get(whole) else "the emulator was gone at the end")
 
 
 if __name__ == "__main__":
