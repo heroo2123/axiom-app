@@ -1,5 +1,6 @@
 package axiom.lite.app.ui
 
+import axiom.lite.app.core.SampleDays
 import java.util.Locale
 import kotlin.math.abs
 import kotlin.random.Random
@@ -117,14 +118,11 @@ object Sample {
         Curve(
             "Week", "in 7 days", line(77, listOf(0 to 12370.0, 70 to 12280.0, 149 to TOTAL), 22.0),
             line(78, listOf(0 to 12370.0, 60 to 12130.0, 149 to 12600.0), 35.0),
-        ) { i -> "${16 + i * 7 / 149} Dec" },
+        ) { i -> SampleDays.say(SampleDays.today().minusDays(7L - i * 7 / 149)) },
         Curve(
             "Month", "in 30 days", line(41, listOf(0 to 12130.0, 40 to 12230.0, 90 to 12050.0, 149 to TOTAL), 35.0),
             line(42, listOf(0 to 12130.0, 45 to 12470.0, 95 to 11680.0, 149 to 13010.0), 60.0),
-        ) { i ->
-            val d = 23 + i * 30 / 149
-            if (d <= 30) "$d Nov" else "${d - 30} Dec"
-        },
+        ) { i -> SampleDays.say(SampleDays.today().minusDays(30L - i * 30 / 149)) },
         Curve(
             "All time", "more than in Aug 2017",
             line(63, listOf(0 to 770.0, 7 to 2940.0, 21 to 650.0, 44 to 1790.0, 57 to 14690.0, 69 to 22260.0, 85 to 5330.0, 110 to 15690.0, 131 to 23930.0, 149 to TOTAL), 224.0),

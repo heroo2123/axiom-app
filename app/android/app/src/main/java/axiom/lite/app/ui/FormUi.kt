@@ -199,6 +199,9 @@ private fun One(p: Palette, q: Field) {
             "photo" -> Photo(p, q)
             else -> Picks(p, q)
         }
+        // what is wrong with the coin stands at the coin too, not only at the bottom
+        val why = Forms.form?.why.orEmpty()
+        if (q.key == "symbol" && why.contains("choose another coin", ignoreCase = true)) Tx(Ty.TEXT, why, p.down, Modifier.padding(top = Std.TITLE))
     }
     Spacer(Modifier.height(Std.GAP))
 }

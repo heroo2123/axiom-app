@@ -302,6 +302,15 @@ internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.AL
         return
     }
     if (rest.isEmpty()) return Blocks(p, page, page.blocks.indices, lit, go)
+    if (page.key == AGENT) {      // what it has, its plan and what it waits for come before the doors, and ending it stands alone at the end
+        val upTo = page.blocks.indexOfLast { it.title == "What it waits for" || it.title == "Its plan" || it.title == "What it holds" }
+        val (end, doors) = rest.partition { it.words.startsWith("End it") }
+        Blocks(p, page, 0..upTo, lit, go)
+        Doing(p, doors, late = Pages.late(key))
+        Blocks(p, page, upTo + 1 until page.blocks.size, lit, go)
+        if (end.isNotEmpty()) Doing(p, end, late = Pages.late(key))
+        return
+    }
     // the first picture with the rows that belong to it (a block without a title), what can be done, and then the rest
     val second = page.blocks.getOrNull(1)
     val top = if (second != null && second.title.isEmpty() && (second.drawing is Lines || second.drawing is Facts)) 1 else 0
@@ -311,6 +320,7 @@ internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.AL
 }
 
 private const val TALK = "talk"
+private const val AGENT = "agent"
 
 /** His words to the agent. They go out after his finger, like everything the app does. */
 @Composable

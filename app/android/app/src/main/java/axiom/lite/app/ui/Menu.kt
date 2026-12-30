@@ -33,6 +33,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
@@ -101,7 +105,15 @@ fun SideMenu(
                     }
                 }
             }
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
+            val list = rememberScrollState()
+            val ground = if (p.dark) Color(0xFF10151A) else p.card
+            // more below: the list fades out above the two buttons
+            Column(Modifier.weight(1f).drawWithContent {
+                drawContent()
+                val left = ((list.maxValue - list.value) / 24.dp.toPx()).coerceIn(0f, 1f)
+                val high = 40.dp.toPx()
+                if (left > 0f) drawRect(Brush.verticalGradient(listOf(ground.copy(alpha = 0f), ground.copy(alpha = left)), size.height - high, size.height), Offset(0f, size.height - high), Size(size.width, high))
+            }.verticalScroll(list).padding(start = 8.dp, end = 8.dp, bottom = 8.dp)) {
                 groups.forEach { (group, rows) ->
                     Tx(Ty.NOTE, group, p.mut, Modifier.padding(start = 12.dp, end = 12.dp, top = 12.dp, bottom = 4.dp), weight = FontWeight.Medium)
                     rows.forEach { g ->

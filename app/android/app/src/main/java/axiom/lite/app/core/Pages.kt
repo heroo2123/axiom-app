@@ -109,7 +109,8 @@ object Pages {
         if (made) return
         made = true
         Api.scope.launch {
-            val j = JSONObject(c.assets.open("pages.json").use { String(it.readBytes()) })
+            val raw = c.assets.open("pages.json").use { String(it.readBytes()) }
+            val j = JSONObject(SampleDays.moved(raw))
             val g = readMenu(j.getJSONObject("index"))
             val s = readSections(j.getJSONObject("index"))
             val p = j.keys().asSequence().filter { it != "index" && it != FIND }.associateWith { readPage(j.getJSONObject(it)) }
