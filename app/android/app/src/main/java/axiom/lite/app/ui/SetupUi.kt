@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -463,7 +464,10 @@ private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
                 Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     two.forEach { o ->
                         Box(
-                            Modifier.weight(1f).heightIn(min = Std.TOUCH).pill(if (o.value == q.value) p.accSoft else p.card, Std.SMALL).touch(p) { put(q.key, o.value) }.semantics { selected = o.value == q.value },
+                            Modifier.weight(1f).heightIn(min = Std.TOUCH).pill(if (o.value == q.value) p.accSoft else p.card, Std.SMALL).touch(p) { put(q.key, o.value) }.semantics {
+                                role = Role.RadioButton
+                                selected = o.value == q.value
+                            },
                             contentAlignment = Alignment.Center,
                         ) { Tx(Ty.ROW, o.name, p.ink, lines = 1) }
                     }
@@ -541,7 +545,10 @@ private fun Fold(p: Palette, q: Field, put: (String, String) -> Unit) {
                 Modifier.fillMaxWidth().touch(p, out = 8.dp) {
                     put(q.key, o.value)
                     open = false
-                }.semantics { selected = o.value == q.value }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V),
+                }.semantics {
+                    role = Role.RadioButton
+                    selected = o.value == q.value
+                }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP),
             ) {
                 Column(Modifier.weight(1f)) {

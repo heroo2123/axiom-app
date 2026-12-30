@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.app.NotificationManagerCompat
+import androidx.core.view.WindowCompat
 import axiom.lite.app.core.Api
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Live
@@ -87,9 +88,15 @@ class MainActivity : ComponentActivity() {
         window.addOnFrameMetricsAvailableListener(listener, Handler(meter.looper))
         Updater.arrived()
         locked = Store.connected && Vault.secret == null
+        tour = savedInstanceState?.getBoolean("tour") == true      // Android built this window anew: he is still looking around
         cover()
         setContent { Root(this) }
         take(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putBoolean("tour", tour)
     }
 
     override fun onDestroy() {
@@ -132,10 +139,14 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
-    /** The clock and the battery of the phone stand readable on a light page too. */
+    /**
+     * The clock, the battery and Android's own buttons stand readable on a light page too. After every change of the screen (folded, unfolded, turned) enableEdgeToEdge puts back the
+     * style of the start, which is the dark one: so this is said again each time.
+     */
     fun bars(dark: Boolean) {
-        val s = if (dark) SystemBarStyle.dark(android.graphics.Color.TRANSPARENT) else SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-        enableEdgeToEdge(s, s)
+        val c = WindowCompat.getInsetsController(window, window.decorView)
+        c.isAppearanceLightStatusBars = !dark
+        c.isAppearanceLightNavigationBars = !dark
     }
 
     /** In front again: what the app may not see while another one is there. */

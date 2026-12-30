@@ -47,7 +47,9 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
@@ -390,7 +392,10 @@ fun Choice(p: Palette, names: List<String>, at: Int, onPick: (Int) -> Unit) {
         }
         Row(Modifier.matchParentSize()) {
             names.forEachIndexed { i, n ->
-                Box(Modifier.weight(wide[i].coerceAtLeast(1f)).fillMaxHeight().touch(p, round = 10.dp) { onPick(i) }.semantics { selected = i == at }, contentAlignment = Alignment.Center) {
+                Box(Modifier.weight(wide[i].coerceAtLeast(1f)).fillMaxHeight().touch(p, round = 10.dp) { onPick(i) }.semantics {
+                    role = Role.Tab
+                    selected = i == at
+                }, contentAlignment = Alignment.Center) {
                     T(n, if (i == at) p.ink else p.mut, size = letters, weight = if (i == at) FontWeight.SemiBold else FontWeight.Medium, lines = 1)
                 }
             }

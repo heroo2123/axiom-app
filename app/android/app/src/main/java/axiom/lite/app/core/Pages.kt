@@ -24,7 +24,7 @@ class Line(val title: String, val under: String, val value: String, val tone: St
 class Fact(val name: String, val words: String, val under: String, val tone: String)
 
 sealed interface Drawing
-/** [zero]: gains and losses from one common line. [whole]: what all of them are parts of; 0: they are only compared with each other. [calm]: left and right of the line are no gain and no loss. */
+/** [zero]: gains and losses from one common line. [whole]: what all of them are parts of; 0: they are only compared with each other. [calm]: no gain and no loss, so no green and no red; with [zero] the line stands in the middle. */
 class Bars(val rows: List<Share>, val zero: Boolean, val whole: Double = 0.0, val calm: Boolean = false) : Drawing
 class Ladder(val levels: List<Pair<Double, String>>, val now: Double?) : Drawing
 class Steps(val steps: List<Step>, val marks: List<Mark>) : Drawing

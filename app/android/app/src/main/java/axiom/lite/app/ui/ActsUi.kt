@@ -78,7 +78,7 @@ internal fun Main(p: Palette, can: Can, late: Boolean = false) {
 @Composable
 internal fun Quick(p: Palette, can: Can, modifier: Modifier) {
     val here = LocalContext.current
-    Press(p, can.words, quiet = true, red = can.red, on = !waits(false), modifier = modifier) { tapped(here, can, false) }
+    Press(p, can.words, quiet = true, red = can.red, on = !waits(false), modifier = modifier, side = 8.dp) { tapped(here, can, false) }
 }
 
 /** What can be done here: rows with a sign, what stops something apart from them at the end. Each leads to a card first; nothing happens by touching one. [his]: this page came after his finger, so a button of it may copy a text or open the browser; it lies on a sheet, where buttons are plainer than rows. */

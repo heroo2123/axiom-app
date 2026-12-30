@@ -200,9 +200,9 @@ private fun OneBar(p: Palette, v: Double, lo: Double, hi: Double, zero: Boolean,
 
 @Composable
 private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
-    val far = if (d.calm) d.rows.maxOfOrNull { abs(it.value) } ?: 1.0 else 0.0      // no gain and no loss: the line stands in the middle
-    val lo = if (d.calm) -far else if (d.zero) min(0.0, d.rows.minOfOrNull { it.value } ?: 0.0) else 0.0
-    val hi = if (d.calm) far else if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else if (d.whole > 0) d.whole else d.rows.maxOfOrNull { it.value } ?: 0.0
+    val far = if (d.zero && d.calm) d.rows.maxOfOrNull { abs(it.value) } ?: 1.0 else 0.0      // no gain and no loss: the line stands in the middle
+    val lo = if (d.zero && d.calm) -far else if (d.zero) min(0.0, d.rows.minOfOrNull { it.value } ?: 0.0) else 0.0
+    val hi = if (d.zero && d.calm) far else if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else if (d.whole > 0) d.whole else d.rows.maxOfOrNull { it.value } ?: 0.0
     Column(verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
         d.rows.forEach { r ->
             Column {

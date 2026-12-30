@@ -79,10 +79,13 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
@@ -97,6 +100,7 @@ import androidx.compose.ui.unit.toSize
 import axiom.lite.app.Ask
 import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
+import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Can
 import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Frames
@@ -143,7 +147,8 @@ fun Root(a: MainActivity) {
         else -> true
     }
     val p = if (dark) Night else Day
-    LaunchedEffect(dark) { a.bars(dark) }
+    val shape = LocalConfiguration.current
+    LaunchedEffect(dark, shape) { a.bars(dark) }
     Store.version      // (connected or not is read below: draws again when it changes)
     val view = LocalView.current
     LaunchedEffect(view) { if (Build.VERSION.SDK_INT >= 35) view.requestedFrameRate = View.REQUESTED_FRAME_RATE_CATEGORY_HIGH }      // (counts only while something is drawn anew)
@@ -430,175 +435,186 @@ private fun Inside(a: MainActivity, p: Palette) {
 
         BackHandler(enabled = tab != HOME && big == null && !find && !menu) { tab = HOME }
 
-        // ---- the board
-        val home = Live.home
-        if (tab == HOME && connected && home != null && !home.known) {      // a new server without a key: no number is known, and none is shown as 0
-            OnePage(inset, rememberScrollState(), true) {
-                Sheet(p) {
-                    CardTitle(p, "No numbers yet")
-                    Tx(Ty.TEXT, home.safe.ifEmpty { "Axiom does not reach your exchange." }, p.mut, Modifier.padding(top = 2.dp))
-                }
-                Spacer(Modifier.height(Std.GAP))
-                SetupWaits(p, home)
-            }
-        } else if (tab == HOME && data == null) {
-            OnePage(inset, rememberScrollState(), true) {
-                if (Live.trouble.isEmpty()) Skeleton(p) else Sheet(p) {
-                    CardTitle(p, "No numbers yet")
-                    Tx(Ty.TEXT, plain(Live.trouble), p.mut, Modifier.padding(top = 2.dp))
-                    Tx(Ty.TEXT, "Is this phone on the internet? Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = Std.TITLE))
-                    Press(p, "Try again") { Live.again(only = true) }
-                }
-            }
-        } else if (tab == HOME && data != null) {
-            if (wide) {
-                // left what the account is worth, right what is open and what else there is; a position he taps takes the right column
-                val step = with(LocalDensity.current) { 12.dp.roundToPx() }
-                Row(Modifier.fillMaxSize()) {
-                    Half(true, inset, left, true) {
-                        Hero(p, data, period, null)
-                        Stops(p, data)
-                        Account(p, data, period, { period = it }) {
-                            bigFrom = it
-                            big = ""
-                        }
+        // What lies under something else is not there for TalkBack either: under a card, the menu, a full chart and a form nothing, under the search and the setup the board.
+        val top = menu || big != null || Forms.open || Acts.step != Acts.Step.REST
+        Box(under(top || find || Setup.open)) {
+            // ---- the board
+            val home = Live.home
+            if (tab == HOME && connected && home != null && !home.known) {      // a new server without a key: no number is known, and none is shown as 0
+                OnePage(inset, rememberScrollState(), true) {
+                    Sheet(p) {
+                        CardTitle(p, "No numbers yet")
+                        Tx(Ty.TEXT, home.safe.ifEmpty { "Axiom does not reach your exchange." }, p.mut, Modifier.padding(top = 2.dp))
                     }
-                    AnimatedContent(
-                        open,
-                        Modifier.weight(1f).fillMaxHeight().graphicsLayer {
-                            translationX = -hand.value * 28.dp.toPx()
-                            alpha = 1f - 0.35f * hand.value
-                        },
-                        transitionSpec = {
-                            val from = if (targetState == null) -step else step
-                            (fadeIn(tween(200, 50)) + slideInHorizontally(tween(250)) { from }) togetherWith fadeOut(tween(90)) using null
-                        },
-                        label = "right half",
-                    ) { id ->
-                        val o = all.firstOrNull { it.id == id }
-                        Row(Modifier.fillMaxSize()) {
-                            if (o == null) {
-                                Half(false, inset, right, true) {
-                                    Asks(p, data, ::lead)
-                                    Rows(p, all, rows) { show(it, true) }
-                                    Beside(a, p, data, ::lead)
-                                }
-                            } else {
-                                Half(false, inset, pages.getOrPut(o.id) { ScrollState(0) }, true) {
-                                    ColTitle(p, o.name) { back(true) }
-                                    if (all.size in 2..6) {      // from one position to the next, without the way back
-                                        Choice(p, all.map { it.id }, all.indexOf(o)) { open = all[it].id }
-                                        Spacer(Modifier.height(Std.GAP))
+                    Spacer(Modifier.height(Std.GAP))
+                    SetupWaits(p, home)
+                }
+            } else if (tab == HOME && data == null) {
+                OnePage(inset, rememberScrollState(), true) {
+                    if (Live.trouble.isEmpty()) Skeleton(p) else Sheet(p) {
+                        CardTitle(p, "No numbers yet")
+                        Tx(Ty.TEXT, plain(Live.trouble), p.mut, Modifier.padding(top = 2.dp))
+                        Tx(Ty.TEXT, "Is this phone on the internet? Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = Std.TITLE))
+                        Press(p, "Try again") { Live.again(only = true) }
+                    }
+                }
+            } else if (tab == HOME && data != null) {
+                if (wide) {
+                    // left what the account is worth, right what is open and what else there is; a position he taps takes the right column
+                    val step = with(LocalDensity.current) { 12.dp.roundToPx() }
+                    Row(Modifier.fillMaxSize()) {
+                        Half(true, inset, left, true) {
+                            Hero(p, data, period, null)
+                            Stops(p, data)
+                            Account(p, data, period, { period = it }) {
+                                bigFrom = it
+                                big = ""
+                            }
+                        }
+                        AnimatedContent(
+                            open,
+                            Modifier.weight(1f).fillMaxHeight().graphicsLayer {
+                                translationX = -hand.value * 28.dp.toPx()
+                                alpha = 1f - 0.35f * hand.value
+                            },
+                            transitionSpec = {
+                                val from = if (targetState == null) -step else step
+                                (fadeIn(tween(200, 50)) + slideInHorizontally(tween(250)) { from }) togetherWith fadeOut(tween(90)) using null
+                            },
+                            label = "right half",
+                        ) { id ->
+                            val o = all.firstOrNull { it.id == id }
+                            Row(Modifier.fillMaxSize()) {
+                                if (o == null) {
+                                    Half(false, inset, right, true) {
+                                        Asks(p, data, ::lead)
+                                        Rows(p, all, rows) { show(it, true) }
+                                        Beside(a, p, data, ::lead)
                                     }
-                                    PositionFigure(p, o)
-                                    PositionBody(p, o) {
-                                        bigFrom = it
-                                        big = o.id
+                                } else {
+                                    Half(false, inset, pages.getOrPut(o.id) { ScrollState(0) }, true) {
+                                        ColTitle(p, o.name) { back(true) }
+                                        if (all.size in 2..6) {      // from one position to the next, without the way back
+                                            Choice(p, all.map { it.id }, all.indexOf(o)) { open = all[it].id }
+                                            Spacer(Modifier.height(Std.GAP))
+                                        }
+                                        PositionFigure(p, o)
+                                        PositionBody(p, o) {
+                                            bigFrom = it
+                                            big = o.id
+                                        }
                                     }
                                 }
                             }
+                        }
+                    }
+                } else {
+                    Box(under(open != null)) {      // (his position lies over it)
+                        OnePage(inset, narrow, true) {
+                            Hero(p, data, period, narrow)
+                            Stops(p, data)
+                            Asks(p, data, ::lead)
+                            Account(p, data, period, { period = it }) {
+                                bigFrom = it
+                                big = ""
+                            }
+                            Rows(p, all, rows) { show(it, false) }
+                            Beside(a, p, data, ::lead)
                         }
                     }
                 }
             } else {
-                OnePage(inset, narrow, true) {
-                    Hero(p, data, period, narrow)
-                    Stops(p, data)
-                    Asks(p, data, ::lead)
-                    Account(p, data, period, { period = it }) {
-                        bigFrom = it
-                        big = ""
-                    }
-                    Rows(p, all, rows) { show(it, false) }
-                    Beside(a, p, data, ::lead)
-                }
+                SectionScreen(p, section ?: Section("Settings", SETTINGS, listOf(SETTINGS to "Settings")), start, turn, again, wide, inset, !find, { menu = true }) { search("") }
             }
-        } else {
-            SectionScreen(p, section ?: Section("Settings", SETTINGS, listOf(SETTINGS to "Settings")), start, turn, again, wide, inset, !find, { menu = true }) { search("") }
-        }
 
-        // ---- above it: the header of Home with the travelling number
-        if (tab == HOME) {
-            val look: (() -> Unit)? = if (more.isEmpty()) null else ({ search("") })
-            if (!wide && data != null) HomeBar(p, inset, data.total, narrow, { menu = true }, look)
-            else TopBar(p, inset.calculateTopPadding(), null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true, onLeft = { menu = true }, onFind = look)
-        }
+            // ---- above it: the header of Home with the travelling number
+            if (tab == HOME) {
+                val look: (() -> Unit)? = if (more.isEmpty()) null else ({ search("") })
+                if (!wide && data != null) Box(if (open != null) Modifier.clearAndSetSemantics { } else Modifier) { HomeBar(p, inset, data.total, narrow, { menu = true }, look) }
+                else TopBar(p, inset.calculateTopPadding(), null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true, onLeft = { menu = true }, onFind = look)
+            }
 
-        // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
-        val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
-        if (o != null) {
-            val r = aim
-            val head = inset.calculateTopPadding() + Std.HEAD
-            val foot = inset.calculateBottomPadding() + Std.BAR
-            Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * q.value.coerceIn(0f, 1f)) }) {
-                Box(
-                    Modifier.fillMaxSize().graphicsLayer {
-                        val k = q.value.coerceIn(0f, 1f)
-                        clip = true
-                        shape = Seen(
-                            boxOf(r, k, pull.value, whole), maxOf(4f * k * (1f - k), (pull.value / 200.dp.toPx()).coerceIn(0f, 1f) * k) * 26.dp.toPx(),
-                            if (narrow.value > 0) mix(head.toPx(), 0f, k) else 0f, foot.toPx() * (1f - down),
-                        )
-                    }.drawBehind {
-                        drawRect(p.card)
-                        drawRect(p.bg, alpha = (q.value * 3f).coerceIn(0f, 1f))
-                    },
-                ) {
-                    if (r != null) {
-                        PositionRow(
-                            p, o,
-                            Modifier.width(with(LocalDensity.current) { r.width.toDp() }).graphicsLayer {
-                                compositingStrategy = CompositingStrategy.ModulateAlpha
+            // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
+            val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
+            if (o != null) {
+                val r = aim
+                val head = inset.calculateTopPadding() + Std.HEAD
+                val foot = inset.calculateBottomPadding() + Std.BAR
+                Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * q.value.coerceIn(0f, 1f)) }) {
+                    Box(
+                        Modifier.fillMaxSize().graphicsLayer {
+                            val k = q.value.coerceIn(0f, 1f)
+                            clip = true
+                            shape = Seen(
+                                boxOf(r, k, pull.value, whole), maxOf(4f * k * (1f - k), (pull.value / 200.dp.toPx()).coerceIn(0f, 1f) * k) * 26.dp.toPx(),
+                                if (narrow.value > 0) mix(head.toPx(), 0f, k) else 0f, foot.toPx() * (1f - down),
+                            )
+                        }.drawBehind {
+                            drawRect(p.card)
+                            drawRect(p.bg, alpha = (q.value * 3f).coerceIn(0f, 1f))
+                        },
+                    ) {
+                        if (r != null) {
+                            PositionRow(
+                                p, o,
+                                Modifier.width(with(LocalDensity.current) { r.width.toDp() }).graphicsLayer {
+                                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                                    val at = boxOf(r, q.value.coerceIn(0f, 1f), pull.value, whole)
+                                    translationX = at.left
+                                    translationY = at.top
+                                    alpha = (1f - q.value * 4f).coerceIn(0f, 1f)
+                                },
+                            )
+                        }
+                        PositionPage(
+                            p, o, pages.getOrPut(o.id) { ScrollState(0) },
+                            Modifier.graphicsLayer {
+                                compositingStrategy = CompositingStrategy.ModulateAlpha      // no second picture of the whole screen only to fade it
                                 val at = boxOf(r, q.value.coerceIn(0f, 1f), pull.value, whole)
                                 translationX = at.left
                                 translationY = at.top
-                                alpha = (1f - q.value * 4f).coerceIn(0f, 1f)
+                                alpha = ((q.value - 0.22f) * 3f).coerceIn(0f, 1f)
+                            },
+                            inset, true,
+                            onBack = { back(false) }, onFind = { search("") },
+                            onFull = {
+                                bigFrom = it
+                                big = o.id
+                            },
+                            onPull = { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } },
+                            onLet = { v, far ->
+                                if (pull.value > far || v > far * 5) back(false, -(v / (far * 12f)).coerceIn(0f, 6f)) else scope.launch { pull.animateTo(0f, Springs.page(), v) }
+                            },
+                            onCatch = {
+                                if (q.targetValue == 0f) {
+                                    scope.launch { pull.animateTo(0f, Springs.page()) }
+                                    scope.launch { q.animateTo(1f, Springs.grow()) }
+                                }
                             },
                         )
                     }
-                    PositionPage(
-                        p, o, pages.getOrPut(o.id) { ScrollState(0) },
-                        Modifier.graphicsLayer {
-                            compositingStrategy = CompositingStrategy.ModulateAlpha      // no second picture of the whole screen only to fade it
-                            val at = boxOf(r, q.value.coerceIn(0f, 1f), pull.value, whole)
-                            translationX = at.left
-                            translationY = at.top
-                            alpha = ((q.value - 0.22f) * 3f).coerceIn(0f, 1f)
-                        },
-                        inset, true,
-                        onBack = { back(false) }, onFind = { search("") },
-                        onFull = {
-                            bigFrom = it
-                            big = o.id
-                        },
-                        onPull = { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } },
-                        onLet = { v, far ->
-                            if (pull.value > far || v > far * 5) back(false, -(v / (far * 12f)).coerceIn(0f, 6f)) else scope.launch { pull.animateTo(0f, Springs.page(), v) }
-                        },
-                        onCatch = {
-                            if (q.targetValue == 0f) {
-                                scope.launch { pull.animateTo(0f, Springs.page()) }
-                                scope.launch { q.animateTo(1f, Springs.grow()) }
-                            }
-                        },
-                    )
                 }
             }
         }
-        SetupOver(p, wide, inset, ::search)
-        if (find) {
-            Search(p, wide, inset, seek, settings = {
-                find = false
-                lead(it.ifEmpty { SETTINGS })
-            }, home = {      // to what the button on Home does: its beginning, where Pause and Close everything stand
-                find = false
-                lead(HOME)
-                scope.launch { narrow.scrollTo(0) }
-                scope.launch { left.scrollTo(0) }
-            }) { find = false }
+        Box(under(top)) {
+            SetupOver(p, wide, inset, ::search)
+            if (find) {
+                Search(p, wide, inset, seek, settings = {
+                    find = false
+                    lead(it.ifEmpty { SETTINGS })
+                }, home = {      // to what the button on Home does: its beginning, where Pause and Close everything stand
+                    find = false
+                    lead(HOME)
+                    scope.launch { narrow.scrollTo(0) }
+                    scope.launch { left.scrollTo(0) }
+                }) { find = false }
+            }
         }
         // ---- the five signs, over every page; a form, the setup, a full chart and the menu lie over them
-        if (!Setup.open) BottomBar(p, inset, if (!find) tab else if (seek.startsWith("set-")) SETTINGS else "", more, Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = down * size.height }, ::sign)
+        if (!Setup.open) BottomBar(
+            p, inset, if (!find) tab else if (seek.startsWith("set-")) SETTINGS else "", more,
+            Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = down * size.height }.then(if (top) Modifier.clearAndSetSemantics { } else Modifier), ::sign,
+        )
         if (menu) {
             val (state, light) = nowOf(p, connected)
             val old = more.map { Goal(it.pages[0].first, it.name, it.sign) }
@@ -616,10 +632,13 @@ private fun Inside(a: MainActivity, p: Palette) {
             val pos = all.firstOrNull { it.id == chart }
             if (chart.isEmpty() || pos != null) Full(a, p, chart.ifEmpty { null }, pos, data.total, data.quote, bigFrom) { big = null } else big = null
         }
-        if (Forms.open) FormPage(p, wide, inset)
+        if (Forms.open) Box(under(Acts.step != Acts.Step.REST)) { FormPage(p, wide, inset) }
         ActSheet(a, p, inset)
     }
 }
+
+/** The whole screen; [hidden]: something lies over it. */
+private fun under(hidden: Boolean): Modifier = if (hidden) Modifier.fillMaxSize().clearAndSetSemantics { } else Modifier.fillMaxSize()
 
 /** What Axiom does now, in a few words and a colour, for the head of the menu. */
 private fun nowOf(p: Palette, connected: Boolean): Pair<String, Color> {
@@ -757,7 +776,10 @@ private fun BottomBar(p: Palette, inset: PaddingValues, at: String, more: List<S
         Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = inset.calculateBottomPadding() + 4.dp)) {
             (listOf(HOME to "Home") + more.map { it.sign to it.name } + listOf(SETTINGS to "Settings")).forEach { (i, n) ->
                 Column(
-                    Modifier.weight(1f).height(56.dp).touch(p, round = 16.dp) { pick(i) }.semantics { selected = i == at },
+                    Modifier.weight(1f).height(56.dp).touch(p, round = 16.dp) { pick(i) }.semantics {
+                        role = Role.Tab
+                        selected = i == at
+                    },
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
                 ) {
                     Box(Modifier.size(56.dp, 30.dp).pill(if (i == at) p.accSoft else Color.Transparent, 15.dp), contentAlignment = Alignment.Center) { SignOf(i, if (i == at) p.ink else p.mut) }

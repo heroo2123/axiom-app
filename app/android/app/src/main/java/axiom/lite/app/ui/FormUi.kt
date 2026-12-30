@@ -59,8 +59,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
@@ -216,7 +218,10 @@ private fun Picks(p: Palette, q: Field) {
         q.options.forEach { o ->
             val on = o.value == q.value
             Row(
-                Modifier.fillMaxWidth().pill(if (on) p.accSoft else p.soft, Std.SMALL).touch(p) { if (!on) Forms.set(q.key, o.value) }.semantics { selected = on }.heightIn(min = Std.TOUCH).padding(horizontal = 16.dp, vertical = 12.dp),
+                Modifier.fillMaxWidth().pill(if (on) p.accSoft else p.soft, Std.SMALL).touch(p) { if (!on) Forms.set(q.key, o.value) }.semantics {
+                    role = Role.RadioButton
+                    selected = on
+                }.heightIn(min = Std.TOUCH).padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(Modifier.weight(1f)) {
@@ -260,7 +265,10 @@ private fun Write(p: Palette, q: Field) {
             four.forEach { o ->
                 val on = o.value == q.value
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().pill(if (on) p.accSoft else p.soft, Std.SMALL).touch(p) { if (!on) Forms.set(q.key, o.value) }.semantics { selected = on }.heightIn(min = Std.TOUCH).padding(horizontal = 4.dp, vertical = 4.dp),
+                    Modifier.weight(1f).fillMaxHeight().pill(if (on) p.accSoft else p.soft, Std.SMALL).touch(p) { if (!on) Forms.set(q.key, o.value) }.semantics {
+                        role = Role.RadioButton
+                        selected = on
+                    }.heightIn(min = Std.TOUCH).padding(horizontal = 4.dp, vertical = 4.dp),
                     horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                 ) {
                     Tx(Ty.NOTE, o.name, p.ink, lines = 1, weight = FontWeight.Medium)

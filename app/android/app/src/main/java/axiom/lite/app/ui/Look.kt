@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -132,7 +133,7 @@ fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, 
     Column(modifier) {
         Tx(ty, text, c, lines = if (all || !long) Int.MAX_VALUE else lines)
         if (all && more.isNotEmpty()) Tx(ty, more, p.mut, Modifier.padding(top = 8.dp))
-        Box(Modifier.padding(top = 8.dp), contentAlignment = Alignment.CenterStart) {      // as high as its words; what can be touched goes 12 further
+        Box(Modifier.padding(top = 8.dp).widthIn(min = Std.TOUCH), contentAlignment = Alignment.CenterStart) {      // as high as its words; what can be touched goes 12 further
             Box(Modifier.matchParentSize().requiredHeight(Std.TOUCH).touch(p, if (all) "Show less" else "Read all", out = 8.dp) { all = !all })
             Tx(Ty.ROW, if (all) "Show less" else "Read all", p.acc)
         }

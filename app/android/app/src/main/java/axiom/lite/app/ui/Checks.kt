@@ -22,6 +22,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Api
@@ -136,9 +137,9 @@ private fun hint(k: String) = when (k) {
 
 /** A button of its own. One of a screen is blue; the others are quiet. */
 @Composable
-fun Press(p: Palette, text: String, quiet: Boolean = false, on: Boolean = true, red: Boolean = false, modifier: Modifier = Modifier, go: () -> Unit) {
+fun Press(p: Palette, text: String, quiet: Boolean = false, on: Boolean = true, red: Boolean = false, modifier: Modifier = Modifier, side: Dp = 16.dp, go: () -> Unit) {
     Box(
-        Modifier.fillMaxWidth().then(modifier).heightIn(min = Std.PRESS).pill(if (quiet) p.soft else if (red) p.down else p.acc, 16.dp).touch(p, round = 16.dp, on = on, go = go).padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().then(modifier).heightIn(min = Std.PRESS).pill(if (quiet) p.soft else if (red) p.down else p.acc, 16.dp).touch(p, round = 16.dp, on = on, go = go).padding(horizontal = side, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) { Tx(Ty.TEXT, text, if (!on) p.mut else if (!quiet) p.accInk else if (red) p.down else p.ink, align = TextAlign.Center, weight = FontWeight.SemiBold) }
 }
