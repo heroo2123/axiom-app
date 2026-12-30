@@ -142,7 +142,7 @@ internal fun FallArt(p: Palette, deep: Float) {
             drawCircle(p.bg, 7f, Offset(222f, b))
             drawCircle(p.acc, 7f, Offset(222f, b), style = Stroke(3f))
         }
-        T("Here it stops", p.mut, Modifier.graphicsLayer { translationY = (b + 5f) * (size.width / 296f).coerceAtLeast(0f).let { _ -> 1.dp.toPx() } }, 14f)
+        Tx(Ty.NOTE, "Here it stops", p.mut, Modifier.graphicsLayer { translationY = (b + 5f) * 1.dp.toPx() })
     }
 }
 
@@ -180,7 +180,7 @@ internal fun LinkArt(p: Palette) {
     Row(Modifier.widthIn(max = 290.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(74.dp).pill(p.card, 23.dp), contentAlignment = Alignment.Center) { Plumb(p, 42) }
         Column(Modifier.weight(1f).padding(horizontal = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            T("looks, trades", p.ink, size = 14f, weight = FontWeight.Medium, align = TextAlign.Center, height = 1.25f)
+            Tx(Ty.NOTE, "looks, trades", p.ink, align = TextAlign.Center, weight = FontWeight.Medium)
             Canvas(Modifier.fillMaxWidth().height(14.dp)) { drawLine(p.up, Offset(4f, center.y), Offset(4f + (size.width - 8f) * c.value.coerceIn(0f, 1f), center.y), 3.dp.toPx(), StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(0.1f, 9.dp.toPx()))) }
             Spacer(Modifier.height(12.dp))
             Canvas(Modifier.fillMaxWidth().height(14.dp)) {
@@ -191,7 +191,7 @@ internal fun LinkArt(p: Palette) {
                 drawLine(p.down, Offset(center.x - d, center.y - d), Offset(center.x + d, center.y + d), w, StrokeCap.Round)
                 drawLine(p.down, Offset(center.x + d, center.y - d), Offset(center.x - d, center.y + d), w, StrokeCap.Round)
             }
-            T("never takes out", p.mut, size = 14f, align = TextAlign.Center, height = 1.25f)
+            Tx(Ty.NOTE, "never takes out", p.mut, align = TextAlign.Center)
         }
         Canvas(Modifier.size(74.dp).pill(p.card, 23.dp)) { withTransform({ scale(size.width / 84f, size.width / 84f, Offset.Zero) }) { drawPath(BANK, p.ink, style = pen(3f)) } }
     }
@@ -203,10 +203,10 @@ internal fun StackArt(p: Palette, caption: String, total: String, unit: String, 
     val c = come()
     val hues = listOf(p.acc, p.up, p.btc)
     Column(Modifier.fillMaxWidth()) {
-        T(caption, p.mut, size = 15f)
-        Row(Modifier.padding(top = 4.dp, bottom = 18.dp), verticalAlignment = Alignment.Bottom) {
-            T(total, p.ink, size = 50f, weight = FontWeight.SemiBold, lines = 1, tight = -0.045f, height = 1.1f)
-            T(unit, p.mut, Modifier.padding(start = 7.dp, bottom = 8.dp), 16f, FontWeight.Medium)
+        Tx(Ty.TEXT, caption, p.mut)
+        Row(Modifier.padding(bottom = Std.TITLE), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Tx(Ty.FIGURE, total, p.ink, Modifier.alignByBaseline(), lines = 1)
+            Tx(Ty.ROW, unit, p.mut, Modifier.alignByBaseline())
         }
         Canvas(Modifier.fillMaxWidth().height(26.dp).clip(RoundedCornerShape(9.dp))) {
             val all = parts.sumOf { it.second.toDouble() }.toFloat().coerceAtLeast(0.01f)
@@ -223,7 +223,7 @@ internal fun StackArt(p: Palette, caption: String, total: String, unit: String, 
             parts.forEachIndexed { i, (n, v) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(hues[i % hues.size]))
-                    T("$n ${num(v.toDouble(), 0)}", p.mut, Modifier.padding(start = 6.dp), 14f)
+                    Tx(Ty.NOTE, "$n ${num(v.toDouble(), 0)}", p.mut, Modifier.padding(start = 6.dp))
                 }
             }
         }
@@ -235,12 +235,12 @@ internal fun StackArt(p: Palette, caption: String, total: String, unit: String, 
 internal fun TalkArt(p: Palette) {
     @Composable
     fun say(words: String, mine: Boolean) = Column(Modifier.fillMaxWidth(), horizontalAlignment = if (mine) Alignment.End else Alignment.Start) {
-        Box(Modifier.widthIn(max = 250.dp).clip(RoundedCornerShape(20.dp, 20.dp, if (mine) 6.dp else 20.dp, if (mine) 20.dp else 6.dp)).background(if (mine) p.acc else p.card).padding(horizontal = 15.dp, vertical = 11.dp)) {
-            T(words, if (mine) p.accInk else p.ink, size = 15f)
+        Box(Modifier.widthIn(max = 250.dp).clip(RoundedCornerShape(20.dp, 20.dp, if (mine) 6.dp else 20.dp, if (mine) 20.dp else 6.dp)).background(if (mine) p.acc else p.card).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Tx(Ty.TEXT, words, if (mine) p.accInk else p.ink)
         }
     }
     Column(Modifier.widthIn(max = 290.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        T("An example", p.mut, Modifier.fillMaxWidth(), 13f, align = TextAlign.Center)
+        Tx(Ty.NOTE, "An example", p.mut, Modifier.fillMaxWidth(), TextAlign.Center)
         say("Why did you not buy today?", true)
         say("Ether fell on rising volume. My plan says: wait for two calm days. I look again tonight.", false)
     }
@@ -257,18 +257,18 @@ internal fun NoteArt(p: Palette) {
                 style = Stroke(2.dp.toPx()),
             )
         }
-        T(LocalTime.now().format(CLOCK), p.ink, Modifier.fillMaxWidth().padding(top = 22.dp), 40f, FontWeight.Medium, TextAlign.Center, tight = -0.03f, height = 1.2f)
+        Tx(Ty.FIGURE, LocalTime.now().format(CLOCK), p.ink, Modifier.fillMaxWidth().padding(top = 24.dp), TextAlign.Center)
         Row(
             Modifier.padding(top = 88.dp).fillMaxWidth().graphicsLayer {
                 translationY = (1f - c.value) * -22.dp.toPx()
                 alpha = c.value.coerceIn(0f, 1f)
-            }.pill(p.soft, 20.dp).padding(horizontal = 15.dp, vertical = 13.dp),
+            }.pill(p.soft, 20.dp).padding(horizontal = 16.dp, vertical = 12.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(Modifier.size(38.dp).pill(p.bg, 11.dp), contentAlignment = Alignment.Center) { Plumb(p, 27) }
             Column {
-                T("Axiom", p.ink, size = 14f, weight = FontWeight.SemiBold)
-                T("Today\u2019s limit is reached. I wait for you.", p.mut, size = 14f, height = 1.3f)
+                Tx(Ty.NOTE, "Axiom", p.ink, weight = FontWeight.SemiBold)
+                Tx(Ty.NOTE, "Today\u2019s limit is reached. I wait for you.", p.mut)
             }
         }
     }

@@ -155,6 +155,7 @@ object LineSigns {
         "level" to "M4.5 17A8.5 8.5 0 1 1 19.5 17M12 13.5L15.5 9.5",
         "list" to "M9 6.5H20M9 12H20M9 17.5H20M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01",
         "grow" to "M9 4H4V9M15 4H20V9M9 20H4V15M15 20H20V15",
+        "turn" to "M4 9V4H20V9M4 15V20H20V15M8 12H16M13 9L16 12L13 15",
         "info" to "M12 11V16M12 8h.01M4 12A8 8 0 1 0 20 12A8 8 0 1 0 4 12",
     )
 

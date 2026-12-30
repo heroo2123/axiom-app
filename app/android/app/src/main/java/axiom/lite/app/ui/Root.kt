@@ -161,14 +161,14 @@ private fun Door(a: MainActivity, p: Palette) {
             scaleY = scaleX
         }) { Plumb(p, 96, enter = true) }
         Column(
-            Modifier.padding(horizontal = 24.dp).graphicsLayer {
+            Modifier.padding(horizontal = Std.PAGE).graphicsLayer {
                 translationY = (56 + 10 * (1 - up.value)).dp.toPx()
                 alpha = up.value
             },
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            T("Axiom", p.ink, Modifier, 28f, FontWeight.SemiBold)
-            T(a.words.ifEmpty { "Locked. Touch here to open." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
+            Tx(Ty.LARGE, "Axiom", p.ink)
+            Tx(Ty.TEXT, a.words.ifEmpty { "Locked. Touch here to open." }, p.mut, Modifier.padding(top = 4.dp), TextAlign.Center)
         }
     }
 }
@@ -191,20 +191,20 @@ private fun Welcome(a: MainActivity, p: Palette) {
             Modifier.align(Alignment.BottomCenter).fillMaxWidth().height(maxHeight * 0.73f - 60.dp).graphicsLayer {
                 translationY = 14.dp.toPx() * (1 - up.value)
                 alpha = up.value
-            }.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 20.dp),
+            }.verticalScroll(rememberScrollState()).padding(horizontal = Std.PAGE).padding(bottom = WindowInsets.safeDrawing.asPaddingValues().calculateBottomPadding() + 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                T("Axiom", p.ink, Modifier, 28f, FontWeight.SemiBold)
-                T("Your account on your phone. Every action shows you a card first and needs your yes.", p.mut, Modifier.padding(top = 8.dp, bottom = 22.dp), 15f, align = TextAlign.Center)
-                if (a.words.isNotEmpty()) T(a.words, p.ink, Modifier.padding(bottom = 18.dp), 15f, FontWeight.Medium, TextAlign.Center)
-                Card(p, Modifier.fillMaxWidth()) {
-                    T("Connect it to your Axiom", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    T("In Telegram send /app to your Axiom and tap \u201cConnect this phone\u201d. There is nothing to type.", p.mut, Modifier.padding(top = 6.dp), 14f)
-                    T("It does not open the app? Tap \u201cCopy the code\u201d there, then:", p.mut, Modifier.padding(top = 10.dp, bottom = 12.dp), 14f)
+                Tx(Ty.LARGE, "Axiom", p.ink)
+                Tx(Ty.TEXT, "Your account on your phone. Every action shows you a card first and needs your yes.", p.mut, Modifier.padding(top = 4.dp, bottom = Std.INNER), TextAlign.Center)
+                if (a.words.isNotEmpty()) Tx(Ty.ROW, a.words, p.ink, Modifier.padding(bottom = Std.INNER), TextAlign.Center)
+                Sheet(p) {
+                    CardTitle(p, "Connect it to your Axiom")
+                    Tx(Ty.TEXT, "In Telegram send /app to your Axiom and tap \u201cConnect this phone\u201d. There is nothing to type.", p.mut, Modifier.padding(top = 2.dp))
+                    Tx(Ty.TEXT, "It does not open the app? Tap \u201cCopy the code\u201d there, then:", p.mut, Modifier.padding(top = 8.dp, bottom = Std.TITLE))
                     Press(p, "Paste the code") { a.paste() }
                 }
-                Spacer(Modifier.height(10.dp))
+                Spacer(Modifier.height(Std.GAP))
                 Press(p, "Look around with made-up numbers", quiet = true) { a.tour = true }
             }
         }
@@ -215,20 +215,18 @@ private fun Welcome(a: MainActivity, p: Palette) {
 @Composable
 private fun Question(p: Palette, q: Ask) {
     Column(
-        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(WindowInsets.safeDrawing.asPaddingValues()).padding(horizontal = 24.dp, vertical = 32.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(WindowInsets.safeDrawing.asPaddingValues()).padding(horizontal = Std.PAGE, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             Plumb(p, 72)
-            T(q.title, p.ink, Modifier.padding(top = 18.dp), 28f, FontWeight.SemiBold, align = TextAlign.Center, height = 1.2f)
-            T(q.before, p.mut, Modifier.padding(top = 10.dp), 15f, align = TextAlign.Center)
-            if (q.words.isEmpty()) Spacer(Modifier.height(10.dp))
-            else Box(Modifier.padding(vertical = 22.dp).fillMaxWidth().pill(p.card, 20.dp).padding(vertical = 22.dp, horizontal = 12.dp), contentAlignment = Alignment.Center) {
-                T(q.words, p.ink, size = 26f, weight = FontWeight.SemiBold, align = TextAlign.Center, height = 1.25f)
-            }
-            T(q.after, p.mut, Modifier.padding(bottom = 22.dp), 14f, align = TextAlign.Center)
+            Tx(Ty.LARGE, q.title, p.ink, Modifier.padding(top = Std.INNER), TextAlign.Center)
+            Tx(Ty.TEXT, q.before, p.mut, Modifier.padding(top = 8.dp), TextAlign.Center)
+            if (q.words.isEmpty()) Spacer(Modifier.height(8.dp))
+            else Box(Modifier.padding(vertical = Std.INNER).fillMaxWidth().pill(p.card, Std.ROUND).padding(Std.INNER), contentAlignment = Alignment.Center) { Tx(Ty.LARGE, q.words, p.ink, align = TextAlign.Center) }
+            Tx(Ty.TEXT, q.after, p.mut, Modifier.padding(bottom = Std.INNER), TextAlign.Center)
             Press(p, q.yes) { q.onYes() }
-            Spacer(Modifier.height(10.dp))
+            Spacer(Modifier.height(Std.GAP))
             Press(p, q.no, quiet = true) { q.onNo() }
         }
     }

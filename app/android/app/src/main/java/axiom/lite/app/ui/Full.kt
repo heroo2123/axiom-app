@@ -272,30 +272,27 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
             }.background(p.bg).clickable(interactionSource = null, indication = null) {}.padding(inset),
         ) {
             // ---- the head: what it is, and what happened in the part that is seen
-            Row(Modifier.fillMaxWidth().height(if (low) 46.dp else 56.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                Sign(p, "Close", CLOSE) { leave() }
+            Row(Modifier.fillMaxWidth().height(if (low) Std.TOUCH else Std.HEAD).padding(horizontal = 1.dp), verticalAlignment = Alignment.CenterVertically) {
+                Sign(p, "Close", "close") { leave() }
                 val title = if (coin == null) "Account  ${num(total)}" else "${pos?.name ?: coin}  ${price(pos?.now ?: 0.0)}"
                 val part by remember(days, falls, pos, quote, coin) { derivedStateOf {
                     Charts.news      // (a piece that has come changes the words too)
                     result(scene(false, null, told), quote)
                 } }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
-                    T(title, p.ink, size = 15f, weight = FontWeight.SemiBold, lines = 1, height = 1.25f)
-                    T(if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first < 0) p.down else p.up, size = 13f, weight = FontWeight.Medium, lines = 1, height = 1.25f)
+                    Tx(Ty.TITLE, title, p.ink, lines = 1)
+                    Tx(Ty.NOTE, if (LocalDensity.current.fontScale > 1.15f) part.second.substringBefore(" since ") else part.second, if (part.first < 0) p.down else p.up, lines = 1, weight = FontWeight.Medium)
                 }
                 if (!roomy || low) {
-                    Sign(p, "Turn sideways", TURN) {
+                    Sign(p, "Turn sideways", "turn") {
                         side = !side
                         a.requestedOrientation = if (side) ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE else ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
                     }
                 }
-                Sign(p, "What is shown", TUNE) {
-                    Knock.tap(view)
-                    menu = !menu
-                }
+                Sign(p, "What is shown", "settings") { menu = !menu }
             }
             // ---- the picture
-            Box(Modifier.weight(1f).fillMaxWidth().padding(start = 12.dp)) {
+            Box(Modifier.weight(1f).fillMaxWidth().padding(start = Std.PAGE)) {
                 val said by remember(days, falls, pos, quote, coin) { derivedStateOf { cross?.let { read(scene(false, it), width.toFloat(), density.density, quote) } } }
                 Canvas(
                     Modifier.fillMaxSize().semantics { contentDescription = "Chart. Drag to move, two fingers to zoom, hold to read." }.pointerInput(coin) {
@@ -371,30 +368,29 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                 said?.let { l ->
                     Column(Modifier.padding(end = AXIS.dp).pill(p.card.copy(alpha = 0.92f), 12.dp).padding(horizontal = 12.dp, vertical = 8.dp)) {
                         l.forEachIndexed { i, (t, c) ->
-                            T(t, if (c == 1) p.acc else if (c == 2) p.btc else if (c == 3) p.mut else p.ink, size = 13f, weight = if (i == 0 || c in 1..2) FontWeight.SemiBold else FontWeight.Normal)
+                            Tx(Ty.NOTE, t, if (c == 1) p.acc else if (c == 2) p.btc else if (c == 3) p.mut else p.ink, weight = if (i == 0 || c in 1..2) FontWeight.SemiBold else FontWeight.Normal)
                         }
                     }
                 }
                 val old = if (Charts.trouble.isNotEmpty()) Charts.trouble else if (Charts.loading) "Loading" else ""
-                if (old.isNotEmpty()) Box(Modifier.align(Alignment.BottomStart).padding(bottom = 34.dp).pill(p.soft, 8.dp).padding(horizontal = 9.dp, vertical = 5.dp)) { T(old, p.mut, size = 12f) }
+                if (old.isNotEmpty()) Box(Modifier.align(Alignment.BottomStart).padding(bottom = 34.dp).pill(p.soft, 8.dp).padding(horizontal = 9.dp, vertical = 5.dp)) { Tx(Ty.NOTE, old, p.mut) }
                 val away by remember { derivedStateOf { look.b < System.currentTimeMillis() / 1000.0 - look.span * 0.02 } }
                 if (away) {
                     Box(
-                        Modifier.align(Alignment.BottomEnd).padding(end = (AXIS + 8).dp, bottom = 30.dp).height(44.dp).pill(p.soft, 12.dp).clickable {
+                        Modifier.align(Alignment.BottomEnd).padding(end = (AXIS + 8).dp, bottom = 30.dp).height(Std.TOUCH).pill(p.soft, Std.SMALL).touch(p) {
                             val end = System.currentTimeMillis() / 1000.0
                             go(Look(end - look.span * 0.97, end + look.span * 0.03))
-                        }.padding(horizontal = 14.dp),
+                        }.padding(horizontal = 16.dp),
                         contentAlignment = Alignment.Center,
-                    ) { T("Now", p.ink, size = 13f, weight = FontWeight.SemiBold) }
+                    ) { Tx(Ty.NOTE, "Now", p.ink, weight = FontWeight.SemiBold) }
                 }
             }
             // ---- the calm bar
-            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = if (low) 4.dp else 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(horizontal = Std.PAGE, vertical = if (low) 4.dp else 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.weight(1f)) { Choice(p, periods.map { it.first }, periods.indexOfFirst { it.first == period }) { pick(periods[it].first) } }
                 if (coin != null) {
                     Column(
-                        Modifier.width(64.dp).height(48.dp).pill(p.soft, 12.dp).clickable {
-                            Knock.tap(view)
+                        Modifier.width(64.dp).height(Std.TOUCH).pill(p.soft, 14.dp).touch(p, "Candle size, now ${Charts.sizes[size].name}") {
                             size = (size + 1) % Charts.sizes.size
                             val s = Charts.sizes[size].s
                             val n = look.span / s
@@ -403,11 +399,11 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
                                 look = bound(Look(look.b - span, look.b))
                                 period = ""
                             }
-                        }.semantics { contentDescription = "Candle size" },
+                        },
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
                     ) {
-                        T("Candle", p.mut, size = 11f, height = 1.2f)
-                        T(Charts.sizes[size].name, p.ink, size = 14f, weight = FontWeight.SemiBold, height = 1.2f)
+                        Tx(Ty.TAB, "Candle", p.mut)
+                        Tx(Ty.NOTE, Charts.sizes[size].name, p.ink, weight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -434,11 +430,11 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
         share?.let { hide ->
             val picture = remember(hide) { picture(scene(hide, null), p, fonts, density.density, if (coin == null) "Account beside only Bitcoin" else pos?.name ?: coin) }
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.6f)).clickable(interactionSource = null, indication = null) { share = null })
-            Column(Modifier.align(Alignment.BottomCenter).padding(inset).padding(8.dp).widthIn(max = 460.dp).fillMaxWidth().pill(p.card, 22.dp).clickable(interactionSource = null, indication = null) {}.padding(16.dp)) {
-                T("Share as a picture", p.ink, size = 20f, weight = FontWeight.SemiBold)
-                Image(picture, "Preview", Modifier.padding(vertical = 12.dp).fillMaxWidth().heightIn(max = 300.dp))
+            Column(Modifier.align(Alignment.BottomCenter).padding(inset).padding(8.dp).widthIn(max = 460.dp).fillMaxWidth().pill(p.card, Std.ROUND).clickable(interactionSource = null, indication = null) {}.padding(Std.INNER)) {
+                CardTitle(p, "Share as a picture")
+                Image(picture, "Preview", Modifier.padding(vertical = Std.TITLE).fillMaxWidth().heightIn(max = 300.dp))
                 Option(p, "Without amounts", "Percent instead of $quote", hide) { share = !hide }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Std.GAP))
                 Press(p, "Share") {
                     send(a, picture)
                     share = null
@@ -462,52 +458,38 @@ private fun Menu(p: Palette, coin: String?, modifier: Modifier, most: Dp, day: (
             Triple("averages", "Averages", "of 20, 50 and 200 candles"), Triple("log.coin", "Percent scale", "same height, same percent"),
         )
     }
-    Column(modifier.heightIn(max = most).pill(p.card, 22.dp).clickable(interactionSource = null, indication = null) {}.verticalScroll(rememberScrollState()).padding(14.dp)) {
-        T("What the picture shows", p.ink, Modifier.padding(start = 4.dp, bottom = 10.dp), 16f, FontWeight.SemiBold)
+    Column(modifier.heightIn(max = most).pill(p.card, Std.ROUND).clickable(interactionSource = null, indication = null) {}.verticalScroll(rememberScrollState()).padding(Std.INNER)) {
+        CardTitle(p, "What the picture shows")
+        Spacer(Modifier.height(Std.TITLE))
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), maxItemsInEachRow = 2) {
             list.forEach { (k, t, u) -> Option(p, t, u, on(k), Modifier.weight(1f)) { Store.flip(k, switches[k] ?: false) } }
         }
-        Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(Modifier.fillMaxWidth().padding(top = Std.TITLE), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Box(Modifier.weight(1f)) { Press(p, "Go to a day", quiet = true) { day() } }
             Box(Modifier.weight(1f)) { Press(p, "Share", quiet = true) { share() } }
         }
     }
 }
 
-/** A choice that is on or off: its sign says it, not only its colour. */
+/** A choice that is on or off: its sign says it, not only its colour. The sign's room is always there, so no word moves. */
 @Composable
 private fun Option(p: Palette, name: String, under: String, on: Boolean, modifier: Modifier = Modifier, flip: () -> Unit) {
-    val view = LocalView.current
-    Column(
-        modifier.fillMaxWidth().heightIn(min = 54.dp).pill(if (on) p.accSoft else p.soft, 14.dp).clickable {
-            Knock.tap(view)
-            flip()
-        }.padding(horizontal = 12.dp, vertical = 8.dp).semantics { contentDescription = "$name, ${if (on) "on" else "off"}" },
-        verticalArrangement = Arrangement.Center,
+    Row(
+        modifier.fillMaxWidth().heightIn(min = Std.PRESS).pill(if (on) p.accSoft else p.soft, Std.SMALL).touch(p, "$name, ${if (on) "on" else "off"}", go = flip).padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        T(if (on) "\u2713 $name" else name, if (on) p.ink else p.mut, size = 14f, weight = FontWeight.Medium, height = 1.25f)
-        if (under.isNotEmpty()) T(under, p.mut, size = 12f, height = 1.25f)
+        Column(Modifier.weight(1f)) {
+            Tx(Ty.NOTE, name, if (on) p.ink else p.mut, weight = FontWeight.Medium)
+            if (under.isNotEmpty()) Tx(Ty.TAB, under, p.mut, weight = FontWeight.Normal)
+        }
+        Box(Modifier.size(16.dp)) { if (on) SignOf("ok", p.acc, Modifier.size(16.dp)) }
     }
 }
 
-private val CLOSE = listOf(listOf(6f, 6f, 18f, 18f), listOf(18f, 6f, 6f, 18f))
-private val TURN = listOf(listOf(4f, 9f, 4f, 4f, 20f, 4f, 20f, 9f), listOf(4f, 15f, 4f, 20f, 20f, 20f, 20f, 15f), listOf(8f, 12f, 16f, 12f), listOf(13f, 9f, 16f, 12f, 13f, 15f))
-private val TUNE = listOf(listOf(4f, 7f, 13f, 7f), listOf(17f, 7f, 20f, 7f), listOf(4f, 17f, 7f, 17f), listOf(11f, 17f, 20f, 17f), listOf(15f, 5f, 15f, 9f), listOf(9f, 15f, 9f, 19f))
-val FULL = listOf(listOf(9f, 4f, 4f, 4f, 4f, 9f), listOf(15f, 4f, 20f, 4f, 20f, 9f), listOf(9f, 20f, 4f, 20f, 4f, 15f), listOf(15f, 20f, 20f, 20f, 20f, 15f), listOf(4f, 4f, 10f, 10f), listOf(20f, 4f, 14f, 10f), listOf(4f, 20f, 10f, 14f), listOf(20f, 20f, 14f, 14f))
-
-/** A button that is one sign made of a few lines. */
+/** A button that is one sign. */
 @Composable
-fun Sign(p: Palette, name: String, lines: List<List<Float>>, tap: () -> Unit) {
-    Box(Modifier.size(46.dp).clickable(interactionSource = null, indication = null) { tap() }.semantics { contentDescription = name }, contentAlignment = Alignment.Center) {
-        Canvas(Modifier.size(22.dp)) {
-            val u = size.width / 24f
-            for (l in lines) {
-                val path = Path()
-                for (i in l.indices step 2) if (i == 0) path.moveTo(l[0] * u, l[1] * u) else path.lineTo(l[i] * u, l[i + 1] * u)
-                drawPath(path, p.ink, style = Stroke(1.8f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
-            }
-        }
-    }
+fun Sign(p: Palette, name: String, sign: String, tap: () -> Unit) {
+    Box(Modifier.size(Std.TOUCH).touch(p, name, round = 24.dp, go = tap), contentAlignment = Alignment.Center) { SignOf(sign, p.ink) }
 }
 
 // ================================================================================================ the numbers behind the picture

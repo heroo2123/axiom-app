@@ -14,8 +14,6 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -30,6 +28,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -55,9 +54,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -66,7 +65,6 @@ import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Answers
 import axiom.lite.app.core.Bars
 import axiom.lite.app.core.Block
-import axiom.lite.app.core.Fact
 import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Group
@@ -108,19 +106,19 @@ private const val STRATEGIES = "strategies"
 internal fun SetupWaits(p: Palette, h: Home) {
     val w = h.setup
     if (w != null) {
-        Card(p) {
-            T("The first setup waits", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T("Step ${w.n} of ${w.of}: ${w.title}. ${w.say}", p.mut, Modifier.padding(top = 4.dp, bottom = 12.dp), 14f)
+        Sheet(p) {
+            CardTitle(p, "The first setup waits")
+            Tx(Ty.TEXT, "Step ${w.n} of ${w.of}: ${w.title}. ${w.say}", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
             Press(p, "Go on") { Setup.open(w) }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
     } else if (h.ground) {
-        Card(p) {
-            T("Testing ground", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T("No real money is traded here. Start fresh to begin with real money: empty records, then a setup step by step.", p.mut, Modifier.padding(top = 4.dp, bottom = 12.dp), 14f)
-            Press(p, "Start fresh") { Acts.begin(Setup.FRESH) }
+        Sheet(p) {
+            CardTitle(p, "Testing ground")
+            Tx(Ty.TEXT, "No real money is traded here. Start fresh to begin with real money: empty records, then a setup step by step.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
+            Press(p, "Start fresh", quiet = true) { Acts.begin(Setup.FRESH) }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
     }
 }
 
@@ -168,7 +166,7 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
             Column(Modifier.align(Alignment.Center).widthIn(max = 370.dp).padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Plumb(p, 72, busy = Setup.trouble.isEmpty())
                 if (Setup.trouble.isNotEmpty()) {
-                    T(Setup.trouble, p.mut, Modifier.padding(top = 18.dp, bottom = 18.dp), 15f, align = TextAlign.Center)
+                    Tx(Ty.TEXT, Setup.trouble, p.mut, Modifier.padding(vertical = Std.INNER), TextAlign.Center)
                     Big(p, "Try again") { Setup.go(home?.setup?.step ?: "welcome") }
                 }
             }
@@ -179,8 +177,8 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
                 place, Modifier.fillMaxSize(),
                 transitionSpec = {
                     val deeper = targetState.depth >= initialState.depth
-                    (fadeIn(tween(300, 60)) + slideInHorizontally(tween(460, easing = GLIDE)) { if (deeper) far else -far }) togetherWith
-                        (fadeOut(tween(110)) + slideOutHorizontally(tween(260, easing = GLIDE)) { if (deeper) -far else far }) using null
+                    (fadeIn(tween(200, 50)) + slideInHorizontally(tween(250, easing = GLIDE)) { if (deeper) far else -far }) togetherWith
+                        (fadeOut(tween(90)) + slideOutHorizontally(tween(200, easing = GLIDE)) { if (deeper) -far else far }) using null
                 },
                 label = "step",
             ) { at ->
@@ -198,30 +196,19 @@ private val GLIDE = CubicBezierEasing(0.2f, 0.9f, 0.25f, 1f)
 /** Back, how far he is, and the way out: nothing is lost by it. */
 @Composable
 private fun Top(p: Palette, inset: PaddingValues, s: SetupStep?, back: Boolean, go: () -> Unit) {
-    val view = LocalView.current
-    Box(Modifier.fillMaxWidth().padding(top = inset.calculateTopPadding() + 6.dp).height(48.dp).padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.fillMaxWidth().background(p.bg).padding(top = inset.calculateTopPadding()).height(Std.HEAD), contentAlignment = Alignment.Center) {
         if (back) {
-            Box(
-                Modifier.align(Alignment.CenterStart).size(48.dp).clip(CircleShape).clickable {
-                    Knock.tap(view)
-                    go()
-                }.semantics { contentDescription = "Back" },
-                contentAlignment = Alignment.Center,
-            ) { T("\u2039", p.ink, Modifier.padding(bottom = 4.dp), 34f, height = 1f) }
+            Box(Modifier.align(Alignment.CenterStart).offset(x = 1.dp).size(Std.TOUCH).touch(p, "Back", round = 24.dp, go = go), contentAlignment = Alignment.Center) { SignOf("back", p.ink) }
         }
         if (s != null) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Dots(p, s.names, s.n)
-                if (Setup.sample) T(Word.MADE_UP, p.mut, size = 12f, height = 1.2f)
+                if (Setup.sample) Tx(Ty.TAB, Word.MADE_UP, p.mut)
             }
         }
-        Box(
-            Modifier.align(Alignment.CenterEnd).height(48.dp).clip(CircleShape).clickable {
-                Knock.tap(view)
-                Setup.leave()
-            }.padding(horizontal = 14.dp),
-            contentAlignment = Alignment.Center,
-        ) { T(if (Setup.sample) "Close" else Word.LATER, p.mut, size = 15f, weight = FontWeight.Medium) }
+        Box(Modifier.align(Alignment.CenterEnd).height(Std.TOUCH).touch(p, round = 24.dp) { Setup.leave() }.padding(horizontal = Std.PAGE), contentAlignment = Alignment.Center) {
+            Tx(Ty.ROW, if (Setup.sample) "Close" else Word.LATER, p.mut)
+        }
     }
 }
 
@@ -233,33 +220,33 @@ private fun Top(p: Palette, inset: PaddingValues, s: SetupStep?, back: Boolean, 
 private fun Frame(
     p: Palette, wide: Boolean, inset: PaddingValues, middle: Boolean, art: (@Composable () -> Unit)?, title: String, say: String, acts: @Composable () -> Unit, foot: @Composable () -> Unit,
 ) {
-    val top = inset.calculateTopPadding() + 58.dp
-    val bottom = inset.calculateBottomPadding() + if (wide) 28.dp else 14.dp
+    val top = inset.calculateTopPadding() + Std.HEAD
+    val bottom = inset.calculateBottomPadding() + Std.PAGE
     if (wide && !middle) {
         Row(Modifier.fillMaxSize().padding(top = top, bottom = bottom)) {
-            Tall(Modifier.weight(1f).fillMaxHeight(), 34.dp, 32.dp, Arrangement.Center) {
-                Box(Modifier.fillMaxWidth().padding(bottom = 30.dp), contentAlignment = Alignment.BottomStart) { if (art != null) art() else Plumb(p, 64) }
-                Words(p, title, say, 36f, false)
+            Tall(Modifier.weight(1f).fillMaxHeight(), Std.PAGE, Std.PAGE / 2, Arrangement.Center) {
+                Box(Modifier.fillMaxWidth().padding(bottom = 24.dp), contentAlignment = Alignment.Center) { if (art != null) art() else Plumb(p, 64) }
+                Words(p, title, say)
             }
-            Column(Modifier.weight(1f).fillMaxHeight().padding(horizontal = 30.dp), verticalArrangement = Arrangement.Center) {
+            Column(Modifier.weight(1f).fillMaxHeight().padding(start = Std.PAGE / 2, end = Std.PAGE), verticalArrangement = Arrangement.Center) {
                 Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { acts() }
-                Column(Modifier.fillMaxWidth().padding(top = 18.dp)) { foot() }
+                Column(Modifier.fillMaxWidth().padding(top = Std.GAP)) { foot() }
             }
         }
         return
     }
-    val most = if (wide) 418.dp else Dp.Infinity
+    val most = if (wide) 420.dp else Dp.Infinity
     Column(Modifier.fillMaxSize().padding(top = top, bottom = bottom), horizontalAlignment = Alignment.CenterHorizontally) {
-        Tall(Modifier.weight(1f).widthIn(max = most).fillMaxWidth(), 24.dp, 24.dp, Arrangement.Top) {
+        Tall(Modifier.weight(1f).widthIn(max = most).fillMaxWidth(), Std.PAGE, Std.PAGE, Arrangement.Top) {
             if (art != null) {      // the picture stands in the middle of what is left over
                 Spacer(Modifier.weight(1f))
-                Box(Modifier.fillMaxWidth().padding(vertical = 14.dp), contentAlignment = Alignment.Center) { art() }
+                Box(Modifier.fillMaxWidth().padding(vertical = Std.GAP), contentAlignment = Alignment.Center) { art() }
                 Spacer(Modifier.weight(1f))
             }
-            Words(p, title, say, 33f, middle)
-            Column(Modifier.fillMaxWidth().padding(top = 22.dp, bottom = 8.dp)) { acts() }
+            Words(p, title, say)
+            Column(Modifier.fillMaxWidth().padding(top = Std.INNER)) { acts() }
         }
-        Column(Modifier.widthIn(max = most).fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 10.dp)) { foot() }
+        Column(Modifier.widthIn(max = most).fillMaxWidth().padding(start = Std.PAGE, end = Std.PAGE, top = Std.GAP)) { foot() }
     }
 }
 
@@ -272,32 +259,18 @@ private fun Tall(modifier: Modifier, start: Dp, end: Dp, how: Arrangement.Vertic
     }
 }
 
+/** What a step is about: in the middle, as on every page that asks one thing. */
 @Composable
-private fun Words(p: Palette, title: String, say: String, size: Float, middle: Boolean) {
-    val how = if (middle) TextAlign.Center else TextAlign.Start
-    T(title, p.ink, Modifier.fillMaxWidth(), size, FontWeight.SemiBold, how, tight = -0.032f, height = 1.12f)
-    if (say.isNotEmpty()) T(say, p.mut, Modifier.fillMaxWidth().padding(top = 12.dp), 17f, align = how, height = 1.42f)
+private fun Words(p: Palette, title: String, say: String) {
+    Tx(Ty.LARGE, title, p.ink, Modifier.fillMaxWidth(), TextAlign.Center)
+    if (say.isNotEmpty()) Tx(Ty.BODY, say, p.mut, Modifier.fillMaxWidth().padding(top = 8.dp), TextAlign.Center)
 }
 
-/** The one button of a step. */
+/** The one button of a step; [quiet]: another way, in words only. */
 @Composable
 private fun Big(p: Palette, text: String, quiet: Boolean = false, busy: Boolean = false, go: () -> Unit) {
-    val view = LocalView.current
-    val touch = remember { MutableInteractionSource() }
-    val down by touch.collectIsPressedAsState()
-    val k by animateFloatAsState(if (down && moves) 0.97f else 1f, Springs.snap(), label = "press")
-    Box(
-        Modifier.fillMaxWidth().graphicsLayer {
-            scaleX = k
-            scaleY = k
-        }.heightIn(min = if (quiet) 46.dp else 56.dp).pill(if (quiet) Color.Transparent else p.acc, 18.dp).clickable(interactionSource = touch, indication = null, enabled = !busy, role = Role.Button) {
-            Knock.tap(view)
-            go()
-        }.padding(horizontal = 16.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        T(if (busy) "One moment" else text, if (quiet) p.acc else p.accInk, size = if (quiet) 16f else 17f, weight = if (quiet) FontWeight.Medium else FontWeight.SemiBold, align = TextAlign.Center)
-    }
+    if (!quiet) return Press(p, if (busy) "One moment" else text, on = !busy, quiet = busy, go = go)
+    Box(Modifier.fillMaxWidth().heightIn(min = Std.TOUCH).touch(p, on = !busy, go = go).padding(horizontal = Std.PAGE), contentAlignment = Alignment.Center) { Tx(Ty.ROW, text, p.acc, align = TextAlign.Center) }
 }
 
 // ================================================================================================ the steps
@@ -347,9 +320,9 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
                 val m = facts.firstOrNull()
                 if (m != null) art = {
                     RingArt(p, 0.62f, "${m.name}: ${m.words}") {
-                        T(m.name, p.mut, size = 15f, align = TextAlign.Center)
+                        Tx(Ty.TEXT, m.name, p.mut, align = TextAlign.Center)
                         Amount(p, m.words)
-                        if (m.under.isNotEmpty()) T(m.under, p.mut, size = 14f, align = TextAlign.Center)
+                        if (m.under.isNotEmpty()) Tx(Ty.NOTE, m.under, p.mut, align = TextAlign.Center)
                     }
                 }
             }
@@ -382,8 +355,8 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
                 val unit = sum(rows[0].words)?.second.orEmpty()
                 art = {
                     RingArt(p, (used / all).toFloat(), b.lead) {
-                        T(num(used, 0), p.ink, size = if (used >= 100_000) 38f else 50f, weight = FontWeight.SemiBold, lines = 1, tight = -0.045f, height = 1.1f)
-                        T("of ${num(all, 0)} $unit", p.mut, size = 15f, lines = 1)
+                        Tx(Ty.FIGURE, num(used, 0), p.ink, lines = 1)
+                        Tx(Ty.TEXT, "of ${num(all, 0)} $unit", p.mut, lines = 1)
                     }
                 }
             }
@@ -401,25 +374,19 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
             if (s.step == "time") Where(p, s, put)
             else if (s.groups.isNotEmpty()) Choose(p, s, put, to)
             else s.f.fields.filter { !it.more }.forEach { One(p, it, s, put) }
-            if (note.isNotEmpty()) T(note, p.mut, Modifier.padding(top = 2.dp, bottom = 12.dp), 14f)
+            if (note.isNotEmpty()) Tx(Ty.NOTE, note, p.mut, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
             picture.forEach { b ->
                 val d = b.drawing
                 if (d is Answers) Questions(p, d.rows, b.title.ifEmpty { if (s.step == "helpers") Word.WHAT else "" }) else if (d is Facts) FactsCard(p, b, d) else BlockCard(p, b) { }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(Std.GAP))
             }
             val rest = if (s.step == "key" || s.step == "agent" || s.step == "welcome") emptyList() else s.ways      // (there the door stands at the button)
             if (rest.isNotEmpty()) Ways(p, rest, if (s.step == "helpers") Word.HERE else "") { walk(it, see) }
             Fine(p, s, put)
             val lose = s.f.lose
             if (s.f.loseSay.isNotEmpty() && lose != null) {
-                Card(p) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        T("The most it may lose with futures", p.ink, Modifier.weight(1f).padding(end = 12.dp), 15f, FontWeight.Medium)
-                        T("about ${num(lose, if (lose < 100) 2 else 0)} ${s.f.loseUnit}", p.down, size = 16f, weight = FontWeight.SemiBold)
-                    }
-                    T(s.f.loseSay, p.mut, Modifier.padding(top = 4.dp), 14f)
-                }
-                Spacer(Modifier.height(12.dp))
+                RowCard(p, foot = s.f.loseSay) { RowOf(p, "The most it may lose with futures", value = "About ${num(lose, if (lose < 100) 2 else 0)} ${s.f.loseUnit}", c = p.down) }
+                Spacer(Modifier.height(Std.GAP))
             }
         }
     }) { Foot(p, s, door, see) }
@@ -428,40 +395,36 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
 @Composable
 private fun Amount(p: Palette, words: String) {
     val v = sum(words)
-    Row(verticalAlignment = Alignment.Bottom) {
-        T(if (v == null) words else num(v.first, if (v.first % 1.0 == 0.0) 0 else 2), p.ink, size = if (v == null) 24f else 42f, weight = FontWeight.SemiBold, lines = 1, tight = -0.04f, height = 1.15f)
-        if (v != null) T(v.second, p.mut, Modifier.padding(start = 6.dp, bottom = 7.dp), 15f, FontWeight.Medium)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Tx(if (v == null) Ty.LARGE else Ty.FIGURE, if (v == null) words else num(v.first, if (v.first % 1.0 == 0.0) 0 else 2), p.ink, Modifier.alignByBaseline(), lines = 1)
+        if (v != null) Tx(Ty.ROW, v.second, p.mut, Modifier.alignByBaseline())
     }
 }
 
 /** Why it cannot go on, or the way on. */
 @Composable
 private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
-    if (Setup.trouble.isNotEmpty()) T(Setup.trouble, p.down, Modifier.fillMaxWidth().padding(bottom = 10.dp), 15f, align = TextAlign.Center)
+    if (Setup.trouble.isNotEmpty()) Tx(Ty.TEXT, Setup.trouble, p.down, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
     if (s.f.why.isNotEmpty()) {
-        T(s.f.why, p.ink, Modifier.fillMaxWidth().padding(bottom = 12.dp), 15f, align = TextAlign.Center)
+        Tx(Ty.TEXT, s.f.why, p.ink, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
         val there = if (s.step == "summary") s.names.firstOrNull { "\u201c${it.second}\u201d" in s.f.why } else null
         if (there != null) {
             Big(p, "Go to that step") { Setup.go(there.first) }
         } else if (door != null && (s.step == "key" || s.step == "welcome")) {
             Big(p, door.words) { walk(door, see) }
-            if (s.step == "key") T(listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString("\n"), p.mut, Modifier.fillMaxWidth().padding(top = 10.dp), 14f, align = TextAlign.Center)
+            if (s.step == "key") Tx(Ty.NOTE, listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString("\n"), p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
             else Big(p, "Come back later", quiet = true) { Setup.leave() }
         }
         return
     }
     if (s.f.ask == Setup.START) {      // the only yes that lets it trade
-        val view = LocalView.current
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             Box(
-                Modifier.size(104.dp).clip(CircleShape).background(p.accSoft).clickable(role = Role.Button) {
-                    Knock.tap(view)
-                    if (Setup.sample) Setup.begun() else if (!Setup.behind) Acts.begin(s.f.ask)
-                }.semantics { contentDescription = s.f.yes },
+                Modifier.size(104.dp).clip(CircleShape).background(p.accSoft).touch(p, s.f.yes, round = 52.dp) { if (Setup.sample) Setup.begun() else if (!Setup.behind) Acts.begin(s.f.ask) },
                 contentAlignment = Alignment.Center,
             ) { Box(Modifier.size(84.dp).clip(CircleShape).background(p.acc), contentAlignment = Alignment.Center) { Finger(p.accInk, 46) } }
-            T(s.f.yes, p.ink, Modifier.padding(top = 8.dp), 19f, FontWeight.SemiBold)
-            T(Word.TOUCH, p.mut, size = 14f, align = TextAlign.Center)
+            Tx(Ty.TITLE, s.f.yes, p.ink, Modifier.padding(top = 8.dp))
+            Tx(Ty.NOTE, Word.TOUCH, p.mut, align = TextAlign.Center)
         }
         return
     }
@@ -484,10 +447,9 @@ private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
     val q = s.f.fields.firstOrNull() ?: return
     var open by rememberSaveable { mutableStateOf(false) }
     val z = zone(q.value)
-    val view = LocalView.current
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-        if (z != null) T(LocalTime.now(z).format(CLOCK), p.ink, size = 44f, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.1f)
-        T(q.value.substringAfterLast('/').replace('_', ' '), p.ink, Modifier.padding(top = 2.dp), 17f, FontWeight.Medium)
+        if (z != null) Tx(Ty.FIGURE, LocalTime.now(z).format(CLOCK), p.ink)
+        Tx(Ty.TITLE, q.value.substringAfterLast('/').replace('_', ' '), p.ink)
         Spacer(Modifier.height(8.dp))
         if (!open) {
             Big(p, Word.OTHER_PLACE, quiet = true) { open = true }
@@ -496,12 +458,9 @@ private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
                 Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     two.forEach { o ->
                         Box(
-                            Modifier.weight(1f).heightIn(min = 48.dp).pill(if (o.value == q.value) p.accSoft else p.card, 14.dp).clickable(role = Role.RadioButton) {
-                                Knock.tap(view)
-                                put(q.key, o.value)
-                            },
+                            Modifier.weight(1f).heightIn(min = Std.TOUCH).pill(if (o.value == q.value) p.accSoft else p.card, Std.SMALL).touch(p) { put(q.key, o.value) }.semantics { selected = o.value == q.value },
                             contentAlignment = Alignment.Center,
-                        ) { T(o.name, p.ink, size = 15f, weight = FontWeight.Medium, lines = 1) }
+                        ) { Tx(Ty.ROW, o.name, p.ink, lines = 1) }
                     }
                     if (two.size == 1) Spacer(Modifier.weight(1f))
                 }
@@ -511,95 +470,84 @@ private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
     }
 }
 
-/** One question. Few short answers stand beside each other; longer ones under each other. */
+/** One question, in a card. Few short answers stand beside each other; longer ones under each other. */
 @Composable
 private fun One(p: Palette, q: Field, s: SetupStep, put: (String, String) -> Unit) {
-    if (q.kind == "slide") {
-        val ring = q.key == "money.share"      // (the picture above shows this number already)
-        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-            if (!ring) T(q.name, p.ink, size = 16f, weight = FontWeight.Medium)
-            Slide(p, q, big = !ring, behind = Setup.behind, put = put)
-            val few = if (ring) listOf(10.0, 25.0, 50.0, 100.0).filter { it in q.stops } else emptyList()
-            if (few.size > 1) {
-                val at = few.indexOf(q.value.toDoubleOrNull() ?: 0.0)
-                Choice(p, few.map { v -> q.options.firstOrNull { it.value.toDoubleOrNull() == v }?.name?.substringBefore(' ') ?: "${num(v, 0)}%" }, at) { put(q.key, num(few[it], 0)) }
-            }
-            if (q.say.isNotEmpty()) T(q.say, p.mut, Modifier.padding(top = 8.dp), 14f)
-        }
-    } else if (q.kind == "text") {
-        T(q.name, p.ink, Modifier.padding(bottom = 6.dp), 16f, FontWeight.Medium)
-        Typed(p, q.value, q.say, false) { put(q.key, it) }
-        Spacer(Modifier.height(12.dp))
-    } else if (q.options.map { it.value } == listOf("keep", "leave")) {
-        Card(p) {
+    if (q.options.map { it.value } == listOf("keep", "leave")) {
+        Sheet(p) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                    T(q.name, p.ink, size = 15f)
-                    if (q.say.isNotEmpty()) T(q.say, p.mut, Modifier.padding(top = 2.dp), 13f)
+                Column(Modifier.weight(1f).padding(end = Std.GAP)) {
+                    Tx(Ty.ROW, q.name, p.ink)
+                    if (q.say.isNotEmpty()) Tx(Ty.NOTE, q.say, p.mut)
                 }
                 Switch(p, q.value == "keep", "Keep it") { put(q.key, if (it) "keep" else "leave") }
             }
         }
-        Spacer(Modifier.height(8.dp))
-    } else if (q.options.size in 2..3 && q.options.all { it.name.length <= 10 }) {
-        val i = q.options.indexOfFirst { it.value == q.value }
-        val under = q.options.getOrNull(i)?.under.orEmpty()
-        Column(Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-            if (s.f.fields.count { !it.more } > 1) T(q.name, p.ink, Modifier.padding(bottom = 8.dp), 16f, FontWeight.Medium)
-            Choice(p, q.options.map { it.name }, i.coerceAtLeast(0)) { put(q.key, q.options[it].value) }
-            if (under.isNotEmpty()) T(under, p.mut, Modifier.padding(top = 8.dp), 14f)
-        }
-    } else {
-        Fold(p, q, put)
+        Spacer(Modifier.height(Std.GAP))
+        return
     }
+    val few = q.options.size in 2..3 && q.options.all { it.name.length <= 10 }
+    if (q.kind != "slide" && q.kind != "text" && !few) return Fold(p, q, put)
+    val ring = q.key == "money.share"      // (the picture above shows this number already)
+    val named = !ring && (q.kind == "slide" || q.kind == "text" || s.f.fields.count { !it.more } > 1)
+    var under = q.say
+    Sheet(p) {
+        if (named) {
+            CardTitle(p, q.name)
+            Spacer(Modifier.height(Std.GAP))
+        }
+        if (q.kind == "slide") {
+            Slide(p, q, big = !ring, behind = Setup.behind, put = put)
+            val some = if (ring) listOf(10.0, 25.0, 50.0, 100.0).filter { it in q.stops } else emptyList()
+            if (some.size > 1) {
+                val at = some.indexOf(q.value.toDoubleOrNull() ?: 0.0)
+                Spacer(Modifier.height(8.dp))
+                Choice(p, some.map { v -> q.options.firstOrNull { it.value.toDoubleOrNull() == v }?.name?.substringBefore(' ') ?: "${num(v, 0)}%" }, at) { put(q.key, num(some[it], 0)) }
+            }
+        } else if (q.kind == "text") {
+            Typed(p, q.value, q.say, false) { put(q.key, it) }
+            under = ""
+        } else {
+            val i = q.options.indexOfFirst { it.value == q.value }
+            Choice(p, q.options.map { it.name }, i.coerceAtLeast(0)) { put(q.key, q.options[it].value) }
+            under = q.options.getOrNull(i)?.under.orEmpty()
+        }
+        if (under.isNotEmpty()) Tx(Ty.NOTE, under, p.mut, Modifier.padding(top = Std.GAP))
+    }
+    Spacer(Modifier.height(Std.GAP))
 }
 
 /** A row that names what is chosen; a touch shows the others. */
 @Composable
 private fun Fold(p: Palette, q: Field, put: (String, String) -> Unit) {
     var open by rememberSaveable(q.key) { mutableStateOf(false) }
-    val view = LocalView.current
     val now = q.options.firstOrNull { it.value == q.value }
-    Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) {
-        Column(
-            Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null) {
-                Knock.tap(view)
-                open = !open
-            }.heightIn(min = 56.dp).padding(vertical = 10.dp),
-            verticalArrangement = Arrangement.Center,
-        ) {
-            T(q.name, p.mut, size = 14f)
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                T(now?.name ?: q.value, p.ink, Modifier.weight(1f), 16f, FontWeight.Medium)
-                T(if (open) "Close" else "Change", p.acc, size = 14f, weight = FontWeight.Medium)
+    RowCard(p) {
+        Row(Modifier.fillMaxWidth().touch(p, out = 8.dp) { open = !open }.padding(vertical = Std.ROW_V), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP)) {
+            Column(Modifier.weight(1f)) {
+                Tx(Ty.NOTE, q.name, p.mut)
+                Tx(Ty.ROW, now?.name ?: q.value, p.ink)
             }
+            Tx(Ty.ROW, if (open) "Close" else "Change", p.acc)
         }
-        if (open) {
-            q.options.forEach { o ->
-                Thin(p)
-                Row(
-                    Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null, role = Role.RadioButton) {
-                        Knock.tap(view)
-                        put(q.key, o.value)
-                        open = false
-                    }.heightIn(min = 52.dp).padding(vertical = 9.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        T(o.name, p.ink, size = 16f, weight = FontWeight.Medium)
-                        if (o.under.isNotEmpty()) T(o.under, p.mut, size = 14f)
-                    }
-                    if (o.value == q.value) T("\u2713", p.acc, size = 17f, weight = FontWeight.SemiBold)
+        if (open) q.options.forEach { o ->
+            Rule(p)
+            Row(
+                Modifier.fillMaxWidth().touch(p, out = 8.dp) {
+                    put(q.key, o.value)
+                    open = false
+                }.semantics { selected = o.value == q.value }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP),
+            ) {
+                Column(Modifier.weight(1f)) {
+                    Tx(Ty.ROW, o.name, p.ink)
+                    if (o.under.isNotEmpty()) Tx(Ty.NOTE, o.under, p.mut)
                 }
+                if (o.value == q.value) SignOf("ok", p.acc, ink = true)
             }
         }
     }
-    Spacer(Modifier.height(12.dp))
-}
-
-@Composable
-private fun Thin(p: Palette) {
-    Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
+    Spacer(Modifier.height(Std.GAP))
 }
 
 @Composable
@@ -643,28 +591,28 @@ private fun Choose(p: Palette, s: SetupStep, put: (String, String) -> Unit, to: 
     val more = others.filter { it.more }
     Things(p, others.filter { !it.more }, put, to)
     if (strategies.isEmpty() && more.isEmpty()) return
-    Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) {
+    RowCard(p) {
         if (strategies.isNotEmpty()) {
             val on = strategies.filter { it.on }
             ThingRow(p, "strategy", Word.STRATEGIES, if (on.isEmpty()) "${strategies.size} of them. ${Word.STRATEGIES_SAY}" else on.joinToString(", ") { it.name }, on.isNotEmpty(), { to(STRATEGIES) }) {
-                T("\u203a", p.mut, size = 24f, height = 1f)
+                Box(Modifier.size(52.dp, 24.dp), contentAlignment = Alignment.CenterEnd) { Arrow(p) }
             }
         }
         more.forEachIndexed { i, g -> Switched(p, g, i > 0 || strategies.isNotEmpty(), put, to) }
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Std.GAP))
 }
 
 @Composable
 private fun Things(p: Palette, all: List<Group>, put: (String, String) -> Unit, to: (String) -> Unit) {
     if (all.isEmpty()) return
-    Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) { all.forEachIndexed { i, g -> Switched(p, g, i > 0, put, to) } }
-    Spacer(Modifier.height(12.dp))
+    RowCard(p) { all.forEachIndexed { i, g -> Switched(p, g, i > 0, put, to) } }
+    Spacer(Modifier.height(Std.GAP))
 }
 
 @Composable
 private fun Switched(p: Palette, g: Group, above: Boolean, put: (String, String) -> Unit, to: (String) -> Unit) {
-    if (above) Thin(p)
+    if (above) Rule(p, Std.COIN + Std.SIGN_GAP)
     val now = g.facts.firstOrNull()
     val say = if (g.on && now != null) "${now.name}: ${now.words}" else g.say.substringBefore(". ").trimEnd('.')
     ThingRow(p, g.id, g.name, say, g.on, { to(g.id) }) {
@@ -677,18 +625,14 @@ private fun Switched(p: Palette, g: Group, above: Boolean, put: (String, String)
 
 @Composable
 private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Boolean, go: () -> Unit, end: @Composable () -> Unit) {
-    val view = LocalView.current
     Row(
-        Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null) {
-            Knock.tap(view)
-            go()
-        }.padding(vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp),
+        Modifier.fillMaxWidth().touch(p, out = 8.dp, go = go).padding(vertical = Std.ROW_V),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.SIGN_GAP),
     ) {
         ThingSign(p, id, on)
         Column(Modifier.weight(1f)) {
-            T(name, p.ink, size = 16f, weight = FontWeight.Medium)
-            T(say, p.mut, size = 14f, height = 1.35f)
+            Tx(Ty.ROW, name, p.ink)
+            Tx(Ty.NOTE, say, p.mut)
         }
         end()
     }
@@ -701,13 +645,13 @@ private fun Thing(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupStep,
         Column(Modifier.animateContentSize(tween(220))) {
             s.f.fields.filter { it.group == g.id && it.key != g.id }.forEach { One(p, it, s, put) }
             if (g.facts.isNotEmpty()) {
-                Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) { g.facts.forEachIndexed { i, f -> FactRow(p, f, i > 0) } }
-                Spacer(Modifier.height(12.dp))
+                FactsCard(p, Block("", "", "", "", null), Facts(g.facts))
+                Spacer(Modifier.height(Std.GAP))
             }
         }
     }) {
         val no = g.why.ifEmpty { if (g.on) s.f.why else "" }.ifEmpty { Setup.trouble }
-        if (no.isNotEmpty()) T(no, p.ink, Modifier.fillMaxWidth().padding(bottom = 10.dp), 15f, align = TextAlign.Center)
+        if (no.isNotEmpty()) Tx(Ty.TEXT, no, p.ink, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
         if (g.on) {
             Big(p, "Done") { back() }
             Big(p, "Switch it off", quiet = true) { put(g.id, "off") }
@@ -721,53 +665,21 @@ private fun Thing(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupStep,
 
 // ================================================================================================ rows
 @Composable
-private fun FactRow(p: Palette, f: Fact, above: Boolean) {
-    if (above) Thin(p)
-    val c = if (f.tone == "up") p.up else if (f.tone == "down") p.down else p.ink
-    Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
-        if (f.words.length <= 18 && (f.name.length + f.words.length) * LocalDensity.current.fontScale <= 27) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                T(f.name, p.ink, Modifier.weight(1f), 16f, FontWeight.Medium)
-                T(f.words, c, size = 16f, weight = FontWeight.Medium)
-            }
-        } else {
-            T(f.name, p.mut, size = 14f)
-            T(f.words, c, size = 16f, weight = FontWeight.Medium)
-        }
-        if (f.under.isNotEmpty()) T(f.under, p.mut, Modifier.padding(top = 2.dp), 14f, height = 1.35f)
-    }
-}
-
-@Composable
-private fun FactsCard(p: Palette, b: Block, d: Facts) {
-    Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) {
-        if (b.title.isNotEmpty()) T(b.title, p.ink, Modifier.padding(top = 10.dp), 16f, FontWeight.SemiBold)
-        d.rows.forEachIndexed { i, f -> FactRow(p, f, i > 0) }
-    }
-    if (b.say.isNotEmpty()) T(b.say, p.mut, Modifier.padding(top = 10.dp), 14f)
-}
+private fun FactsCard(p: Palette, b: Block, d: Facts) = BlockCard(p, Block(b.title, "", b.say, "", d)) { }
 
 /** Questions; a touch shows the answer. So the page stays calm, and nothing is left out. */
 @Composable
 private fun Questions(p: Palette, rows: List<Pair<String, String>>, title: String = "") {
-    val view = LocalView.current
     var open by rememberSaveable(rows.firstOrNull()?.first) { mutableIntStateOf(-1) }
-    Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) {
-        if (title.isNotEmpty()) T(title, p.mut, Modifier.padding(top = 10.dp), 14f)
+    RowCard(p, title) {
         rows.forEachIndexed { i, (q, x) ->
-            if (i > 0) Thin(p)
-            Column(
-                Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null) {
-                    Knock.tap(view)
-                    open = if (open == i) -1 else i
-                }.heightIn(min = 52.dp).padding(vertical = 12.dp),
-                verticalArrangement = Arrangement.Center,
-            ) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    T(q, p.ink, Modifier.weight(1f), 16f, FontWeight.Medium)
-                    T("\u203a", p.mut, Modifier.padding(start = 10.dp).graphicsLayer { rotationZ = if (open == i) 90f else 0f }, 22f, height = 1f)
+            if (i > 0) Rule(p)
+            Column(Modifier.fillMaxWidth().touch(p, out = 8.dp) { open = if (open == i) -1 else i }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP)) {
+                    Tx(Ty.ROW, q, p.ink, Modifier.weight(1f))
+                    SignOf(if (open == i) "less" else "more", p.mut, Modifier.size(16.dp))
                 }
-                if (open == i) T(x, p.mut, Modifier.padding(top = 6.dp), 15f)
+                if (open == i) Tx(Ty.TEXT, x, p.mut, Modifier.padding(top = 4.dp))
             }
         }
     }
@@ -775,25 +687,20 @@ private fun Questions(p: Palette, rows: List<Pair<String, String>>, title: Strin
 
 @Composable
 private fun Ways(p: Palette, all: List<Way>, title: String = "", go: (Way) -> Unit) {
-    val view = LocalView.current
-    Card(p, pad = PaddingValues(horizontal = 18.dp, vertical = 5.dp)) {
-        if (title.isNotEmpty()) T(title, p.mut, Modifier.padding(top = 10.dp), 14f)
+    RowCard(p, title) {
         all.forEachIndexed { i, w ->
-            if (i > 0) Thin(p)
+            if (i > 0) Rule(p)
             Row(
-                Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null, enabled = !w.done) {
-                    Knock.tap(view)
-                    go(w)
-                }.heightIn(min = 60.dp).padding(vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+                Modifier.fillMaxWidth().touch(p, out = 8.dp, on = !w.done) { go(w) }.heightIn(min = Std.ROW).padding(vertical = Std.ROW_V),
+                verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.GAP),
             ) {
-                Column(Modifier.weight(1f).padding(end = 12.dp)) {
-                    T(w.words, p.ink, size = 16f, weight = FontWeight.Medium)
-                    if (w.under.isNotEmpty()) T(w.under, p.mut, size = 14f, height = 1.35f)
+                Column(Modifier.weight(1f)) {
+                    Tx(Ty.ROW, w.words, p.ink)
+                    if (w.under.isNotEmpty()) Tx(Ty.NOTE, w.under, p.mut)
                 }
-                T(if (w.done) "\u2713" else "Set up", if (w.done) p.up else p.acc, size = if (w.done) 18f else 15f, weight = FontWeight.SemiBold)
+                if (w.done) SignOf("ok", p.up, ink = true) else Tx(Ty.ROW, "Set up", p.acc)
             }
         }
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Std.GAP))
 }
