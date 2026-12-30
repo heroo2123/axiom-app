@@ -2,22 +2,13 @@ package axiom.lite.app.ui
 
 import android.content.ClipData
 import android.content.ClipboardManager
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,12 +20,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -70,7 +55,7 @@ fun Turned(a: MainActivity, wide: Boolean, page: Boolean, scroll: () -> Int) {
 }
 
 @Composable
-fun Checks(a: MainActivity, p: Palette, modifier: Modifier, inset: PaddingValues, onBack: () -> Unit) {
+fun Checks(a: MainActivity, p: Palette, wide: Boolean, inset: PaddingValues) {
     val seen = Store.version      // draws again with every change
     val scope = rememberCoroutineScope()
     var note by remember { mutableStateOf("") }
@@ -96,48 +81,45 @@ fun Checks(a: MainActivity, p: Palette, modifier: Modifier, inset: PaddingValues
         }
     }
 
-    Column(modifier.verticalScroll(rememberScrollState()).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 110.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Column(Modifier.widthIn(max = 460.dp)) {
-            Title(p, "Check this phone", onBack)
-            T(Proofs.phone, p.mut, Modifier.padding(bottom = 14.dp), 14f)
-            Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
-                Proofs.all.forEach { (k, t) ->
-                    val (ok, w) = Store.proof(k)
-                    Line(p, ok, t, w.ifEmpty { hint(k) })
-                }
+    Two(wide, inset, true, left = {
+        RowCard(p, foot = Proofs.phone) {
+            Proofs.all.forEachIndexed { i, (k, t) ->
+                val (ok, w) = Store.proof(k)
+                if (i > 0) Rule(p, Std.SIGN + Std.SIGN_GAP)
+                RowOf(
+                    p, t, (if (ok == true) "Worked: " else if (ok == false) "Did not work: " else "Not yet. ") + w.ifEmpty { hint(k) },
+                    sign = if (ok == true) "ok" else if (ok == false) "close" else "past", signColor = if (ok == true) p.acc else if (ok == false) p.down else p.mut,
+                )
             }
-            Spacer(Modifier.height(12.dp))
-            Card(p) {
-                T("How smooth it runs", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                T((if (beat >= 0) Frames.screen else "") + " Late = a picture that came after its moment.", p.mut, Modifier.padding(top = 4.dp, bottom = 6.dp), 13f)
-                Frames.names.forEach { (k, t) ->
-                    Column(Modifier.padding(vertical = 5.dp)) {
-                        T(t, p.ink, size = 14f)
-                        T(if (beat >= 0) Frames.line(k) else "", p.mut, size = 13f)
-                    }
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-            if (connected && a.notes) {
-                Card(p) {
-                    T("Try the notifications", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                    T("The first with the app closed, the others with the screen off.", p.mut, Modifier.padding(top = 6.dp, bottom = 12.dp), 14f)
-                    Press(p, "Send one now") { test(0) }
-                    Spacer(Modifier.height(8.dp))
-                    Press(p, "Send one in 15 minutes", quiet = true) { test(900) }
-                    Spacer(Modifier.height(8.dp))
-                    Press(p, "Send one in 2 hours", quiet = true) { test(7200) }
-                    if (note.isNotEmpty()) T(note, p.ink, Modifier.padding(top = 12.dp), 14f)
-                }
-                Spacer(Modifier.height(12.dp))
-            }
-            Press(p, "Copy this list", quiet = true) {
-                a.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Axiom test", Proofs.text()))
-                note = "Copied. Paste it in Telegram."
-            }
-            T("The list and the numbers of the pictures. Nothing of your account is in it.", p.mut, Modifier.padding(top = 10.dp).fillMaxWidth(), 13f, align = TextAlign.Center)
         }
-    }
+        Spacer(Modifier.height(Std.GAP))
+    }, right = {
+        RowCard(p, "How smooth it runs", (if (beat >= 0) Frames.screen else "") + " Late: a picture that came after its moment.") {
+            Frames.names.forEachIndexed { i, (k, t) ->
+                if (i > 0) Rule(p)
+                RowOf(p, t, if (beat >= 0) Frames.line(k) else "")
+            }
+        }
+        Spacer(Modifier.height(Std.GAP))
+        if (connected && a.notes) {
+            Sheet(p) {
+                CardTitle(p, "Try the notifications")
+                Tx(Ty.TEXT, "The first with the app closed, the others with the screen off.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
+                Press(p, "Send one now") { test(0) }
+                Spacer(Modifier.height(Std.GAP))
+                Press(p, "Send one in 15 minutes", quiet = true) { test(900) }
+                Spacer(Modifier.height(Std.GAP))
+                Press(p, "Send one in 2 hours", quiet = true) { test(7200) }
+                if (note.isNotEmpty()) Tx(Ty.TEXT, note, p.ink, Modifier.padding(top = Std.TITLE))
+            }
+            Spacer(Modifier.height(Std.GAP))
+        }
+        Press(p, "Copy this list", quiet = true) {
+            a.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Axiom test", Proofs.text()))
+            note = "Copied. Paste it in Telegram."
+        }
+        Tx(Ty.NOTE, "The list and the numbers of the pictures. Nothing of your account is in it.", p.mut, Modifier.padding(vertical = Std.GAP).fillMaxWidth(), TextAlign.Center)
+    })
 }
 
 private fun hint(k: String) = when (k) {
@@ -153,47 +135,11 @@ private fun hint(k: String) = when (k) {
     else -> "Use Home for a minute: scroll, open positions, slide along the line"
 }
 
-@Composable
-private fun Line(p: Palette, ok: Boolean?, title: String, words: String) {
-    Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Canvas(Modifier.size(30.dp)) {
-            val c = size.width / 2
-            val s = Stroke(2.2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-            when (ok) {
-                true -> {
-                    drawCircle(p.acc, c)
-                    val path = Path().apply {
-                        moveTo(c * 0.62f, c * 1.03f)
-                        lineTo(c * 0.9f, c * 1.3f)
-                        lineTo(c * 1.4f, c * 0.74f)
-                    }
-                    drawPath(path, p.accInk, style = s)
-                }
-
-                false -> {
-                    drawCircle(p.ink, c)
-                    drawLine(p.bg, Offset(c * 0.7f, c * 0.7f), Offset(c * 1.3f, c * 1.3f), s.width, StrokeCap.Round)
-                    drawLine(p.bg, Offset(c * 1.3f, c * 0.7f), Offset(c * 0.7f, c * 1.3f), s.width, StrokeCap.Round)
-                }
-
-                null -> drawCircle(p.mut, c - 2.dp.toPx(), style = Stroke(2.dp.toPx()))
-            }
-        }
-        Column(Modifier.weight(1f)) {
-            T(title, p.ink, size = 15f, weight = FontWeight.Medium)
-            T((if (ok == true) "Worked: " else if (ok == false) "Did not work: " else "Not yet. ") + words, p.mut, size = 13f)
-        }
-    }
-}
-
+/** A button of its own. One of a screen is blue; the others are quiet. */
 @Composable
 fun Press(p: Palette, text: String, quiet: Boolean = false, on: Boolean = true, red: Boolean = false, modifier: Modifier = Modifier, go: () -> Unit) {
-    val view = LocalView.current
     Box(
-        Modifier.fillMaxWidth().then(modifier).heightIn(min = 52.dp).pill(if (quiet) p.soft else if (red) p.down else p.acc, 15.dp).clickable(enabled = on) {
-            Knock.tap(view)
-            go()
-        }.padding(horizontal = 12.dp, vertical = 7.dp),
+        Modifier.fillMaxWidth().then(modifier).heightIn(min = Std.PRESS).pill(if (quiet) p.soft else if (red) p.down else p.acc, 16.dp).touch(p, round = 16.dp, on = on, go = go).padding(horizontal = 16.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
-    ) { T(text, if (!on) p.mut else if (!quiet) p.accInk else if (red) p.down else p.ink, size = 15f, weight = FontWeight.SemiBold, align = TextAlign.Center, height = 1.3f) }
+    ) { Tx(Ty.TEXT, text, if (!on) p.mut else if (!quiet) p.accInk else if (red) p.down else p.ink, align = TextAlign.Center, weight = FontWeight.SemiBold) }
 }

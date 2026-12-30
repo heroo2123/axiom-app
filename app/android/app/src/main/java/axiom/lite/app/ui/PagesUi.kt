@@ -9,21 +9,23 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -39,30 +41,159 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Acts
+import axiom.lite.app.core.Block
+import axiom.lite.app.core.Can
 import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Page
 import axiom.lite.app.core.Pages
 import axiom.lite.app.core.Section
 
+/** Where a page begins under the header, and where it ends over the five signs or, without them, over the edge of the screen. */
+internal fun head(inset: PaddingValues): Dp = inset.calculateTopPadding() + Std.HEAD + 8.dp
+internal fun foot(inset: PaddingValues, bar: Boolean): Dp = inset.calculateBottomPadding() + if (bar) Std.BAR + 20.dp else 24.dp
+
+/** A page on the closed phone, or one that stands alone on the open one: in the middle, never wider than can be read well. */
+@Composable
+internal fun OnePage(inset: PaddingValues, scroll: ScrollState, bar: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxSize().verticalScroll(scroll).padding(start = Std.PAGE, end = Std.PAGE, top = head(inset), bottom = foot(inset, bar)), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth(), content = content)
+    }
+}
+
+/** One of the two equal columns of the open phone: 16, column, 16, column, 16. */
+@Composable
+internal fun RowScope.Half(left: Boolean, inset: PaddingValues, scroll: ScrollState, bar: Boolean, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        modifier.weight(1f).fillMaxHeight().verticalScroll(scroll).padding(start = if (left) Std.PAGE else Std.PAGE / 2, end = if (left) Std.PAGE / 2 else Std.PAGE, top = head(inset), bottom = foot(inset, bar)),
+        content = content,
+    )
+}
+
+/** A page of the app itself: its two halves beside each other on the open phone, one after the other on the closed one. */
+@Composable
+internal fun Two(wide: Boolean, inset: PaddingValues, bar: Boolean, left: @Composable ColumnScope.() -> Unit, right: @Composable ColumnScope.() -> Unit) {
+    val a = rememberScrollState()
+    val b = rememberScrollState()
+    if (wide) Row(Modifier.fillMaxSize()) {
+        Half(true, inset, a, bar, content = left)
+        Half(false, inset, b, bar, content = right)
+    } else OnePage(inset, a, bar) {
+        left()
+        right()
+    }
+}
+
+/** The name of what stands in the right column; as high as the choice of pages beside it. */
+@Composable
+internal fun ColTitle(p: Palette, title: String, back: (() -> Unit)?) {
+    Box(Modifier.fillMaxWidth().height(Std.TOUCH), contentAlignment = Alignment.Center) {
+        if (back != null) Box(Modifier.align(Alignment.CenterStart).offset(x = (-15).dp).size(Std.TOUCH).touch(p, "Back", round = 24.dp, go = back), contentAlignment = Alignment.Center) { SignOf("back", p.ink) }
+        Tx(Ty.TITLE, title, p.ink, Modifier.padding(horizontal = 36.dp), TextAlign.Center, 1)
+    }
+    Spacer(Modifier.height(Std.GAP))
+}
+
+/** What the page mostly is: a list of things to open (then the first of them stands beside it on the open phone), or something to read. */
+internal fun firstOf(page: Page?): String {
+    if (page == null) return ""
+    val open = page.blocks.flatMap { (it.drawing as? Lines)?.rows.orEmpty() }.filter { it.go.isNotEmpty() }
+    val whole = page.blocks.sumOf { b ->
+        when (val d = b.drawing) {
+            is Lines -> d.rows.size
+            is Facts -> d.rows.size
+            is Answers -> d.rows.size
+            null -> 2
+            else -> 4
+        }
+    }
+    return if (open.size * 10 >= whole * 3) open.firstOrNull()?.go.orEmpty() else ""
+}
+
+/** About how high a block is. */
+private fun high(b: Block): Int {
+    val said = (b.say.length + b.lead.length) / 44 * 20 + if (b.title.isEmpty()) 16 else 56
+    return 12 + said + when (val d = b.drawing) {
+        is Bars -> 48 * d.rows.size
+        is Lines -> d.rows.sumOf { (if (it.under.isEmpty()) 48 else 66) + if (it.bar == null) 0 else 34 }
+        is Facts -> d.rows.sumOf { 48 + it.under.length / 44 * 18 }
+        is Answers -> d.rows.sumOf { 40 + it.second.length / 44 * 20 }
+        is Talk -> 90 * d.rows.size
+        null -> 0
+        else -> 300
+    }
+}
+
+/** How many blocks stand in the left column when a page to read is cut into two about equally long ones; 0: there is not enough for two. */
+internal fun cut(page: Page): Int {
+    if (page.key == TALK || page.blocks.size + (if (page.can.any { !leads(it) }) 1 else 0) < 2) return 0
+    val all = page.blocks.map(::high)
+    val end = page.can.count { !leads(it) } * 48
+    var left = if (page.head == null) 0 else 110
+    var best = 1
+    var least = Int.MAX_VALUE
+    for (i in 1..all.size) {
+        left += all[i - 1]
+        val off = kotlin.math.abs(left - (all.drop(i).sum() + end))
+        if ((i < all.size || end > 0) && off < least) {
+            least = off
+            best = i
+        }
+    }
+    return best
+}
+
 /**
- * One sign of the bar with its pages. Folded: a list, and what he taps comes over it. Unfolded: the list stays on the left, what he taps stands on the right; until he taps
- * something, the first thing of the list does. Folding and unfolding keeps the place: only ``path`` says what is open.
+ * The open phone. Left the page [key], right what was opened from it ([open]); until something is, the first thing of a list stands there, and a page to read goes on there.
+ * [top]: what stands over the left page. [back]: the way out of what is open.
  */
 @Composable
-fun SectionScreen(p: Palette, s: Section, wide: Boolean, half: Dp, rail: Dp, inset: PaddingValues, seen: Boolean) {
-    var at by rememberSaveable(s.sign) { mutableIntStateOf(0) }
-    var path by rememberSaveable(s.sign) { mutableStateOf("") }      // what is open, one key after the other, the last one is seen
-    val (key, _) = s.pages[at.coerceIn(0, s.pages.size - 1)]
-    val list = Pages.pages[key]
+internal fun Halves(
+    p: Palette, inset: PaddingValues, key: String, open: String, depth: Int, bar: Boolean, scroll: (String) -> ScrollState, back: (() -> Unit)?, top: @Composable ColumnScope.() -> Unit = {}, go: (String) -> Unit,
+) {
+    val page = Pages.pages[key]
+    val first = remember(page) { firstOf(page) }
+    val beside = open.ifEmpty { first }
+    val n = remember(page) { if (page == null) 1 else cut(page) }
+    if (beside.isEmpty() && n == 0) {
+        OnePage(inset, scroll(key), bar) {
+            top()
+            PageBody(p, key, page, go = go)
+        }
+        return
+    }
+    Row(Modifier.fillMaxSize()) {
+        Half(true, inset, scroll(key), bar) {
+            top()
+            PageBody(p, key, page, if (beside.isEmpty()) Part.LEFT else Part.ALL, beside, go)
+        }
+        if (beside.isEmpty()) Half(false, inset, scroll("$key+"), bar) { PageBody(p, key, page, Part.RIGHT, "", go) }
+        else Turning(beside, depth, Modifier.weight(1f).fillMaxHeight()) { k ->
+            Row(Modifier.fillMaxSize()) {
+                Half(false, inset, scroll(k), bar) {
+                    ColTitle(p, Pages.pages[k]?.title.orEmpty(), if (k == open) back else null)
+                    PageBody(p, k, Pages.pages[k], go = go)
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One sign of the bar with its pages. Folded: a list, and what he taps comes over it. Unfolded: the list stays on the left, what he taps stands on the right; until he taps
+ * something, the first thing of the list does. Folding and unfolding keeps the place: only ``path`` says what is open. [start]: the page it begins with, "" the first;
+ * [turn]: another one leads there anew. [again]: counts the touches on its own sign: they lead back to the list, and there to its top.
+ */
+@Composable
+fun SectionScreen(p: Palette, s: Section, start: String, turn: Int, again: Int, wide: Boolean, inset: PaddingValues, seen: Boolean, onMenu: () -> Unit, onFind: () -> Unit) {
+    var at by rememberSaveable(s.sign, start, turn) { mutableIntStateOf(s.pages.indexOfFirst { it.first == start }.coerceAtLeast(0)) }
+    var path by rememberSaveable(s.sign, start, turn) { mutableStateOf("") }      // what is open, one key after the other, the last one is seen
+    val key = s.pages[at.coerceIn(0, s.pages.size - 1)].first
     val open = path.substringAfterLast('|')
-    val first = remember(list) { list?.blocks?.asSequence()?.mapNotNull { it.drawing as? Lines }?.flatMap { it.rows.asSequence() }?.map { it.go }?.firstOrNull { it.isNotEmpty() } ?: "" }
-    val beside = if (wide) open.ifEmpty { first } else open
     val scrolls = remember { HashMap<String, ScrollState>() }
     fun scroll(k: String) = scrolls.getOrPut(k) { ScrollState(0) }
     fun go(k: String) {
@@ -72,52 +203,38 @@ fun SectionScreen(p: Palette, s: Section, wide: Boolean, half: Dp, rail: Dp, ins
     fun back() {
         path = path.substringBeforeLast('|', "")
     }
+    val counted = remember { intArrayOf(again) }
+    LaunchedEffect(again) {
+        if (again == counted[0]) return@LaunchedEffect
+        counted[0] = again
+        if (path.isEmpty()) scroll(key).animateScrollTo(0) else path = ""
+    }
+    val beside = if (wide) open.ifEmpty { firstOf(Pages.pages[key]) } else open
     LaunchedEffect(key, beside, seen) { if (seen) Pages.look(setOf(key, beside).filter { it.isNotEmpty() }.toSet()) }
     BackHandler(enabled = path.isNotEmpty()) { back() }
 
-    val top = inset.calculateTopPadding() + 68.dp
-    val choose: @Composable () -> Unit = {
+    val choose: @Composable ColumnScope.() -> Unit = {
         if (s.pages.size > 1) {
             Choice(p, s.pages.map { it.second }, at) {
                 at = it
                 path = ""
             }
-            Spacer(Modifier.height(14.dp))
+            Spacer(Modifier.height(Std.GAP))
         }
     }
     if (wide) {
-        Row(Modifier.fillMaxSize()) {
-            // two columns of blocks when nothing can be opened (money): the right half is never empty
-            val split = first.isEmpty() && path.isEmpty() && (list?.blocks?.size ?: 0) > 1
-            val n = ((list?.blocks?.size ?: 0) + 1) / 2
-            Column(Modifier.width(half).fillMaxHeight().verticalScroll(scroll(key)).padding(start = rail + 8.dp, end = 12.dp, top = top, bottom = 40.dp)) {
-                choose()
-                PageBody(p, key, list, if (split) 0 until n else null) { go(it) }
-            }
-            if (split && list != null) {
-                Column(Modifier.width(half).fillMaxHeight().verticalScroll(scroll("$key+")).padding(start = 12.dp, end = 16.dp, top = top, bottom = 40.dp)) { Blocks(p, list, n until list.blocks.size) { go(it) } }
-            } else if (beside.isNotEmpty()) {
-                Turning(beside, path.count { it == '|' }, Modifier.width(half).fillMaxHeight()) { k ->
-                    Column(Modifier.fillMaxSize().verticalScroll(scroll(k)).padding(start = 12.dp, end = 16.dp, top = top, bottom = 40.dp)) {
-                        Title(p, Pages.pages[k]?.title ?: "", if ('|' in path) ({ back() }) else null)
-                        PageBody(p, k, Pages.pages[k], null) { go(it) }
-                    }
-                }
-            }
-        }
+        Halves(p, inset, key, open, path.count { it == '|' }, true, ::scroll, if (path.isEmpty()) null else ({ back() }), choose, ::go)
     } else {
         Turning(open, if (path.isEmpty()) 0 else path.count { it == '|' } + 1, Modifier.fillMaxSize()) { k ->
             val here = k.ifEmpty { key }
-            Column(
-                Modifier.fillMaxSize().verticalScroll(scroll(here)).padding(start = 16.dp, end = 16.dp, top = top, bottom = inset.calculateBottomPadding() + 96.dp), horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Column(Modifier.widthIn(max = 560.dp)) {
-                    if (k.isEmpty()) choose() else Title(p, Pages.pages[k]?.title ?: "") { back() }
-                    PageBody(p, here, Pages.pages[here], null) { go(it) }
-                }
+            OnePage(inset, scroll(here), true) {
+                if (k.isEmpty()) choose()
+                PageBody(p, here, Pages.pages[here], go = ::go)
             }
         }
     }
+    val inner = !wide && path.isNotEmpty()
+    TopBar(p, inset.calculateTopPadding(), if (inner) Pages.pages[open]?.title.orEmpty() else null, onLeft = { if (inner) back() else onMenu() }, onFind = onFind)
 }
 
 /** From one page to the next: deeper comes from the right, back goes to the right. Short, and nothing with movement switched off. */
@@ -128,64 +245,66 @@ internal fun Turning(key: String, depth: Int, modifier: Modifier, content: @Comp
         key to depth, modifier,
         transitionSpec = {
             val deeper = targetState.second >= initialState.second
-            (fadeIn(tween(180, 50)) + slideInHorizontally(tween(260)) { if (deeper) step else -step }) togetherWith
+            (fadeIn(tween(200, 50)) + slideInHorizontally(tween(250)) { if (deeper) step else -step }) togetherWith
                 (fadeOut(tween(90)) + slideOutHorizontally(tween(200)) { if (deeper) -step else step }) using null
         },
         label = "page",
     ) { (k, _) -> content(k) }
 }
 
-@Composable
-internal fun Title(p: Palette, title: String, back: (() -> Unit)?) {
-    val view = LocalView.current
-    val tap = if (back == null) Modifier else Modifier.clickable(interactionSource = null, indication = null) {
-        Knock.tap(view)
-        back()
-    }
-    Row(Modifier.fillMaxWidth().then(tap).heightIn(min = 44.dp).padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (back != null) T("\u2039", p.acc, size = 26f, height = 1f)
-        T(title, p.ink, size = 20f, weight = FontWeight.SemiBold, tight = -0.015f, height = 1.2f)
-    }
-}
+/** Which part of a page stands here: all of it, or on the open phone its left or its right column. */
+internal enum class Part { ALL, LEFT, RIGHT }
+
+/** What is meant to be done first on a page: it is the one blue button, under the number. */
+internal fun leads(c: Can): Boolean = c.words.startsWith("Write to it") || c.words.startsWith("Resume")
 
 @Composable
-internal fun PageBody(p: Palette, key: String, page: Page?, some: IntRange?, go: (String) -> Unit) {
+internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.ALL, lit: String = "", go: (String) -> Unit) {
     if (page == null) {
         val why = Pages.trouble[key]
-        Card(p, Modifier.fillMaxWidth()) {
-            T(if (why == null) "Reading" else "Nothing to show", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T(why ?: "A moment.", p.mut, Modifier.padding(top = 4.dp), 14f)
+        if (why == null) Skeleton(p, figure = part != Part.RIGHT)
+        else if (part != Part.RIGHT) Sheet(p) {
+            CardTitle(p, "Nothing to show")
+            Tx(Ty.TEXT, why, p.mut, Modifier.padding(top = 2.dp))
         }
         return
     }
-    page.head?.let { h ->
-        T(h.caption, p.mut, size = 14f)
-        Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.padding(bottom = 6.dp)) {
-            val v = h.value
-            val c = if (h.tone == "up") p.up else if (h.tone == "down") p.down else p.ink
-            T(if (v == null) "no price now" else if (h.signed) signed(v) else num(v, if (v >= 10_000 || h.unit == "%") 0 else 2), c, size = if (v == null) 24f else 38f, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.15f, lines = 1)
-            if (v != null) T(h.unit, p.mut, Modifier.padding(start = 7.dp, bottom = 6.dp), 15f, FontWeight.Medium)
-        }
-        if (h.chip.isNotEmpty()) T(h.chip, p.ink, Modifier.pill(p.soft, 9.dp).padding(horizontal = 10.dp, vertical = 5.dp), 13f, FontWeight.Medium)
-        Spacer(Modifier.height(14.dp))
-    }
     if (page.key == TALK) {      // a chat: what was said, then the place to write, then the rest
-        Blocks(p, page, 0..0, go)
+        Blocks(p, page, 0..0, lit, go)
         Say(p)
-        Blocks(p, page, 1 until page.blocks.size, go)
+        Blocks(p, page, 1 until page.blocks.size, lit, go)
         Doing(p, page.can.filter { it.ask.firstOrNull() != "form" }, late = Pages.late(key))
         return
     }
-    if (page.can.isNotEmpty()) {
-        // the first picture with the rows that belong to it (a block without a title), what can be done, and then the rest
-        val second = page.blocks.getOrNull(1)
-        val top = if (second != null && second.title.isEmpty() && (second.drawing is Lines || second.drawing is Facts)) 1 else 0
-        Blocks(p, page, if (some == null) 0..top else some, go)
-        Doing(p, page.can, late = Pages.late(key))
-        if (some == null) Blocks(p, page, top + 1 until page.blocks.size, go)
-    } else {
-        Blocks(p, page, some, go)
+    val main = page.can.firstOrNull(::leads)
+    val rest = page.can.filter { it !== main }
+    if (part != Part.RIGHT) {
+        page.head?.let { h ->
+            val v = h.value
+            val c = if (h.tone == "up") p.up else if (h.tone == "down") p.down else p.ink
+            Figure(p, h.caption, if (v == null) "No price now" else if (h.signed) signed(v) else num(v, if (v >= 100_000 || h.unit == "%") 0 else 2), if (v == null) "" else h.unit, c) {
+                if (h.chip.isNotEmpty()) Chip(p, h.chip)
+            }
+        }
+        if (main != null) {
+            Main(p, main, Pages.late(key))
+            Spacer(Modifier.height(Std.GAP))
+        }
     }
+    val n = if (part == Part.ALL) 0 else cut(page)
+    if (part == Part.LEFT) return Blocks(p, page, 0 until n, lit, go)
+    if (part == Part.RIGHT) {
+        Blocks(p, page, n until page.blocks.size, lit, go)
+        Doing(p, rest, late = Pages.late(key))
+        return
+    }
+    if (rest.isEmpty()) return Blocks(p, page, page.blocks.indices, lit, go)
+    // the first picture with the rows that belong to it (a block without a title), what can be done, and then the rest
+    val second = page.blocks.getOrNull(1)
+    val top = if (second != null && second.title.isEmpty() && (second.drawing is Lines || second.drawing is Facts)) 1 else 0
+    Blocks(p, page, 0..top, lit, go)
+    Doing(p, rest, late = Pages.late(key))
+    Blocks(p, page, top + 1 until page.blocks.size, lit, go)
 }
 
 private const val TALK = "talk"
@@ -195,25 +314,27 @@ private const val TALK = "talk"
 private fun Say(p: Palette) {
     var now by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(Acts.step) { if (Acts.step == Acts.Step.END && Acts.ending == "told") now = "" }
-    Box(Modifier.fillMaxWidth().heightIn(min = 52.dp).pill(p.soft, 18.dp).padding(14.dp)) {
-        if (now.isEmpty()) T("Write to the agent", p.mut, size = 16f)
+    Box(Modifier.fillMaxWidth().heightIn(min = Std.PRESS).pill(p.soft, 16.dp).padding(16.dp)) {
+        if (now.isEmpty()) Tx(Ty.TEXT, "Write to the agent", p.mut)
         Unlearned {
             BasicTextField(
-                now, { now = it.take(900) }, Modifier.fillMaxWidth(), textStyle = style(p.ink, 16f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
+                now, { now = it.take(900) }, Modifier.fillMaxWidth(), textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), keyboardOptions = KeyboardOptions(autoCorrectEnabled = false),
             )
         }
     }
-    Spacer(Modifier.height(8.dp))
-    if (now.isNotBlank()) Press(p, "Send") { Acts.begin(listOf("cmd", "agent"), mapOf("words" to now.trim())) }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Std.GAP))
+    if (now.isNotBlank()) {
+        Press(p, "Send") { Acts.begin(listOf("cmd", "agent"), mapOf("words" to now.trim())) }
+        Spacer(Modifier.height(Std.GAP))
+    }
 }
 
 @Composable
-private fun Blocks(p: Palette, page: Page, some: IntRange?, go: (String) -> Unit) {
+private fun Blocks(p: Palette, page: Page, some: IntRange, lit: String, go: (String) -> Unit) {
     page.blocks.forEachIndexed { i, b ->
-        if (some == null || i in some) {
-            BlockCard(p, b, go)
-            Spacer(Modifier.height(12.dp))
+        if (i in some) {
+            BlockCard(p, b, lit = lit, go = go)
+            Spacer(Modifier.height(Std.GAP))
         }
     }
 }

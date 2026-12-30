@@ -121,6 +121,9 @@ object LineSigns {
         "back" to "M14.5 5L7.5 12L14.5 19",
         "close" to "M6 6L18 18M18 6L6 18",
         "ok" to "M5 12.5L10 17.5L19.5 7",
+        "more" to "M5.5 9L12 15.5L18.5 9",
+        "less" to "M5.5 15.5L12 9L18.5 15.5",
+        "next" to "M9.5 5L16.5 12L9.5 19",
         "home" to "M4 11L12 4L20 11V18.5Q20 20 18.5 20H5.5Q4 20 4 18.5Z",
         "trades" to "M8 20V5M4 9L8 5L12 9M16 4V19M12 15L16 19L20 15",
         "agent" to "M8 5H16Q20 5 20 9V12.5Q20 16.5 16 16.5H13L9 20V16.5H8Q4 16.5 4 12.5V9Q4 5 8 5M9.5 10.8h.01M14.5 10.8h.01",
@@ -182,7 +185,7 @@ object LineSigns {
 @Composable
 fun SignOf(name: String, c: Color, modifier: Modifier = Modifier, ink: Boolean = false) {
     val path = remember(name) { LineSigns.path(name) }
-    Canvas(modifier.size(if (ink) 18.dp else 24.dp)) {
+    Canvas(modifier.size(if (ink) 18.dp else 24.dp)) {      // ([modifier] may give another size)
         val k = size.width / (if (ink) 18f else 24f)
         withTransform({
             scale(k, k, Offset.Zero)
@@ -228,10 +231,10 @@ fun Sheet(p: Palette, modifier: Modifier = Modifier, content: @Composable Column
 /** A card of rows. [foot]: one plain sentence under them. */
 @Composable
 fun RowCard(p: Palette, title: String = "", under: String = "", foot: String = "", signs: (@Composable () -> Unit)? = null, about: String = "", content: @Composable ColumnScope.() -> Unit) {
-    val named = title.isNotEmpty() || signs != null
+    val named = title.isNotEmpty() || signs != null || under.isNotEmpty()
     Card(p, Modifier, PaddingValues(start = Std.INNER, end = Std.INNER, top = if (named) Std.INNER else Std.LIST, bottom = if (foot.isEmpty()) Std.LIST else Std.INNER)) {
         if (named) {
-            CardTitle(p, title, signs)
+            if (title.isNotEmpty() || signs != null) CardTitle(p, title, signs)
             if (under.isNotEmpty()) Tx(Ty.TEXT, under, p.mut, Modifier.padding(top = 2.dp))
             if (about.isNotEmpty()) About(p, about)
             Spacer(Modifier.height(Std.TITLE - Std.ROW_V))
@@ -250,18 +253,20 @@ fun Rule(p: Palette, from: Dp = 0.dp) = Box(Modifier.padding(start = from).fillM
 
 /**
  * One row. Left a sign or a coin, then the name and what it is; right the value; behind it the arrow when the row opens something. [arrows]: another row of this card has an
- * arrow, so the numbers of all of them stand on one line. A value that is a sentence stands under its name ([below]: all of this card do).
+ * arrow, so the numbers of all of them stand on one line. [lit]: it is what stands beside the list now. A value that is a sentence stands under its name ([below]: all of this card do).
  */
 @Composable
 fun RowOf(
     p: Palette, name: String, under: String = "", value: String = "", c: Color = p.ink, valueUnder: String = "", sign: String = "", signColor: Color = p.mut, coin: String = "", ask: String = "",
-    nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null,
+    nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, lit: Boolean = false, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val scale = LocalDensity.current.fontScale
     val sentence = value.isNotEmpty() && (below || value.length * scale > Std.LONG)
     val low = under.isNotEmpty() && value.isNotEmpty() && !sentence && under.length * scale > 30      // a long word under a value gets the whole width
     val end = if (arrows || arrow) Std.ARROW else 0.dp
-    Column(Modifier.fillMaxWidth().then(modifier).then(if (go == null) Modifier else Modifier.touch(p, out = 8.dp, go = go))) {
+    val on by animateFloatAsState(if (lit) 1f else 0f, tween(if (moves) 160 else 0), label = "lit")
+    val glow = Modifier.drawBehind { if (on > 0f) drawRoundRect(p.accSoft, Offset(-8.dp.toPx(), 0f), Size(size.width + 16.dp.toPx(), size.height), CornerRadius(Std.SMALL.toPx()), alpha = on) }
+    Column(modifier.fillMaxWidth().then(glow).then(if (go == null) Modifier else Modifier.touch(p, out = 8.dp, go = go))) {
         Row(Modifier.fillMaxWidth().defaultMinSize(minHeight = Std.ROW).padding(top = Std.ROW_V, bottom = if (low) 0.dp else Std.ROW_V), verticalAlignment = Alignment.CenterVertically) {
             if (coin.isNotEmpty()) {
                 Coin(p, coin)

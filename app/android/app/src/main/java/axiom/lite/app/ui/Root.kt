@@ -7,7 +7,6 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -41,12 +40,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,12 +66,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Outline
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -81,21 +75,23 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Density
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import axiom.lite.app.Ask
 import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
-import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Frames
+import axiom.lite.app.core.Goal
 import axiom.lite.app.core.Home
 import axiom.lite.app.core.Item
 import axiom.lite.app.core.Live
@@ -264,6 +260,10 @@ private fun Inside(a: MainActivity, p: Palette) {
     val all = data?.positions ?: emptyList()
     val inset = WindowInsets.safeDrawing.asPaddingValues()
     var tab by rememberSaveable { mutableStateOf(HOME) }                 // a sign of the bar: Home, what the server has (Pages.sections), Settings
+    var start by rememberSaveable { mutableStateOf("") }               // the page a sign begins with, when the menu or a line on Home leads there
+    var turn by rememberSaveable { mutableIntStateOf(0) }              // counts these ways, so that the same one works twice
+    var again by rememberSaveable { mutableIntStateOf(0) }             // touches on the sign he is at already
+    var menu by rememberSaveable { mutableStateOf(false) }             // the menu lies over everything
     var seek by rememberSaveable { mutableStateOf("") }                // the page it opens with, from a line on Home
     var find by rememberSaveable { mutableStateOf(false) }              // the search lies over everything
     val more = Pages.sections.orEmpty()
@@ -285,6 +285,43 @@ private fun Inside(a: MainActivity, p: Palette) {
     var bigFrom by remember { mutableStateOf<Rect?>(null) }
     val narrow = rememberScrollState()
     val right = rememberScrollState()
+
+    fun search(k: String) {
+        seek = k
+        find = true
+    }
+
+    /** To a page by its key: what belongs to a sign of the bar stands there, everything else comes over it. */
+    fun lead(k: String) {
+        val s = more.firstOrNull { it.pages.any { (key, _) -> key == k } }
+        if (k == HOME) {
+            tab = HOME
+            open = null
+        } else if (s == null) {
+            search(k)
+        } else {
+            start = k
+            turn++
+            tab = s.sign
+        }
+        check = false
+    }
+
+    /** One of the five signs. The one he is at leads back to its beginning. */
+    fun sign(i: String) {
+        if (i != tab) {
+            start = ""
+            tab = i
+        } else {
+            again++
+            if (i == HOME) {
+                open = null
+                scope.launch { narrow.animateScrollTo(0) }
+                scope.launch { right.animateScrollTo(0) }
+            }
+        }
+        check = false
+    }
 
     fun show(id: String, wide: Boolean) {
         Knock.tap(view)
@@ -372,124 +409,116 @@ private fun Inside(a: MainActivity, p: Palette) {
             PositionPage(p, it, remember { ScrollState(0) }, Modifier.graphicsLayer {
                 compositingStrategy = CompositingStrategy.ModulateAlpha
                 alpha = 0.01f
-            }.clearAndSetSemantics { }, inset.calculateTopPadding(), inset.calculateBottomPadding(), true, onBack = { })
+            }.clearAndSetSemantics { }, inset, true, onBack = { }, onFind = { })
         }
 
-        BackHandler(enabled = tab != HOME && open == null && big == null && !find) { if (check) check = false else tab = HOME }
+        BackHandler(enabled = tab != HOME && big == null && !find && !menu) { if (check) check = false else tab = HOME }
 
         // ---- the board
-        val rail = if (wide) 64.dp else 0.dp
         val home = Live.home
         if (tab == HOME && connected && home != null && !home.known) {      // a new server without a key: no number is known, and none is shown as 0
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(start = rail + 24.dp, end = 24.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                Column(Modifier.widthIn(max = 460.dp)) {
-                    T("No numbers yet", p.ink, size = 28f, weight = FontWeight.SemiBold, tight = -0.025f, height = 1.15f)
-                    T(home.safe.ifEmpty { "Axiom does not reach your exchange." }, p.mut, Modifier.padding(top = 6.dp, bottom = 16.dp), 15f)
-                    SetupWaits(p, home)
+            OnePage(inset, rememberScrollState(), true) {
+                Sheet(p) {
+                    CardTitle(p, "No numbers yet")
+                    Tx(Ty.TEXT, home.safe.ifEmpty { "Axiom does not reach your exchange." }, p.mut, Modifier.padding(top = 2.dp))
                 }
+                Spacer(Modifier.height(Std.GAP))
+                SetupWaits(p, home)
             }
         } else if (tab == HOME && data == null) {
-            Column(Modifier.fillMaxSize().padding(start = rail + 24.dp, end = 24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                T(if (Live.trouble.isEmpty()) "Reading your account" else "No numbers yet", p.ink, size = 20f, weight = FontWeight.SemiBold, align = TextAlign.Center)
-                T(plain(Live.trouble).ifEmpty { "A moment." }, p.mut, Modifier.padding(top = 8.dp), 15f, align = TextAlign.Center)
-                if (Live.trouble.isNotEmpty()) Column(Modifier.widthIn(max = 420.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    T("Is this phone on the internet? Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = 18.dp), 14f, align = TextAlign.Center)
-                    Press(p, "Try again", quiet = true) { Live.again(only = true) }
+            OnePage(inset, rememberScrollState(), true) {
+                if (Live.trouble.isEmpty()) Skeleton(p) else Sheet(p) {
+                    CardTitle(p, "No numbers yet")
+                    Tx(Ty.TEXT, plain(Live.trouble), p.mut, Modifier.padding(top = 2.dp))
+                    Tx(Ty.TEXT, "Is this phone on the internet? Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = Std.TITLE))
+                    Press(p, "Try again") { Live.again(only = true) }
                 }
             }
         } else if (tab == HOME && data != null) {
             if (wide) {
-                val come = remember { Animatable(1f) }
-                LaunchedEffect(Unit) {
-                    come.snapTo(0f)
-                    come.animateTo(1f, Springs.sheet())
-                }
+                // left what the account is worth, right what is open and what else there is; a position he taps takes the right column
+                val step = with(LocalDensity.current) { 12.dp.roundToPx() }
                 Row(Modifier.fillMaxSize()) {
-                    // the number and its line stand still at the top, whatever is open on the right; the positions scroll below them
-                    Column(
-                        Modifier.width(half).fillMaxHeight().graphicsLayer {
-                            compositingStrategy = CompositingStrategy.ModulateAlpha
-                            translationX = (1f - come.value) * 90.dp.toPx()
-                            alpha = come.value.coerceIn(0f, 1f)
-                        }.padding(start = rail + 8.dp, end = 12.dp, top = inset.calculateTopPadding() + 60.dp),
-                    ) {
+                    Half(true, inset, narrow, true) {
                         Hero(p, data, period, null)
-                        BalanceCard(p, data.curves, data.quote, period, { period = it }, compact = true) {
+                        Account(p, data, period, { period = it }) {
                             bigFrom = it
                             big = ""
                         }
-                        Column(Modifier.weight(1f).padding(top = 12.dp).verticalScroll(narrow).padding(bottom = 32.dp)) { Rows(p, all, rows, open) { show(it, true) } }
                     }
-                    // the right half stays where it is; only what stands in it changes
-                    val step = with(LocalDensity.current) { 12.dp.roundToPx() }
                     AnimatedContent(
                         open,
-                        Modifier.width(half).fillMaxHeight().graphicsLayer {
+                        Modifier.weight(1f).fillMaxHeight().graphicsLayer {
                             translationX = -hand.value * 28.dp.toPx()
                             alpha = 1f - 0.35f * hand.value
                         },
                         transitionSpec = {
-                            val from = if (targetState == null) step else -step
-                            (fadeIn(tween(160, 60)) + slideInHorizontally(tween(220, 40)) { from }) togetherWith fadeOut(tween(90)) using null
+                            val from = if (targetState == null) -step else step
+                            (fadeIn(tween(200, 50)) + slideInHorizontally(tween(250)) { from }) togetherWith fadeOut(tween(90)) using null
                         },
                         label = "right half",
                     ) { id ->
                         val o = all.firstOrNull { it.id == id }
-                        if (o == null) {
-                            Column(Modifier.fillMaxSize().verticalScroll(right).padding(start = 12.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = 40.dp)) {
-                                Asks(p, data) { seek = it; find = true }
-                                Beside(a, p, data, { seek = it; find = true }) { tab = SETTINGS }
+                        Row(Modifier.fillMaxSize()) {
+                            if (o == null) {
+                                Half(false, inset, right, true) {
+                                    Asks(p, data, ::lead)
+                                    Rows(p, all, rows) { show(it, true) }
+                                    Beside(a, p, data, ::lead) { sign(SETTINGS) }
+                                }
+                            } else {
+                                Half(false, inset, pages.getOrPut(o.id) { ScrollState(0) }, true) {
+                                    ColTitle(p, o.name) { back(true) }
+                                    if (all.size in 2..6) {      // from one position to the next, without the way back
+                                        Choice(p, all.map { it.id }, all.indexOf(o)) { open = all[it].id }
+                                        Spacer(Modifier.height(Std.GAP))
+                                    }
+                                    PositionFigure(p, o)
+                                    PositionBody(p, o) {
+                                        bigFrom = it
+                                        big = o.id
+                                    }
+                                }
                             }
-                        } else {
-                            PositionPage(p, o, pages.getOrPut(o.id) { ScrollState(0) }, Modifier, inset.calculateTopPadding(), inset.calculateBottomPadding(), false, onBack = { back(true) }, onFull = {
-                                bigFrom = it
-                                big = o.id
-                            })
                         }
                     }
                 }
             } else {
-                Column(Modifier.fillMaxSize().verticalScroll(narrow).padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + 68.dp, bottom = inset.calculateBottomPadding() + 96.dp)) {
+                OnePage(inset, narrow, true) {
                     Hero(p, data, period, narrow)
-                    Asks(p, data) { seek = it; find = true }
-                    BalanceCard(p, data.curves, data.quote, period, { period = it }) {
+                    Asks(p, data, ::lead)
+                    Account(p, data, period, { period = it }) {
                         bigFrom = it
                         big = ""
                     }
-                    Spacer(Modifier.height(12.dp))
-                    Rows(p, all, rows, null) { show(it, false) }
-                    Beside(a, p, data, { seek = it; find = true }) { tab = SETTINGS }
+                    Rows(p, all, rows) { show(it, false) }
+                    Beside(a, p, data, ::lead) { sign(SETTINGS) }
                 }
             }
         } else if (section != null) {
-            SectionScreen(p, section, wide, half, rail, inset, !find)
+            SectionScreen(p, section, start, turn, again, wide, inset, !find, { menu = true }) { search("") }
         } else if (check) {
-            Checks(a, p, Modifier.fillMaxSize().padding(start = rail), inset) { check = false }
+            Checks(a, p, wide, inset)
         } else {
-            SettingsPage(a, p, Modifier.fillMaxSize().padding(start = rail), inset, { seek = "settings"; find = true }) { check = true }
+            SettingsPage(a, p, wide, inset, { lead("settings") }) { check = true }
         }
 
-        // ---- above it: the header with the travelling number, and the two signs
-        Header(p, wide, tab == HOME && !wide && data != null, data?.total ?: 0.0, narrow, inset.calculateTopPadding(), Modifier.width(if (wide) half else maxWidth).padding(start = rail))
-        if (wide) {
-            Column(Modifier.width(64.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
-                Signs(p, tab, more) { tab = it; check = false }
-            }
-        } else {
-            Row(
-                Modifier.align(Alignment.BottomCenter).fillMaxWidth().background(p.bg).padding(top = 6.dp, bottom = inset.calculateBottomPadding() + 6.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly,
-            ) { Signs(p, tab, more) { tab = it; check = false } }
+        // ---- above it: the header, on Home with the travelling number, and the five signs
+        if (section == null) {
+            val top = inset.calculateTopPadding()
+            val look: (() -> Unit)? = if (more.isEmpty()) null else ({ search("") })
+            if (tab != HOME && check) TopBar(p, top, "Check this phone", onLeft = { check = false }, onFind = look)
+            else if (tab == HOME && !wide && data != null) HomeBar(p, inset, data.total, narrow, { menu = true }, look)
+            else TopBar(p, top, null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = tab == HOME, onLeft = { menu = true }, onFind = look)
         }
-
-        if (more.isNotEmpty() && (wide || open == null)) Lens(p, Modifier.align(Alignment.TopEnd).padding(top = inset.calculateTopPadding() + 7.dp, end = 8.dp)) { seek = ""; find = true }
+        BottomBar(p, inset, tab, more, Modifier.align(Alignment.BottomCenter), ::sign)
 
         // ---- folded: the page grows out of its row. Its width is that of the right half, so nothing in it moves when the phone opens
         val o = if (wide || tab != HOME) null else all.firstOrNull { it.id == open }
         if (o != null) {
             val r = aim
-            val head = inset.calculateTopPadding() + 60.dp
-            val foot = inset.calculateBottomPadding() + 68.dp
+            val head = inset.calculateTopPadding() + Std.HEAD
+            val foot = inset.calculateBottomPadding() + Std.BAR
             Box(Modifier.fillMaxSize().drawBehind { drawRect(Color.Black, alpha = 0.5f * q.value.coerceIn(0f, 1f)) }) {
                 Box(
                     Modifier.fillMaxSize().graphicsLayer {
@@ -525,8 +554,8 @@ private fun Inside(a: MainActivity, p: Palette) {
                             translationY = at.top
                             alpha = ((q.value - 0.22f) * 3f).coerceIn(0f, 1f)
                         },
-                        inset.calculateTopPadding(), inset.calculateBottomPadding(), true,
-                        onBack = { back(false) },
+                        inset, true,
+                        onBack = { back(false) }, onFind = { search("") },
                         onFull = {
                             bigFrom = it
                             big = o.id
@@ -545,9 +574,9 @@ private fun Inside(a: MainActivity, p: Palette) {
                 }
             }
         }
-        SetupOver(p, wide, inset) { seek = it; find = true }
+        SetupOver(p, wide, inset, ::search)
         if (find) {
-            Search(p, inset, seek, settings = {
+            Search(p, wide, inset, seek, settings = {
                 find = false
                 check = false
                 tab = SETTINGS
@@ -556,6 +585,20 @@ private fun Inside(a: MainActivity, p: Palette) {
                 tab = HOME
             }) { find = false }
         }
+        if (menu) {
+            val (state, light) = nowOf(p, connected)
+            val old = more.map { Goal(it.pages[0].first, it.name, it.sign) } + if (more.isEmpty()) emptyList() else listOf(Goal("settings", "Settings of Axiom", "settings"))
+            val groups = Pages.menu.ifEmpty { listOf("Everyday" to old) }      // (an older Axiom names no menu: then the pages of the bar are it)
+            SideMenu(
+                p, inset, if (connected) Live.home?.label?.ifEmpty { null } ?: "Your Axiom" else "Made-up numbers", state, light,
+                listOf(groups[0].first to listOf(Goal(HOME, "Home", "home")) + groups[0].second) + groups.drop(1),
+                if (section != null) section.pages[0].first else if (tab == HOME) HOME else "", ::lead,
+                onSettings = {
+                    check = false
+                    tab = SETTINGS
+                }, onLock = if (connected) ({ a.lockNow() }) else null,
+            ) { menu = false }
+        }
         val chart = big
         if (chart != null && data != null) {
             val pos = all.firstOrNull { it.id == chart }
@@ -563,411 +606,337 @@ private fun Inside(a: MainActivity, p: Palette) {
         }
         if (Forms.open) FormPage(p, wide, inset)
         ActSheet(a, p, inset)
-        if (wide && big == null && Acts.step == Acts.Step.REST && !Forms.open && !Setup.open) Box(Modifier.align(Alignment.Center).width(1.dp).fillMaxHeight().padding(vertical = 60.dp).background(p.line))
     }
 }
 
-/** ``scroll``: the number leaves for the header while he scrolls; null: it stands still. */
+/** What Axiom does now, in a few words and a colour, for the head of the menu. */
+private fun nowOf(p: Palette, connected: Boolean): Pair<String, Color> {
+    val h = Live.home
+    val n = (h?.needs ?: 0) + (h?.next?.count { it.value in ASKS } ?: 0)
+    return when {
+        !connected -> "Not connected" to p.mut
+        Live.trouble.isNotEmpty() -> "Your server does not answer now" to p.btc
+        h == null -> "Reading" to p.mut
+        h.paused.isNotEmpty() -> "Paused" to p.btc
+        n > 0 -> (if (n == 1) "1 thing waits for you" else "$n things wait for you") to p.acc
+        else -> "Working" to p.up
+    }
+}
+
+/** What the account is worth. [scroll]: the number leaves for the header while he scrolls; null: it stands still. */
 @Composable
 private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
     val c = data.curves[period]
     val i = if (c.empty.isEmpty() && touched in c.values.indices) touched else -1
-    T(if (i < 0) data.note.ifEmpty { data.caption } else c.labels(i), p.mut, size = 14f, lines = 1)
     val v = if (i < 0) data.total else c.values[i].toDouble()
-    Row(
-        verticalAlignment = Alignment.Bottom,
-        modifier = Modifier.onGloballyPositioned { if (scroll != null && scroll.value == 0) heroAt = Rect(it.positionInRoot(), it.size.toSize()) }.graphicsLayer { alpha = if (scroll != null && scroll.value > 2) 0f else 1f },
-    ) {
-        Rolling(num(v), p, HERO, still = i >= 0)
-        T(data.quote, p.mut, Modifier.padding(start = 7.dp, bottom = 7.dp), 15f, FontWeight.Medium)
-    }
     val d = v - c.values[0] - if (i < 0) c.moved else 0.0
-    Row(Modifier.padding(top = 4.dp, bottom = 14.dp)) {
+    Column(Modifier.fillMaxWidth().padding(top = Std.LIST, bottom = Std.INNER), horizontalAlignment = Alignment.CenterHorizontally) {
+        Tx(Ty.NOTE, if (i < 0) data.note.ifEmpty { data.caption } else c.labels(i), p.mut, align = TextAlign.Center, lines = 2)
+        Row(Modifier.graphicsLayer { alpha = if (scroll != null && scroll.value > 2) 0f else 1f }, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.Bottom) {
+            Rolling(num(v), p, Ty.FIGURE.size, Modifier.onGloballyPositioned { if (scroll != null && scroll.value == 0) heroAt = Rect(it.positionInRoot(), it.size.toSize()) }, still = i >= 0)
+            Tx(Ty.ROW, data.quote, p.mut, Modifier.padding(bottom = 4.dp), lines = 1)
+        }
         if (c.empty.isEmpty()) {
-            T(signed(d), if (d < 0) p.down else p.up, size = 16f, weight = FontWeight.Medium)
-            T(if (i < 0) "  ${c.words}" else "  since ${c.labels(0)}", p.mut, size = 16f, lines = 2)
-        } else {
-            T(" ", p.mut, size = 16f)
-        }
-    }
-    Parts(p, data.home?.parts.orEmpty())
-}
-
-/** What the big number is made of, in the words of /status and the terminal. A touch shows where the money is. */
-@Composable
-private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
-    if (parts.isEmpty()) return
-    var open by rememberSaveable { mutableStateOf(false) }
-    val view = LocalView.current
-    val line = parts.joinToString(" \u00b7 ") { (k, v) -> "${k.replaceFirstChar { it.uppercase() }} ${num(v, 0)}" }
-    Column(
-        Modifier.padding(bottom = 14.dp).fillMaxWidth().pill(p.card, 14.dp).clickable {
-            Knock.tap(view)
-            open = !open
-        }.semantics { contentDescription = "Whole account: $line. Where the money is" }.padding(horizontal = 14.dp, vertical = 12.dp),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            T(if (open) "Where the money is" else line, if (open) p.ink else p.mut, Modifier.weight(1f), 14f, if (open) FontWeight.SemiBold else FontWeight.Normal)
-            Canvas(Modifier.padding(start = 10.dp).size(12.dp)) {      // it opens, and closes again
-                val y = if (open) size.height * 0.66f else size.height * 0.34f
-                val tip = if (open) size.height * 0.24f else size.height * 0.76f
-                val path = Path().apply {
-                    moveTo(size.width * 0.1f, y)
-                    lineTo(size.width * 0.5f, tip)
-                    lineTo(size.width * 0.9f, y)
-                }
-                drawPath(path, p.mut, style = Stroke(1.6.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round))
-            }
-        }
-        if (open) {
-            parts.forEach { (k, v) ->
-                Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        T(k.replaceFirstChar { it.uppercase() }, p.ink, size = 14f, weight = FontWeight.Medium)
-                        val about = when (k) {
-                            "futures" -> "Autopilot and the bots trade with this"
-                            "spot" -> "Coins and USDT; pots use this"
-                            "Earn" -> "Lent to Binance, earns interest"
-                            else -> ""
-                        }
-                        if (about.isNotEmpty()) T(about, p.mut, size = 13f)
-                    }
-                    T(num(v, 0), p.ink, size = 14f, weight = FontWeight.Medium)
-                }
-            }
-        }
-    }
-}
-
-private const val HERO = 42f
-private const val HOME = "home"
-private const val SETTINGS = "settings"
-private var heroAt by mutableStateOf(Rect.Zero)
-
-/** The big number travels into the header while he scrolls: only place, size and transparency change. */
-@Composable
-private fun Header(p: Palette, wide: Boolean, home: Boolean, total: Double, scroll: ScrollState, top: Dp, modifier: Modifier) {
-    val start = heroAt
-    val gone by remember(home) { derivedStateOf { home && scroll.value > 2 } }      // (the scroll itself is read only while drawing)
-    Box(modifier.height(top + 60.dp)) {
-        Box(Modifier.matchParentSize().graphicsLayer { alpha = if (wide) 1f else (scroll.value / 24.dp.toPx()).coerceIn(0f, 1f) }.background(p.bg))
-        Row(Modifier.padding(top = top + 14.dp, start = 16.dp)) { Plumb(p, 32, busy = Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true) }
-        if (gone && start != Rect.Zero) {
-            T(
-                num(total), p.ink,
-                Modifier.graphicsLayer {
-                    val k = ((scroll.value - 2) / 58.dp.toPx()).coerceIn(0f, 1f)
-                    val e = k * k * (3 - 2 * k)
-                    transformOrigin = TransformOrigin(0f, 0f)
-                    val s = mix(1f, 19f / HERO, e)
-                    scaleX = s
-                    scaleY = s
-                    val left = if (wide) 64.dp.toPx() else 0f
-                    translationX = mix(start.left - left, 62.dp.toPx(), e)
-                    translationY = mix((start.top - scroll.value).coerceAtLeast(0f), (top + 18.dp).toPx(), e)
-                },
-                HERO, FontWeight.SemiBold, lines = 1, tight = -0.04f, height = 1.12f,
+            val words = if (i < 0) c.words else "since ${c.labels(0)}"
+            BasicText(
+                buildAnnotatedString {
+                    withStyle(SpanStyle(if (d < 0) p.down else p.up, fontWeight = FontWeight.Medium)) { append(signed(d)) }
+                    append(" $words")
+                }, style = style(p.mut, 15f, align = TextAlign.Center, height = 1.6f),
             )
         }
     }
 }
 
+/** How it went, and where the money is. */
 @Composable
-private fun Signs(p: Palette, at: String, more: List<Section>, pick: (String) -> Unit) {
-    val view = LocalView.current
-    (listOf(HOME to "Home") + more.map { it.sign to it.name } + listOf(SETTINGS to "Settings")).forEach { (i, n) ->
-        Column(
-            Modifier.size(66.dp, 56.dp).clickable(interactionSource = null, indication = null) {
-                Knock.tap(view)
-                pick(i)
-            },
-            horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-        ) {
-            Canvas(Modifier.size(56.dp, 30.dp).pill(if (i == at) p.accSoft else p.bg, 15.dp)) {
-                val c = if (i == at) p.ink else p.mut
-                val s = Stroke(1.7.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
-                val u = 1.dp.toPx()
-                val ox = 16f * u
-                val oy = 3f * u
-                val path = Path()
-                if (i == HOME) {
-                    path.moveTo(ox + 4 * u, oy + 11 * u)
-                    path.lineTo(ox + 12 * u, oy + 4 * u)
-                    path.lineTo(ox + 20 * u, oy + 11 * u)
-                    path.lineTo(ox + 20 * u, oy + 20 * u)
-                    path.lineTo(ox + 4 * u, oy + 20 * u)
-                    path.close()
-                } else if (i == "trades") {      // up and down
-                    path.moveTo(ox + 8 * u, oy + 20 * u)
-                    path.lineTo(ox + 8 * u, oy + 5 * u)
-                    path.moveTo(ox + 4 * u, oy + 9 * u)
-                    path.lineTo(ox + 8 * u, oy + 5 * u)
-                    path.lineTo(ox + 12 * u, oy + 9 * u)
-                    path.moveTo(ox + 16 * u, oy + 5 * u)
-                    path.lineTo(ox + 16 * u, oy + 20 * u)
-                    path.moveTo(ox + 12.5f * u, oy + 16 * u)
-                    path.lineTo(ox + 16 * u, oy + 20 * u)
-                    path.lineTo(ox + 20 * u, oy + 16 * u)
-                } else if (i == "agent") {      // a thought: a talk bubble with a point in it
-                    path.addRoundRect(RoundRect(ox + 4 * u, oy + 5 * u, ox + 20 * u, oy + 16.5f * u, CornerRadius(4 * u)))
-                    path.moveTo(ox + 9 * u, oy + 16.5f * u)
-                    path.lineTo(ox + 9 * u, oy + 20 * u)
-                    path.lineTo(ox + 13 * u, oy + 16.5f * u)
-                    drawCircle(c, 1.3f * u, Offset(ox + 9.5f * u, oy + 10.8f * u))
-                    drawCircle(c, 1.3f * u, Offset(ox + 14.5f * u, oy + 10.8f * u))
-                } else if (i == "money") {      // a wallet
-                    path.addRoundRect(RoundRect(ox + 3.5f * u, oy + 7 * u, ox + 20.5f * u, oy + 19.5f * u, CornerRadius(3 * u)))
-                    path.moveTo(ox + 5 * u, oy + 7 * u)
-                    path.lineTo(ox + 15.5f * u, oy + 4 * u)
-                    path.lineTo(ox + 15.5f * u, oy + 7 * u)
-                    drawCircle(c, 1.4f * u, Offset(ox + 16.5f * u, oy + 13.2f * u))
-                } else if (i != SETTINGS) {      // a sign this version does not know yet
-                    drawCircle(c, 5 * u, Offset(ox + 12 * u, oy + 12 * u), style = s)
-                } else {
-                    path.moveTo(ox + 4 * u, oy + 8 * u)
-                    path.lineTo(ox + 12.5f * u, oy + 8 * u)
-                    path.moveTo(ox + 17.5f * u, oy + 8 * u)
-                    path.lineTo(ox + 20 * u, oy + 8 * u)
-                    path.moveTo(ox + 4 * u, oy + 16 * u)
-                    path.lineTo(ox + 6.5f * u, oy + 16 * u)
-                    path.moveTo(ox + 11.5f * u, oy + 16 * u)
-                    path.lineTo(ox + 20 * u, oy + 16 * u)
-                    drawCircle(c, 2.5f * u, Offset(ox + 15 * u, oy + 8 * u), style = s)
-                    drawCircle(c, 2.5f * u, Offset(ox + 9 * u, oy + 16 * u), style = s)
-                }
-                drawPath(path, c, style = s)
+private fun Account(p: Palette, data: Shown, period: Int, onPeriod: (Int) -> Unit, onFull: (Rect?) -> Unit) {
+    BalanceCard(p, data.curves, data.quote, period, onPeriod, onFull)
+    Spacer(Modifier.height(Std.GAP))
+    Parts(p, data.home?.parts.orEmpty())
+}
+
+/** What the big number is made of, in the words of /status and the terminal: one bar, and its parts under it. A touch names each with its meaning. */
+@Composable
+private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
+    val sum = parts.sumOf { maxOf(0.0, it.second) }
+    if (parts.isEmpty() || sum <= 0) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    val all = parts.sortedByDescending { it.second }
+    val few = if (all.size > 4) all.take(3) + ("Other" to all.drop(3).sumOf { it.second }) else all
+    Sheet(p) {
+        CardTitle(p, "Where the money is") { EndSign(p, if (open) "less" else "more", if (open) "Show less" else "Show all of it") { open = !open } }
+        Canvas(Modifier.padding(top = Std.TITLE, bottom = Std.TITLE).fillMaxWidth().height(12.dp)) {
+            val room = size.width - (few.size - 1) * 3.dp.toPx()
+            var x = 0f
+            few.forEachIndexed { i, (_, v) ->
+                val w = (maxOf(0.0, v) / sum * room).toFloat().coerceAtLeast(6.dp.toPx())
+                drawRoundRect(p.acc, Offset(x, 0f), Size(w.coerceAtMost((size.width - x).coerceAtLeast(0f)), size.height), CornerRadius(3.dp.toPx()), alpha = SHADES[i.coerceAtMost(SHADES.size - 1)])
+                x += w + 3.dp.toPx()
             }
-            T(n, if (i == at) p.ink else p.mut, size = 12f, weight = FontWeight.Medium)
+        }
+        if (open) {
+            all.forEachIndexed { i, (k, v) ->
+                if (i > 0) Rule(p)
+                RowOf(
+                    p, k.replaceFirstChar { it.uppercase() }, when (k) {
+                        "futures" -> "Autopilot and the bots trade with this"
+                        "spot" -> "Coins and USDT; pots use this"
+                        "Earn" -> "Lent to Binance, earns interest"
+                        else -> ""
+                    }, num(v, 0),
+                )
+            }
+        } else {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                few.forEachIndexed { i, (k, v) ->
+                    val side = if (i == 0) Alignment.Start else if (i == few.size - 1) Alignment.End else Alignment.CenterHorizontally
+                    Column(horizontalAlignment = side) {
+                        Tx(Ty.NOTE, k.replaceFirstChar { it.uppercase() }, p.mut, lines = 1)
+                        Tx(Ty.ROW, num(v, 0), p.ink, lines = 1)
+                    }
+                }
+            }
+        }
+    }
+    Spacer(Modifier.height(Std.GAP))
+}
+
+private val SHADES = listOf(1f, 0.7f, 0.45f, 0.25f)
+private const val HOME = "home"
+private const val SETTINGS = "settings"
+private var heroAt by mutableStateOf(Rect.Zero)
+
+/** Home's header: the big number travels into its middle while he scrolls, and the sign makes room for it. Only place, size and transparency change. */
+@Composable
+private fun HomeBar(p: Palette, inset: PaddingValues, total: Double, scroll: ScrollState, onMenu: () -> Unit, onFind: (() -> Unit)?) {
+    val gone by remember { derivedStateOf { scroll.value > 2 } }      // (the scroll itself is read only while drawing)
+    fun way(px: Float): Float {
+        val k = ((scroll.value - 2) / px).coerceIn(0f, 1f)
+        return k * k * (3 - 2 * k)
+    }
+    val view = LocalView.current
+    val top = inset.calculateTopPadding()
+    TopBar(
+        p, top, null, Store.connected && Live.home == null && Live.trouble.isEmpty(), enter = true, logo = Modifier.graphicsLayer { alpha = 1f - (way(64.dp.toPx()) * 1.6f).coerceIn(0f, 1f) }, onLeft = onMenu, onFind = onFind,
+    ) {
+        val start = heroAt
+        if (gone && start != Rect.Zero) T(
+            num(total), p.ink,
+            Modifier.align(Alignment.Center).graphicsLayer {
+                val e = way(64.dp.toPx())
+                val s = mix(1f, Ty.TITLE.size / Ty.FIGURE.size, e)
+                scaleX = s
+                scaleY = s
+                val middle = (top + Std.HEAD / 2).toPx()
+                translationX = mix(start.center.x - view.width / 2f, 0f, e)
+                translationY = mix((start.center.y - scroll.value).coerceAtLeast(middle) - middle, 0f, e)
+            },
+            Ty.FIGURE.size, FontWeight.SemiBold, lines = 1, tight = -0.04f, height = 1.12f,
+        )
+    }
+}
+
+/** The five signs, on the closed and on the open phone. */
+@Composable
+private fun BottomBar(p: Palette, inset: PaddingValues, at: String, more: List<Section>, modifier: Modifier, pick: (String) -> Unit) {
+    Column(modifier.fillMaxWidth().background(p.bg)) {
+        Rule(p)
+        Row(Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = inset.calculateBottomPadding() + 4.dp)) {
+            (listOf(HOME to "Home") + more.map { it.sign to it.name } + listOf(SETTINGS to "Settings")).forEach { (i, n) ->
+                Column(
+                    Modifier.weight(1f).height(56.dp).touch(p, round = 16.dp) { pick(i) }.semantics { selected = i == at },
+                    horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+                ) {
+                    Box(Modifier.size(56.dp, 30.dp).pill(if (i == at) p.accSoft else Color.Transparent, 15.dp), contentAlignment = Alignment.Center) { SignOf(i, if (i == at) p.ink else p.mut) }
+                    Tx(Ty.TAB, n, if (i == at) p.ink else p.mut, lines = 1)
+                }
+            }
         }
     }
 }
 
-/** What waits for him, before everything else: folded under the big number, unfolded at the top of the right half. */
+/** What waits for him, before everything else: folded under the big number, unfolded at the top of the right column. */
 @Composable
 private fun Asks(p: Palette, data: Shown, see: (String) -> Unit) {
     val h = data.home ?: return
     if (h.setup != null) SetupWaits(p, h)
     if (h.paused.isNotEmpty()) {
-        Card(p) {
-            T(plain(h.paused), p.ink, size = 15f, weight = FontWeight.Medium)
-            T("Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 4.dp, bottom = if (h.can.isEmpty()) 0.dp else 12.dp), 14f)
-            Doing(p, h.can, first = true)
+        val main = h.can.firstOrNull(::leads)
+        Sheet(p) {
+            CardTitle(p, plain(h.paused))
+            Tx(Ty.TEXT, "Nothing new is opened. Stops and targets keep working.", p.mut, Modifier.padding(top = 2.dp, bottom = if (main == null) 0.dp else Std.TITLE))
+            if (main != null) Main(p, main)
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
     }
     val now = h.next.filter { it.value in ASKS }
     if (now.isNotEmpty()) {
-        Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { now.forEachIndexed { i, r -> LineRow(p, r, i > 0, see) } }
-        Spacer(Modifier.height(12.dp))
+        RowCard(p) { now.forEachIndexed { i, r -> LineRow(p, r, i > 0, now.any { it.go.isNotEmpty() }, go = see) } }
+        Spacer(Modifier.height(Std.GAP))
     }
     if (h.needs > 0) {
         val c = LocalContext.current
-        Card(p) {
-            T(if (h.needs == 1) "1 thing waits for your yes" else "${h.needs} things wait for your yes", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T(if (h.needs == 1) "The card is in Telegram." else "The cards are in Telegram.", p.mut, Modifier.padding(top = 4.dp, bottom = 12.dp), 14f)
+        Sheet(p) {
+            CardTitle(p, if (h.needs == 1) "1 thing waits for your yes" else "${h.needs} things wait for your yes")
+            Tx(Ty.TEXT, if (h.needs == 1) "The card is in Telegram." else "The cards are in Telegram.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
             Press(p, "Open Telegram", quiet = true) { openTelegram(c) }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
     }
 }
 
-/** What stands beside the picture: on the right when the phone is open, below it when it is folded. */
+/** What stands after the positions. */
 @Composable
 private fun Beside(a: MainActivity, p: Palette, data: Shown, see: (String) -> Unit, toSettings: () -> Unit) {
     val h = data.home
     if (h == null) {
         TodayCard(p)
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
         Press(p, "Connect your own Axiom") { a.tour = false }
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(Std.GAP))
         Press(p, "See the first setup", quiet = true) { Setup.look(a.applicationContext) }
         Looks(p, "Connected to your own Axiom, you trade and change everything from here.")
         return
     }
     if (h.setup == null) SetupWaits(p, h)      // (the testing ground's card; a setup that waits stands above)
     if (h.app > BuildConfig.VERSION_CODE) {
-        Card(p) {
-            T("Version 0.${h.app} of this app is ready", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T("Your own server has it.", p.mut, Modifier.padding(top = 4.dp, bottom = 12.dp), 14f)
+        Sheet(p) {
+            CardTitle(p, "Version 0.${h.app} of this app is ready")
+            Tx(Ty.TEXT, "Your own server has it.", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
             Press(p, "Update") { toSettings() }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
     }
     val later = h.next.filter { it.value !in ASKS }      // the next day that matters (what asks him stands above)
-    if (later.isNotEmpty()) {
-        Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) { later.forEachIndexed { i, r -> LineRow(p, r, i > 0, see) } }
-        Spacer(Modifier.height(12.dp))
-    }
-    h.agent?.let {
-        Card(p) {
-            T("The agent", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T(it.words.ifEmpty { it.state }, p.mut, Modifier.padding(top = 4.dp), 14f)
+    if (later.isNotEmpty() || h.agent != null) {
+        RowCard(p) {
+            later.forEachIndexed { i, r ->
+                if (i > 0) Rule(p, Std.SIGN + Std.SIGN_GAP)
+                RowOf(p, r.title, r.under, r.value, sign = "calendar", arrows = true, go = if (r.go.isEmpty()) null else ({ see(r.go) }))
+            }
+            h.agent?.let {
+                if (later.isNotEmpty()) Rule(p, Std.SIGN + Std.SIGN_GAP)
+                RowOf(p, "The agent", it.words.ifEmpty { it.state }, sign = "agent", arrows = true, go = { see("agent") })
+            }
         }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
     }
-    if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots)
-    if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages)
-    if (h.can.isEmpty()) Looks(p, "To trade or change something: Telegram or the terminal, until your Axiom is updated.") else if (h.paused.isEmpty()) Doing(p, h.can)
+    if (h.bots.isNotEmpty()) Items(p, "Bots", h.bots) { see("bots") }
+    if (h.messages.isNotEmpty()) Items(p, "Last messages", h.messages) { see("messages") }
+    if (h.can.isEmpty()) Looks(p, "To trade or change something: Telegram or the terminal, until your Axiom is updated.")
+    else Doing(p, if (h.paused.isEmpty()) h.can else h.can.filter { !leads(it) })
 }
 
 /** Said where he might look for a button: made-up numbers, or an older Axiom that takes no action from the app. */
 @Composable
 private fun Looks(p: Palette, words: String) {
-    T(words, p.mut, Modifier.fillMaxWidth().padding(vertical = 10.dp), 13f, align = TextAlign.Center)
+    Tx(Ty.NOTE, words, p.mut, Modifier.fillMaxWidth().padding(vertical = Std.GAP), TextAlign.Center)
 }
 
 private var warmed = false
 
+/** The last few of something; a touch opens all of it. */
 @Composable
-private fun Items(p: Palette, title: String, list: List<Item>) {
-    Card(p, pad = PaddingValues(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 6.dp)) {
-        T(title, p.ink, Modifier.padding(bottom = 4.dp), 15f, FontWeight.SemiBold)
-        list.forEach {
-            Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f).padding(end = 10.dp)) {
-                    T(plain(it.title), p.ink, size = 14f, lines = 3)
-                    T(it.under, p.mut, size = 13f, lines = 1)
-                }
-                if (it.value != null) T(signed(it.value), if (it.value < 0) p.down else p.up, size = 14f, weight = FontWeight.Medium)
-            }
+private fun Items(p: Palette, title: String, list: List<Item>, open: () -> Unit) {
+    RowCard(p, title) {
+        list.forEachIndexed { i, it ->
+            if (i > 0) Rule(p)
+            RowOf(p, plain(it.title), it.under, it.value?.let { v -> signed(v) }.orEmpty(), if ((it.value ?: 0.0) < 0) p.down else p.up, go = open)
         }
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Std.GAP))
 }
 
 @Composable
-private fun Rows(p: Palette, all: List<Position>, rows: MutableMap<String, Rect>, picked: String?, pick: (String) -> Unit) {
+private fun Rows(p: Palette, all: List<Position>, rows: MutableMap<String, Rect>, pick: (String) -> Unit) {
     if (all.isEmpty()) {
-        Card(p) {
-            T("Nothing is open", p.ink, size = 15f, weight = FontWeight.SemiBold)
-            T("When a trade opens, it shows up here.", p.mut, Modifier.padding(top = 4.dp), 14f)
+        Sheet(p) {
+            CardTitle(p, "Nothing is open")
+            Tx(Ty.TEXT, "When a trade opens, it shows up here.", p.mut, Modifier.padding(top = 2.dp))
         }
-        Spacer(Modifier.height(12.dp))
-        return
-    }
-    Card(p, pad = PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
-        all.forEachIndexed { i, o ->
-            val lit by animateFloatAsState(if (picked == o.id) 1f else 0f, tween(160), label = "picked")
-            PositionRow(
-                p, o,
-                Modifier.fillMaxWidth()
-                    .onGloballyPositioned {      // its true place, also when a part of it is scrolled away (boundsInRoot would give only the part that is seen)
-                        val r = Rect(it.positionInRoot(), it.size.toSize())
-                        rows[o.id] = r
-                    }
-                    .drawBehind {
-                        if (lit > 0f) {
-                            val x = 8.dp.toPx()
-                            val y = 4.dp.toPx()
-                            drawRoundRect(p.accSoft, Offset(-x, y), Size(size.width + 2 * x, size.height - 2 * y), CornerRadius(14.dp.toPx()), alpha = lit)
-                        }
-                    }
-                    .clickable(interactionSource = null, indication = null) { pick(o.id) },
-            )
-            if (i < all.size - 1) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
+    } else {
+        RowCard(p, "Open positions") {
+            all.forEachIndexed { i, o ->
+                if (i > 0) Rule(p, Std.COIN + Std.SIGN_GAP)
+                PositionRow(p, o, Modifier.onGloballyPositioned { rows[o.id] = Rect(it.positionInRoot(), it.size.toSize()) }) { pick(o.id) }      // its true place, also when a part of it is scrolled away
+            }
         }
     }
-    Spacer(Modifier.height(12.dp))
+    Spacer(Modifier.height(Std.GAP))
 }
 
 /** One position as a row. The same thing stands in the list and in the box that grows out of it: at the start and at the end they are the same picture. */
 @Composable
-private fun PositionRow(p: Palette, o: Position, modifier: Modifier) {
-    Column(modifier.padding(vertical = 12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Coin(p, o.id)
-            Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
-                T(o.name, p.ink, size = 15f, weight = FontWeight.Medium, lines = 1)
-                T(o.by, p.mut, size = 13f, lines = 1)
-            }
-            Column(horizontalAlignment = Alignment.End) {
-                T(signed(o.result), if (o.result < 0) p.down else p.up, size = 15f, weight = FontWeight.Medium)
-                T(price(o.now), p.mut, size = 13f)
-            }
-        }
-        Rail(p, o, Modifier.padding(start = 46.dp, top = 8.dp))
-    }
-}
+private fun PositionRow(p: Palette, o: Position, modifier: Modifier, go: (() -> Unit)? = null) =
+    RowOf(p, o.name, o.by, signed(o.result), if (o.result < 0) p.down else p.up, price(o.now), coin = o.id, arrow = true, modifier = modifier, go = go)
 
 @Composable
 fun Coin(p: Palette, id: String) {
     Box(Modifier.size(36.dp).clip(CircleShape).background(p.soft), contentAlignment = Alignment.Center) { T(id, p.ink, size = 11f, weight = FontWeight.SemiBold) }
 }
 
+/** The page over everything on the closed phone. [grip]: its head can be pulled down, and then it goes back into its row. */
 @Composable
 private fun PositionPage(
-    p: Palette, o: Position, scroll: ScrollState, modifier: Modifier, top: Dp, bottom: Dp, grip: Boolean,
-    onBack: () -> Unit, onPull: (Float) -> Unit = {}, onLet: (Float, Float) -> Unit = { _, _ -> }, onCatch: () -> Unit = {}, onFull: (Rect?) -> Unit = {},
+    p: Palette, o: Position, scroll: ScrollState, modifier: Modifier, inset: PaddingValues, grip: Boolean,
+    onBack: () -> Unit, onFind: () -> Unit, onPull: (Float) -> Unit = {}, onLet: (Float, Float) -> Unit = { _, _ -> }, onCatch: () -> Unit = {}, onFull: (Rect?) -> Unit = {},
 ) {
-    var far by remember { mutableFloatStateOf(1f) }
-    LaunchedEffect(o.id) { if (o.candles.isEmpty()) Live.want(o.id) }
+    val far = with(LocalDensity.current) { 120.dp.toPx() }
     val drag = rememberDraggableState { onPull(it) }
-    Column(
-        modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { onCatch() }.verticalScroll(scroll)
-            .padding(start = 12.dp, end = 16.dp, top = top, bottom = bottom + 40.dp),
-    ) {
-        Column(
-            Modifier.fillMaxWidth().drawBehind { far = 120.dp.toPx() }.draggable(drag, Orientation.Vertical, enabled = grip, onDragStopped = { v -> onLet(v, far) }),
-        ) {
-            Row(Modifier.height(60.dp), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(44.dp).clickable(interactionSource = null, indication = null) { onBack() }, contentAlignment = Alignment.Center) {
-                    Canvas(Modifier.size(22.dp)) {
-                        val u = size.width / 24f
-                        val path = Path().apply {
-                            moveTo(15 * u, 5 * u)
-                            lineTo(8 * u, 12 * u)
-                            lineTo(15 * u, 19 * u)
-                        }
-                        drawPath(path, p.ink, style = Stroke(1.9f * u, cap = StrokeCap.Round, join = StrokeJoin.Round))
-                    }
-                }
-                Coin(p, o.id)
-                Spacer(Modifier.width(9.dp))
-                T(o.name, p.ink, size = 17f, weight = FontWeight.SemiBold, lines = 1)
-            }
-            T(if (o.short) "Result now \u00b7 short: it earns when the price falls" else "Result now \u00b7 long: it earns when the price rises", p.mut, Modifier.padding(start = 4.dp), 14f)
-            Row(Modifier.padding(start = 4.dp, bottom = 14.dp), verticalAlignment = Alignment.Bottom) {
-                T(signed(o.result), if (o.result < 0) p.down else p.up, size = HERO, weight = FontWeight.SemiBold, tight = -0.04f, height = 1.12f)
-                T("USDT", p.mut, Modifier.padding(start = 7.dp, bottom = 7.dp), 15f, FontWeight.Medium)
-            }
+    val held = Modifier.draggable(drag, Orientation.Vertical, enabled = grip, onDragStopped = { v -> onLet(v, far) })
+    Box(modifier.fillMaxSize().clickable(interactionSource = null, indication = null) { onCatch() }) {
+        OnePage(inset, scroll, false) {
+            Box(held) { PositionFigure(p, o) }
+            PositionBody(p, o, onFull)
         }
-        val place = remember { arrayOfNulls<Rect>(1) }
-        Card(p, Modifier.onGloballyPositioned { place[0] = it.boundsInRoot() }.spread { onFull(place[0]) }) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                T(if (o.stop != null || o.target != null) "Price, and where it closes" else "Price", p.ink, Modifier.weight(1f), 15f, FontWeight.SemiBold)
-                Sign(p, "Fill the screen", FULL) { onFull(place[0]) }
-            }
-            T("4-hour candles: hollow rose, filled fell", p.mut, Modifier.padding(top = 8.dp, bottom = 8.dp), 14f)
-            val list = o.candles.ifEmpty { Live.candles[o.id] }
-            if (list.isNullOrEmpty()) {
-                Box(Modifier.fillMaxWidth().height(268.dp), contentAlignment = Alignment.Center) {
-                    T(if (list == null) "Reading the prices" else "There are no prices for ${o.name} here.", p.mut, size = 14f, align = TextAlign.Center)
-                }
-            } else {
-                Candles(p, o, list)
-            }
-        }
-        Spacer(Modifier.height(12.dp))
-        Card(p) {
-            Fact(p, "Worth now", "${num(o.worth)} USDT")
-            Fact(p, "Amount", "${amount(o.qty)} ${o.id}")
-            Fact(p, if (o.short) "Sold at" else "Bought at", price(o.entry))
-            if (o.stop != null) Fact(p, "Stop", price(o.stop))      // (no row says "none": the server does not send every order that lies at the exchange)
-            if (o.target != null) Fact(p, "Target", price(o.target))
-            if (o.why.isNotEmpty()) T(o.why, p.mut, Modifier.padding(top = 8.dp), 14f)
-        }
-        Live.home?.canPos?.get(o.id)?.let { (can, note) ->
-            Spacer(Modifier.height(14.dp))
-            Doing(p, can, note)
-        }
+        TopBar(p, inset.calculateTopPadding(), o.name, modifier = held, onLeft = onBack, onFind = onFind)
+    }
+}
+
+/** What it earns now, and where it stands between its stop and its target. */
+@Composable
+private fun PositionFigure(p: Palette, o: Position) {
+    Figure(p, "Result now", signed(o.result), "USDT", if (o.result < 0) p.down else p.up) {
+        Tx(Ty.TEXT, if (o.short) "Short: it earns when the price falls" else "Long: it earns when the price rises", p.mut, align = TextAlign.Center)
     }
 }
 
 @Composable
-fun Fact(p: Palette, a: String, b: String) {
-    if (b.length > 10 && (a.length + b.length) * LocalDensity.current.fontScale > 32) return Column(Modifier.fillMaxWidth().padding(vertical = 9.dp)) { Named(p, a, b, p.ink, 15f, room = 0) }
-    Row(Modifier.fillMaxWidth().padding(vertical = 9.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-        T(a, p.ink, size = 15f)
-        T(b, p.ink, size = 15f, weight = FontWeight.Medium)
+private fun PositionBody(p: Palette, o: Position, onFull: (Rect?) -> Unit) {
+    LaunchedEffect(o.id) { if (o.candles.isEmpty()) Live.want(o.id) }
+    val place = remember { arrayOfNulls<Rect>(1) }
+    Sheet(p, Modifier.onGloballyPositioned { place[0] = it.boundsInRoot() }.spread { onFull(place[0]) }) {
+        CardTitle(p, if (o.stop != null || o.target != null) "Price, and where it closes" else "Price") { EndSign(p, "grow", "Fill the screen") { onFull(place[0]) } }
+        Tx(Ty.TEXT, "4-hour candles: hollow rose, filled fell", p.mut, Modifier.padding(top = 2.dp, bottom = Std.TITLE))
+        val list = o.candles.ifEmpty { Live.candles[o.id] }
+        if (list.isNullOrEmpty()) {
+            Box(Modifier.fillMaxWidth().height(268.dp), contentAlignment = Alignment.Center) {
+                Tx(Ty.TEXT, if (list == null) "Reading the prices" else "There are no prices for ${o.name} here.", p.mut, align = TextAlign.Center)
+            }
+        } else {
+            Candles(p, o, list)
+        }
+        if (o.target != null) Rail(p, o, Modifier.padding(top = Std.TITLE))
     }
+    Spacer(Modifier.height(Std.GAP))
+    RowCard(p, foot = o.why) {
+        val rows = listOfNotNull(
+            "Worth now" to "${num(o.worth)} USDT", "Amount" to "${amount(o.qty)} ${o.id}", (if (o.short) "Sold at" else "Bought at") to price(o.entry),
+            o.stop?.let { "Stop" to price(it) }, o.target?.let { "Target" to price(it) },      // (no row says "none": the server does not send every order that lies at the exchange)
+        )
+        rows.forEachIndexed { i, (k, v) ->
+            if (i > 0) Rule(p)
+            RowOf(p, k, value = v)
+        }
+    }
+    Spacer(Modifier.height(Std.GAP))
+    Live.home?.canPos?.get(o.id)?.let { (can, note) -> Doing(p, can, note) }
+}
+
+/** A name and its value on a card that asks for his yes. */
+@Composable
+fun Fact(p: Palette, a: String, b: String, first: Boolean = false) {
+    if (!first) Rule(p)
+    RowOf(p, a, value = b)
 }

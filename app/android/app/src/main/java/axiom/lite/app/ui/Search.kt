@@ -5,26 +5,24 @@ import android.content.ClipboardManager
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,41 +35,15 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.PlatformTextInputMethodRequest
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Found
 import axiom.lite.app.core.Pages
-
-/** The lens at the top: it finds every page, every bot and every explanation, and for the rest it names the command in Telegram. */
-@Composable
-fun Lens(p: Palette, modifier: Modifier, tap: () -> Unit) {
-    val view = LocalView.current
-    Box(
-        modifier.size(46.dp).clickable(interactionSource = null, indication = null) {
-            Knock.tap(view)
-            tap()
-        }.semantics { contentDescription = "Search" },
-        contentAlignment = Alignment.Center,
-    ) {
-        Canvas(Modifier.size(22.dp)) {
-            val u = size.width / 24f
-            drawCircle(p.ink, 6.2f * u, Offset(10.5f * u, 10.5f * u), style = Stroke(1.9f * u))
-            drawLine(p.ink, Offset(15.2f * u, 15.2f * u), Offset(20 * u, 20 * u), 1.9f * u, StrokeCap.Round)
-        }
-    }
-}
 
 /** What fits the words, the best first: in the title before elsewhere, what the app can show before what only Telegram can do. */
 internal fun fitting(all: List<Found>, asked: String): List<Found> {
@@ -101,24 +73,29 @@ internal fun Unlearned(content: @Composable () -> Unit) = InterceptPlatformTextI
     content = content,
 )
 
-/** Over everything: the question, what fits, and the page he opens from it. With nothing typed it lists how everything works. */
+/**
+ * Over everything: the question, what fits, and the page he opens from it. With nothing typed it lists how everything works. On the open phone the list stays on the left and
+ * what he opens stands on the right. [start]: a page from the menu or from Home; then back leads there, not to the question.
+ */
 @Composable
-fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit, home: () -> Unit, close: () -> Unit) {
+fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, settings: () -> Unit, home: () -> Unit, close: () -> Unit) {
     var asked by rememberSaveable { mutableStateOf("") }
-    var path by rememberSaveable { mutableStateOf(start) }      // (from Home it opens with a page: then back leads home, not to the question)
+    var path by rememberSaveable { mutableStateOf(start) }
     var copied by remember { mutableStateOf("") }
     val open = path.substringAfterLast('|')
     val field = remember { FocusRequester() }
     val focus = LocalFocusManager.current
     val scrolls = remember { HashMap<String, ScrollState>() }
+    fun scroll(k: String) = scrolls.getOrPut(k) { ScrollState(0) }
     val clip = LocalContext.current.getSystemService(ClipboardManager::class.java)
     val own = remember {      // what only the app itself has
         listOf(
-            Triple("Settings", "of this phone", "notifications version update disconnect pictures screen"), Triple("Notifications", "in Settings", "messages sound allow"), Triple("Update the app", "in Settings", "version new"),
-            Triple("Check this phone", "in Settings", "test smooth works"), Triple("Disconnect this phone", "in Settings", "remove forget"),
+            Triple("App settings", "of this phone", "notifications version update disconnect pictures screen dark light"), Triple("Notifications", "in App settings", "messages sound allow"),
+            Triple("Update the app", "in App settings", "version new"), Triple("Check this phone", "in App settings", "test smooth works"), Triple("Disconnect this phone", "in App settings", "remove forget"),
         ).map { Found(it.first, it.second, SETTINGS_KEY, it.third) }
     }
     val hits = remember(asked, Pages.find) { fitting(Pages.find.map { onHome(it) } + own, asked) }
+    val listed = start.isEmpty()      // the question lies under the pages
     fun go(k: String) {
         focus.clearFocus()
         if (k == SETTINGS_KEY) {
@@ -130,85 +107,90 @@ fun Search(p: Palette, inset: PaddingValues, start: String, settings: () -> Unit
             path = if (path.isEmpty()) k else "$path|$k"
         }
     }
-    LaunchedEffect(open) { Pages.look(setOf(Pages.FIND, "learn", open).filter { it.isNotEmpty() }.toSet()) }
+    val steps = path.split('|').filter { it.isNotEmpty() }
+    // open phone: what was opened stands right of what it was opened from
+    val left = if (steps.size < 2) (if (listed) "" else open) else steps[steps.size - 2]
+    val right = if (steps.size < 2 && !listed) "" else open
+    LaunchedEffect(open, wide, left, Pages.pages[left]) { Pages.look(setOf(Pages.FIND, "learn", open, if (wide) left else "", if (wide && right.isEmpty()) firstOf(Pages.pages[left]) else "").filter { it.isNotEmpty() }.toSet()) }
     LaunchedEffect(Unit) { if (path.isEmpty()) field.requestFocus() }
     fun back() {
-        if (path.isEmpty() || start.isNotEmpty() && '|' !in path) close() else path = path.substringBeforeLast('|', "")
+        if (path.isEmpty() || !listed && '|' !in path) close() else path = path.substringBeforeLast('|', "")
     }
     BackHandler { back() }
 
-    Box(Modifier.fillMaxSize().background(p.bg).clickable(interactionSource = null, indication = null) {}, contentAlignment = Alignment.TopCenter) {
-        Turning(open, if (path.isEmpty()) 0 else path.count { it == '|' } + 1, Modifier.fillMaxSize()) { k ->
-            Column(
-                Modifier.fillMaxSize().imePadding().verticalScroll(scrolls.getOrPut(k) { ScrollState(0) })
-                    .padding(start = 16.dp, end = 16.dp, top = inset.calculateTopPadding() + (if (k.isEmpty()) 76 else 18).dp, bottom = inset.calculateBottomPadding() + 40.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Column(Modifier.widthIn(max = 560.dp)) {
-                    if (k.isNotEmpty()) {
-                        Title(p, Pages.pages[k]?.title ?: "") { back() }
-                        PageBody(p, k, Pages.pages[k], null) { go(it) }
-                    } else if (asked.isBlank()) {
-                        T("How everything works", p.ink, Modifier.padding(start = 2.dp, bottom = 12.dp), 20f, FontWeight.SemiBold)
-                        PageBody(p, "learn", Pages.pages["learn"], null) { go(it) }
-                    } else if (hits.isEmpty()) {
-                        T("Nothing has that name", p.ink, size = 15f, weight = FontWeight.SemiBold)
-                        T("Try another word, or ask Axiom in Telegram: /help and the word.", p.mut, Modifier.padding(top = 4.dp), 14f)
-                    } else {
-                        Card(p, Modifier.fillMaxWidth(), PaddingValues(horizontal = 16.dp, vertical = 4.dp)) {
-                            hits.forEachIndexed { i, f ->
-                                if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
-                                val command = f.go.isEmpty()
-                                Row(
-                                    Modifier.fillMaxWidth().clickable(interactionSource = null, indication = null) {
-                                        if (command) {
-                                            clip.setPrimaryClip(ClipData.newPlainText("Axiom", f.title))
-                                            copied = f.title
-                                        } else {
-                                            go(f.go)
-                                        }
-                                    }.heightIn(min = 54.dp).padding(vertical = 10.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    Column(Modifier.weight(1f)) {
-                                        T(f.title, p.ink, size = 15f, weight = FontWeight.Medium)
-                                        if (f.under.isNotEmpty()) T(f.under, p.mut, Modifier.padding(top = 1.dp), 13f)
-                                    }
-                                    T(if (!command) "\u203a" else if (copied == f.title) "copied" else "in Telegram", if (command) p.acc else p.mut, Modifier.padding(start = 10.dp), if (command) 13f else 20f)
-                                }
+    val list: @Composable ColumnScope.() -> Unit = {
+        Row(Modifier.fillMaxWidth().height(Std.TOUCH).pill(p.soft, 14.dp).padding(start = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f)) {
+                if (asked.isEmpty()) Tx(Ty.TEXT, "A word, a page or a bot", p.mut, lines = 1)
+                Unlearned {
+                    BasicTextField(
+                        asked, { asked = it.take(60) }, Modifier.fillMaxWidth().focusRequester(field), textStyle = style(p.ink, 15f, height = 20f / 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
+                        keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+                    )
+                }
+            }
+            Box(Modifier.size(Std.TOUCH).touch(p, if (asked.isEmpty()) "Search" else "Empty the field", round = 24.dp) { if (asked.isEmpty()) field.requestFocus() else asked = "" }, contentAlignment = Alignment.Center) {
+                SignOf(if (asked.isEmpty()) "search" else "close", p.mut, ink = true)
+            }
+        }
+        Spacer(Modifier.height(Std.GAP))
+        if (asked.isBlank()) {
+            PageBody(p, "learn", Pages.pages["learn"], lit = right, go = ::go)
+        } else if (hits.isEmpty()) {
+            Sheet(p) {
+                CardTitle(p, "Nothing has that name")
+                Tx(Ty.TEXT, "Try another word, or ask Axiom in Telegram: /help and the word.", p.mut, Modifier.padding(top = 2.dp))
+            }
+        } else {
+            val told = hits.any { it.go.isEmpty() }
+            RowCard(p, foot = if (told) "\u201cIn Telegram\u201d: only the chat has it. A touch copies the command; paste it in the chat with your Axiom." else "") {
+                hits.forEachIndexed { i, f ->
+                    if (i > 0) Rule(p)
+                    val command = f.go.isEmpty()
+                    RowOf(p, f.title, f.under, if (!command) "" else if (copied == f.title) "Copied" else "In Telegram", p.acc, arrows = true, arrow = !command, lit = wide && !command && f.go == right, go = {
+                        if (command) {
+                            clip.setPrimaryClip(ClipData.newPlainText("Axiom", f.title))
+                            copied = f.title
+                        } else {
+                            go(f.go)
+                        }
+                    })
+                }
+            }
+        }
+        Spacer(Modifier.height(Std.GAP))
+    }
+
+    Box(Modifier.fillMaxSize().background(p.bg).clickable(interactionSource = null, indication = null) {}.imePadding()) {
+        if (wide && left.isEmpty()) {      // the question, and beside it what he opened from it
+            Row(Modifier.fillMaxSize()) {
+                Half(true, inset, scroll(""), false, content = list)
+                Turning(right, steps.size, Modifier.weight(1f).fillMaxHeight()) { k ->
+                    Row(Modifier.fillMaxSize()) {
+                        Half(false, inset, scroll(k.ifEmpty { "-" }), false) {
+                            if (k.isEmpty()) Sheet(p) {
+                                CardTitle(p, "Everything is here")
+                                Tx(Ty.TEXT, "Type a word: pages, bots, settings, and what each thing means. What you open stands on this side.", p.mut, Modifier.padding(top = 2.dp))
+                            } else {
+                                ColTitle(p, Pages.pages[k]?.title.orEmpty(), null)
+                                PageBody(p, k, Pages.pages[k], go = ::go)
                             }
                         }
-                        Spacer(Modifier.height(10.dp))
-                        if (hits.any { it.go.isEmpty() }) T("\u201cIn Telegram\u201d: only the chat has it. A touch copies the command; paste it in the chat with your Axiom.", p.mut, size = 13f)
                     }
                 }
             }
-        }
-        // the question stays at the top while the answers scroll
-        if (path.isEmpty()) {
-            Box(Modifier.fillMaxWidth().background(p.bg).padding(top = inset.calculateTopPadding() + 12.dp, bottom = 10.dp, start = 16.dp, end = 16.dp), contentAlignment = Alignment.Center) {
-                Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().height(48.dp).pill(p.soft, 14.dp).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.weight(1f)) {
-                        if (asked.isEmpty()) T("Search: a word or a bot", p.mut, size = 15f, lines = 1)
-                        Unlearned {
-                            BasicTextField(
-                                asked, { asked = it.take(60) }, Modifier.fillMaxWidth().focusRequester(field), textStyle = style(p.ink, 15f), cursorBrush = SolidColor(p.acc), singleLine = true,
-                                keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-                            )
-                        }
-                    }
-                    Box(
-                        Modifier.size(48.dp).clickable(interactionSource = null, indication = null) { if (asked.isEmpty()) close() else asked = "" }.semantics { contentDescription = if (asked.isEmpty()) "Close" else "Empty the field" },
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Canvas(Modifier.size(16.dp)) {
-                            drawLine(p.mut, Offset(0f, 0f), Offset(size.width, size.height), 1.9.dp.toPx(), StrokeCap.Round)
-                            drawLine(p.mut, Offset(size.width, 0f), Offset(0f, size.height), 1.9.dp.toPx(), StrokeCap.Round)
-                        }
-                    }
-                }
+        } else if (wide) {
+            Turning(left, steps.size, Modifier.fillMaxSize()) { k -> if (k.isNotEmpty()) Halves(p, inset, k, right, steps.size, false, ::scroll, if (right.isEmpty()) null else ({ back() }), go = ::go) }
+        } else {
+            Turning(open, steps.size, Modifier.fillMaxSize()) { k ->
+                OnePage(inset, scroll(k), false) { if (k.isEmpty()) list() else PageBody(p, k, Pages.pages[k], go = ::go) }
             }
         }
+        val named = if (wide) left else open
+        TopBar(p, inset.calculateTopPadding(), if (named.isEmpty()) "Search" else Pages.pages[named]?.title.orEmpty(), onLeft = { if (wide && named.isEmpty()) close() else back() }, onFind = if (named.isEmpty()) null else ({
+            path = ""
+            asked = ""
+        }))
     }
 }
 

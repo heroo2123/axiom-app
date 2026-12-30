@@ -12,17 +12,23 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.draggable
+import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -33,13 +39,16 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -50,37 +59,41 @@ import axiom.lite.app.core.Api
 import axiom.lite.app.core.Can
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
+import java.net.URI
+import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.net.URI
-import java.util.UUID
 
-/** The buttons for what can be done here. Each leads to a card first; nothing happens by touching one. [his]: this page came after his finger, so a button of it may copy a text or open the browser. */
+/** What was done a moment ago is on its way: the old buttons are not offered again. */
+private fun waits(late: Boolean) = late || Live.behind || Acts.running
+
+/** The one blue button of a page. It leads to a card first, like every other. */
 @Composable
-fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, late: Boolean = false, first: Boolean = false) {
+internal fun Main(p: Palette, can: Can, late: Boolean = false) {
+    val here = LocalContext.current
+    if (waits(late)) Press(p, "Updating\u2026", quiet = true, on = false) { } else Press(p, can.words) { tapped(here, can, false) }
+}
+
+/** What can be done here: rows with a sign, what stops something apart from them at the end. Each leads to a card first; nothing happens by touching one. [his]: this page came after his finger, so a button of it may copy a text or open the browser; it lies on a sheet, where buttons are plainer than rows. */
+@Composable
+fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, late: Boolean = false) {
     if (can.isEmpty() && note.isEmpty()) return
-    if (can.isNotEmpty() && !his && (late || Live.behind || Acts.running)) {      // something was done a moment ago: the old buttons are not offered again
+    val here = LocalContext.current
+    if (note.isNotEmpty()) Tx(Ty.NOTE, note, p.mut, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
+    if (can.isEmpty()) return
+    if (!his) {
+        if (!waits(late)) return Actions(p, can) { tapped(here, it, false) }
         Press(p, "Updating\u2026", quiet = true, on = false) { }
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(Std.GAP))
         return
     }
-    val here = LocalContext.current
-    if (note.isNotEmpty()) T(note, p.mut, Modifier.fillMaxWidth().padding(bottom = 10.dp), 14f, align = TextAlign.Center)
-    if (can.size > 3) {      // many ways to begin: two beside each other and equally high, one that is left over as wide as both
-        can.chunked(2).forEach { two ->
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                two.forEach { c -> Box(Modifier.weight(1f).fillMaxHeight()) { Press(p, c.words, quiet = true, red = c.red, modifier = Modifier.fillMaxHeight()) { tapped(here, c, his) } } }
-            }
-            Spacer(Modifier.height(8.dp))
+    (if (can.size > 3) can.chunked(2) else can.map { listOf(it) }).forEach { two ->      // many: two beside each other and equally high, one that is left over as wide as both
+        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            two.forEach { c -> Box(Modifier.weight(1f).fillMaxHeight()) { Press(p, c.words, quiet = true, red = c.red, modifier = Modifier.fillMaxHeight()) { tapped(here, c, true) } } }
         }
-    } else {
-        can.forEach {
-            Press(p, it.words, quiet = !(first && it === can[0]), red = it.red) { tapped(here, it, his) }
-            Spacer(Modifier.height(8.dp))
-        }
+        Spacer(Modifier.height(8.dp))
     }
-    Spacer(Modifier.height(4.dp))
 }
 
 /** Two things the phone does by itself, only on a page that his finger opened: a text into the clipboard (marked as private, so Android does not show it), and a page of the web into his browser. */
@@ -155,13 +168,15 @@ internal fun openTelegram(c: Context) {
     runCatching { c.startActivity(app) }.onFailure { runCatching { c.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://t.me/$name")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } }
 }
 
-/** Over everything, from below: the card, his finger, and what came of it. */
+/** Over everything, from below: the card, his finger, and what came of it. It goes away with a pull down at its top, a touch beside it, and Android's back. */
 @Composable
 fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
     val step = Acts.step
     if (step == Acts.Step.REST) return
     val view = LocalView.current
+    val scope = rememberCoroutineScope()
     val up = remember { Animatable(if (moves) 0f else 1f) }
+    val pull = remember { Animatable(0f) }
     LaunchedEffect(Unit) { up.animateTo(1f, Springs.sheet()) }
     DisposableEffect(Unit) {      // no other app may draw over a card, and no touch through another window counts
         a.guard(true)
@@ -176,55 +191,67 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
             roll.animateScrollTo(roll.maxValue)
         }
     }
-    BackHandler { Acts.close() }
+    fun leave() {
+        scope.launch {
+            up.animateTo(0f, Std.move())
+            Acts.close()
+        }
+    }
+    BackHandler { leave() }
+    val drag = rememberDraggableState { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } }
+    val far = with(LocalDensity.current) { 90.dp.toPx() }
     Box(
-        Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = 0.6f)).clickable(interactionSource = null, indication = null) { if (step != Acts.Step.SENT) Acts.close() },
+        Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).clickable(interactionSource = null, indication = null) { if (step != Acts.Step.SENT) leave() },
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
-            Modifier.widthIn(max = 460.dp).fillMaxWidth().graphicsLayer { translationY = (1f - up.value) * 120.dp.toPx() }
-                .clip(RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)).background(p.card).clickable(interactionSource = null, indication = null) { }
-                .verticalScroll(roll).padding(start = 20.dp, end = 20.dp, top = 24.dp, bottom = inset.calculateBottomPadding() + 20.dp),
+            Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(top = inset.calculateTopPadding() + 24.dp).graphicsLayer { translationY = (1f - up.value) * 120.dp.toPx() + pull.value }
+                .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(p.card).clickable(interactionSource = null, indication = null) { },
         ) {
-            when (step) {
-                Acts.Step.REST -> Unit
-                Acts.Step.MAKING -> Said(p, "One moment", "Axiom looks at how things stand now.")
-                Acts.Step.OFFER -> {
-                    Said(
-                        p, "Shall your finger be the yes?",
-                        Acts.words.ifEmpty { "Then you touch the sensor on each card, and it is done at once. Telegram tells you each time." } +
-                            "\n\nOnly your finger counts, not the phone's PIN. You allow it once in Telegram.",
-                    )
-                    Press(p, "Use my finger") { Acts.allow(a) }
-                    Spacer(Modifier.height(8.dp))
-                    Press(p, "Say yes in Telegram each time", quiet = true) { Acts.telegram(a) }
-                }
-                Acts.Step.ALLOW -> {
-                    Said(p, "One yes in Telegram", "Axiom has just asked you there whether your finger on this phone may count. Tap Yes, then come back.")
-                    Press(p, "Open Telegram") { openTelegram(a) }
-                }
-                Acts.Step.CARD -> CardOf(a, p)
-                Acts.Step.SENT -> Said(p, "Axiom is at it", "It looks once more whether everything is as the card says, then it does it.")
-                Acts.Step.TELEGRAM -> {
-                    Said(p, "Your \u2705 in Telegram", "The card is in your chat with Axiom, for five minutes. What came of it stands here then.")
-                    Press(p, "Open Telegram") { openTelegram(a) }
-                }
-                Acts.Step.END -> if (Acts.page != null) Private(p) else {
-                    Said(
-                        p, when (Acts.ending) {
-                            "done" -> "Done"
-                            "part" -> "Only partly done"
-                            "unknown" -> "Not certain"
-                            "told" -> "Axiom\u2019s answer"
-                            "alarm" -> "This is not your phone's key"
-                            else -> "Not done"
-                        }, plain(Acts.words),
-                    )
-                    if (Acts.chat) {
-                        Press(p, "Open Telegram") { openTelegram(a) }
-                        Spacer(Modifier.height(8.dp))
+            Box(
+                Modifier.fillMaxWidth().height(28.dp).draggable(drag, Orientation.Vertical, enabled = step != Acts.Step.SENT, onDragStopped = { v -> if (pull.value > far || v > 1500f) leave() else scope.launch { pull.animateTo(0f, Springs.page()) } }),
+                contentAlignment = Alignment.Center,
+            ) { Box(Modifier.size(36.dp, 4.dp).pill(p.line, 2.dp)) }
+            Column(Modifier.weight(1f, fill = false).verticalScroll(roll).padding(start = Std.INNER, end = Std.INNER, top = 4.dp, bottom = inset.calculateBottomPadding() + Std.INNER)) {
+                when (step) {
+                    Acts.Step.REST -> Unit
+                    Acts.Step.MAKING -> Said(p, "One moment", "Axiom looks at how things stand now.")
+                    Acts.Step.OFFER -> {
+                        Said(
+                            p, "Shall your finger be the yes?",
+                            Acts.words.ifEmpty { "Then you touch the sensor on each card, and it is done at once. Telegram tells you each time." } +
+                                "\n\nOnly your finger counts, not the phone's PIN. You allow it once in Telegram.",
+                        )
+                        Press(p, "Use my finger") { Acts.allow(a) }
+                        Spacer(Modifier.height(Std.GAP))
+                        Press(p, "Say yes in Telegram each time", quiet = true) { Acts.telegram(a) }
                     }
-                    Press(p, "Close", quiet = true) { Acts.close() }
+                    Acts.Step.ALLOW -> {
+                        Said(p, "One yes in Telegram", "Axiom has just asked you there whether your finger on this phone may count. Tap Yes, then come back.")
+                        Press(p, "Open Telegram") { openTelegram(a) }
+                    }
+                    Acts.Step.CARD -> CardOf(a, p)
+                    Acts.Step.SENT -> Said(p, "Axiom is at it", "It looks once more whether everything is as the card says, then it does it.", busy = true)
+                    Acts.Step.TELEGRAM -> {
+                        Said(p, "Your yes in Telegram", "The card is in your chat with Axiom, for five minutes. What came of it stands here then.")
+                        Press(p, "Open Telegram") { openTelegram(a) }
+                    }
+                    Acts.Step.END -> if (Acts.page != null) Private(p) else {
+                        val (title, sign) = when (Acts.ending) {
+                            "done" -> "Done" to "ok"
+                            "part" -> "Only partly done" to "info"
+                            "unknown" -> "Not certain" to "info"
+                            "told" -> "Axiom\u2019s answer" to ""
+                            "alarm" -> "This is not your phone's key" to "close"
+                            else -> "Not done" to "close"
+                        }
+                        Said(p, title, plain(Acts.words), sign)
+                        if (Acts.chat) {
+                            Press(p, "Open Telegram") { openTelegram(a) }
+                            Spacer(Modifier.height(Std.GAP))
+                        }
+                        Press(p, "Close", quiet = true) { Acts.close() }
+                    }
                 }
             }
         }
@@ -235,19 +262,33 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
 @Composable
 private fun Private(p: Palette) {
     val page = Acts.page ?: return
-    T(page.title, p.ink, Modifier.padding(bottom = 12.dp), 22f, FontWeight.SemiBold, tight = -0.015f, height = 1.25f)
-    page.blocks.forEach {
-        BlockCard(p, it, whole = true) { }
-        Spacer(Modifier.height(12.dp))
+    Tx(Ty.TITLE, page.title, p.ink, Modifier.fillMaxWidth().padding(bottom = 4.dp), TextAlign.Center)
+    page.blocks.forEachIndexed { i, it ->      // (a card on a card would only be a second edge: here a line parts them)
+        if (i > 0) Rule(p)
+        Column(Modifier.fillMaxWidth().layout { m, c ->      // the margin of the sheet is the margin of the card
+            val out = Std.INNER.roundToPx()
+            val b = m.measure(c.copy(minWidth = c.maxWidth + 2 * out, maxWidth = c.maxWidth + 2 * out))
+            layout(c.maxWidth, b.height) { b.place(-out, 0) }
+        }) { BlockCard(p, it, whole = true) { } }
     }
+    Spacer(Modifier.height(Std.GAP))
     Doing(p, page.can, his = true)
     Press(p, "Close", quiet = true) { Acts.close() }
 }
 
+/** A title in the middle, its sentence under it, and over it the sign of how it went. [busy]: Axiom's own sign swings. */
 @Composable
-private fun Said(p: Palette, title: String, words: String) {
-    T(title, p.ink, size = 22f, weight = FontWeight.SemiBold, tight = -0.015f, height = 1.25f)
-    T(words, p.mut, Modifier.padding(top = 8.dp, bottom = 20.dp), 15f)
+private fun Said(p: Palette, title: String, words: String, sign: String = "", busy: Boolean = false) {
+    Column(Modifier.fillMaxWidth().padding(bottom = Std.INNER), horizontalAlignment = Alignment.CenterHorizontally) {
+        if (busy) Plumb(p, 40, busy = true)
+        if (sign.isNotEmpty()) {
+            val c = if (sign == "ok") p.up else if (sign == "close") p.down else p.acc
+            Box(Modifier.size(48.dp).pill(c.copy(alpha = 0.16f), 24.dp), contentAlignment = Alignment.Center) { SignOf(sign, c) }
+        }
+        if (busy || sign.isNotEmpty()) Spacer(Modifier.height(Std.GAP))
+        Tx(Ty.TITLE, title, p.ink, align = TextAlign.Center)
+        Tx(Ty.TEXT, words, p.mut, Modifier.padding(top = 4.dp), if (words.length > 160) TextAlign.Start else TextAlign.Center)
+    }
 }
 
 /** What happens, on which account, with how much money, and what does not happen. The words are the server's; what is signed is the text they came in. */
@@ -263,34 +304,35 @@ private fun CardOf(a: MainActivity, p: Palette) {
         }
         Acts.old()
     }
-    T(c.place, if (c.real) p.accInk else p.ink, Modifier.pill(if (c.real) p.acc else p.soft, 9.dp).padding(horizontal = 10.dp, vertical = 5.dp), 13f, FontWeight.SemiBold)
-    T(c.title, p.ink, Modifier.padding(top = 12.dp, bottom = 8.dp), 24f, FontWeight.SemiBold, tight = -0.015f, height = 1.2f)
-    c.rows.forEach { (k, v) -> Fact(p, k, v) }
-    T(c.does, p.ink, Modifier.padding(top = 8.dp), 15f)
-    T(c.not, p.mut, Modifier.padding(top = 6.dp, bottom = 16.dp), 15f)
-    if (Acts.words.isNotEmpty()) T(Acts.words, p.down, Modifier.padding(bottom = 12.dp), 14f)
-    Press(p, c.yes, red = c.red) { Acts.yes(a) }
-    Spacer(Modifier.height(8.dp))
-    Press(p, "Cancel", quiet = true) { Acts.close() }
-    Row(Modifier.fillMaxWidth().padding(top = 12.dp)) {
-        T(if (c.finger) "Your finger is the yes." else "The \u2705 comes in Telegram.", p.mut, Modifier.weight(1f), 13f)
-        T("${left / 60}:${(left % 60).toString().padStart(2, '0')}", p.mut, size = 13f)
+    Row(Modifier.fillMaxWidth().heightIn(min = 28.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Tx(Ty.NOTE, c.place, if (c.real) p.accInk else p.ink, Modifier.pill(if (c.real) p.acc else p.soft, 14.dp).padding(horizontal = 12.dp, vertical = 5.dp), weight = FontWeight.SemiBold)
+        Tx(Ty.NOTE, "${left / 60}:${(left % 60).toString().padStart(2, '0')}", p.mut)
     }
+    Tx(Ty.LARGE, c.title, p.ink, Modifier.padding(top = Std.GAP, bottom = 4.dp))
+    c.rows.forEachIndexed { i, (k, v) -> Fact(p, k, v, i == 0) }
+    if (c.rows.isNotEmpty()) Rule(p)
+    Tx(Ty.TEXT, c.does, p.ink, Modifier.padding(top = Std.GAP))
+    Tx(Ty.TEXT, c.not, p.mut, Modifier.padding(top = 4.dp, bottom = Std.INNER))
+    if (Acts.words.isNotEmpty()) Tx(Ty.TEXT, Acts.words, p.down, Modifier.padding(bottom = Std.GAP))
+    Press(p, c.yes, red = c.red) { Acts.yes(a) }
+    Spacer(Modifier.height(Std.GAP))
+    Press(p, "Cancel", quiet = true) { Acts.close() }
+    Tx(Ty.NOTE, if (c.finger) "Your finger is the yes." else "Your yes comes in Telegram.", p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
 }
 
 /** On the page of settings: how he says yes on this phone. */
 @Composable
 fun ActCardOfSettings(p: Palette) {
     LaunchedEffect(Store.version, Acts.step) { Acts.look() }
-    Card(p) {
-        T("How you say yes", p.ink, size = 15f, weight = FontWeight.SemiBold)
-        T(
-            when (Acts.may) {
-                true -> if (Acts.way == "finger") "Your finger on a card is the yes. Telegram tells you each time." else "Your finger asks, and the \u2705 comes in Telegram: so it is set there, in /app."
-                false -> "What you do here ends with \u2705 in Telegram."
+    Sheet(p) {
+        CardTitle(p, "How you say yes")
+        Tx(
+            Ty.TEXT, when (Acts.may) {
+                true -> if (Acts.way == "finger") "Your finger on a card is the yes. Telegram tells you each time." else "Your finger asks, and the yes comes in Telegram: so it is set there, in /app."
+                false -> "What you do here ends with a yes in Telegram."
                 null -> "This app shows a card first, always. It holds no key of an exchange and cannot withdraw."
             },
-            p.mut, Modifier.padding(top = 6.dp, bottom = if (Acts.may == false) 12.dp else 0.dp), 14f,
+            p.mut, Modifier.padding(top = 2.dp, bottom = if (Acts.may == false) Std.TITLE else 0.dp),
         )
         if (Acts.may == false) Press(p, "Let my finger be the yes") { Acts.offer() }
     }

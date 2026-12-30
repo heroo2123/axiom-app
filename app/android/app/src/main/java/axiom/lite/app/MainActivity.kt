@@ -144,6 +144,12 @@ class MainActivity : ComponentActivity() {
         if (hasFocus) Clip.look(this, front = true)
     }
 
+    /** He locks it himself, from the menu. The finger opens it again. */
+    fun lockNow() {
+        words = ""
+        lock()
+    }
+
     private fun lock() {
         Vault.secret = null
         Clip.over()

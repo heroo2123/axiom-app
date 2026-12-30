@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -44,9 +45,9 @@ import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Goal
 import kotlinx.coroutines.launch
 
-/** The header, the same on both sides: menu (or back) left, the sign (or the page's title) exactly in the middle, the search right. */
+/** The header, the same on both sides: menu (or back) left, the sign (or the page's title) exactly in the middle, the search right. [middle]: what else moves in it. */
 @Composable
-fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean, modifier: Modifier = Modifier, onLeft: () -> Unit, onFind: (() -> Unit)?, middle: @Composable () -> Unit = {}) {
+fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifier: Modifier = Modifier, enter: Boolean = false, logo: Modifier = Modifier, onLeft: () -> Unit, onFind: (() -> Unit)?, middle: @Composable BoxScope.() -> Unit = {}) {
     val side = Std.PAGE - 15.dp      // the lines of a sign begin 15 inside of its 48: so they stand on the margin of the page
     Box(modifier.fillMaxWidth().background(p.bg).padding(top = inset).height(Std.HEAD)) {
         Box(Modifier.align(Alignment.CenterStart).offset(x = side).size(Std.TOUCH).touch(p, if (title == null) "Menu" else "Back", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) {
@@ -54,7 +55,7 @@ fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean, modifier: Modif
         }
         Box(Modifier.align(Alignment.Center).padding(horizontal = 64.dp), contentAlignment = Alignment.Center) {
             if (title != null) Tx(Ty.TITLE, title, p.ink, align = TextAlign.Center, lines = 1)
-            else Box(Modifier.size(Std.TOUCH).touch(p, "Menu", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) { Plumb(p, 32, busy = busy, enter = true) }
+            else Box(Modifier.size(Std.TOUCH).touch(p, "Menu", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) { Box(logo) { Plumb(p, 32, busy = busy, enter = enter) } }
         }
         middle()
         if (onFind != null) Box(Modifier.align(Alignment.CenterEnd).offset(x = -side).size(Std.TOUCH).touch(p, "Search", round = 24.dp, go = onFind), contentAlignment = Alignment.Center) { SignOf("search", p.ink) }
@@ -68,7 +69,7 @@ fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean, modifier: Modif
 @Composable
 fun SideMenu(
     p: Palette, inset: PaddingValues, name: String, state: String, stateColor: Color, groups: List<Pair<String, List<Goal>>>, at: String,
-    go: (String) -> Unit, onSettings: () -> Unit, onLock: () -> Unit, onGone: () -> Unit,
+    go: (String) -> Unit, onSettings: () -> Unit, onLock: (() -> Unit)?, onGone: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     val out = remember { Animatable(0f) }      // 0 = away, 1 = there
@@ -119,7 +120,7 @@ fun SideMenu(
             Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = inset.calculateBottomPadding() + 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Half(p, "phone", "App settings", Modifier.weight(1f)) { close(onSettings) }
-                Half(p, "lock", "Lock now", Modifier.weight(1f)) { close(onLock) }
+                if (onLock != null) Half(p, "lock", "Lock now", Modifier.weight(1f)) { close(onLock) }
             }
         }
     }

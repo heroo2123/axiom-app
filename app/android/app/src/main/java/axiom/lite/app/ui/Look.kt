@@ -6,16 +6,13 @@ import android.view.View
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredHeight
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.runtime.Composable
@@ -27,7 +24,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -112,36 +108,23 @@ fun axis(v: Double, span: Double): String {
 /** The server's words without the signs that the chat puts before them. */
 fun plain(t: String): String = t.trimStart().dropWhile { !it.isLetterOrDigit() && it !in "+-\u2212\u00b1(/\"\u201c@$" }.ifEmpty { t }
 
-/** A name and its value beside each other. When both are long the value stands under its name, so none is squeezed into a word per line. */
-@Composable
-fun Named(p: Palette, name: String, words: String, c: Color, size: Float = 14f, weight: FontWeight = FontWeight.Medium, room: Int = 34) {
-    if (words.length > 10 && (name.length + words.length) * LocalDensity.current.fontScale > room) {
-        T(name, p.mut, size = size - 1f)
-        T(words, c, size = size, weight = FontWeight.Medium)
-    } else {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            T(name, p.ink, Modifier.weight(1f), size, weight)
-            T(words, c, size = size, weight = FontWeight.Medium, align = TextAlign.End)
-        }
-    }
-}
-
 /** A long text shows its beginning; the rest comes with one touch. */
 @Composable
-fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, size: Float = 15f, lines: Int = 5) {
-    if (text.length <= lines * 48) return T(text, c, modifier, size)
+fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, ty: Ty = Ty.TEXT, lines: Int = 6) {
+    if (text.length <= lines * 48) return Tx(ty, text, c, modifier)
     var all by rememberSaveable(text) { mutableStateOf(false) }
     Column(modifier) {
-        T(text, c, size = size, lines = if (all) Int.MAX_VALUE else lines)
-        Box(Modifier.heightIn(min = 44.dp).clickable(interactionSource = null, indication = null) { all = !all }.padding(end = 24.dp), contentAlignment = Alignment.CenterStart) {
-            T(if (all) "Show less" else "Read all", p.acc, size = 14f, weight = FontWeight.Medium)
+        Tx(ty, text, c, lines = if (all) Int.MAX_VALUE else lines)
+        Box(Modifier.padding(top = 8.dp), contentAlignment = Alignment.CenterStart) {      // as high as its words; what can be touched goes 12 further
+            Box(Modifier.matchParentSize().requiredHeight(Std.TOUCH).touch(p, out = 8.dp) { all = !all })
+            Tx(Ty.ROW, if (all) "Show less" else "Read all", p.acc)
         }
     }
 }
 
 @Composable
-fun Card(p: Palette, modifier: Modifier = Modifier, pad: PaddingValues = PaddingValues(16.dp), content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(p.card).padding(pad), content = content)
+fun Card(p: Palette, modifier: Modifier = Modifier, pad: PaddingValues = PaddingValues(Std.INNER), content: @Composable ColumnScope.() -> Unit) {
+    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(Std.ROUND)).background(p.card).padding(pad), content = content)
 }
 
 fun Modifier.pill(c: Color, r: Dp = 10.dp): Modifier = this.clip(RoundedCornerShape(r)).background(c)

@@ -30,7 +30,8 @@ class Stand(val from: Double, val to: Double, val now: Double?, val marks: List<
 class Bands(val rows: List<Band>, val now: Double?) : Drawing
 class Course(val points: List<Pair<Double, Double>>, val level: Mark?, val columns: List<Pair<Double, Double>>, val column: String) : Drawing
 class Months(val rows: List<Month>) : Drawing
-class Lines(val rows: List<Line>) : Drawing
+/** [shares]: what each row earned or lost, drawn as a bar under it. */
+class Lines(val rows: List<Line>, val shares: List<Double> = emptyList()) : Drawing
 class Facts(val rows: List<Fact>) : Drawing
 class Answers(val rows: List<Pair<String, String>>) : Drawing
 
@@ -109,8 +110,8 @@ object Pages {
         made = true
         Api.scope.launch {
             val j = JSONObject(c.assets.open("pages.json").use { String(it.readBytes()) })
-            val s = readSections(j.getJSONObject("index"))
             val g = readMenu(j.getJSONObject("index"))
+            val s = readSections(j.getJSONObject("index"))
             val p = j.keys().asSequence().filter { it != "index" && it != FIND }.associateWith { readPage(j.getJSONObject(it)) }
             val f = readFind(j.getJSONObject(FIND))
             withContext(Dispatchers.Main) {
@@ -197,9 +198,13 @@ object Pages {
     }
 
     // ================================================================================ reading the answers
-    private fun readSections(j: JSONObject): List<Section> = j.getJSONArray("sections").objects().map { s ->
-        Section(s.str("name"), s.str("sign"), s.getJSONArray("pages").lists().map { it.getString(0) to it.getString(1) })
-    }.filter { it.pages.isNotEmpty() }.take(3)
+    /** What the menu names itself ("moved") stands no more in the pages of the bar. */
+    private fun readSections(j: JSONObject): List<Section> {
+        val moved = j.optJSONArray("moved")?.let { a -> (0 until a.length()).map { a.optString(it) } }.orEmpty().toSet()
+        return j.getJSONArray("sections").objects().map { s ->
+            Section(s.str("name"), s.str("sign"), s.getJSONArray("pages").lists().map { it.getString(0) to it.getString(1) }.filter { it.first !in moved })
+        }.filter { it.pages.isNotEmpty() }.take(3)
+    }
 
     private fun readMenu(j: JSONObject): List<Pair<String, List<Goal>>> = j.optJSONArray("menu")?.lists().orEmpty().map { g ->
         g.getString(0) to g.getJSONArray(1).lists().map { Goal(it.getString(0), it.getString(1), it.getString(2)) }
@@ -215,9 +220,29 @@ object Pages {
         return Page(
             j.str("key"), j.str("title"),
             h?.let { Head(it.str("caption"), it.num("value"), it.str("unit"), it.str("tone"), it.optBoolean("signed"), it.str("chip")) },
-            blocks(j.getJSONArray("blocks")),
+            joined(blocks(j.getJSONArray("blocks"))),
             cans(j.optJSONArray("do")),
         )
+    }
+
+    /** Results as bars and the same things again as rows right under them are one list: each row with its bar. */
+    internal fun joined(all: List<Block>): List<Block> {
+        val out = ArrayList<Block>()
+        var i = 0
+        while (i < all.size) {
+            val b = all[i]
+            val n = all.getOrNull(i + 1)
+            val bars = b.drawing as? Bars
+            val rows = (n?.drawing as? Lines)?.rows
+            if (bars != null && bars.zero && n != null && rows != null && n.title.isEmpty() && rows.map { it.title } == bars.rows.map { it.name }) {
+                out += Block(b.title, b.lead, listOf(b.say, n.say).filter { it.isNotEmpty() }.joinToString(" "), b.about, Lines(rows, bars.rows.map { it.value }))
+                i += 2
+            } else {
+                out += b
+                i++
+            }
+        }
+        return out
     }
 
     /** A few lines outside of a page: what Home names. */

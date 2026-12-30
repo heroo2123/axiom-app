@@ -3,19 +3,15 @@ package axiom.lite.app.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,7 +33,8 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -65,39 +62,39 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-/** One block of a page: a title, one line, the picture, one plain sentence, and behind the small i what the picture means. */
+/** One block of a page: a title, one line, the picture, one plain sentence, and behind the small sign what the picture means. [lit]: the page that stands beside this one. */
 @Composable
-fun BlockCard(p: Palette, b: Block, whole: Boolean = false, go: (String) -> Unit) {
+fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go: (String) -> Unit) {
     val d = b.drawing
     if (d is Talk) return TalkView(p, d)
-    val list = d is Lines || d is Facts || d is Answers
     val grow = remember { Animatable(if (moves) 0f else 1f) }
     LaunchedEffect(Unit) { grow.animateTo(1f, Springs.soft()) }
     var about by rememberSaveable(b.title) { mutableStateOf(false) }
-    val view = LocalView.current
-    Card(p, Modifier.fillMaxWidth(), if (list && d !is Answers && b.title.isEmpty() && b.say.isEmpty()) PaddingValues(horizontal = 16.dp, vertical = 4.dp) else PaddingValues(16.dp)) {
-        if (b.title.isNotEmpty() || b.about.isNotEmpty()) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                T(b.title, p.ink, Modifier.weight(1f), 15f, FontWeight.SemiBold)
-                if (b.about.isNotEmpty()) {
-                    Box(
-                        Modifier.size(48.dp, 44.dp).clickable(interactionSource = null, indication = null) {
-                            Knock.tap(view)
-                            about = !about
-                        }.semantics { contentDescription = "What this shows" },
-                        contentAlignment = Alignment.CenterEnd,
-                    ) {
-                        Box(Modifier.size(22.dp).clip(CircleShape).background(if (about) p.acc else p.soft), contentAlignment = Alignment.Center) { T("i", if (about) p.accInk else p.mut, size = 13f, weight = FontWeight.SemiBold) }
-                    }
+    val signs: (@Composable () -> Unit)? = if (b.about.isEmpty()) null else ({ EndSign(p, "info", "What this shows", about) { about = !about } })
+    if (d is Lines || d is Facts) {
+        RowCard(p, b.title, b.lead, b.say, signs, if (about) b.about else "") {
+            if (d is Lines) {
+                val arrows = d.rows.any { it.go.isNotEmpty() }
+                d.rows.forEachIndexed { i, r -> LineRow(p, r, i > 0, arrows, lit, if (i < d.shares.size) i to d.shares else null, go) }
+            } else if (d is Facts) {
+                val scale = LocalDensity.current.fontScale
+                val below = d.rows.count { it.words.length * scale > Std.LONG } * 2 > d.rows.size      // one way for all rows of a card
+                d.rows.forEachIndexed { i, f ->
+                    if (i > 0) Rule(p)
+                    RowOf(p, f.name, f.under, f.words, hue(p, f.tone, p.ink), below = below)
                 }
             }
         }
-        if (about) T(b.about, p.ink, Modifier.padding(top = 2.dp, bottom = 10.dp).fillMaxWidth().pill(p.soft, 12.dp).padding(horizontal = 12.dp, vertical = 10.dp), 14f)
-        if (b.lead.isNotEmpty()) T(b.lead, p.ink, Modifier.padding(top = 2.dp, bottom = 10.dp), 14f)
+        return
+    }
+    val titled = b.title.isNotEmpty() || signs != null
+    Sheet(p) {
+        if (titled) CardTitle(p, b.title, signs)
+        if (b.lead.isNotEmpty()) Tx(Ty.TEXT, b.lead, p.mut, Modifier.padding(top = if (titled) 2.dp else 0.dp))
+        if (about) About(p, b.about)
         if (d != null) {
-            val spoken = if (list || d is Bars) Modifier else Modifier.semantics { contentDescription = "Picture. ${b.lead}. ${b.say}" }
-            val near = b.title.isNotEmpty() && b.lead.isEmpty() && b.about.isEmpty() && d !is Lines && d !is Facts      // (the title would stand on the first line)
-            Box(Modifier.fillMaxWidth().padding(top = if (near) 8.dp else 0.dp).then(spoken)) {
+            val spoken = if (d is Answers || d is Bars) Modifier else Modifier.semantics { contentDescription = "Picture. ${b.lead}. ${b.say}" }
+            Box(Modifier.fillMaxWidth().padding(top = if (titled || b.lead.isNotEmpty()) Std.TITLE else 0.dp).then(spoken)) {
                 when (d) {
                     is Bars -> BarsView(p, d, grow)
                     is Ladder -> LadderView(p, d, grow)
@@ -106,31 +103,21 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, go: (String) -> Unit
                     is Bands -> BandsView(p, d, grow)
                     is Course -> CourseView(p, d, grow)
                     is Months -> MonthsView(p, d, grow)
-                    is Lines -> Column { d.rows.forEachIndexed { i, r -> LineRow(p, r, i > 0, go) } }
-                    is Facts -> Column {
-                        d.rows.forEachIndexed { i, f ->
-                            if (i > 0) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
-                            Column(Modifier.fillMaxWidth().padding(vertical = 11.dp)) {
-                                Named(p, f.name, f.words, hue(p, f.tone, p.ink))
-                                if (f.under.isNotEmpty()) T(f.under, p.mut, Modifier.padding(top = 2.dp), 13f)
+                    is Answers -> Column(verticalArrangement = Arrangement.spacedBy(Std.TITLE)) {
+                        d.rows.forEach { (q, a) ->
+                            Column {
+                                if (q.isNotEmpty()) Tx(Ty.ROW, q, p.ink)
+                                Tx(Ty.TEXT, a, p.mut)
                             }
                         }
                     }
-                    is Talk -> Unit      // (it has no card around it)
-                    is Answers -> Column {
-                        d.rows.forEachIndexed { i, (q, a) ->
-                            Column(Modifier.padding(top = if (i > 0) 14.dp else 0.dp)) {
-                                if (q.isNotEmpty()) T(q, p.ink, size = 15f, weight = FontWeight.SemiBold)
-                                T(a, p.mut, Modifier.padding(top = 2.dp), 15f)
-                            }
-                        }
-                    }
+                    is Lines, is Facts, is Talk -> Unit      // (drawn above)
                 }
             }
         }
         if (b.say.isNotEmpty()) {
-            if (d == null && !whole) LongText(p, b.say, p.ink, Modifier.padding(top = if (b.title.isEmpty()) 0.dp else 4.dp))
-            else T(b.say, if (d == null) p.ink else p.mut, Modifier.padding(top = if (d == null) 0.dp else 10.dp), if (d == null) 15f else 14f)
+            val top = Modifier.padding(top = if (d != null) Std.TITLE else if (titled) 4.dp else 0.dp)
+            if (d != null) Tx(Ty.NOTE, b.say, p.mut, top) else if (whole) Tx(Ty.TEXT, b.say, p.ink, top) else LongText(p, b.say, p.ink, top)
         }
     }
 }
@@ -140,14 +127,14 @@ private fun hue(p: Palette, tone: String, other: Color) = if (tone == "up") p.up
 /** What was said, as in every chat: his words on the right, the agent's on the left. */
 @Composable
 private fun TalkView(p: Palette, d: Talk) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
         d.rows.forEach { r ->
             Column(Modifier.fillMaxWidth(), horizontalAlignment = if (r.mine) Alignment.End else Alignment.Start) {
-                T(r.who, p.mut, Modifier.padding(start = 6.dp, end = 6.dp, bottom = 3.dp), 12f)
+                Tx(Ty.NOTE, r.who, p.mut, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 4.dp))
                 Box(
                     Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(18.dp, 18.dp, if (r.mine) 5.dp else 18.dp, if (r.mine) 18.dp else 5.dp)).background(if (r.mine) p.accSoft else p.card)
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                ) { T(r.words, p.ink, size = 15f) }
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                ) { Tx(Ty.TEXT, r.words, p.ink) }
             }
         }
     }
@@ -156,62 +143,58 @@ private fun TalkView(p: Palette, d: Talk) {
 /** Words of the server that ask for him. */
 internal val ASKS = setOf("asks you", "look", "needs you")
 
+/** One row of the server. [arrows]: another row of the card opens something. [share]: what it earned beside the others of the list, as a bar under it. */
 @Composable
-internal fun LineRow(p: Palette, r: Line, above: Boolean, go: (String) -> Unit) {
-    val view = LocalView.current
-    if (above) Box(Modifier.fillMaxWidth().height(1.dp).background(p.line))
-    val tap = if (r.go.isEmpty()) Modifier else Modifier.clickable(interactionSource = null, indication = null) {
-        Knock.tap(view)
-        go(r.go)
-    }
-    Column(Modifier.fillMaxWidth().then(tap).heightIn(min = 52.dp).padding(vertical = 10.dp), verticalArrangement = Arrangement.Center) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f)) {
-                if (r.value in ASKS) {      // something waits for him: over the title, and not in the red of a loss
-                    T(r.value.replaceFirstChar { it.uppercase() }, p.acc, size = 13f, weight = FontWeight.SemiBold)
-                    T(r.title, p.ink, size = 15f, weight = FontWeight.Medium)
-                } else if (r.value.isEmpty()) {
-                    T(r.title, p.ink, size = 15f, weight = FontWeight.Medium)
-                } else {
-                    Named(p, r.title, r.value, hue(p, r.tone, p.ink), 15f, room = 32)
+internal fun LineRow(p: Palette, r: Line, above: Boolean, arrows: Boolean, lit: String = "", share: Pair<Int, List<Double>>? = null, go: (String) -> Unit) {
+    if (above) Rule(p)
+    val ask = r.value in ASKS      // something waits for him: over the title, and not in the red of a loss
+    RowOf(
+        p, r.title, r.under, if (ask) "" else r.value, hue(p, r.tone, p.ink), ask = if (ask) r.value.replaceFirstChar { it.uppercase() } else "", arrows = arrows,
+        lit = lit.isNotEmpty() && r.go == lit, go = if (r.go.isEmpty()) null else ({ go(r.go) }),
+        more = if (r.bar == null && share == null) null else ({
+            r.bar?.let { b ->
+                Canvas(Modifier.fillMaxWidth().height(8.dp)) {
+                    val round = CornerRadius(4.dp.toPx())
+                    drawRoundRect(p.accSoft, size = size, cornerRadius = round)
+                    val part = if (b.of > 0) (b.done / b.of).coerceIn(0.0, 1.0).toFloat() else 0f
+                    if (part > 0f) drawRoundRect(p.acc, size = Size(max(size.height, size.width * part), size.height), cornerRadius = round)
                 }
-                if (r.under.isNotEmpty()) T(r.under, p.mut, Modifier.padding(top = 1.dp), 13f)      // the whole width under the name
+                Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Tx(Ty.NOTE, b.left, p.mut)
+                    Tx(Ty.NOTE, b.right, p.mut)
+                }
             }
-            if (r.go.isNotEmpty()) T("\u203a", p.mut, Modifier.padding(start = 10.dp), 20f)
-        }
-        r.bar?.let { b ->
-            Canvas(Modifier.padding(top = 8.dp).fillMaxWidth().height(8.dp)) {
-                val round = CornerRadius(4.dp.toPx())
-                drawRoundRect(p.accSoft, size = size, cornerRadius = round)
-                val part = if (b.of > 0) (b.done / b.of).coerceIn(0.0, 1.0).toFloat() else 0f
-                if (part > 0f) drawRoundRect(p.acc, size = Size(max(size.height, size.width * part), size.height), cornerRadius = round)
-            }
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                T(b.left, p.mut, size = 13f)
-                T(b.right, p.mut, size = 13f)
-            }
-        }
-    }
+            share?.let { (i, all) -> OneBar(p, all[i], min(0.0, all.min()), max(0.0, all.max()), zero = true, part = 1f) }
+        }),
+    )
 }
 
 // ================================================================================================ bars
+/** One bar, 8 high. [zero]: left of the common zero line a loss, right of it a gain; otherwise a part of the pale whole. */
+@Composable
+private fun OneBar(p: Palette, v: Double, lo: Double, hi: Double, zero: Boolean, part: Float) {
+    val whole = (hi - lo).takeIf { it > 0 } ?: 1.0
+    Canvas(Modifier.fillMaxWidth().height(8.dp)) {
+        val round = CornerRadius(4.dp.toPx())
+        if (!zero) drawRoundRect(p.accSoft, size = size, cornerRadius = round)
+        val x = (-lo / whole).toFloat() * size.width
+        val long = max(4.dp.toPx(), (abs(v) / whole).toFloat() * size.width * part)
+        drawRoundRect(if (!zero) p.acc else if (v < 0) p.down else p.up, Offset(if (v < 0) x - long else x, 0f), Size(long, size.height), round)
+    }
+}
+
 @Composable
 private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
     val lo = if (d.zero) min(0.0, d.rows.minOfOrNull { it.value } ?: 0.0) else 0.0
     val hi = if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else d.rows.maxOfOrNull { it.value } ?: 0.0
-    val whole = (hi - lo).takeIf { it > 0 } ?: 1.0
-    Column {
-        d.rows.forEachIndexed { i, r ->
-            Row(Modifier.fillMaxWidth().padding(top = if (i > 0) 8.dp else 0.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                T(r.name, p.ink, Modifier.weight(1f), 14f, lines = 1)
-                T(r.words, hue(p, r.tone, p.ink), size = 14f, weight = FontWeight.Medium)
-            }
-            Canvas(Modifier.padding(top = 3.dp).fillMaxWidth().height(14.dp)) {
-                val zero = (-lo / whole).toFloat() * size.width
-                val long = max(2.dp.toPx(), (abs(r.value) / whole).toFloat() * size.width * grow.value.coerceIn(0f, 1f))
-                val c = if (d.zero) (if (r.value < 0) p.down else p.up) else p.acc
-                drawRoundRect(c, Offset(if (r.value < 0) zero - long else zero, 1.dp.toPx()), Size(long, 11.dp.toPx()), CornerRadius(4.dp.toPx()), alpha = if (d.zero) 1f else (1f - i * 0.17f).coerceAtLeast(0.35f))
-                if (d.zero) drawLine(p.mut, Offset(zero, 0f), Offset(zero, size.height), 1.5.dp.toPx())
+    Column(verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
+        d.rows.forEach { r ->
+            Column {
+                Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Tx(Ty.BODY, r.name, p.ink, Modifier.weight(1f))
+                    Tx(Ty.ROW, r.words, hue(p, r.tone, p.ink), align = TextAlign.End)
+                }
+                OneBar(p, r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f))
             }
         }
     }
@@ -377,7 +360,7 @@ private fun StandView(p: Palette, d: Stand, grow: Animatable<Float, *>) {
             drawRoundRect(if (good) p.up else p.down, Offset(a, min(y0, y1)), Size(b - a, max(abs(y1 - y0), 2.dp.toPx())), CornerRadius(3.dp.toPx()), alpha = 0.3f)
         }
         val dash = PathEffect.dashPathEffect(floatArrayOf(5.dp.toPx(), 4.dp.toPx()))
-        val names = d.marks.map { Triple(if (it.kind == "done") "\u2713 ${it.name}" else it.name, it.price, it.kind) } + (now?.let { listOf(Triple("Now", it, "now")) } ?: emptyList())
+        val names = d.marks.map { Triple(it.name, it.price, it.kind) } + (now?.let { listOf(Triple("Now", it, "now")) } ?: emptyList())
         val lines = names.map { y(it.second) }
         val places = apart(lines, 17.dp.toPx(), 8.dp.toPx(), size.height - 8.dp.toPx())
         names.forEachIndexed { i, (name, cost, kind) ->
@@ -392,7 +375,14 @@ private fun StandView(p: Palette, d: Stand, grow: Animatable<Float, *>) {
                 drawLine(c, Offset(a, lines[i]), Offset(a - 6.dp.toPx(), places[i]), 1.dp.toPx(), alpha = 0.6f)
                 drawLine(c, Offset(b, lines[i]), Offset(b + 6.dp.toPx(), places[i]), 1.dp.toPx(), alpha = 0.6f)
             }
-            word(m, name, a - 9.dp.toPx(), places[i], if (kind == "now") p.ink else p.mut, right = true, strong = kind == "now")
+            val long = word(m, name, a - 9.dp.toPx(), places[i], if (kind == "now") p.ink else p.mut, right = true, strong = kind == "now")
+            if (kind == "done") {      // it was reached
+                val k = 12.dp.toPx() / 24f
+                withTransform({
+                    translate(a - 11.dp.toPx() - long - 12.dp.toPx(), places[i] - 6.dp.toPx())
+                    scale(k, k, Offset.Zero)
+                }) { drawPath(LineSigns.path("ok"), p.up, style = Stroke(3f, cap = StrokeCap.Round, join = StrokeJoin.Round)) }
+            }
             word(m, price(cost), size.width, places[i], if (kind == "entry") p.mut else c, right = true, strong = kind == "now")
         }
     }

@@ -364,7 +364,7 @@ object Acts {
             }
             Vault.askFinger(a, c.title, c.place, s) { sig, how -> done(sig?.let { Vault.signed(it, "axiom-act:${c.raw}") }, how) }
         } else {
-            Vault.askAny(a, c.title, "The \u2705 comes in Telegram") { ok, how -> done(if (ok) runCatching { Vault.sign("axiom-ask:${c.raw}") }.getOrNull() else null, how.ifEmpty { "This phone could not sign it. Connect it again: /app in Telegram." }) }
+            Vault.askAny(a, c.title, "Your yes comes in Telegram") { ok, how -> done(if (ok) runCatching { Vault.sign("axiom-ask:${c.raw}") }.getOrNull() else null, how.ifEmpty { "This phone could not sign it. Connect it again: /app in Telegram." }) }
         }
     }
 
