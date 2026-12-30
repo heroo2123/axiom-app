@@ -26,8 +26,8 @@ S="$ANDROID_HOME/cmdline-tools/latest/bin"
 if [ "$1" = 17 ]; then GET="$IMAGE"; else GET="$OLDER"; fi
 stage "Google's emulator; free: $(df -h --output=avail "$RUNNER_TEMP" | tail -1), $(nproc) cores, $(free -g | awk '/Mem/ {print $2}') GB"
 (yes || true) | "$S/sdkmanager" --licenses > /dev/null || true
-"$S/sdkmanager" "emulator" "platform-tools" "build-tools;36.0.0" "$GET" 2>&1 | tr '\r' '\n' | grep -v "^\[" | sort -u | tail -20 || true
-ls "$ANDROID_HOME/${GET//;//}/package.xml"
+get() { "$S/sdkmanager" "$@" 2>&1 | tr '\r' '\n' | grep -v "^\[" | sort -u | tail -20 || true; local l="${*: -1}"; ls "$ANDROID_HOME/${l//;//}/package.xml"; }
+get "emulator" "platform-tools" "build-tools;36.0.0" "$GET"
 export PATH="$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/build-tools/36.0.0:$PATH"
 
 keytool -genkeypair -keystore "$W/throwaway.jks" -storepass throwaway -keypass throwaway -alias a -keyalg RSA -keysize 2048 -validity 2 -dname "CN=throwaway" 2> /dev/null
@@ -57,14 +57,37 @@ boot() {      # starts the emulator; false: it did not come up
   echo "not up after 4 minutes"; return 1
 }
 down() { adb emu kill > /dev/null 2>&1 || true; for i in $(seq 1 15); do kill -0 $E 2> /dev/null || break; sleep 1; done; kill -9 $E 2> /dev/null || true; sleep 2; }
-# Android 37.2 cannot take a picture of itself on this emulator ("Assertion failed: hasReadColorBufferDma", 30 Dec 2026, four ways of drawing tried). So the walks run on 36, and a run
-# that begins with "17" on the newest one, photographed from outside.
+# Whenever Android 17 reads a screen (a picture, and the small picture it keeps of an app that goes away), its driver wants the emulator to write straight into its memory, and stops the
+# whole system when it cannot: "Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma" says that this is MISSING (LOG_ALWAYS_FATAL_IF in goldfish's mapper.cpp). The emulator offers
+# it only with these two switched on (host/RenderControl.cpp in gfxstream), and GLDirectMem is off by default. A name it does not know only makes it warn.
+DIRECT="GLDirectMem,HasSharedSlotsHostMemoryAllocator"
+steady() {      # it gives a picture, and Android itself is still the same after apps went away in both ways, three times
+  local s n
+  s="$(adb shell pidof system_server 2> /dev/null | tr -d '\r')"
+  for i in 1 2 3; do
+    timeout 60 adb exec-out screencap -p > "$W/try.png" 2> /dev/null || true
+    png "$W/try.png" || { echo "no picture: $(head -c 200 "$W/try.png" | tr -c '[:print:]' ' ')"; return 1; }
+    timeout 60 adb shell "am start -W -a android.settings.SETTINGS > /dev/null; sleep 2; input keyevent 3; sleep 2; am start -W -a android.settings.SETTINGS > /dev/null; sleep 1; am force-stop com.android.settings; sleep 2" || true
+  done
+  n="$(adb shell pidof system_server 2> /dev/null | tr -d '\r')"
+  [ -n "$s" ] && [ "$s" = "$n" ] && return 0
+  echo "Android began anew ($s, then $n): $(timeout 30 adb logcat -d -b all 2> /dev/null | grep -m2 'Assertion failed' | cut -c1-200)"; return 1
+}
 FOUND=""
 if [ "$1" = 17 ]; then
   shift
-  stage "Android 17"
-  avd fold "$IMAGE"
-  if boot fold -gpu swiftshader_indirect; then FOUND="$IMAGE, pictures from outside"; export SHOT=host; fi
+  N=0
+  for way in "$IMAGE" "system-images;android-37.0;default;x86_64" "system-images;android-37.0;google_apis;x86_64"; do
+    N=$((N + 1))
+    stage "Android 17, way $N: $way"
+    get "$way" || { echo "it cannot be had"; continue; }
+    avd "fold17$N" "$way"
+    if boot "fold17$N" -gpu swiftshader_indirect -feature "$DIRECT"; then
+      grep -iE "bad feature|GLDirectMem" "$W/emulator.log" | head -3 || true
+      if steady; then FOUND="$way, with $DIRECT"; break; fi
+    fi
+    down
+  done
 else
   stage "Android 16"
   avd fold36 "$OLDER"
@@ -77,7 +100,7 @@ else
     down
   done
 fi
-[ -n "$FOUND" ] || { echo "no emulator that can be photographed"; exit 1; }
+[ -n "$FOUND" ] || { echo "no emulator that can be photographed and stands"; exit 1; }
 stage "installing"
 for i in 1 2 3; do adb install "$W/app.apk" && break; [ $i = 3 ] && exit 1; sleep 10; done
 stage "no network"

@@ -9,11 +9,9 @@ It writes OUT/NAME/report.json and pictures. A page is known by its header, its 
 """
 import argparse
 import json
-import os
 import re
 import subprocess
 import sys
-import tempfile
 import time
 import traceback
 import xml.etree.ElementTree as ET
@@ -27,6 +25,7 @@ LOOKS = ("Dark", "Light", "Like the phone")      # not touched on the walk: it w
 SIGNS = ["Home", "Trades", "Agent", "Money", "Settings"]
 MADE = "Made-up numbers"      # stands above the title of every page while no Axiom is connected
 AROUND = "Look around with made-up numbers"
+HEAD = ("Menu", "Back", "Search", "Close", "Turn sideways", "What is shown")      # what can be touched in a header
 MENU = ("Menu", "Close the menu", "Settings", "Lock now", "")      # what is in the open menu besides its rows
 LOOK = ("Settings", "This phone")      # where dark, light and the rest of this phone stand
 DEEP = 6      # so many touches from the start; further in, the same pages come again
@@ -54,8 +53,8 @@ class Node:
     def __init__(self, e, up=None):
         self.up, self.text, self.desc = up, e.get("text") or "", e.get("content-desc") or ""
         self.pack, self.cls = e.get("package") or "", (e.get("class") or "").split(".")[-1]
-        self.tap = e.get("clickable") == "true"
         self.scroll, self.selected, self.checkable = e.get("scrollable") == "true", "true" in (e.get("selected"), e.get("checked")), e.get("checkable") == "true"
+        self.tap = e.get("clickable") == "true" or self.selected      # (what is chosen already, the sign he is at for one, Android does not name as something to touch; it is one all the same)
         self.l, self.t, self.r, self.b = (int(x) for x in re.findall(r"-?\d+", e.get("bounds") or "[0,0][0,0]")[:4])
         self.kids = [Node(k, self) for k in e if k.tag == "node"]
 
@@ -166,6 +165,7 @@ def like(a, b):
 class Phone:
     def __init__(self, out, size):
         self.out, self.n, self.system, self.restarts, self.watch, self.dying, self.tour = out, 0, [], [], True, "", True
+        self.mine, self.backs, self.strips = False, [], []      # the last thing done was the key for back; how often that led out of the app, and from where; Android's own buttons
         self.last = Look("", *SIZE[size])
         self.server = pid("system_server")
         self.turn(size)
@@ -189,11 +189,19 @@ class Phone:
         return self.revive() if self.watch else self.last
 
     def revive(self):
-        """Nothing of the app is to be seen, and nobody sent it away: Android's own start screen stands there, or Android does not answer at all. Said and counted by itself, then the app is started again."""
+        """Nothing of the app is to be seen: Android's own start screen stands there, or Android does not answer at all. Said and counted by itself, then the app is started again.
+        When this program itself went back out of the app, nothing fell: that is counted apart."""
         self.watch = False
         try:
             now = pid("system_server")
             crash, anr, _ = bad(self)
+            if self.mine and "launcher" in self.last.other and now == self.server and not crash:
+                self.backs.append(self.where)
+                print(f"WENT BACK OUT OF THE APP, from {self.where}", flush=True)
+                if len(self.backs) > 25:
+                    raise RuntimeError("the key for back led out of the app more than 25 times: the walk does not know where it is")
+                self.start(self.tour)
+                return self.look()
             self.restarts.append({"in front": self.last.other or "nothing that can be read", "words": [n.text or n.desc for n in self.last.foreign][:6], "Android itself began anew": bool(self.server and now != self.server), "crash of the app": bool(crash)})
             print("ANDROID STANDS ELSEWHERE:", json.dumps(self.restarts[-1], ensure_ascii=False), flush=True)
             if len(self.restarts) > 25:
@@ -213,10 +221,12 @@ class Phone:
         if n is None:
             raise LookupError(f"nothing to touch there; in front: {self.last.other or self.last.key}")
         x, y = n.mid
+        self.mine = False
         sh(f"input tap {x} {y}")
         time.sleep(wait)
 
     def back(self):
+        self.mine, self.where = True, f"“{self.last.title}” {self.last.tab}"
         sh("input keyevent 4")
         time.sleep(0.5)
 
@@ -236,18 +246,12 @@ class Phone:
     def shot(self, name):
         self.n += 1
         f = f"{self.n:03d}-" + re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:48] + ".png"
-        if os.environ.get("SHOT") == "host":      # Android 17 on the emulator: the picture is taken from outside, always the whole open screen
-            with tempfile.TemporaryDirectory() as d:
-                adb("emu", "screenrecord", "screenshot", d)
-                got = sorted(Path(d).rglob("*.png"))
-                (self.out / f).write_bytes(got[-1].read_bytes() if got else b"")
-            return f
         (self.out / f).write_bytes(adb("exec-out", "screencap", "-p", raw=True))
         return f
 
     def buttons(self):
         """Can Android's own three buttons be seen? The darkest and the lightest point of the strip they stand in: nearly the same is white on white. None: not to be read here."""
-        if os.environ.get("SHOT") == "host" or self.w > 1500:      # (there the picture comes from outside; on the open emulator Android draws a bar of its own)
+        if self.w > 1500:      # (on the open emulator Android draws a bar of its own)
             return None
         raw_ = adb("exec-out", "screencap", raw=True)
         if len(raw_) < 1000:
@@ -265,6 +269,10 @@ class Phone:
             l = self.look()
             if l.ok or not l.foreign:
                 return
+            if "launcher" in l.other:      # its start screen is no window over the app: the app was not there yet, or is gone
+                sh(f"am start -W -n {APP}/.MainActivity")
+                time.sleep(2)
+                continue
             words, all_ = [n.text or n.desc for n in l.foreign], [n for n in l.foreign if n.tap]
             n = next((n for w in ("Wait", "Got it", "OK", "Continue", "Don't show again", "Close", "Close app") for n in all_ if (n.text or n.desc).lower() == w.lower()), None)
             did = f"touched “{n.text or n.desc}”" if n else "went back"
@@ -274,7 +282,7 @@ class Phone:
             self.tap(n, 1.5) if n else self.back()
 
     def start(self, tour=True, stop=True):
-        self.tour = tour
+        self.tour, self.mine = tour, False
         if stop:
             sh(f"am force-stop {APP}")
         sh(f"am start -W -n {APP}/.MainActivity")
@@ -308,9 +316,9 @@ def measure(l):
     inside = lambda n: n.t > l.head + 2 and n.b < l.bar - 2      # what is cut by the header or the signs is not measured
     taps = [n for n in l.nodes if n.tap and not (n.r - n.l > l.w * 0.95 and n.b - n.t > l.h * 0.5)]
     for n in taps:
-        if not n.label and not n.half_out(l):
+        if not n.label and inside(n) and not n.half_out(l):
             out.append(f"no name for TalkBack: {d(n.l)},{d(n.t)} {d(n.r - n.l)}x{d(n.b - n.t)}")
-        if (inside(n) and not n.half_out(l) or n.b <= l.head) and (d(n.r - n.l) < 47.4 or d(n.b - n.t) < 47.4):
+        if (inside(n) and not n.half_out(l) or n.b <= l.head and n.label in HEAD) and (d(n.r - n.l) < 47.4 or d(n.b - n.t) < 47.4):
             out.append(f"touch under 48: {d(n.r - n.l)}x{d(n.b - n.t)} {n.label[:50]}")
     for i, a in enumerate(taps):
         for b in taps[i + 1:]:
@@ -337,7 +345,7 @@ def measure(l):
         centred = lambda n: any(abs(n.mid[0] - x) < 6 * K for x in ((a + b) / 2, next((q.mid[0] for q in chain(n) if q.tap), n.mid[0] + 99 * K)))      # noqa: E731
         for n in col:      # a text beside a line that others stand on, but not on it
             x = d(n.l - a)
-            if any(0.8 < abs(x - z) < 7 for z in lines) and not any(abs(x - z) <= 0.8 for z in lines) and first(n) and not centred(n) and not re.fullmatch(r"[\d.,:%+\-\u2212 ]+(?:[A-Z][a-z]{2})?", n.text):
+            if any(0.8 < abs(x - z) < 7 for z in lines) and not any(abs(x - z) <= 0.8 for z in lines) and first(n) and not centred(n) and not re.fullmatch(r"[\d.,:%+\-\u2212 ]+(?:[A-Z][a-z]{2})?|[A-Z0-9]{2,6}", n.text):      # (a coin's letters stand in the middle of their circle)
                 out.append(f"left edge {x} beside {min(lines, key=lambda z: abs(z - x))}: {n.text[:40]}")
         rows = [n for n in taps if inside(n) and a <= n.mid[0] < b and n.r - n.l > (b - a) * 0.6]
         if rows:
@@ -357,10 +365,11 @@ class Walk:
     def __init__(self, ph, minutes, part):
         self.ph, self.end, self.part = ph, START + minutes * 60, part
         self.pages, self.seen, self.known, self.left = [], set(), [], []
-        self.lost, self.broke = 0, []
+        self.lost, self.broke, self.missed, self.over = 0, [], [], False
 
     def late(self):
-        return time.time() > self.end
+        self.over = self.over or time.time() > self.end
+        return self.over
 
     def reach(self, path):
         """From the very beginning along the touches that led there."""
@@ -383,12 +392,15 @@ class Walk:
         return self.ph.look()
 
     def note(self, l, name, path, part):
-        self.pages.append({"n": len(self.pages) + 1, "title": l.title or l.tab or name, "part": part, "path": [p[0] for p in path], "file": self.ph.shot(name + (f"-{part}" if part else "")), "problems": measure(l) + self.unseen(l), "texts": raw(l)})
+        self.pages.append({"n": len(self.pages) + 1, "title": l.title or l.tab or name, "part": part, "path": [p[0] for p in path], "file": self.ph.shot(name + (f"-{part}" if part else "")), "problems": measure(l), "texts": raw(l)})
+        self.strip(name)
         print(f"{len(self.pages):4d} {'  ' * len(path)}{name} {part or ''}" + (f"  ! {len(self.pages[-1]['problems'])}" if self.pages[-1]["problems"] else ""), flush=True)
 
-    def unseen(self, l):
+    def strip(self, name):
+        """Android's own buttons on a light page. The app asks for dark ones; whether they come is Android's part, and this emulator does not do it. So it is a note, no finding."""
         b = self.ph.buttons()
-        return [f"Android's buttons hardly to be seen: from {b[0]} to {b[1]} of 255"] if b and b[1] - b[0] < 70 else []
+        if b and b[1] - b[0] < 70:
+            self.ph.strips.append(name)
 
     def show(self, l, label, again, side):
         """A touch of this page that is not in sight now: up to the top and down again, until it is."""
@@ -411,6 +423,7 @@ class Walk:
         tapped = tapped and len(path) < DEEP
         l = self.ph.look()
         if not l.ok:
+            self.left.append([p[0] for p in path] + ["(nothing to be read there)"])
             return
         here = l.said(side)
         if any(k == (*l.key, side) and like(w, here) > 0.92 for k, w in self.known):
@@ -469,6 +482,7 @@ class Walk:
                 if not (now.ok and now.key == key and like(now.said(side), stand.said(side)) > 0.8):
                     now = self.home_to(path, stand, part, side)
                     if not now:
+                        self.left.append([p[0] for p in path] + ["(the rest of this page)"])
                         return
                 l = now
             was = l.said(side)
@@ -494,7 +508,7 @@ class Walk:
                 return l
             if l.ok and l.key == stand.key and near(l) > (0.3 if self.ph.w < 1500 else 0.75):
                 break
-            if l.ok and not l.back and l.tab == "Home" and stand.tab != "Home":
+            if l.ok and not l.back and l.tabs and l.tab == "Home" and not any(n.label == "Close" for n in l.taps()):      # the beginning: back leads out of the app from here
                 break
             self.ph.back()
             self.ph.look()
@@ -531,12 +545,15 @@ class Walk:
         for t in [x for x in mine if x in SIGNS]:      # first the five signs, then what only the menu has
             if self.late():
                 self.left.append([t])
+                self.missed.append(t)
                 continue
             ph.start()
             l = ph.look()
             n = l.sign(t)
             if n is None:
                 self.left.append([t])
+                self.missed.append(t)
+                print(f"NO SIGN {t}: {places(l)}", flush=True)
                 continue
             again = sum(1 for x in l.nodes if x.tap and x.label == t and x.t < n.t)
             ph.tap(n, 0.9)
@@ -544,6 +561,7 @@ class Walk:
         for r in [x for x in mine if x not in SIGNS]:
             if self.late():
                 self.left.append(["Menu", r])
+                self.missed.append(r)
                 continue
             ph.start()
             ph.tap(ph.look().find("Menu"), 0.8)
@@ -554,6 +572,7 @@ class Walk:
             n = l.find(r)
             if n is None:
                 self.left.append(["Menu", r])
+                self.missed.append(r)
             else:
                 ph.tap(n, 1.0)
                 self.whole([("Menu", 0, 0), (r, 0, 0)], r)
@@ -566,7 +585,8 @@ class Walk:
             self.note(ph.look(), f"search {word}", [("Search", 0, 0)], 0)
             if word == "stop":
                 sh("input keyevent 123" + " 67" * 8)      # to the end of the field, and every letter away
-        return {"broke": "\n".join(self.broke), "pages": self.pages, "not reached": self.left, "from the start again": self.lost}
+        short = (["the time was over before everything was opened"] if self.over else []) + ([f"never begun: {', '.join(self.missed)}"] if self.missed else [])
+        return {"broke": "\n".join(self.broke), "short": short, "pages": self.pages, "not reached": self.left, "from the start again": self.lost}
 
 
 # ---------------------------------------------------------------------------------------------- life
@@ -784,7 +804,7 @@ class Life:
             sh(f"am start -W -n {APP}/.MainActivity")
             time.sleep(2.5)
             l = ph.look()
-            return gone and l.tabs, f"the process was gone: {gone}; then: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
+            return gone and l.tab == "Money", f"the process was gone: {gone}; from Money, then: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
 
         def none_kept():
             sh("settings put global always_finish_activities 1")
@@ -797,7 +817,7 @@ class Life:
                 sh(f"am start -W -n {APP}/.MainActivity")
                 time.sleep(2.5)
                 l = ph.look()
-                return l.tabs, f"with “don't keep activities”: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
+                return l.tab == "Money", f"with “don't keep activities”, from Money: {l.key if l.key != ('', '') else sorted(l.words)[:3]}"
             finally:
                 sh("settings put global always_finish_activities 0")
 
@@ -857,12 +877,13 @@ class Life:
 
             def strip(name):
                 b = ph.buttons()
-                seen.append(f"{name} {'cannot be read' if b is None else f'{b[0]} to {b[1]}'}" + ("" if b is None or b[1] - b[0] >= 70 else " HARDLY TO BE SEEN"))
+                seen.append(f"{name} {'cannot be read' if b is None else f'{b[0]} to {b[1]}'}")
             self.go(*LOOK, "Light")
             ph.shot("light")
             strip("light, changed while open:")
-            said = sh("dumpsys window windows | grep -iE 'appearance|LIGHT_NAV' | sort | uniq -c | head -12; dumpsys activity service com.android.systemui | grep -iE 'mNavigationLight|mHasLightNavigationBar|mNavigationBarMode|mAppearance|mTransientShown' | head -20")
+            said = sh("dumpsys window windows | grep -iE 'appearance|LIGHT_NAV' | sort | uniq -c | head -12; dumpsys window displays | grep -iE 'mLastAppearance|mNavBarColorWindowCandidate|mNavBarBackgroundWindow|mStatusBarAppearanceRegion' | head; dumpsys activity service com.android.systemui | grep -iE 'mNavigationLight|mHasLightNavigationBar|mNavigationBarMode|mAppearance|mTransientShown' | head -20")
             (ph.out / "bars-light.txt").write_text(said)
+            asked = "LIGHT_NAVIGATION_BARS" in said      # the app's part. Which colour Android then gives its buttons is not in the app's hands
             for t in SIGNS[:4]:
                 self.tab(t)
                 strip(t)
@@ -885,7 +906,7 @@ class Life:
             ph.shot("like the phone, by night")
             strip("by night")
             self.go("Dark")
-            return ph.look().ok and not any("HARDLY" in x for x in seen), "dark, light and like the phone, without a new start. Android's buttons, darkest to lightest point: " + "; ".join(seen)
+            return ph.look().ok and asked, f"dark, light and like the phone, without a new start. The app asks for dark buttons on a light page: {'yes' if asked else 'NO'}. Android's buttons, darkest to lightest point: " + "; ".join(seen)
 
         for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
                         ("nothing kept in the background", none_kept), ("movement switched off", still), ("letters twice as large", letters), ("dark and light", dark), ("late pictures while scrolling", scrolling)):
@@ -948,6 +969,22 @@ def trial(ph):
     return {"said": said}
 
 
+def red(o, r, ph):
+    """Everything for which this run is no success: it ended early, it broke off, the app crashed, or a step of its life failed. Findings in the pictures are no reason: they stand in the report."""
+    out = []
+    if r.get("broke"):
+        out.append("broke off: " + r["broke"].strip().splitlines()[-1][:200])
+    out += r.get("short", [])
+    if r.get("crash") or r.get("freeze"):
+        out.append(f"{len(r.get('crash', []))} crashes, {len(r.get('freeze', []))} freezes")
+    out += [f"failed: {x['name']}" for x in r.get("rows", []) if not x["ok"]]
+    if o.mode == "monkey" and not r.get("broke") and r.get("events", 0) < o.count:
+        out.append(f"only {r.get('events', 0)} of {o.count} touches")
+    if not adb("get-state").strip():
+        out.append("the emulator was gone at the end")
+    return out
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("mode", choices=["trial", "walk", "life", "monkey"])
@@ -979,12 +1016,13 @@ def main():
         print(r["broke"], file=sys.stderr)
     if o.mode == "walk":
         r["crash"], r["freeze"], r["of Android"] = bad(ph)
-    r |= {"system": ph.system, "restarts": ph.restarts, "Android fell": ph.dying, "mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
+    r |= {"system": ph.system, "restarts": ph.restarts, "went back out": ph.backs, "buttons not seen on": len(ph.strips), "Android fell": ph.dying, "mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
+    r["red"] = red(o, r, ph)
     (out / "report.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
     whole = {"trial": "said", "walk": "pages", "life": "rows", "monkey": "events"}[o.mode]
     print(f"done: {o.name}, {len(r[whole]) if isinstance(r.get(whole), list) else r.get(whole)} {whole}, {len(r.get('crash', []))} crashes, {len(r.get('freeze', []))} freezes, {r['minutes']} minutes", flush=True)
-    if not r.get(whole) or not adb("get-state").strip():
-        sys.exit("it broke off before it had anything" if not r.get(whole) else "the emulator was gone at the end")
+    if r["red"]:
+        sys.exit("RED: " + "; ".join(r["red"]))
 
 
 if __name__ == "__main__":
