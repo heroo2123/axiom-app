@@ -1,0 +1,13 @@
+# Walking through the app picture by picture
+
+The real app, exactly as it is built, runs on an emulator on a GitHub machine, in "Look around with made-up numbers". It has no server, no key and no network. The result stands on the branch `app-shots`:
+
+- `REPORT.md`: what was found, by run.
+- `<run>/001-….jpg`: the pictures in the order they were reached. `<run>` is the size of the Fold, the look and the letters: `closed-dark`, `closed-light`, `closed-big`, `open-dark`, `open-light`, in parts (`-1`, `-2`, `-3`); `life` (folding, turning, away and back) and `monkey-…` (random touches).
+- `<run>/report.json`: for each picture `path`, the touches that lead there from the start. That is how to walk along: read the path, look at the picture, touch the next one.
+
+To see it: `git fetch origin app-shots`, then `git archive FETCH_HEAD | tar x -C SOME_FOLDER`.
+
+Not in the pictures, because made-up numbers do not open them: the lock, the page to enter a key, and forms and cards that belong to a connected Axiom.
+
+It starts by hand (Actions, "shots") or when something in this folder changes. Nothing here becomes part of the app.
