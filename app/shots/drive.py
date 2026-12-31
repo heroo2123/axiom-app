@@ -2,6 +2,7 @@
 
 trial   the start, three pages, one picture: does it work at all on this machine?
 walk    opens everything that can be touched, takes a picture of each page, and measures the real places of texts and touches
+first   the first setup and the guided start from one end to the other: every step, every thing in it, down to its last line
 life    folds, turns, goes back, away and comes again, is killed, stands still, and measures the start and the scrolling
 monkey  random touches; every crash and every freeze with its trace
 
@@ -376,7 +377,7 @@ def raw(l):
 class Walk:
     def __init__(self, ph, minutes, part):
         self.ph, self.end, self.part = ph, START + minutes * 60, part
-        self.pages, self.seen, self.known, self.left = [], set(), [], []
+        self.pages, self.seen, self.known, self.left, self.read = [], set(), [], [], set()
         self.lost, self.broke, self.missed, self.over = 0, [], [], False
 
     def late(self):
@@ -404,6 +405,7 @@ class Walk:
         return self.ph.look()
 
     def note(self, l, name, path, part):
+        self.read |= l.words
         self.pages.append({"n": len(self.pages) + 1, "title": l.title or l.tab or name, "part": part, "path": [p[0] for p in path], "file": self.ph.shot(name + (f"-{part}" if part else "")), "problems": measure(l), "texts": raw(l)})
         self.strip(name)
         print(f"{len(self.pages):4d} {'  ' * len(path)}{name} {part or ''}" + (f"  ! {len(self.pages[-1]['problems'])}" if self.pages[-1]["problems"] else ""), flush=True)
@@ -535,6 +537,82 @@ class Walk:
             self.ph.down(l, side)
             l = self.ph.look()
         return l if l and l.key == stand.key else None
+
+    THINGS = ("Autopilot", "Tested strategies", "Carry", "Pot", "Smart DCA", "Spot Shield", "Savings", "Grid bot", "DCA bot", "Signal bot", "SmartTrade")
+
+    def first(self):
+        """The one way through both. What does not stand there is said and makes the run red; the pictures until then are kept."""
+        short = []
+        try:
+            self.through(short)
+        except Exception:
+            self.broke.append(traceback.format_exc()[-1500:])
+            print(self.broke[-1], flush=True)
+        return {"broke": "\n".join(self.broke), "short": short + (["the time was over before everything was seen"] if self.over else []), "pages": self.pages, "not reached": self.left, "from the start again": self.lost}
+
+    def through(self, short):
+        ph, way = self.ph, []
+
+        def at(name, *words):
+            """The page down to its end. [words]: what has to stand somewhere on it."""
+            self.known, self.read = [], set()      # (the same words at another place are another page here)
+            self.explore(list(way), name, tapped=False)
+            short.extend(f"{name}: “{w}” does not stand there" for w in words if not any(w in t for t in self.read))
+
+        def touch(label, wait=1.0):
+            l = ph.look()
+            ph.tap(self.show(l, label, 0, False), wait)
+            way.append((label, 0, 0))
+
+        def opened(label, name, words=""):
+            """Something that opens in its place: opened, seen, closed again. [words]: the answers to it, last of all the one that stood there before."""
+            touch(label, 0.8)
+            self.note(ph.look(), name, list(way), 0)
+            touch(words or label, 0.8)
+
+        ph.start()
+        touch("See the first setup", 1.5)
+        opened("Can I lose money?", "setup 1, an answer")
+        at("setup 1", "Welcome to Axiom")
+        touch("Begin")
+        at("setup 2, without the key", "Connect your exchange")
+        touch("Enter the key")
+        at("setup 2, the account", "cannot take money out", "stays yours", "After your loans", "Your loans")
+        touch("That\u2019s me")
+        opened("Another place", "setup 3, other places", "Berlin")
+        at("setup 3, the time", "It costs extra")
+        touch("Yes")
+        opened("Autopilot", "setup 4, a line opened")
+        at("setup 4, the map", "What Axiom can do", "Watching and records", "Copy accounts")
+        touch("Next")
+        for x in ("Bold", "Careful"):
+            touch(x, 0.8)
+            self.note(ph.look(), f"setup 5, {x}", list(way), 0)
+        opened("Fine adjustment", "setup 5, fine adjustment", "Less")
+        at("setup 5, the brakes", "The brakes")
+        touch("Accept")
+        at("setup 6, what reaches you", "What reaches you", "Recovery code")
+        touch("Next")
+        at("setup 7, watching", "Axiom is watching", "Nothing trades", "Switched on")
+        touch("Finish", 1.5)
+        at("setup, the end", "Axiom is watching", "See my account")
+        touch("Guided start", 1.5)
+        at("guide 1", "What do you want?", *self.THINGS)
+        for x in self.THINGS:
+            try:
+                touch(x)
+            except LookupError:
+                short.append(f"the guide does not open “{x}”")
+                continue
+            at(f"guide, {x}", x, "What it can use")
+            ph.back()
+            way.pop()
+        for i, x in enumerate(("And one that thinks", "What reaches you", "How things stand"), 2):
+            touch("Next")
+            at(f"guide {i}", x)
+        touch("Done")
+        if ph.look().tab != "Home":
+            short.append("“Done” does not lead home")
 
     def run(self):
         ph = self.ph
@@ -757,11 +835,13 @@ class Life:
             ph.start()
             said = lambda: ph.look().words | {n.text for n in ph.look().nodes}      # noqa: E731
             self.go("Guided start")
-            a = "What may it use?" in said()
+            a = "What do you want?" in said()
             ph.shot("guide 1")
             self.go("Next")
-            b = "What shall it do?" in said()
+            b = "And one that thinks" in said()
             ph.shot("guide 2")
+            ph.back()
+            ph.look()
             self.go("Grid bot")
             c = ph.look().find("New grid bot") is not None or ph.look().find("Go on") is not None
             ph.shot("guide, one thing")
@@ -770,11 +850,12 @@ class Life:
             ph.turn("closed")
             c = c and "Grid bot" in said()
             ph.back()
+            self.go("Next")
             ph.tap(ph.look().find("Later"), 1.0)
             d = ph.look().tab == "Home"
             self.go("Guided start")
-            e = "What shall it do?" in said()
-            for i in range(3, 6):
+            e = "And one that thinks" in said()
+            for i in range(3, 5):
                 self.go("Next")
                 ph.shot(f"guide {i}")
             f = "How things stand" in said()
@@ -783,21 +864,21 @@ class Life:
             return all((a, b, c, d, e, f, g)), f"first step {a}, second {b}, one thing and folding {c}, Later {d}, in again where he was {e}, last {f}, Done leads home {g}"
 
         def skipped():
-            """The first setup with made-up numbers: from the step about money straight to the end with nothing on."""
+            """The first setup with made-up numbers: from the map of everything straight to the end; nothing is on there."""
             ph.start()
             self.go("See the first setup")
             for _ in range(8):
-                if ph.look().find("Skip this, only watch for now"):
+                if ph.look().find("Skip to the end"):
                     break
-                n = next((n for n in ph.look().taps() if n.label in ("Begin", "That\u2019s me", "Yes", "Next", "Next, the rest later", "Enter the key", "Go on")), None)
+                n = next((n for n in ph.look().taps() if n.label in ("Begin", "That\u2019s me", "Yes", "Next", "Enter the key")), None)
                 if n is None:
                     raise LookupError(f"no way on; {places(ph.look())}")
                 ph.tap(n, 1.2)
-            self.go("Skip this, only watch for now")
+            self.go("Skip to the end")
             time.sleep(0.6)
             words = " ".join(ph.look().words)
             ph.shot("the setup, skipped")
-            ok = "Nothing is switched on" in words
+            ok = "Nothing trades" in words
             ph.tap(ph.look().find("Close"), 1.0)
             return ok and ph.look().tab == "Home", f"the last step says that nothing is on {ok}"
 
@@ -1101,7 +1182,7 @@ def red(o, r, ph):
 
 def main():
     a = argparse.ArgumentParser()
-    a.add_argument("mode", choices=["trial", "walk", "life", "monkey"])
+    a.add_argument("mode", choices=["trial", "walk", "first", "life", "monkey"])
     a.add_argument("name")
     a.add_argument("out")
     a.add_argument("--size", default="closed", choices=SIZE)
@@ -1124,16 +1205,16 @@ def main():
     try:
         if o.look == "light":
             Life(ph).go(*LOOK, "Light")
-        r = trial(ph) if o.mode == "trial" else Walk(ph, o.minutes, tuple(int(x) for x in o.part.split("/"))).run() if o.mode == "walk" else Life(ph).run() if o.mode == "life" else monkey(ph, o.seed, o.count)
+        r = trial(ph) if o.mode == "trial" else Walk(ph, o.minutes, tuple(int(x) for x in o.part.split("/"))).run() if o.mode == "walk" else Walk(ph, o.minutes, (1, 1)).first() if o.mode == "first" else Life(ph).run() if o.mode == "life" else monkey(ph, o.seed, o.count)
     except Exception:
         r = {"broke": traceback.format_exc()}
         print(r["broke"], file=sys.stderr)
-    if o.mode == "walk":
+    if o.mode in ("walk", "first"):
         r["crash"], r["freeze"], r["of Android"] = bad(ph)
     r |= {"system": ph.system, "restarts": ph.restarts, "went back out": ph.backs, "buttons not seen on": len(ph.strips), "Android fell": ph.dying, "mode": o.mode, "name": o.name, "android": sh("getprop ro.build.version.release").strip(), "screen": f"{ph.w}x{ph.h} at {DPI}", "minutes": round((time.time() - START) / 60)}
     r["red"] = red(o, r, ph)
     (out / "report.json").write_text(json.dumps(r, ensure_ascii=False, indent=1))
-    whole = {"trial": "said", "walk": "pages", "life": "rows", "monkey": "events"}[o.mode]
+    whole = {"trial": "said", "walk": "pages", "first": "pages", "life": "rows", "monkey": "events"}[o.mode]
     print(f"done: {o.name}, {len(r[whole]) if isinstance(r.get(whole), list) else r.get(whole)} {whole}, {len(r.get('crash', []))} crashes, {len(r.get('freeze', []))} freezes, {r['minutes']} minutes", flush=True)
     if r["red"]:
         sys.exit("RED: " + "; ".join(r["red"]))

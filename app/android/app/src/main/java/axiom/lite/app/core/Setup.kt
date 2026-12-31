@@ -15,8 +15,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.TimeZone
 
-/** One thing that can be switched on. [why]: why it cannot be, or "". [more]: it stands further down. */
-class Group(val id: String, val name: String, val say: String, val facts: List<Fact>, val why: String, val on: Boolean, val more: Boolean)
+/** One thing that can be switched on in the setup of an Axiom before 2.29. [why]: why it cannot be, or "". */
+class Group(val id: String, val say: String, val facts: List<Fact>, val why: String, val on: Boolean)
+
+/** All he has, in one bar: the [parts] add up to [value]. [lines]: what he owes and what is left after it, never a piece of the bar. [said]: so many blocks of the step say the same again. */
+class Whole(val name: String, val value: String, val parts: List<Pair<String, Double>>, val lines: List<Fact>, val said: Int)
 
 /** What is done somewhere else: on a page of the app ([go]), or in Telegram. */
 class Way(val words: String, val under: String, val go: String, val done: Boolean)
@@ -24,8 +27,11 @@ class Way(val words: String, val under: String, val go: String, val done: Boolea
 /** One step, as the server made it: title, words, questions, picture. Nothing in it was worked out on the phone. */
 class SetupStep(
     val step: String, val n: Int, val say: String, val f: Form, val groups: List<Group>, val ways: List<Way>, val names: List<Triple<String, String, String>>, val back: String, val next: String,
-    /** The words of the short way to the last step with nothing switched on, or "": there is none here. */
+    /** The words of the short way to the last step, or "": there is none here. */
     val skip: String = "",
+    val whole: Whole? = null,
+    /** At its end nothing trades, and the guided start is the way on (Axiom from 2.29 on). */
+    val guide: Boolean = false,
 ) {
     /** The answers of this very step, as they stand on the screen. */
     val own: Map<String, String> get() = f.fields.associate { it.key to (f.chosen[it.key] ?: it.value) }
@@ -65,11 +71,11 @@ object Setup {
 
     val now: SetupStep? get() = steps[at]
 
-    /** Made up: he skipped the rest, so the last step has nothing in it. */
-    private var none = false
+    /** After its end he may go on to the guided start. */
+    val guide: Boolean get() = now?.guide == true
 
-    /** Axiom is on and only watches. */
-    val calm: Boolean get() = if (sample) none else "only watch" in on.orEmpty()
+    /** It is over and Axiom only watches. */
+    val calm: Boolean get() = guide || "only watch" in on.orEmpty()
 
     private var left = false                                               // he went away from it himself: it does not come over him again until he opens it
     private var chosen: Map<String, String> = emptyMap()                  // of this step only, and empty until he touches something
@@ -105,7 +111,6 @@ object Setup {
         placed = false
         last = ""
         made = null
-        none = false
     }
 
     /** With every look at Home: is a setup open, and at which step? */
@@ -180,10 +185,7 @@ object Setup {
     fun next() {
         val s = now ?: return
         if (keeping || behind || s.f.why.isNotEmpty() || s.next.isEmpty()) return
-        if (sample) {
-            none = false
-            return go(s.next)
-        }
+        if (sample) return go(s.next)
         write(listOf("setup", "keep", s.step), s.own) {
             kept += s.step
             drafts.remove(s.step)
@@ -193,7 +195,7 @@ object Setup {
         }
     }
 
-    /** "Skip this": straight to the last step with nothing switched on. What he chose in the steps between is put aside, here and on the server; the share and the limits stay. */
+    /** "Skip to the end": straight to the last step. What he chose here and did not send is put aside; the rest stands as he answered it, or as it is proposed. */
     fun skip() {
         val s = now ?: return
         if (keeping || s.skip.isEmpty()) return
@@ -203,10 +205,7 @@ object Setup {
             reach = maxOf(reach, s.names.size)
             go("summary")
         }
-        if (sample) {
-            none = true
-            return past()
-        }
+        if (sample) return past()
         write(listOf("setup", "skip"), emptyMap(), past)
     }
 
@@ -358,14 +357,20 @@ object Setup {
             s.getString("step"), s.getInt("n"), j.str("say"), Forms.read(j),
             j.optJSONArray("groups")?.each { g ->
                 Group(
-                    g.getString("id"), g.str("name"), g.str("say"), g.getJSONArray("facts").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) } } },
-                    g.str("why"), g.optBoolean("on"), g.optBoolean("more"),
+                    g.getString("id"), g.str("say"), g.getJSONArray("facts").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) } } },
+                    g.str("why"), g.optBoolean("on"),
                 )
             }.orEmpty(),
             j.optJSONArray("doors")?.each { Way(it.str("words"), it.str("under"), it.str("go"), it.optBoolean("done")) }.orEmpty(),
             s.getJSONArray("names").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Triple(it.getString(0), it.getString(1), it.getString(2)) } } }, s.str("back"), s.str("next"), s.str("skip"),
+            j.optJSONObject("whole")?.let { w -> runCatching { whole(w) }.getOrNull() }, s.optBoolean("guide"),
         )
     }
+
+    private fun whole(w: JSONObject) = Whole(
+        w.getString("name"), w.getString("value"), w.getJSONArray("parts").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { it.getString(0) to it.getDouble(1) } } },
+        w.getJSONArray("lines").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) } } }, w.optInt("said"),
+    )
 
     // ================================================================================ made up, to look at it
     /** The same steps, made by the same code on the server for an account that does not exist (app/sample_setup.py there). Nothing is sent anywhere. */
@@ -396,16 +401,13 @@ object Setup {
 
     private fun pretend(): SetupStep {
         val all = made!!
-        val name = if (wanted == "key" && shut) "key!" else if (wanted == "summary" && none && all.has("summary.quiet")) "summary.quiet" else wanted
+        val name = if (wanted == "key" && shut) "key!" else wanted
         val base = all.getJSONObject(name)
         val old = base.getJSONObject("set")
         val other = chosen.filter { (k, v) -> old.has(k) && old.getString(k) != v }.toSortedMap().map { (k, v) -> "$k=$v" }
         // the answer to exactly this was made too, or else to the last thing he touched; the rest is put into it
         val j = JSONObject((all.optJSONObject("$name|" + other.joinToString("&")) ?: other.firstNotNullOfOrNull { all.optJSONObject("$name|$it") } ?: base).toString())
-        for ((k, v) in chosen) {
-            j.getJSONArray("fields").each { if (it.getString("key") == k) it.put("value", v) }
-            j.getJSONArray("groups").each { if (it.getString("id") == k) it.put("on", v == "on") }
-        }
+        for ((k, v) in chosen) j.getJSONArray("fields").each { if (it.getString("key") == k) it.put("value", v) }
         j.getJSONArray("fields").each { j.getJSONObject("set").put(it.getString("key"), it.getString("value")) }
         return read(j)
     }

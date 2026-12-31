@@ -42,7 +42,7 @@ for f in sorted(d.rglob("report.json")):
         out += ["The walk itself broke off:", "```", r["broke"], "```"]
     for c in r.get("crash", []) + r.get("freeze", []):
         out += ["```", c, "```"]
-    if r["mode"] == "walk" and "pages" in r:
+    if r["mode"] in ("walk", "first") and "pages" in r:
         all_ = collections.defaultdict(list)
         for p in r["pages"]:
             for x in p["problems"]:

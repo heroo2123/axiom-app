@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
@@ -46,6 +48,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import axiom.lite.app.core.Fact
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -197,11 +200,13 @@ internal fun LinkArt(p: Palette) {
     }
 }
 
-/** What is there, in one bar. */
+/** What is there, in one bar that adds up to [total]. [lines]: what is no piece of it, as rows under it (what he owes, and what is left after that). */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun StackArt(p: Palette, caption: String, total: String, unit: String, parts: List<Pair<String, Float>>) {
+internal fun StackArt(p: Palette, caption: String, total: String, unit: String, parts: List<Pair<String, Float>>, lines: List<Fact> = emptyList()) {
     val c = come()
-    val hues = listOf(p.acc, p.up, p.btc)
+    val hues = listOf(p.acc, p.up, p.btc, p.mut)
+    val cents = if (parts.sumOf { it.second.toDouble() } < 100) 2 else 0
     Column(Modifier.fillMaxWidth()) {
         Tx(Ty.TEXT, caption, p.mut)
         Row(Modifier.padding(bottom = Std.TITLE), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -219,16 +224,43 @@ internal fun StackArt(p: Palette, caption: String, total: String, unit: String, 
                 x += w
             }
         }
-        Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+        FlowRow(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(18.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             parts.forEachIndexed { i, (n, v) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(hues[i % hues.size]))
-                    Tx(Ty.NOTE, "$n ${num(v.toDouble(), 0)}", p.mut, Modifier.padding(start = 6.dp))
+                    Tx(Ty.NOTE, "$n ${num(v.toDouble(), cents)}", p.mut, Modifier.padding(start = 6.dp))
                 }
             }
         }
+        if (lines.isNotEmpty()) Spacer(Modifier.height(Std.TITLE))
+        lines.forEach { l ->
+            Rule(p)
+            RowOf(p, l.name, l.under, l.words)
+        }
     }
 }
+
+/** Axiom in the middle, and round it what it can do. All of it in the same quiet colour: nothing here is switched on. */
+@Composable
+internal fun MapArt(p: Palette) {
+    val c = come()
+    Box(Modifier.widthIn(max = 296.dp).fillMaxWidth(), contentAlignment = Alignment.Center) {
+        Pic(296, 196, "Axiom in the middle, and around it what it can do") {
+            val q = c.value.coerceIn(0f, 1f)
+            AROUND.forEachIndexed { i, id ->
+                val turn = (i + 0.5) / AROUND.size * 2 * PI
+                val at = Offset(148f + (cos(turn) * 124 * q).toFloat(), 98f + (sin(turn) * 76 * q).toFloat())
+                drawLine(p.line, Offset(148f, 98f), at, 2f, StrokeCap.Round)
+                drawRoundRect(p.card, Offset(at.x - 20f, at.y - 20f), Size(40f, 40f), CornerRadius(13f))
+                withTransform({ translate(at.x - 10f, at.y - 10f) }) { drawPath(SIGNS.getValue(id), p.ink, alpha = q, style = pen(1.7f)) }
+            }
+            drawCircle(p.bg, 42f, Offset(148f, 98f))
+        }
+        Plumb(p, 64)
+    }
+}
+
+private val AROUND = listOf("grid", "pot", "dca", "savings", "strategy", "autopilot", "shield", "signal")
 
 /** How a talk with the agent looks. An example, and it says so. */
 @Composable
@@ -331,6 +363,23 @@ internal fun ThingArt(p: Palette, id: String) {
             drawLine(p.acc, Offset(100f, 66f), Offset(100f + 160f * c.value.coerceIn(0f, 1f), 66f - 40f * c.value.coerceIn(0f, 1f)), 4f, StrokeCap.Round)
             drawCircle(p.acc, 7f, Offset(100f, 66f))
         }
+        "carry" -> Pic(296, 132, "It owns a coin and bets against it with the same amount: the two cancel out, and a fee is left") {
+            val q = c.value.coerceIn(0f, 1f)
+            val ys = listOf(20f, -14f, 8f, -22f, 12f, -6f)
+            for (way in listOf(1f, -1f)) for (i in 1 until ys.size) drawLine(p.line, Offset(18f + (i - 1) * 52f, 44f + ys[i - 1] * way), Offset(18f + i * 52f, 44f + ys[i] * way), 3f, StrokeCap.Round)
+            for (i in 0 until 9) {
+                val h = (8f + i * 3f) * q
+                drawRoundRect(p.up, Offset(10f + i * 31f, 118f - h), Size(22f, h), CornerRadius(4f))
+            }
+        }
+        "shield" -> Pic(296, 132, "The coin falls a long way, and with the shield a part of that is caught") {
+            val q = c.value.coerceIn(0f, 1f)
+            drawLine(p.line, Offset(16f, 34f), Offset(112f, 26f), 3f, StrokeCap.Round)
+            drawLine(p.line, Offset(112f, 26f), Offset(280f, 114f), 3f, StrokeCap.Round)
+            drawLine(p.acc, Offset(112f, 26f), Offset(112f + 168f * q, 26f + 46f * q), 4f, StrokeCap.Round)
+            drawCircle(p.bg, 6f, Offset(112f, 26f))
+            drawCircle(p.acc, 6f, Offset(112f, 26f), style = Stroke(3f))
+        }
         else -> Pic(296, 132, "It goes along with a long move, and gets out when it turns") {
             withTransform({ translate(0f, -8f) }) {
                 drawPath(WAVE, p.line, style = pen(3f))
@@ -349,7 +398,7 @@ private val SIGNS by lazy {
         "autopilot" to "M3 15l4.5-5 4 3L17 5M17 5h-4M17 5v4", "pot" to "M4 8h12l-1.2 8H5.2zM7 8V5.5a3 3 0 0 1 6 0V8", "strategy" to "M4 16V9M10 16V4M16 16v-5",
         "dca" to "M10 3.5v13M13.4 6.2c-.8-1-2-1.4-3.4-1.4-2 0-3.3 1-3.3 2.6 0 3.6 6.8 1.8 6.8 5.4 0 1.6-1.4 2.6-3.5 2.6-1.6 0-2.9-.6-3.6-1.7", "savings" to "M10 17V9M10 9c0-3 2-5 6-5 0 4-2 5-6 5zM10 12c0-2.4-1.600-4-5-4 0 3 1.600 4 5 4z",
         "grid" to "M3 5h14M3 10h14M3 15h14M7 3v14M13 3v14", "dcabot" to "M3 5l4 4 3 4 3-1 4-7M17 5h-3.500M17 5v3.500", "signal" to "M10 10h.01M6.500 13.500a5 5 0 0 1 0-7M13.500 6.500a5 5 0 0 1 0 7M4 16a8.500 8.500 0 0 1 0-12M16 4a8.500 8.500 0 0 1 0 12",
-        "smart" to "M3 5h14M3 15h14M5 11l4-2 3 1 3-3",
+        "smart" to "M3 5h14M3 15h14M5 11l4-2 3 1 3-3", "carry" to "M3 7h13M13 4l3 3-3 3M17 13H4M7 10l-3 3 3 3", "shield" to "M10 3.2L15.800 5.300V9.800Q15.800 14.400 10 17Q4.200 14.400 4.200 9.800V5.300Z",
     ).mapValues { line(it.value) }
 }
 private val FINGER by lazy {

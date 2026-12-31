@@ -20,7 +20,7 @@ class Band(val from: Int, val to: Int, val kind: String, val amount: Double)
 class Month(val name: String, val put: Double, val took: Double)
 class Spent(val done: Double, val of: Double, val left: String, val right: String)
 /** [go]: the page it opens; [ask]: what it starts at once, as a button would (then the card comes, or its form). */
-class Line(val title: String, val under: String, val value: String, val tone: String, val go: String, val bar: Spent?, val ask: List<String> = emptyList())
+class Line(val title: String, val under: String, val value: String, val tone: String, val go: String, val bar: Spent?, val ask: List<String> = emptyList(), val about: String = "")
 class Fact(val name: String, val words: String, val under: String, val tone: String)
 
 sealed interface Drawing
@@ -311,7 +311,7 @@ object Pages {
         "columns" -> Months(b.getJSONArray("rows").lists().map { Month(it.getString(0), it.number(1), it.number(2)) })
         "rows" -> Lines(b.getJSONArray("rows").objects().map { r ->
             Line(r.str("title"), r.str("under"), r.str("value"), r.str("tone"), r.str("go"), r.optJSONArray("bar")?.let { Spent(it.number(0), it.number(1), it.getString(2), it.getString(3)) },
-                r.optJSONArray("do")?.let { d -> (0 until d.length()).map { i -> d.getString(i) } }.orEmpty())
+                r.optJSONArray("do")?.let { d -> (0 until d.length()).map { i -> d.getString(i) } }.orEmpty(), r.str("about"))
         })
         "facts" -> Facts(b.getJSONArray("rows").lists().map { Fact(it.getString(0), it.getString(1), it.getString(2), it.getString(3)) })
         "answers" -> if (b.has("talk")) {

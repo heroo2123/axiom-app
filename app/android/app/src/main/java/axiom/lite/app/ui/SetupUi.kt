@@ -65,14 +65,13 @@ import androidx.compose.ui.unit.dp
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Answers
-import axiom.lite.app.core.Bars
 import axiom.lite.app.core.Block
 import axiom.lite.app.core.Fact
 import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Field
-import axiom.lite.app.core.Group
 import axiom.lite.app.core.Guide
 import axiom.lite.app.core.Home
+import axiom.lite.app.core.Line
 import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Page
@@ -91,24 +90,20 @@ import kotlinx.coroutines.delay
  */
 private object Word {
     const val LATER = "Later"
-    const val WATCH = "Go on without any"
+    const val WATCH = "Go on without any"      // (an Axiom before 2.29 asks in the setup what to switch on)
     const val OTHER_PLACE = "Another place"
     const val MORE = "Fine adjustment"
-    const val STRATEGIES = "Tested strategies"
-    const val STRATEGIES_SAY = "Each has a style of its own."
     const val TOUCH = "You read it once more, then you confirm with your finger."
     const val LOCKED_PAGE = "That page is on your own server. A key never passes through this app."
     const val ON = "Axiom is on"
     const val ON_SAY = "It works by the rules you chose, and writes to you when something happens. That can take days."
-    const val ON_CALM = "It only watches for now: your account is shown, and nothing is traded."
-    const val ON_MORE = "Guided start, in the menu, leads you through all of it whenever you want."
+    const val CALM = "Axiom is watching"
+    const val CALM_SAY = "Your account is shown, and nothing trades."
+    const val CALM_MORE = "To start something, open the guided start: now, or on any other day in the menu."
     const val ON_WHAT = "What stands now"
     const val ACCOUNT = "See my account"
-    const val WHAT = "What they are"
-    const val HERE = "Your keys"
+    const val GUIDE = "Guided start"
 }
-
-private const val STRATEGIES = "strategies"
 
 /** On Home, while a setup is open and he went away from it; and the way to begin with real money, for an Axiom that is still tried out. */
 @Composable
@@ -131,14 +126,14 @@ internal fun SetupWaits(p: Palette, h: Home) {
     }
 }
 
-/** What is on the screen: a step, one thing in it, and a stage (the key is there or not). Another place = the page turns. */
-private data class Place(val step: String, val n: Int, val inner: String, val stage: Int) {
-    val depth: Int get() = n * 100 + stage * 10 + if (inner.isEmpty()) 0 else inner.count { it == '|' } + 1
+/** What is on the screen: a step, and a stage (the key is there or not). Another place = the page turns. */
+private data class Place(val step: String, val n: Int, val stage: Int) {
+    val depth: Int get() = n * 10 + stage
 }
 
 private fun stage(s: SetupStep): Int = if ((s.step == "key" || s.step == "welcome") && s.f.why.isEmpty()) 1 else 0
 
-/** Over everything, from the first step to "Axiom is on". */
+/** Over everything, from the first step to "Axiom is watching". */
 @Composable
 internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (String) -> Unit) {
     val home = Live.home
@@ -146,7 +141,6 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
     LaunchedEffect(Acts.step) { Setup.ended() }
     if (!Setup.open) return
     val view = LocalView.current
-    var inner by rememberSaveable(Setup.at) { mutableStateOf("") }      // choose: "strategies|strategy.A" is a thing inside the strategies
     val now = Setup.now
     val waits = now != null && (now.f.why.isNotEmpty() || now.ways.any { !it.done })
     LaunchedEffect(Setup.at, waits) {      // what is done elsewhere (the key, a helper, another phone) shows by itself
@@ -156,8 +150,7 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
         }
     }
     fun back() {
-        if (inner.isNotEmpty()) inner = inner.substringBeforeLast('|', "")
-        else if (Setup.on != null) Setup.finish()
+        if (Setup.on != null) Setup.finish()
         else if (now != null && now.back.isNotEmpty()) Setup.go(now.back)
         else Setup.leave()
     }
@@ -168,9 +161,18 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
         if (on != null) {
             LaunchedEffect(Unit) { Knock.yes(view) }
             Frame(
-                p, wide, inset, true, { SignArt(p, 128, rings = true) }, Word.ON, "${if (Setup.calm) Word.ON_CALM else Word.ON_SAY} ${Word.ON_MORE}",
-                { if (on.isNotEmpty()) Questions(p, listOf(Word.ON_WHAT to on)) },
-            ) { Big(p, Word.ACCOUNT) { Setup.finish() } }
+                p, wide, inset, true, { SignArt(p, 128, rings = true) }, if (Setup.calm) Word.CALM else Word.ON, if (Setup.guide) "${Word.CALM_SAY} ${Word.CALM_MORE}" else if (Setup.calm) Word.CALM_SAY else Word.ON_SAY,
+                {
+                    if (Setup.sample) Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { Mark(p) }
+                    if (on.isNotEmpty()) Questions(p, listOf(Word.ON_WHAT to on))
+                },
+            ) {
+                if (Setup.guide) Big(p, Word.GUIDE) {
+                    Setup.finish()
+                    Guide.first()
+                }
+                Big(p, Word.ACCOUNT, quiet = Setup.guide) { Setup.finish() }
+            }
         } else if (now == null) {
             Column(Modifier.align(Alignment.Center).widthIn(max = 370.dp).padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Plumb(p, 72, busy = Setup.trouble.isEmpty())
@@ -180,7 +182,7 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
                 }
             }
         } else {
-            val place = Place(now.step, now.n, inner, stage(now))
+            val place = Place(now.step, now.n, stage(now))
             val far = with(LocalDensity.current) { 34.dp.roundToPx() }
             AnimatedContent(
                 place, Modifier.fillMaxSize(),
@@ -193,10 +195,10 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
             ) { at ->
                 val held = remember { arrayOf(now) }      // the page that leaves stays as it was
                 if (at == place) held[0] = now
-                StepPage(p, wide, inset, held[0], at.inner, { inner = it }, see)
+                StepPage(p, wide, inset, held[0], see)
             }
         }
-        if (on == null) Top(p, inset, now?.names.orEmpty(), now?.n ?: 1, Setup.sample, if (Setup.sample) "Close" else Word.LATER, inner.isNotEmpty() || now?.back.orEmpty().isNotEmpty(), { Setup.leave() }) { back() }
+        if (on == null) Top(p, inset, now?.names.orEmpty(), now?.n ?: 1, Setup.sample, if (Setup.sample) "Close" else Word.LATER, now?.back.orEmpty().isNotEmpty(), { Setup.leave() }) { back() }
     }
 }
 
@@ -296,18 +298,8 @@ private fun zone(id: String?): ZoneId? = if (id == null) null else runCatching {
 
 /** One step: which picture belongs to it, and what of its data the picture has already said. A step this app does not know is shown all the same, without a picture. */
 @Composable
-private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupStep, inner: String, to: (String) -> Unit, see: (String) -> Unit) {
+private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupStep, see: (String) -> Unit) {
     val put: (String, String) -> Unit = { k, v -> Setup.set(k, v) }
-    if (inner == STRATEGIES) {
-        Frame(p, wide, inset, false, null, Word.STRATEGIES, Word.STRATEGIES_SAY, { Things(p, s.groups.filter { it.id.startsWith("strategy.") }, put) { to("$STRATEGIES|$it") } }) { Big(p, "Done") { to("") } }
-        return
-    }
-    val thing = if (inner.isEmpty()) null else s.groups.firstOrNull { it.id == inner.substringAfterLast('|') }
-    if (thing != null) {
-        Thing(p, wide, inset, s, thing, put) { to(inner.substringBeforeLast('|', "")) }
-        return
-    }
-
     val first = s.f.picture.firstOrNull { it.drawing is Facts }
     val facts = (first?.drawing as? Facts)?.rows.orEmpty()
     var picture = s.f.picture      // what the picture above has not said already
@@ -315,7 +307,6 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
     var say = s.say
     var art: (@Composable () -> Unit)? = null
     var middle = false
-    var note = ""
     val door = s.ways.firstOrNull { !it.done } ?: s.ways.firstOrNull()
 
     when (s.step) {
@@ -338,12 +329,17 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
         }
         "key" -> {
             val money = facts.mapNotNull { r -> sum(r.words)?.let { r.name to it } }
-            if (s.f.why.isNotEmpty() || money.isEmpty()) {
+            val w = s.whole
+            val name = facts.firstOrNull { sum(it.words) == null }
+            if (name != null && name.tone != "copy" && name.under.isNotEmpty()) say = "${name.under.replaceFirstChar { it.uppercase() }}. $say"      // the key takes nothing out, and what he opened stays his: both
+            if (w != null) {      // the key is there: this is what Axiom sees
+                picture = picture.drop(w.said)
+                val v = sum(w.value)
+                art = { StackArt(p, w.name, if (v == null) w.value else num(v.first, if (v.first % 1.0 == 0.0) 0 else 2), v?.second.orEmpty(), w.parts.map { it.first to it.second.toFloat() }, w.lines) }
+            } else if (s.f.why.isNotEmpty() || money.isEmpty()) {
                 art = { LinkArt(p) }
-            } else {      // the key is there: this is what Axiom sees
-                val name = facts.firstOrNull { sum(it.words) == null }
+            } else {      // an Axiom before 2.29
                 picture = picture.filter { it !== first }
-                if (name != null && name.under.isNotEmpty()) say = name.under.replaceFirstChar { it.uppercase() } + "."
                 art = { StackArt(p, name?.words ?: "Your account", num(money.sumOf { it.second.first }, 0), money[0].second.second, money.map { it.first to it.second.first.toFloat() }) }
             }
         }
@@ -354,44 +350,25 @@ private fun StepPage(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupSt
             title = title.replace(Regex("[0-9]{1,2}:[0-9]{2}"), LocalTime.now(z ?: ZoneId.systemDefault()).format(CLOCK))      // asked for the time that the clock shows, not for the one when the step was sent
             art = { ClockArt(p, z) }
         }
-        "money" -> {
-            val b = s.f.picture.firstOrNull { it.drawing is Bars }
-            val rows = (b?.drawing as? Bars)?.rows.orEmpty()
-            val all = rows.sumOf { it.value }
-            if (b != null && rows.size >= 2 && all > 0) {
-                val used = rows[0].value
-                picture = picture.filter { it !== b }
-                note = b.say
-                val unit = sum(rows[0].words)?.second.orEmpty()
-                art = {
-                    RingArt(p, (used / all).toFloat(), b.lead) {
-                        Tx(Ty.FIGURE, num(used, 0), p.ink, lines = 1)
-                        Tx(Ty.TEXT, "of ${num(all, 0)} $unit", p.mut, lines = 1)
-                    }
-                }
-            }
-        }
         "limits" -> {
             val deep = s.own["limits.all"]?.toFloatOrNull() ?: 10f
             art = { FallArt(p, deep) }
         }
-        "agent" -> art = { TalkArt(p) }
+        "map" -> art = { MapArt(p) }
         "phone" -> art = { NoteArt(p) }
     }
 
     Frame(p, wide, inset, middle, art, title, say, {
         Column(Modifier.animateContentSize(tween(220))) {
             if (s.step == "time") Where(p, s, put)
-            else if (s.groups.isNotEmpty()) Choose(p, s, put, to)
             else s.f.fields.filter { !it.more }.forEach { One(p, it, s, put) }
-            if (note.isNotEmpty()) Tx(Ty.NOTE, note, p.mut, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
             picture.forEach { b ->
                 val d = b.drawing
-                if (d is Answers) Questions(p, d.rows, b.title.ifEmpty { if (s.step == "helpers") Word.WHAT else "" }) else if (d is Facts) FactsCard(p, b, d) else BlockCard(p, b) { }
+                if (d is Answers) Questions(p, d.rows, b.title) else if (d is Facts) FactsCard(p, b, d) else if (d is Lines && d.rows.any { it.about.isNotEmpty() }) Told(p, b, d) else BlockCard(p, here(b), go = see)
                 Spacer(Modifier.height(Std.GAP))
             }
-            val rest = if (s.step == "key" || s.step == "agent" || s.step == "welcome") emptyList() else s.ways      // (there the door stands at the button)
-            if (rest.isNotEmpty()) Ways(p, rest, if (s.step == "helpers") Word.HERE else "") { walk(it, see) }
+            val rest = if (s.step == "key" || s.step == "welcome") emptyList() else s.ways      // (there the door stands at the button)
+            if (rest.isNotEmpty()) Ways(p, rest) { walk(it, see) }
             Fine(p, s, put)
             val lose = s.f.lose
             if (s.f.loseSay.isNotEmpty() && lose != null) {
@@ -441,20 +418,30 @@ private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
     }
     val nothing = s.groups.isNotEmpty() && s.groups.none { it.on }
     Big(p, if (nothing) Word.WATCH else s.f.yes, busy = Setup.keeping) { Setup.next() }
-    if (door != null && (s.step == "key" || s.step == "agent")) Big(p, door.words, quiet = true) { walk(door, see) }
+    if (door != null && s.step == "key") Big(p, door.words, quiet = true) { walk(door, see) }
     Skip(p, s)
 }
 
-/** From the step about money on: nothing of the rest has to be answered. */
+/** The short way to the last step: nothing of the rest has to be answered. */
 @Composable
 private fun Skip(p: Palette, s: SetupStep) {
     if (s.skip.isNotEmpty()) Big(p, s.skip, quiet = true, busy = Setup.keeping) { Setup.skip() }
 }
 
+/** A page of the app that can be opened from here: there is one, and it is his own (made-up numbers lead nowhere). */
+private fun there(k: String): Boolean = !Setup.sample && k != "keys" && Pages.sections.orEmpty().any { x -> x.pages.any { it.first == k } }
+
+/** A row that leads nowhere from here, or that would start something, does not look as if it could be touched. */
+private fun here(b: Block): Block {
+    val d = b.drawing as? Lines ?: return b
+    if (d.rows.all { it.ask.isEmpty() && (it.go.isEmpty() || there(it.go)) }) return b
+    return Block(b.title, b.lead, b.say, b.about, Lines(d.rows.map { Line(it.title, it.under, it.value, it.tone, if (there(it.go)) it.go else "", it.bar) }, d.shares), b.more)
+}
+
 /** What is done elsewhere. The page for keys opens in the browser, by his finger and for one use; a page of the app lies over the setup, and back leads here again. */
 private fun walk(w: Way, see: (String) -> Unit) {
     if (Setup.sample) Setup.pretended()
-    else if (w.go != "keys" && Pages.sections.orEmpty().any { x -> x.pages.any { it.first == w.go } }) see(w.go)
+    else if (there(w.go)) see(w.go)
     else Acts.begin(listOf("screen", "open", w.go.ifEmpty { "keys" }))
 }
 
@@ -509,8 +496,7 @@ private fun One(p: Palette, q: Field, s: SetupStep, put: (String, String) -> Uni
     }
     val few = q.options.size in 2..3 && q.options.all { it.name.length <= 10 }
     if (q.kind != "slide" && q.kind != "text" && !few) return Fold(p, q, put)
-    val ring = q.key == "money.share"      // (the picture above shows this number already)
-    val named = !ring && (q.kind == "slide" || q.kind == "text" || s.f.fields.count { !it.more } > 1)
+    val named = q.kind == "slide" || q.kind == "text" || s.f.fields.count { !it.more } > 1
     var under = q.say
     Sheet(p) {
         if (named) {
@@ -518,13 +504,7 @@ private fun One(p: Palette, q: Field, s: SetupStep, put: (String, String) -> Uni
             Spacer(Modifier.height(Std.GAP))
         }
         if (q.kind == "slide") {
-            Slide(p, q, big = !ring, behind = Setup.behind, put = put)
-            val some = if (ring) listOf(10.0, 25.0, 50.0, 100.0).filter { it in q.stops } else emptyList()
-            if (some.size > 1) {
-                val at = some.indexOf(q.value.toDoubleOrNull() ?: 0.0)
-                Spacer(Modifier.height(8.dp))
-                Choice(p, some.map { v -> q.options.firstOrNull { it.value.toDoubleOrNull() == v }?.name?.substringBefore(' ') ?: "${num(v, 0)}%" }, at) { put(q.key, num(some[it], 0)) }
-            }
+            Slide(p, q, big = true, behind = Setup.behind, put = put)
         } else if (q.kind == "text") {
             Typed(p, q.value, q.say, false) { put(q.key, it) }
             under = ""
@@ -532,9 +512,15 @@ private fun One(p: Palette, q: Field, s: SetupStep, put: (String, String) -> Uni
             val i = q.options.indexOfFirst { it.value == q.value }
             Choice(p, q.options.map { it.name }, i.coerceAtLeast(0)) { put(q.key, q.options[it].value) }
             under = q.options.getOrNull(i)?.under.orEmpty()
+            val g = s.groups.firstOrNull { it.id == q.key }      // (before 2.29: what this thing does, or why it cannot be switched on)
+            if (g != null) under = g.why.ifEmpty { g.say }
         }
         if (under.isNotEmpty()) Tx(Ty.NOTE, under, p.mut, Modifier.padding(top = Std.GAP))
     }
+    Spacer(Modifier.height(Std.GAP))
+    val g = s.groups.firstOrNull { it.id == q.key && it.on } ?: return
+    if (g.facts.isEmpty()) return
+    FactsCard(p, Block("", "", "", "", null), Facts(g.facts))      // (and what it can cost, once it is on)
     Spacer(Modifier.height(Std.GAP))
 }
 
@@ -576,7 +562,7 @@ private fun Fold(p: Palette, q: Field, put: (String, String) -> Unit) {
 
 @Composable
 private fun Fine(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
-    val more = s.f.fields.filter { it.more && it.group.isEmpty() }
+    val more = s.f.fields.filter { it.more && it.group != "-" }      // ("-": sent along, drawn by nobody)
     if (more.isEmpty()) return
     var open by rememberSaveable(s.step) { mutableStateOf(false) }
     Big(p, if (open) "Less" else if (s.step == "limits") Word.MORE else "More", quiet = true) { open = !open }
@@ -607,46 +593,6 @@ private fun Switch(p: Palette, on: Boolean, name: String, can: Boolean = true, f
     }
 }
 
-// ================================================================================================ what to switch on
-@Composable
-private fun Choose(p: Palette, s: SetupStep, put: (String, String) -> Unit, to: (String) -> Unit) {
-    val strategies = s.groups.filter { it.id.startsWith("strategy.") }
-    val others = s.groups.filter { !it.id.startsWith("strategy.") }
-    val more = others.filter { it.more }
-    Things(p, others.filter { !it.more }, put, to)
-    if (strategies.isEmpty() && more.isEmpty()) return
-    RowCard(p) {
-        if (strategies.isNotEmpty()) {
-            val on = strategies.filter { it.on }
-            ThingRow(p, "strategy", Word.STRATEGIES, if (on.isEmpty()) "${strategies.size} of them. ${Word.STRATEGIES_SAY}" else on.joinToString(", ") { it.name }, on.isNotEmpty(), { to(STRATEGIES) }) {
-                Box(Modifier.size(52.dp, 24.dp), contentAlignment = Alignment.CenterEnd) { Arrow(p) }
-            }
-        }
-        more.forEachIndexed { i, g -> Switched(p, g, i > 0 || strategies.isNotEmpty(), put, to) }
-    }
-    Spacer(Modifier.height(Std.GAP))
-}
-
-@Composable
-private fun Things(p: Palette, all: List<Group>, put: (String, String) -> Unit, to: (String) -> Unit) {
-    if (all.isEmpty()) return
-    RowCard(p) { all.forEachIndexed { i, g -> Switched(p, g, i > 0, put, to) } }
-    Spacer(Modifier.height(Std.GAP))
-}
-
-@Composable
-private fun Switched(p: Palette, g: Group, above: Boolean, put: (String, String) -> Unit, to: (String) -> Unit) {
-    if (above) Rule(p, Std.COIN + Std.SIGN_GAP)
-    val now = g.facts.firstOrNull()
-    val say = if (g.on && now != null) "${now.name}: ${now.words}" else g.say.substringBefore(". ").trimEnd('.')
-    ThingRow(p, g.id, g.name, say, g.on, { to(g.id) }) {
-        Switch(p, g.on, g.name, g.why.isEmpty()) {
-            put(g.id, if (it) "on" else "off")
-            if (it) to(g.id)      // switched on: what it works with is seen at once
-        }
-    }
-}
-
 @Composable
 private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Boolean, go: () -> Unit, end: @Composable () -> Unit) {
     Row(
@@ -662,32 +608,28 @@ private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Bool
     }
 }
 
-/** One thing, on a page of its own: what it does, what it can cost, with how much, and its switch. */
+// ================================================================================================ rows
+/** Rows that each have more to say: a touch anywhere on one opens it under the row, and closes what stood open. */
 @Composable
-private fun Thing(p: Palette, wide: Boolean, inset: PaddingValues, s: SetupStep, g: Group, put: (String, String) -> Unit, back: () -> Unit) {
-    Frame(p, wide, inset, false, { ThingArt(p, g.id) }, g.name, g.say, {
-        Column(Modifier.animateContentSize(tween(220))) {
-            s.f.fields.filter { it.group == g.id && it.key != g.id }.forEach { One(p, it, s, put) }
-            if (g.facts.isNotEmpty()) {
-                FactsCard(p, Block("", "", "", "", null), Facts(g.facts))
-                Spacer(Modifier.height(Std.GAP))
-            }
+private fun Told(p: Palette, b: Block, d: Lines) {
+    var open by rememberSaveable(b.title) { mutableIntStateOf(-1) }
+    var all by rememberSaveable("${b.title} all") { mutableStateOf(false) }
+    RowCard(p, b.title, b.lead, b.say, if (b.about.isEmpty()) null else ({ EndSign(p, "info", "What this shows", all) { all = !all } })) {
+        if (all) {
+            Tx(Ty.TEXT, b.about, p.mut, Modifier.fillMaxWidth().padding(bottom = Std.ROW_V))
+            Rule(p)
         }
-    }) {
-        val no = g.why.ifEmpty { if (g.on) s.f.why else "" }.ifEmpty { Setup.trouble }
-        if (no.isNotEmpty()) Tx(Ty.TEXT, no, p.ink, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
-        if (g.on) {
-            Big(p, "Done") { back() }
-            Big(p, "Switch it off", quiet = true) { put(g.id, "off") }
-        } else if (g.why.isEmpty()) {
-            Big(p, "Switch it on", busy = Setup.behind) { put(g.id, "on") }
-        } else {
-            Big(p, "Back", quiet = true) { back() }
+        d.rows.forEachIndexed { i, r ->
+            if (i > 0) Rule(p)
+            if (r.about.isEmpty()) RowOf(p, r.title, r.under, r.value)
+            else RowOf(
+                p, r.title, r.under, r.value, go = { open = if (open == i) -1 else i }, arrow = false, modifier = Modifier.semantics { stateDescription = if (open == i) "open" else "closed" },
+                middle = { SignOf("info", if (open == i) p.acc else p.mut, ink = true) }, more = if (open != i) null else ({ Tx(Ty.TEXT, r.about, p.ink, Modifier.fillMaxWidth().pill(p.soft, Std.SMALL).padding(12.dp)) }),
+            )
         }
     }
 }
 
-// ================================================================================================ rows
 @Composable
 private fun FactsCard(p: Palette, b: Block, d: Facts) {
     val copies = d.rows.filter { it.tone == "copy" }
@@ -765,6 +707,10 @@ internal fun GuideOver(p: Palette, wide: Boolean, inset: PaddingValues, seen: Bo
     val at = Guide.at
     val walk = Pages.pages[at]?.walk
     LaunchedEffect(at, walk?.next, seen) { if (seen) Pages.look(setOf(at, walk?.next.orEmpty(), walk?.back.orEmpty())) }      // (the steps beside it are there before he turns the page)
+    LaunchedEffect(Guide.soon, walk != null) {
+        if (Guide.soon && walk == null) delay(60_000L)
+        Guide.waited()
+    }
     fun back() {
         val to = walk?.back ?: if (at == Guide.KEY) "" else Guide.KEY
         if (to.isEmpty()) Guide.later() else Guide.go(to, deeper = false)
@@ -785,7 +731,7 @@ internal fun GuideOver(p: Palette, wide: Boolean, inset: PaddingValues, seen: Bo
             if (page != null && w != null) GuidePage(p, wide, inset, k, page, w, see)
             else Box(Modifier.fillMaxSize().padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
                 val why = Pages.trouble[k].orEmpty()
-                if (why.isEmpty()) Plumb(p, 72, busy = true) else Tx(Ty.TEXT, why, p.mut, align = TextAlign.Center)
+                if (why.isEmpty() || Guide.soon) Plumb(p, 72, busy = true) else Tx(Ty.TEXT, why, p.mut, align = TextAlign.Center)
             }
         }
         Top(p, inset, walk?.names.orEmpty(), walk?.n ?: 1, !Store.connected, Word.LATER, walk == null || walk.back.isNotEmpty(), { Guide.later() }) { back() }
@@ -807,16 +753,8 @@ private const val THING = "guide-i-"
 private fun GuidePage(p: Palette, wide: Boolean, inset: PaddingValues, k: String, page: Page, w: Walk, see: (String) -> Unit) {
     val go: (String) -> Unit = { if (it.startsWith(Guide.KEY)) Guide.go(it) else see(it) }
     val thing = k.startsWith(THING)
-    val share = if (k != Guide.KEY) null else (page.blocks.firstOrNull { it.drawing is Lines }?.drawing as? Lines)?.rows?.firstOrNull()
-    val part = share?.value?.removeSuffix("%")?.toFloatOrNull()
     val art: (@Composable () -> Unit)? = when {
         thing -> ({ ThingArt(p, drawn(k)) })
-        share != null && part != null -> ({
-            RingArt(p, part / 100, "${share.title}: ${share.value}") {
-                Tx(Ty.NOTE, share.title, p.mut, align = TextAlign.Center)
-                Tx(Ty.FIGURE, share.value, p.ink, lines = 1)
-            }
-        })
         k == "guide-agent" -> ({ TalkArt(p) })
         k == "guide-reach" -> ({ NoteArt(p) })
         w.next.isEmpty() -> ({ SignArt(p, 128, rings = true) })

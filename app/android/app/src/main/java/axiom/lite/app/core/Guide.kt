@@ -24,11 +24,26 @@ object Guide {
     var deeper = true
         private set
 
+    /** He comes from the end of the first setup: the server is only just making these pages, so one that is missing is on its way. */
+    var soon by mutableStateOf(false)
+        private set
+
     /** Where he was, when he went away with "Later". */
     fun start() {
         if (open) return
         deeper = true
         open = true
+    }
+
+    /** From the end of the first setup, always at its beginning. */
+    fun first() {
+        clear()
+        soon = true
+        start()
+    }
+
+    fun waited() {
+        soon = false
     }
 
     fun go(k: String, deeper: Boolean = true) {
@@ -47,6 +62,7 @@ object Guide {
 
     fun clear() {
         open = false
+        soon = false
         at = KEY
     }
 }
