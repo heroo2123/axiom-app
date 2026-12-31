@@ -752,6 +752,24 @@ class Life:
             ph.back()
             return menu and not any("NOTHING" in x for x in said), "; ".join(said) + f"; the menu {menu}"
 
+        def chat():
+            """The section Agent opens at the chat, the line over it leads to the agent, and words in the field ask for the card (made-up numbers: they say so)."""
+            ph.start()
+            self.tab("Agent")
+            l = ph.look()
+            field = l.find("Ask it, or tell it something") is not None
+            ph.shot("the chat")
+            self.go("Its money and plan")
+            agent = "What it does by itself" in ph.look().words or ph.look().find("Write to it") is not None
+            self.go("Write to it")
+            again = ph.look().find("Ask it, or tell it something") is not None
+            sh("input text hello")
+            time.sleep(0.8)
+            ph.shot("the chat with the keyboard")
+            ph.tap(ph.look().find("Send"), 1.0)
+            card = any("made up" in w for w in ph.look().words)
+            return field and agent and again and card, f"opens at the chat {field}, the line leads to the agent {agent}, Write to it leads back {again}, sending asks {card}"
+
         def fold_menu():
             ph.tap(ph.look().find("Menu"), 0.8)
             ph.turn("open")
@@ -955,7 +973,7 @@ class Life:
             self.go("Dark")
             return ph.look().ok and asked, f"dark, light and like the phone, without a new start. The app asks for dark buttons on a light page: {'yes' if asked else 'NO'}. Android's buttons, darkest to lightest point: " + "; ".join(seen)
 
-        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("pause and close from the sign and the search", stop_sheet), ("the tools", tools), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
+        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("pause and close from the sign and the search", stop_sheet), ("the tools", tools), ("the chat", chat), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
                         ("nothing kept in the background", none_kept), ("movement switched off", still), ("letters twice as large", letters), ("dark and light", dark), ("late pictures while scrolling", scrolling)):
             self.one(name, f)
         return {"rows": self.rows}

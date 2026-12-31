@@ -2,7 +2,6 @@ package axiom.lite.app.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -11,8 +10,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -20,9 +17,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -136,20 +131,10 @@ private fun hue(p: Palette, tone: String, other: Color) = when (tone) {
     else -> other
 }
 
-/** What was said, as in every chat: his words on the right, the agent's on the left. */
+/** What was said, as in every chat: his words on the right, the answers on the left. */
 @Composable
 private fun TalkView(p: Palette, d: Talk) {
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
-        d.rows.forEach { r ->
-            Column(Modifier.fillMaxWidth(), horizontalAlignment = if (r.mine) Alignment.End else Alignment.Start) {
-                Tx(Ty.NOTE, r.who, p.mut, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 4.dp))
-                Box(
-                    Modifier.widthIn(max = 320.dp).clip(RoundedCornerShape(18.dp, 18.dp, if (r.mine) 5.dp else 18.dp, if (r.mine) 18.dp else 5.dp)).background(if (r.mine) p.accSoft else p.card)
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                ) { Tx(Ty.TEXT, r.words, p.ink) }
-            }
-        }
-    }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) { d.rows.forEach { Bubble(p, it) } }
 }
 
 /** Words of the server that ask for him. */

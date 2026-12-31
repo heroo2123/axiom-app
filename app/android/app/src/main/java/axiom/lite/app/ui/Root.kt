@@ -104,6 +104,7 @@ import axiom.lite.app.BuildConfig
 import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Bars
+import axiom.lite.app.core.Chat
 import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Goal
@@ -331,6 +332,13 @@ private fun Inside(a: MainActivity, p: Palette) {
             start = k
             turn++
             tab = s.sign
+        }
+    }
+
+    LaunchedEffect(Chat.wish) {
+        if (Chat.focus) {      // "Write to it": the chat's own field
+            find = false
+            lead(Chat.KEY)
         }
     }
 

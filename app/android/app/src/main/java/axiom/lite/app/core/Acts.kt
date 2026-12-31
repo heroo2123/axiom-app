@@ -143,6 +143,15 @@ object Acts {
 
     private fun end(how: String, t: String) {
         running = false
+        if (card != null && Pages.oneChat && (wanted == Chat.AGENT && how == "told" && "It thinks" in t || wanted.firstOrNull() == "ask" && how == "done")) {      // his words were taken: they stand in the chat, and so will the answer
+            val said = chosen["words"].orEmpty()
+            unseen = false
+            card = null
+            page = null
+            step = Step.REST
+            Live.again()
+            return Chat.passed(said, wanted == Chat.AGENT)
+        }
         if (unseen) {
             unseen = false
             if ((how == "done" || how == "told") && chosen.isNotEmpty()) Forms.close()
@@ -201,6 +210,10 @@ object Acts {
     /** ["form", kind] leads to a form first; everything else to its card. */
     fun begin(ask: List<String>, with: Map<String, String> = emptyMap()) {
         if (ask.firstOrNull() == "form") {
+            if (ask.getOrNull(1) == "agent:words" && Pages.oneChat) {      // his words belong into the chat, not into a form
+                close()
+                return Chat.write()
+            }
             if (step == Step.END) close()      // from a page that stands here: the form comes in its place
             return Forms.start(ask.getOrElse(1) { "" })
         }

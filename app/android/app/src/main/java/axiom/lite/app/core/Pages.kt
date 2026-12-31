@@ -37,7 +37,7 @@ class Lines(val rows: List<Line>, val shares: List<Double> = emptyList()) : Draw
 class Facts(val rows: List<Fact>) : Drawing
 class Answers(val rows: List<Pair<String, String>>) : Drawing
 
-/** One thing that was said: by him ([mine]) or by the agent, with who and when over it. */
+/** One thing that was said: by him ([mine]), by the agent or by Axiom, with who and when. */
 class Said(val mine: Boolean, val who: String, val words: String)
 class Talk(val rows: List<Said>) : Drawing
 
@@ -45,7 +45,7 @@ class Talk(val rows: List<Said>) : Drawing
 class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?, val more: String = "")
 
 class Head(val caption: String, val value: Double?, val unit: String, val tone: String, val signed: Boolean, val chip: String)
-class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>, val can: List<Can>)
+class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>, val can: List<Can>, val chat: ChatPart? = null)
 /** One thing the search can find. [go] empty: the app cannot show it; [title] is then the command that does it in Telegram. */
 class Found(val title: String, val under: String, val go: String, val words: String) {
     val all: String = "$title $under $words".lowercase()
@@ -90,6 +90,9 @@ object Pages {
         pages.keys.forEach { old[it] = true }
     }
 
+    /** The section Agent opens at the one chat (Axiom from 2.28 on). */
+    val oneChat: Boolean get() = sections?.any { it.pages.firstOrNull()?.first == Chat.KEY } == true
+
     fun late(key: String): Boolean = old[key] == true
 
     fun clear() {
@@ -104,6 +107,7 @@ object Pages {
         have.clear()
         looks = emptySet()
         made = false
+        Chat.clear()
     }
 
     /** The made-up pages, while no Axiom is connected: the same code on the server made them. */
@@ -165,6 +169,29 @@ object Pages {
         refresh(base, secret, true)
     }
 
+    private fun set(k: String, p: Page) {
+        if (k == Chat.KEY) Chat.turned(pages[k], p)
+        pages[k] = p
+    }
+
+    /** This one page as it is now, without waiting for the next round; silent when nothing comes. */
+    suspend fun again(k: String) {
+        val base = Store.base ?: return
+        val secret = Vault.secret ?: return
+        try {
+            val had = have[k]?.let { "\"$it\"" }
+            val (p, mark) = withContext(Dispatchers.IO) { Api.news("$base/api/page/$k", secret, had)?.let { (j, m) -> readPage(j) to m } } ?: return
+            if (Vault.secret != secret) return
+            set(k, p)
+            trouble.remove(k)
+            have[k] = mark?.trim('"')
+            old.remove(k)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+        }
+    }
+
     /** [sure]: the marks came a moment ago, so a page that still has its mark is as things stand now. */
     private suspend fun refresh(base: String, secret: String, sure: Boolean = !Live.behind) {
         val (want, m, had) = withContext(Dispatchers.Main) { Triple(looks, marks, HashMap(have)) }
@@ -186,7 +213,7 @@ object Pages {
                 val f = if (k == FIND) readFind(j) else null
                 withContext(Dispatchers.Main) {
                     if (Vault.secret == secret) {
-                        if (p != null) pages[k] = p
+                        if (p != null) set(k, p)
                         if (f != null) find = f
                         trouble.remove(k)
                         have[k] = mark?.trim('"')
@@ -226,6 +253,17 @@ object Pages {
             h?.let { Head(it.str("caption"), it.num("value"), it.str("unit"), it.str("tone"), it.optBoolean("signed"), it.str("chip")) },
             joined(blocks(j.getJSONArray("blocks"))),
             cans(j.optJSONArray("do")),
+            if (j.has("say") || j.has("earlier")) runCatching { readChat(j) }.getOrNull() else null,
+        )
+    }
+
+    private fun readChat(j: JSONObject): ChatPart {
+        val top = j.optJSONObject("top")
+        val other = j.optJSONObject("other")?.takeIf { it.has("do") }
+        return ChatPart(
+            j.optJSONObject("say")?.let { Writes(it.str("hint"), it.optJSONArray("do").texts(), it.optBoolean("free")) }, j.optBoolean("wait"), j.str("by"),
+            top?.let { Quiet(it.str("say"), it.str("words"), it.optJSONArray("do").texts(), it.str("go")) }, j.optJSONArray("tries").texts(),
+            other?.let { Other(it.str("say"), it.optJSONArray("do").texts(), it.str("text")) }, j.optJSONArray("earlier").texts(),
         )
     }
 
@@ -280,6 +318,7 @@ object Pages {
         else -> null
     }
 
+    private fun JSONArray?.texts(): List<String> = if (this == null) emptyList() else (0 until length()).map { optString(it) }
     private fun JSONArray.objects(): List<JSONObject> = (0 until length()).mapNotNull { optJSONObject(it) }
     private fun JSONArray.lists(): List<JSONArray> = (0 until length()).mapNotNull { optJSONArray(it) }
     private fun JSONArray.number(i: Int): Double = if (isNull(i)) 0.0 else optDouble(i).takeIf { it.isFinite() } ?: 0.0

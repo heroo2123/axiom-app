@@ -188,7 +188,7 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
             Halves(p, inset, base, path, true, ::scroll, go = ::show)
         } else {
             Turning(open, path.split('|').count { it.isNotEmpty() }, Modifier.fillMaxSize()) { k ->
-                Written(p, inset, k, true, scroll(k), Modifier.fillMaxSize()) {
+                Written(p, inset, k, true, scroll(k), Modifier.fillMaxSize(), { show(deeper(path, it)) }) {
                     OnePage(inset, scroll(k), true) { if (k.isEmpty()) list() else PageBody(p, k, Pages.pages[k]) { show(deeper(path, it)) } }
                 }
             }
