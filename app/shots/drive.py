@@ -243,16 +243,26 @@ class Phone:
         sh("input keyevent 4")
         time.sleep(0.5)
 
-    def down(self, look, side=False):
-        """One screen further down, slowly, so that it does not run on. The two columns of the open phone move for themselves."""
-        a, b = look.bar - round(30 * K), look.head + round(40 * K)
+    def lanes(self, look, side=False):
+        """Where a finger moves the page: [(x, upper, lower)]. It has to be put down on what scrolls: under a list there can be a button that stands still (the setup, the guide), and a finger on that moves nothing.
+        The two columns of the open phone move for themselves."""
+        out = []
         for x in ([self.w * 3 // 4] if side else [self.w // 4, self.w * 3 // 4] if self.w > 1500 else [self.w // 2]):
-            sh(f"input swipe {x} {a} {x} {b} 900")
+            high, low = look.head + round(40 * K), look.bar - round(30 * K)
+            on = max((n for n in look.nodes if n.scroll and n.l < x < n.r and n.b - n.t > 100 * K), key=lambda n: (n.r - n.l) * (n.b - n.t), default=None)      # (a row of pictures that moves sideways is lower)
+            if on:
+                high, low = max(high, on.t + round(16 * K)), min(low, on.b - round(16 * K))
+            out.append((x, high, low))
+        return out
+
+    def down(self, look, side=False):
+        """One screen further down, slowly, so that it does not run on."""
+        for x, a, b in self.lanes(look, side):
+            sh(f"input swipe {x} {b} {x} {a} 900")
         time.sleep(0.5)
 
     def up(self, look, side=False):
-        a, b = look.head + round(40 * K), look.bar - round(30 * K)
-        for x in ([self.w * 3 // 4] if side else [self.w // 4, self.w * 3 // 4] if self.w > 1500 else [self.w // 2]):
+        for x, a, b in self.lanes(look, side):
             sh(f"input swipe {x} {a} {x} {b} 900")
         time.sleep(0.5)
 
@@ -553,8 +563,18 @@ class Walk:
     def through(self, short):
         ph, way = self.ph, []
 
-        def at(name, *words):
-            """The page down to its end. [words]: what has to stand somewhere on it."""
+        made = {n: json.loads((Path(__file__).parents[1] / f"android/app/src/main/assets/{n}.json").read_text()) for n in ("setup", "pages")}
+
+        def rows(j, but=0):
+            """The name of every card, its last sentence and every row of a step or a page, as the server made it: all of them have to come into sight, the last one too. [but]: so many cards are told by the picture."""
+            for b in (j.get("picture") or j.get("blocks") or [])[but:]:
+                yield b["title"]
+                yield b["say"] if b["type"] in ("rows", "facts") else ""      # (the sentence at the foot of a card)
+                yield from (x["title"] if isinstance(x, dict) else x[0] for x in b.get("rows") or [])
+
+        def at(name, *words, step="", page="", but=0):
+            """The page down to its end. [words]: what has to stand somewhere on it, and all rows of the made-up [step] or [page]."""
+            words = [*words, *(w for w in rows(made["setup"][step] if step else made["pages"][page] if page else {}, but) if w)]
             self.known, self.read = [], set()      # (the same words at another place are another page here)
             self.explore(list(way), name, tapped=False)
             short.extend(f"{name}: “{w}” does not stand there" for w in words if not any(w in t for t in self.read))
@@ -573,43 +593,43 @@ class Walk:
         ph.start()
         touch("See the first setup", 1.5)
         opened("Can I lose money?", "setup 1, an answer")
-        at("setup 1", "Welcome to Axiom")
+        at("setup 1", "Welcome to Axiom", step="welcome")
         touch("Begin")
-        at("setup 2, without the key", "Connect your exchange")
+        at("setup 2, without the key", "Connect your exchange", step="key!")
         touch("Enter the key")
-        at("setup 2, the account", "cannot take money out", "stays yours", "After your loans", "Your loans")
+        at("setup 2, the account", "cannot take money out", "stays yours", "After your loans", step="key", but=made["setup"]["key"]["whole"]["said"])
         touch("That\u2019s me")
         opened("Another place", "setup 3, other places", "Berlin")
-        at("setup 3, the time", "It costs extra")
+        at("setup 3, the time", "It costs extra", "AI key", step="time", but=1)
         touch("Yes")
         opened("Autopilot", "setup 4, a line opened")
-        at("setup 4, the map", "What Axiom can do", "Watching and records", "Copy accounts")
+        at("setup 4, the map", "What Axiom can do", step="map")
         touch("Next")
         for x in ("Bold", "Careful"):
             touch(x, 0.8)
             self.note(ph.look(), f"setup 5, {x}", list(way), 0)
         opened("Fine adjustment", "setup 5, fine adjustment", "Less")
-        at("setup 5, the brakes", "The brakes")
+        at("setup 5, the brakes", "The brakes", step="limits")
         touch("Accept")
-        at("setup 6, what reaches you", "What reaches you", "Recovery code")
+        at("setup 6, what reaches you", "What reaches you", "Recovery code", step="phone")
         touch("Next")
-        at("setup 7, watching", "Axiom is watching", "Nothing trades", "Switched on")
+        at("setup 7, watching", "Axiom is watching", "Nothing trades", step="summary")
         touch("Finish", 1.5)
         at("setup, the end", "Axiom is watching", "See my account")
         touch("Guided start", 1.5)
-        at("guide 1", "What do you want?", *self.THINGS)
+        at("guide 1", "What do you want?", *self.THINGS, page="guide")
         for x in self.THINGS:
             try:
                 touch(x)
             except LookupError:
                 short.append(f"the guide does not open “{x}”")
                 continue
-            at(f"guide, {x}", x, "What it can use")
+            at(f"guide, {x}", x, "What it can use", page=next(r["go"] for b in made["pages"]["guide"]["blocks"] for r in b.get("rows") or [] if r["title"] == x))
             ph.back()
             way.pop()
-        for i, x in enumerate(("And one that thinks", "What reaches you", "How things stand"), 2):
+        for i, (k, x) in enumerate((("agent", "And one that thinks"), ("reach", "What reaches you"), ("done", "How things stand")), 2):
             touch("Next")
-            at(f"guide {i}", x)
+            at(f"guide {i}", x, page=f"guide-{k}")
         touch("Done")
         if ph.look().tab != "Home":
             short.append("“Done” does not lead home")

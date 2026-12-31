@@ -228,7 +228,7 @@ internal fun StackArt(p: Palette, caption: String, total: String, unit: String, 
             parts.forEachIndexed { i, (n, v) ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).clip(CircleShape).background(hues[i % hues.size]))
-                    Tx(Ty.NOTE, "$n ${num(v.toDouble(), cents)}", p.mut, Modifier.padding(start = 6.dp))
+                    Tx(Ty.NOTE, "$n ${num(v.toDouble(), cents)}", p.mut, Modifier.padding(start = 12.dp))      // (its words begin where those in a card do)
                 }
             }
         }

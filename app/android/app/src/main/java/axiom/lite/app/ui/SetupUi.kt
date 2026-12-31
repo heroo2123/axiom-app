@@ -594,7 +594,8 @@ private fun Switch(p: Palette, on: Boolean, name: String, can: Boolean = true, f
 }
 
 @Composable
-private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Boolean, go: () -> Unit, end: @Composable () -> Unit) {
+private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Boolean, value: String, go: () -> Unit) {
+    val low = value.length * LocalDensity.current.fontScale > 9      // more than a word or two ("On: BTC, SOL, XRP") would leave no room for what it is: then it stands under the name
     Row(
         Modifier.fillMaxWidth().touch(p, out = 8.dp, go = go).padding(vertical = Std.ROW_V),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(Std.SIGN_GAP),
@@ -602,9 +603,11 @@ private fun ThingRow(p: Palette, id: String, name: String, say: String, on: Bool
         ThingSign(p, id, on)
         Column(Modifier.weight(1f)) {
             Tx(Ty.ROW, name, p.ink)
+            if (low) Tx(Ty.TEXT, value, if (on) p.up else p.mut)
             Tx(Ty.NOTE, say, p.mut)
         }
-        end()
+        if (!low && value.isNotEmpty()) Tx(Ty.ROW, value, if (on) p.up else p.mut)
+        Arrow(p)
     }
 }
 
@@ -769,11 +772,7 @@ private fun GuidePage(p: Palette, wide: Boolean, inset: PaddingValues, k: String
                     RowCard(p, b.title) {
                         rows.forEachIndexed { i, r ->
                             if (i > 0) Rule(p, Std.COIN + Std.SIGN_GAP)
-                            val on = r.tone == "up"
-                            ThingRow(p, drawn(r.go), r.title, r.under, on, { go(r.go) }) {
-                                Tx(Ty.ROW, r.value, if (on) p.up else p.mut)
-                                Arrow(p)
-                            }
+                            ThingRow(p, drawn(r.go), r.title, r.under, r.tone == "up", r.value) { go(r.go) }
                         }
                     }
                 } else {
