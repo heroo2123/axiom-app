@@ -4,17 +4,17 @@
 
 **The Android app for people who run their own Axiom, a personal trading program on their own server.**
 
-[Install](#install) · [Connect](#connect) · [Look around first](#look-around-first) · [Security](#security) · [How it is built](#how-it-is-built)
+[Install](#install) · [Connect](#connect) · [Start something, or not](#start-something-or-not) · [Look around first](#look-around-first) · [Security](#security) · [How it is built](#how-it-is-built)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/app-hero-dark.webp"><img src="docs/pictures/app-hero-light.webp" width="100%" alt="The app's first page on an unfolded and on a folded phone, with made-up numbers: the account, its line beside only Bitcoin, open positions"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/app-hero-dark.webp"><img src="docs/pictures/app-hero-light.webp" width="100%" alt="The app's first page on an unfolded and on a folded phone, with made-up numbers: the whole account, its loans and what is left after them, its line beside only Bitcoin, open positions"></picture>
 
-<sub>Every number in the pictures on this page is made up. They are photos and drawings of app 0.27.</sub>
+<sub>Every number in the pictures on this page is made up. They are photos and drawings of app 0.29.</sub>
 
 </div>
 
 ## What it is
 
-It shows your account, your positions, bots, pots and results, and you act from it. It is one app for everybody: it knows no server, no account and no person until you connect it to your own Axiom.
+It shows everything you own with your loans, your positions, bots, pots and results, and you act from it. It is one app for everybody: it knows no server, no account and no person until you connect it to your own Axiom.
 It does not trade by itself, and without an Axiom of your own it only shows made-up numbers. Axiom itself is not public.
 
 ## Every action shows a card first
@@ -48,6 +48,13 @@ Take the app only from here or from your own Axiom, never from a shop or from so
 1. In Telegram send `/app` to your Axiom and tap **Connect this phone**. The button works once, for ten minutes.
 2. The app shows two words. They must be the same as in the message: **Yes, the same words**. Other words: **No, disconnect**.
 3. Your finger, and your account is there. If the button does not open the app: **Copy the code** in Telegram, then **Paste the code** in the app.
+
+## Start something, or not
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/pictures/app-setup-dark.webp"><img src="docs/pictures/app-setup-light.webp" width="100%" alt="Three screens: the first setup shows everything on the account and the loans, then Axiom is watching and nothing trades, and the guided start asks what you want"></picture>
+
+A new Axiom begins with a setup of seven short steps. It shows your account and what Axiom can do, and starts nothing.
+What Axiom shall do for you, you choose in the **Guided start**: right away, on any other day from the menu, or never.
 
 ## Look around first
 
