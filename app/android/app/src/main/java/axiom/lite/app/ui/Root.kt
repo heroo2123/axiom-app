@@ -756,8 +756,8 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
                 said = "$text ${data.quote}", still = i >= 0,
             )
         }
-        // directly under it what is owed: a number of now, so it steps back while the finger is on another day, and keeps its place
-        if (data.under.isNotEmpty()) Tx(Ty.NOTE, data.under, p.mut, Modifier.graphicsLayer { alpha = if (i < 0) 1f else 0f }.padding(bottom = 4.dp), TextAlign.Center)
+        // directly under it what is owed: a number of now, so it steps back while the finger is on another day, and keeps its place; two short lines, so that no unit stands alone on a folded phone
+        if (data.under.isNotEmpty()) Tx(Ty.NOTE, data.under.replace(" \u00b7 after loans ", "\nAfter loans "), p.mut, Modifier.graphicsLayer { alpha = if (i < 0) 1f else 0f }.padding(bottom = 4.dp), TextAlign.Center)
         BasicText(
             buildAnnotatedString {
                 if (c.empty.isEmpty()) {
