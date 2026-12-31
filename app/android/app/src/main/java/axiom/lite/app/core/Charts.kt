@@ -21,7 +21,11 @@ import kotlin.math.min
 class Bar(val t: Long, val open: Double, val high: Double, val low: Double, val close: Double, val volume: Double)
 
 /** One day of the balance. [moved]: came in or went out without being a gain. [btc], [eth], [sol]: the day's closes, 0 = none. */
-class Day(val t: Long, val value: Double, val moved: Double, val measured: Boolean, val btc: Double, val eth: Double, val sol: Double)
+class Day(
+    val t: Long, val value: Double, val moved: Double, val measured: Boolean, val btc: Double, val eth: Double, val sol: Double,
+    /** How much of [moved] is more (+) or less (-) of a loan, and what is owed that day; both 0 from an Axiom before 2.29. */
+    val borrowed: Double = 0.0, val owed: Double = 0.0,
+)
 
 /** One buy (+) or sell (-). */
 class Trade(val t: Long, val qty: Double, val price: Double, val who: String)
@@ -166,7 +170,7 @@ object Charts {
         dayBlocks[n] = (0 until a.length()).map { i ->
             a.getJSONArray(i).let { d ->
                 fun x(k: Int) = if (d.isNull(k)) 0.0 else d.getDouble(k)
-                Day(d.getLong(0) * 86_400, d.getDouble(1), d.getDouble(2), d.getInt(3) == 1, x(4), x(5), x(6))
+                Day(d.getLong(0) * 86_400, d.getDouble(1), d.getDouble(2), d.getInt(3) == 1, x(4), x(5), x(6), x(7), x(8))
             }
         }
         at["days/$n"] = System.currentTimeMillis()
@@ -253,7 +257,7 @@ object Charts {
             val t = today - i * 86_400L
             fun close(coin: String) = SampleNumbers.closes.getValue(coin).let { if (i < it.size) it[i] else road(coin).value(now() - i * DAY) }
             val moved = if (i == real) SampleNumbers.worth[i] - before else SampleNumbers.moved[i] ?: 0.0      // (the first measured day begins with what was really there)
-            Day(t, if (i <= real) SampleNumbers.worth[i] else old.value(t.toDouble()), moved, i <= real, close("BTC"), close("ETH"), if (t < SOLANA) 0.0 else close("SOL"))
+            Day(t, if (i <= real) SampleNumbers.worth[i] else old.value(t.toDouble()), moved, i <= real, close("BTC"), close("ETH"), if (t < SOLANA) 0.0 else close("SOL"), owed = if (i <= real) SampleNumbers.LOANS else 0.0)
         }
     }
 }
