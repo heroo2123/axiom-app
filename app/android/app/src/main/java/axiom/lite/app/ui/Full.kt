@@ -130,7 +130,13 @@ internal class Look(val a: Double, val b: Double) {
 }
 
 /** One line of the balance picture at one moment. */
-internal class Point(val t: Double, val v: Double, val btc: Double, val eth: Double, val sol: Double, val moved: Double, val measured: Boolean)
+internal class Point(val t: Double, val v: Double, val btc: Double, val eth: Double, val sol: Double, val moved: Double, val measured: Boolean, val borrowed: Double = 0.0, val owed: Double = 0.0) {
+    /** What he moved himself, without the loan. */
+    val own: Double get() = moved - borrowed
+
+    /** A loan was taken or repaid here; interest and the price of a borrowed coin change it a little every day, and that is not worth a word. */
+    val lent: Boolean get() = abs(borrowed) >= max(1.0, abs(v) / 100)
+}
 
 /** Everything one picture needs, so that the same picture can be drawn on the screen and into a file to share. */
 private class Scene(
@@ -453,7 +459,7 @@ fun Full(a: MainActivity, p: Palette, coin: String?, pos: Position?, total: Doub
 private fun Menu(p: Palette, coin: String?, modifier: Modifier, most: Dp, day: () -> Unit, share: () -> Unit) {
     val list = if (coin == null) {
         listOf(
-            Triple("btc", "Only Bitcoin", "the same money, all in Bitcoin"), Triple("eth", "Only Ether", ""), Triple("sol", "Only Solana", "from its first day"), Triple("moved", "Money in and out", ""),
+            Triple("btc", "Only Bitcoin", "the same money, all in Bitcoin"), Triple("eth", "Only Ether", ""), Triple("sol", "Only Solana", "from its first day"), Triple("moved", "Money in and out", "loans too"),
             Triple("falls", "Deepest falls", ""), Triple("log.balance", "Percent scale", "same height, same percent"),
         )
     } else {
@@ -504,7 +510,7 @@ fun Sign(p: Palette, name: String, sign: String, tap: () -> Unit) {
 internal fun reckon(days: List<Day>, l: Look): List<Point> {
     val week = Live.week
     if (week.size > 2 && l.span <= 9 * DAY && l.a >= week[0][0] - 0.6 * DAY) {      // the last week was measured every quarter of an hour
-        return week.filter { it[0] in l.a - 3600..l.b }.map { Point(it[0], it[1], it[2], 0.0, 0.0, 0.0, true) }
+        return week.filter { it[0] in l.a - 3600..l.b }.map { Point(it[0], it[1], it[2], 0.0, 0.0, it[3], true, it[4], it[5]) }
     }
     if (days.isEmpty()) return emptyList()
     var i0 = days.binarySearchBy(l.a.toLong()) { it.t }.let { if (it < 0) -it - 2 else it }.coerceIn(0, days.size - 1)
@@ -533,7 +539,7 @@ internal fun reckon(days: List<Day>, l: Look): List<Point> {
                 units[k] = if (then >= 0) then else if (had > 0) units[k] * max(0.0, 1 + d.moved / had) else 0.0
             }
         }
-        out += Point(d.t.toDouble(), d.value, units[0] * last[0], units[1] * last[1], units[2] * last[2], if (i > i0) d.moved else 0.0, d.measured)
+        out += Point(d.t.toDouble(), d.value, units[0] * last[0], units[1] * last[1], units[2] * last[2], if (i > i0) d.moved else 0.0, d.measured, if (i > i0) d.borrowed else 0.0, d.owed)
         i++
     }
     return out
@@ -548,7 +554,8 @@ internal fun deepest(days: List<Day>): List<Triple<Double, Double, Double>> {
     var deep = 0.0
     var deepAt = topAt
     days.zipWithNext().forEach { (x, y) ->
-        if (x.value > 0) index *= ((y.value - y.moved) / x.value).coerceAtLeast(0.0)
+        val own = x.value - x.owed      // (a fall is a share of what was his own; borrowing and repaying is none)
+        if (own > 0) index *= ((y.value - y.moved - x.owed) / own).coerceAtLeast(0.0)
         if (index >= top) {
             if (deep > 0.1) out += Triple(topAt.toDouble(), deepAt.toDouble(), deep)
             top = index
@@ -572,7 +579,7 @@ private fun date(t: Double, zone: ZoneId, pattern: String): String = clocks.getO
 private fun asOnHome(period: String, total: Double): Pair<Double, String>? {
     val c = (if (Store.connected) Live.lines else Sample.curves)?.getOrNull(mapOf("1W" to 1, "1M" to 2, "All" to 3)[period] ?: return null)?.takeIf { it.empty.isEmpty() } ?: return null
     val r = total - c.values[0] - c.moved
-    val part = r / c.values[0].toDouble().coerceAtLeast(1e-9)
+    val part = r / (c.values[0] - c.owed).coerceAtLeast(1e-9)
     return (if (c.real > 0) Double.NaN else r) to "${if (r > 0) "+" else ""}${short(r)} (${percent(part, if (abs(part) > 1) 0 else 1)}) since ${c.labels(0).substringBefore(",")}"
 }
 
@@ -582,13 +589,15 @@ private fun result(s: Scene, quote: String): Pair<Double, String> {
     val b: Double
     val t: Double
     var moved = 0.0
+    var owed = 0.0
     if (s.coin.isEmpty()) {
         val l = s.points.filter { it.t >= s.look.a - DAY }
         if (l.size < 2) return 0.0 to "Nothing measured here"
         a = l.first().v
         b = l.last().v
         t = l.first().t
-        moved = l.sumOf { it.moved }
+        moved = l.drop(1).sumOf { it.moved }      // (what moved before the first point is in it already)
+        owed = l.first().owed
     } else {
         val l = s.bars.filter { it.t + s.step > s.look.a }
         if (l.isEmpty()) return 0.0 to "Reading the prices"
@@ -597,8 +606,9 @@ private fun result(s: Scene, quote: String): Pair<Double, String> {
         t = l.first().t.toDouble()
     }
     val r = b - a - moved
+    val part = r / (a - owed).coerceAtLeast(1e-9)
     val year = date(t, s.zone, "yyyy") != date(System.currentTimeMillis() / 1000.0, s.zone, "yyyy")
-    return r to "${if (r > 0) "+" else ""}${short(r)} (${percent(r / a.coerceAtLeast(1e-9), if (abs(r / a) > 1) 0 else 1)}) since ${date(t, s.zone, if (year) "d MMM yyyy" else "d MMM")}"
+    return r to "${if (r > 0) "+" else ""}${short(r)} (${percent(part, if (abs(part) > 1) 0 else 1)}) since ${date(t, s.zone, if (year) "d MMM yyyy" else "d MMM")}"
 }
 
 /** All values where the finger is: words and their kind (0 plain, 1 his line, 2 Bitcoin's, 3 quiet). */
@@ -620,7 +630,8 @@ private fun read(s: Scene, width: Float, unit: Float, quote: String): List<Pair<
             }
             if (s.on("eth") && o.eth > 0) add("Ether ${num(o.eth, 0)}" to 3)
             if (s.on("sol") && o.sol > 0) add("Solana ${num(o.sol, 0)}" to 3)
-            if (abs(o.moved) >= 1 && !step) add((if (o.measured) "You moved ${signed(o.moved, 0)}" else "${num(o.moved, 0)} came in: a coin's first day") to 3)
+            if (abs(o.own) >= 1 && !step) add((if (o.measured) "You moved ${signed(o.own, 0)}" else "${num(o.moved, 0)} came in: a coin's first day") to 3)
+            if (o.owed >= 1) add("Loans ${num(o.owed, 0)}" + (if (o.lent && !step) " (${signed(o.borrowed, 0)})" else "") to 3)
             add((if (o.measured) "measured" else "what if: today's coins at that day's prices") to 3)
         }
     }
@@ -908,9 +919,10 @@ private fun DrawScope.lines(
     }
     if (s.on("moved")) {
         for (o in s.points) {
-            if (!o.measured || abs(o.moved) < 1 || o.t == turn) continue
+            val sum = (if (abs(o.own) >= 1) o.own else 0.0) + if (o.lent) o.borrowed else 0.0
+            if (!o.measured || abs(sum) < 1 || o.t == turn) continue
             val at = x(o.t)
-            val dir = if (o.moved > 0) -1 else 1
+            val dir = if (sum > 0) -1 else 1
             val c = bottom - 6 * u
             drawPath(
                 Path().apply {
@@ -921,7 +933,7 @@ private fun DrawScope.lines(
                 },
                 p.ink,
             )
-            if (s.look.span < 260 * DAY && !s.hide) word(m, signed(o.moved, 0), at, c - 13 * u, p.mut, 1)
+            if (s.look.span < 260 * DAY && !s.hide) word(m, signed(sum, 0), at, c - 13 * u, p.mut, 1)
         }
     }
     // ---- the names, clear of every line

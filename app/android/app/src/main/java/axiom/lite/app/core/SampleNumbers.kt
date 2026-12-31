@@ -8,6 +8,7 @@ class SamplePosition(val id: String, val name: String, val by: String, val qty: 
 /** The made-up account that the made-up pages speak of: the same prices, days and sums. Nothing of it is anybody's. */
 object SampleNumbers {
     const val TOTAL = 12480.6
+    const val LOANS = 404.0
     const val START = 12454.25
     const val REAL = 330      // so many days are measured; before them it is "what if"
 

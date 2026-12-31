@@ -83,6 +83,7 @@ import androidx.compose.ui.unit.toSize
 import axiom.lite.app.core.Bars
 import axiom.lite.app.core.Block
 import axiom.lite.app.core.Frames
+import axiom.lite.app.core.Live
 import axiom.lite.app.core.Share
 import axiom.lite.app.core.Store
 import kotlin.math.abs
@@ -282,7 +283,8 @@ fun AccountLine(p: Palette, curves: List<Curve>, quote: String, period: Int, lef
         Tx(
             Ty.TEXT,
             "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. " +
-                "Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line." + (if (cur.real > 0) " Percent scale: the same height is the same percent." else "") +
+                "Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line." +
+                (if (!Store.connected || Live.home?.owed != null) " What you owe is not taken off the line; what you borrow or repay is no result either." else "") + (if (cur.real > 0) " Percent scale: the same height is the same percent." else "") +
                 (if (cur.empty.isEmpty()) "\n\n" + cur.beside(cur.values.size - 1, quote) else ""),
             p.ink, Modifier.padding(top = 4.dp, bottom = 4.dp).fillMaxWidth().pill(p.soft, Std.SMALL).padding(12.dp),
         )

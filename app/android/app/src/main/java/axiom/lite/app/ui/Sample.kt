@@ -48,6 +48,8 @@ fun bridge(seed: Int, n: Int, points: List<Pair<Int, Double>>, vol: Double): Dou
  */
 class Curve(
     val name: String, val words: String, val values: FloatArray, val btc: FloatArray, val real: Int = 0, val more: String = "", val moved: Double = 0.0, val empty: String = "",
+    /** What was owed at the first point: a result is a share of what was his own then. */
+    val owed: Double = 0.0,
     val labels: (Int) -> String,
 ) {
     val best: Int = values.indices.maxByOrNull { values[it] } ?: 0
@@ -98,7 +100,7 @@ object Sample {
     private fun last(days: List<Day>, name: String, n: Int, vol: Double): Curve {
         val pts = reckon(days, Look(days[days.size - 1 - n].t.toDouble(), days.last().t.toDouble()))
         fun line(seed: Int, v: (Point) -> Double): FloatArray = bridge(seed, Curve.POINTS, pts.mapIndexed { i, p -> i * (Curve.POINTS - 1) / n to v(p) }, vol).let { d -> FloatArray(d.size) { d[it].toFloat() } }
-        return Curve(name, "in $n days", line(77 + n) { it.v }, line(78 + n) { it.btc }, moved = pts.sumOf { it.moved }) { i -> day.of(pts[i * n / (Curve.POINTS - 1)].t) }
+        return Curve(name, "in $n days", line(77 + n) { it.v }, line(78 + n) { it.btc }, moved = pts.sumOf { it.moved }, owed = pts.first().owed) { i -> day.of(pts[i * n / (Curve.POINTS - 1)].t) }
     }
 
     val curves: List<Curve> by lazy {

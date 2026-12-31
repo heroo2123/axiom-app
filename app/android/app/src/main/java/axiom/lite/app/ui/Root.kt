@@ -113,6 +113,7 @@ import axiom.lite.app.core.Home
 import axiom.lite.app.core.Item
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Pages
+import axiom.lite.app.core.SampleNumbers
 import axiom.lite.app.core.Section
 import axiom.lite.app.core.Setup
 import axiom.lite.app.core.Store
@@ -255,9 +256,11 @@ private fun Question(p: Palette, q: Ask, said: String) {
 }
 
 /** What Home draws: his own numbers, or the made-up ones while no Axiom is connected. */
-private class Shown(val caption: String, val total: Double, val quote: String, val curves: List<Curve>, val positions: List<Position>, val home: Home?, val note: String)
+private class Shown(val caption: String, val total: Double, val quote: String, val curves: List<Curve>, val positions: List<Position>, val home: Home?, val note: String, val under: String, val owed: Double?)
 
-private val example = Shown("Whole account", Sample.TOTAL, "USDT", Sample.curves, Sample.positions, null, "")
+private val example = Shown(
+    "Whole account", Sample.TOTAL, "USDT", Sample.curves, Sample.positions, null, "", "Loans outstanding ${num(SampleNumbers.LOANS, 0)} USDT \u00b7 after loans ${num(Sample.TOTAL - SampleNumbers.LOANS, 0)} USDT", SampleNumbers.LOANS,
+)
 
 private fun waiting(words: String) = listOf("Today", "Week", "Month", "All time").map { Curve(it, "", Curve.FLAT, Curve.FLAT, empty = words) { "" } }
 
@@ -268,7 +271,8 @@ private fun shown(connected: Boolean, h: Home?, l: List<Curve>?, trouble: String
     val c = l ?: waiting("Reading your account's line")
     val last = c.firstOrNull { it.empty.isEmpty() }?.values?.last()?.toDouble()
     val old = if (trouble.isEmpty()) "" else "Not up to date: $trouble"
-    return Shown((if (last != null) "Whole account" else "Futures balance") + (if (h.label.isEmpty()) "" else " \u00b7 ${h.label}"), last ?: h.equity, h.quote, c, h.positions, h, old)
+    val name = if (last == null) "Futures balance" else if (h.gone.isEmpty()) "Whole account" else "Account, not all of it read"
+    return Shown(name + (if (h.label.isEmpty()) "" else " \u00b7 ${h.label}"), last ?: h.equity, h.quote, c, h.positions, h, old, if (last == null) "" else h.under, h.owed)
 }
 
 @Composable
@@ -508,7 +512,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                             Hero(p, data, period, null)
                             WorkLine(p, now, dot, pulse) { control = true }
                             line()
-                            Parts(p, partsOf(data))
+                            Parts(p, partsOf(data), data)
                         }
                         AnimatedContent(
                             open,
@@ -557,7 +561,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                             line()
                             Rows(p, all, rows) { show(it, false) }
                             tools()
-                            Parts(p, partsOf(data))
+                            Parts(p, partsOf(data), data)
                             Beside(a, p, data, ::lead)
                         }
                     }
@@ -722,7 +726,7 @@ private fun moodOf(p: Palette, data: Shown, period: Int): Color? {
 
 /** Where the money is: from the server, or in the made-up account from its page "Money", so that both say the same. */
 private fun partsOf(data: Shown): List<Pair<String, Double>> =
-    data.home?.parts ?: (Pages.pages["money"]?.blocks?.firstOrNull()?.drawing as? Bars)?.rows?.map { it.name to it.value }.orEmpty()
+    data.home?.parts ?: (Pages.pages["money"]?.blocks?.firstNotNullOfOrNull { it.drawing as? Bars })?.rows?.map { it.name to it.value }.orEmpty()
 
 @Composable
 private fun WorkLine(p: Palette, words: String, c: Color, beat: State<Float>, go: () -> Unit) {
@@ -752,6 +756,8 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
                 said = "$text ${data.quote}", still = i >= 0,
             )
         }
+        // directly under it what is owed: a number of now, so it steps back while the finger is on another day, and keeps its place
+        if (data.under.isNotEmpty()) Tx(Ty.NOTE, data.under, p.mut, Modifier.graphicsLayer { alpha = if (i < 0) 1f else 0f }.padding(bottom = 4.dp), TextAlign.Center)
         BasicText(
             buildAnnotatedString {
                 if (c.empty.isEmpty()) {
@@ -765,7 +771,7 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
 
 /** What the big number is made of, in the words of /status and the terminal: one bar, and its parts under it. A touch names each with its meaning. */
 @Composable
-private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
+private fun Parts(p: Palette, parts: List<Pair<String, Double>>, data: Shown) {
     val sum = parts.sumOf { maxOf(0.0, it.second) }
     if (parts.isEmpty() || sum <= 0) return
     var open by rememberSaveable { mutableStateOf(false) }
@@ -790,10 +796,19 @@ private fun Parts(p: Palette, parts: List<Pair<String, Double>>) {
                         "futures" -> "Autopilot and the bots trade with this"
                         "spot" -> "Coins and USDT; pots use this"
                         "earn" -> "Lent to Binance, earns interest"
+                        "pledged for loans" -> "Yours, but held by Binance until the loan is repaid"
                         else -> ""
                     }, num(v, 0),
                 )
             }
+            data.owed?.let { o ->
+                val gross = parts.sumOf { Math.round(it.second) }      // (the rows as they are shown add up)
+                Rule(p)
+                RowOf(p, "Loans outstanding", "Not taken off above", num(o, 0))
+                Rule(p)
+                RowOf(p, "After loans", "What is left when all of it is repaid", num((gross - Math.round(o)).toDouble(), 0))
+            }
+            if (data.owed == null && data.under.isNotEmpty()) Tx(Ty.NOTE, data.under, p.mut, Modifier.padding(vertical = Std.ROW_V))      // (the loans could not be read: said, never shown as none)
         } else {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 few.forEachIndexed { i, (k, v) ->

@@ -40,6 +40,12 @@ class Home(
     val ground: Boolean,
     /** On how many markets Autopilot decides or a bot runs; 0: the server does not say it. */
     val markets: Int,
+    /** The line directly under the whole account: what is owed and what is left after it. "" when nothing is owed, and from an Axiom before 2.29. */
+    val under: String,
+    /** What is owed now; null: nothing, or not known. */
+    val owed: Double?,
+    /** What could not be read: then the number is not the whole. */
+    val gone: List<String>,
 )
 
 /** The first setup stands open at this step. */
@@ -65,7 +71,7 @@ object Live {
         private set
     @Volatile private var soon = 0      // that many rounds more follow quickly: what was done can have an effect a few seconds later
 
-    /** The last week as it was measured, every quarter of an hour: [time, the account, the same money in Bitcoin]. */
+    /** The last week as it was measured, every quarter of an hour: [time, the account, the same money in Bitcoin, what moved without being a result, how much of that is a loan, what is owed]. */
     var week by mutableStateOf<List<DoubleArray>>(emptyList())
         private set
 
@@ -119,7 +125,10 @@ object Live {
                     if (round % LINE_EVERY == 0 || lines == null) {
                         Api.news("$base/api/line", secret, lineMark)?.let { (j, mark) ->
                             val l = curves(j, home?.zone ?: ZoneId.systemDefault())
-                            val w = points(j.getJSONObject("periods").getJSONObject("week").optJSONArray("points"))
+                            val w = j.getJSONObject("periods").getJSONObject("week").let { o ->
+                                val steps = o.optJSONArray("steps")      // (from 2.29 on, and only when something moved or is owed)
+                                points(o.optJSONArray("points")).mapIndexed { i, x -> x + (steps?.optJSONArray(i)?.let { s -> DoubleArray(3) { k -> s.optDouble(k, 0.0) } } ?: DoubleArray(3)) }
+                            }
                             calm()
                             withContext(Dispatchers.Main) {
                                 lines = l
@@ -256,6 +265,8 @@ object Live {
             Pages.lines(j.optJSONArray("next")),
             j.num("equity") != null, j.str("safe"), j.optJSONObject("setup")?.let { Waits(it.str("step"), it.optInt("n", 1), it.optInt("of", 10), it.str("title"), it.str("say")) },
             j.has("setup") && j.str("mode") != "live", watched.map { it.str("symbol") }.filter { it.isNotEmpty() }.distinct().size,
+            j.optJSONObject("whole")?.str("under").orEmpty(), j.optJSONObject("whole")?.num("loans")?.takeIf { it >= 0.5 },
+            j.optJSONObject("whole")?.optJSONArray("missing")?.let { w -> (0 until w.length()).map { w.optString(it) } }.orEmpty(),
         )
     }
 
@@ -288,6 +299,7 @@ object Live {
             val first = if (real == null || real <= a) 0 else ((real - a) * (Curve.POINTS - 1) / (b - a).coerceAtLeast(1)).toInt().coerceIn(1, Curve.POINTS - 1)
             return Curve(
                 name, words, even(t, DoubleArray(pts.size) { pts[it][1] }), even(t, DoubleArray(pts.size) { pts[it][2] }), first, more, o.num("moved") ?: 0.0, "",
+                owed = o.num("owed") ?: 0.0,
             ) { i -> f.format(Instant.ofEpochSecond(a + (b - a) * i / (Curve.POINTS - 1))) }
         }
         val all = p.getJSONObject("all")
