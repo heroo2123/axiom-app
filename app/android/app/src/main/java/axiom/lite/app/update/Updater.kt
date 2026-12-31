@@ -14,7 +14,10 @@ import axiom.lite.app.core.Api
 import axiom.lite.app.core.Store
 import axiom.lite.app.core.Vault
 import axiom.lite.app.push.Notes
+import kotlinx.coroutines.delay
+import java.io.IOException
 import java.security.MessageDigest
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The app fetches its next version from its own server and hands it to Android. Android itself refuses a file that is not signed with the same key;
@@ -27,7 +30,32 @@ object Updater {
 
     private var asked = false      // did Android ask him this time?
 
+    /** One at a time: a second one would throw away the half-loaded file of the first (Android then says "broken pipe"). */
+    private val busy = AtomicBoolean(false)
+
     suspend fun run(c: Context) {
+        if (!busy.compareAndSet(false, true)) return
+        try {
+            load(c)
+        } finally {
+            busy.set(false)
+        }
+    }
+
+    /** A piece is asked for up to four times: a short gap in the line, or a server that just starts again, must not end it. */
+    private suspend fun piece(url: String, secret: String, most: Int): ByteArray {
+        for (wait in listOf(1_000L, 3_000L, 8_000L)) {
+            try {
+                return Api.piece(url, secret, most)
+            } catch (e: IOException) {
+                say("The line broke off. Trying again")
+                delay(wait)
+            }
+        }
+        return Api.piece(url, secret, most)
+    }
+
+    private suspend fun load(c: Context) {
         try {
             val base = Store.base ?: return say("Connect first.")
             val secret = Vault.secret ?: return say("Unlock first.")
@@ -52,7 +80,7 @@ object Updater {
                 var got = 0L
                 s.openWrite("axiom.apk", 0, size).use { out ->
                     for (k in 0 until pieces) {      // in pieces: a slow line never needs one long answer
-                        val b = Api.piece("$base/api/apk/$k", secret, each)
+                        val b = piece("$base/api/apk/$k", secret, each)
                         got += b.size
                         require(got <= size) { "the file is longer than announced" }
                         sum.update(b)
