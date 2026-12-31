@@ -25,7 +25,7 @@ The card says what will happen. Your finger is the yes, and then you see how it 
 
 ## Install
 
-**The usual way:** in Telegram send `/app` to your own Axiom. It sends you the file; open it and tap *Install*.
+**The usual way:** in Telegram send `/app` to your own Axiom. The first time it sends you the file: open it and tap *Install*. With a phone already connected `/app` shows a page instead; for another phone tap *New phone* there. An installed app updates itself: in the app *Settings*, *Update*.
 
 **From here:**
 

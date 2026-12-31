@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.runtime.Composable
@@ -51,6 +52,7 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
@@ -102,7 +104,7 @@ object Std {
 
 /** The few sizes of letters there are. */
 enum class Ty(val size: Float, val line: Float, val weight: FontWeight, val tight: Float = 0f) {
-    FIGURE(40f, 48f, FontWeight.SemiBold, -0.03f), LARGE(28f, 36f, FontWeight.SemiBold, -0.02f), TITLE(17f, 24f, FontWeight.SemiBold, -0.01f),
+    HERO(54f, 60f, FontWeight.SemiBold, -0.045f), FIGURE(40f, 48f, FontWeight.SemiBold, -0.03f), LARGE(28f, 36f, FontWeight.SemiBold, -0.02f), TITLE(17f, 24f, FontWeight.SemiBold, -0.01f),
     ROW(15f, 24f, FontWeight.Medium), BODY(15f, 24f, FontWeight.Normal), TEXT(15f, 20f, FontWeight.Normal), NOTE(13f, 18f, FontWeight.Normal), TAB(11f, 16f, FontWeight.Medium),
 }
 
@@ -122,6 +124,14 @@ fun OneLine(text: String, c: Color, modifier: Modifier = Modifier, align: TextAl
 fun Modifier.ground(go: () -> Unit = {}): Modifier {
     val now by rememberUpdatedState(go)
     return pointerInput(Unit) { detectTapGestures { now() } }
+}
+
+/** Wider than the page lets it: over its margins, so far at the left and at the right. */
+fun Modifier.beyond(left: Dp, right: Dp): Modifier = this.layout { m, c ->
+    val l = left.roundToPx()
+    val w = c.maxWidth + l + right.roundToPx()
+    val b = m.measure(c.copy(minWidth = w, maxWidth = w))
+    layout(c.maxWidth, b.height) { b.place(-l, 0) }
 }
 
 /** What can be touched: a knock, and as long as the finger lies on it, it is a little brighter (or darker in the light look). [out]: how far that light goes over its left and right edge. */
@@ -323,11 +333,12 @@ fun Rule(p: Palette, from: Dp = 0.dp, on: Boolean = true) = Box(Modifier.padding
 /**
  * One row. Left a sign or a coin, then the name and what it is; right the value; behind it the arrow when the row opens something. [arrows]: another row of this card has an
  * arrow, so the numbers of all of them stand on one line. [lit]: it is what stands beside the list now. A value that is a sentence stands under its name ([below]: all of this card do).
+ * [middle]: a small picture before the value; [valueWide]: how much room the widest value of the card has, so that these pictures stand under each other.
  */
 @Composable
 fun RowOf(
     p: Palette, name: String, under: String = "", value: String = "", c: Color = p.ink, valueUnder: String = "", sign: String = "", signColor: Color = p.mut, coin: String = "", ask: String = "",
-    nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, lit: Boolean = false, modifier: Modifier = Modifier, more: (@Composable ColumnScope.() -> Unit)? = null,
+    nameColor: Color = p.ink, arrows: Boolean = false, below: Boolean = false, go: (() -> Unit)? = null, arrow: Boolean = go != null, lit: Boolean = false, modifier: Modifier = Modifier, middle: (@Composable () -> Unit)? = null, valueWide: Dp = 0.dp, more: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val scale = LocalDensity.current.fontScale
     val sentence = value.isNotEmpty() && (below || Std.long(name, value, scale))
@@ -350,8 +361,9 @@ fun RowOf(
                 if (sentence) Tx(Ty.TEXT, value, c)
                 if (under.isNotEmpty() && !low) Tx(Ty.NOTE, under, p.mut)
             }
+            if (middle != null) Box(Modifier.padding(start = 12.dp)) { middle() }
             if (value.isNotEmpty() && !sentence) {
-                Column(Modifier.padding(start = 12.dp), horizontalAlignment = Alignment.End) {
+                Column(Modifier.padding(start = 12.dp).widthIn(min = valueWide), horizontalAlignment = Alignment.End) {
                     Tx(Ty.ROW, value, c, align = TextAlign.End, lines = 1)
                     if (valueUnder.isNotEmpty()) Tx(Ty.NOTE, valueUnder, p.mut, align = TextAlign.End, lines = 1)
                 }

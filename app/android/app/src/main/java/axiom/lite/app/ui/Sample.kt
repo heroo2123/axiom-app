@@ -60,6 +60,14 @@ class Curve(
         return if (real > 0) "Held all the time, this would be $said." else "In this time you are $said."
     }
 
+    /** The same, as short as it stands under the line. */
+    fun versus(i: Int, quote: String): String {
+        if (btc[i] <= 0f) return "This time cannot be compared with Bitcoin"
+        val d = (values[i] - btc[i]).toDouble()
+        val said = if (abs(d) < 1) "the same as just holding Bitcoin" else "${num(abs(d), 0)} $quote ${if (d > 0) "ahead of" else "behind"} just holding Bitcoin"
+        return if (real > 0) "Held all the time: $said" else said.replaceFirstChar { it.uppercase() }
+    }
+
     companion object {
         const val POINTS = 150
         val FLAT = FloatArray(POINTS) { 1f }
@@ -70,6 +78,9 @@ class Curve(
 object Sample {
     const val TOTAL = SampleNumbers.TOTAL
     const val START = SampleNumbers.START
+
+    /** BTC, SOL and XRP by Autopilot, Ether, Chainlink and BNB by the bots: as the made-up pages have it. */
+    const val MARKETS = 6
 
     val today: List<Pair<String, Double>> = SampleNumbers.today
 

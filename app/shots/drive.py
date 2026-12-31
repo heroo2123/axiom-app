@@ -717,6 +717,41 @@ class Life:
             now = ph.look().words
             return like(was, now) > 0.5, f"Home after opening and closing: {like(was, now):.0%} of its words where they were"
 
+        def stop_sheet():
+            """What he needs when it falls fast: the sign under the number, and the search, both lead to Pause and Close everything."""
+            there = lambda l: any("Pause trading" in n.label for n in l.nodes if n.tap) and any("Close everything" in n.label for n in l.nodes if n.tap)      # noqa: E731
+            ph.start()
+            self.go("Working on")
+            a = there(ph.look())
+            ph.turn("open")
+            b = there(ph.look())
+            ph.shot("the sheet, open")
+            ph.turn("closed")
+            ph.back()
+            c = not there(ph.look()) and ph.look().tab == "Home"
+            ph.tap(ph.look().find("Search"), 1.0)
+            sh("input text pause")
+            time.sleep(0.8)
+            n = next((n for n in ph.look().taps() if n.label.lower().startswith("pause trading")), None)
+            ph.tap(n, 1.0)
+            d = there(ph.look())
+            ph.back()
+            return a and b and c and d, f"by the sign {a}, on the open phone {b}, back closes it {c}, from the search {d}"
+
+        def tools():
+            """Every tile leads to its page and back leads home again."""
+            ph.start()
+            said = []
+            for name in ("Strategy lab", "Research", "TradingView", "Autopilot", "Papers", "Alarms", "Backups"):
+                l = self.go(name)
+                said.append(f"{name}: {l.title or 'NOTHING'}")
+                ph.back()
+                ph.look()
+            l = self.go("Everything in the menu")
+            menu = l.find("Close the menu") is not None
+            ph.back()
+            return menu and not any("NOTHING" in x for x in said), "; ".join(said) + f"; the menu {menu}"
+
         def fold_menu():
             ph.tap(ph.look().find("Menu"), 0.8)
             ph.turn("open")
@@ -920,7 +955,7 @@ class Life:
             self.go("Dark")
             return ph.look().ok and asked, f"dark, light and like the phone, without a new start. The app asks for dark buttons on a light page: {'yes' if asked else 'NO'}. Android's buttons, darkest to lightest point: " + "; ".join(seen)
 
-        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
+        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("pause and close from the sign and the search", stop_sheet), ("the tools", tools), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
                         ("nothing kept in the background", none_kept), ("movement switched off", still), ("letters twice as large", letters), ("dark and light", dark), ("late pictures while scrolling", scrolling)):
             self.one(name, f)
         return {"rows": self.rows}

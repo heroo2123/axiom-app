@@ -61,13 +61,13 @@ internal fun Mark(p: Palette, modifier: Modifier = Modifier) {
     T(MADE_UP, p.mut, modifier, Ty.TAB.size * k, Ty.TAB.weight, lines = 1, height = Ty.TAB.line / Ty.TAB.size)
 }
 
-/** The header, the same on both sides: menu (or back) left, the sign (or the page's title) exactly in the middle, the search right. [middle]: what else moves in it. */
+/** The header, the same on both sides: menu (or back) left, the sign (or the page's title) exactly in the middle, the search right. [middle]: what else moves in it. [ground]: what is seen behind it; never the page that goes under it. */
 @Composable
-fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifier: Modifier = Modifier, enter: Boolean = false, logo: Modifier = Modifier, onLeft: () -> Unit, onFind: (() -> Unit)?, middle: @Composable BoxScope.() -> Unit = {}) {
+fun TopBar(p: Palette, inset: Dp, title: String?, busy: Boolean = false, modifier: Modifier = Modifier, enter: Boolean = false, logo: Modifier = Modifier, ground: Modifier = Modifier.background(p.bg), onLeft: () -> Unit, onFind: (() -> Unit)?, middle: @Composable BoxScope.() -> Unit = {}) {
     Store.version      // (connected or not is read here: the mark comes and goes with it)
     val under = if (Store.connected) 0.dp else UNDER_MARK
     val side = Std.PAGE - 15.dp      // the lines of a sign begin 15 inside of its 48: so they stand on the margin of the page
-    Box(modifier.fillMaxWidth().background(p.bg).padding(top = inset).height(Std.HEAD)) {
+    Box(modifier.fillMaxWidth().then(ground).padding(top = inset).height(Std.HEAD)) {
         if (!Store.connected) Mark(p, Modifier.align(Alignment.TopCenter).padding(top = 4.dp))      // before the sign: what stands later is touched first, and the whole of the sign opens the menu
         Box(Modifier.align(Alignment.CenterStart).offset(x = side).size(Std.TOUCH).touch(p, if (title == null) "Menu" else "Back", round = 24.dp, go = onLeft), contentAlignment = Alignment.Center) {
             SignOf(if (title == null) "menu" else "back", p.ink)

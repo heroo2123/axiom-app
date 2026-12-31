@@ -38,6 +38,8 @@ class Home(
     val known: Boolean, val safe: String, val setup: Waits?,
     /** Not real money yet, and this Axiom can start fresh. */
     val ground: Boolean,
+    /** On how many markets Autopilot decides or a bot runs; 0: the server does not say it. */
+    val markets: Int,
 )
 
 /** The first setup stands open at this step. */
@@ -235,6 +237,7 @@ object Live {
                 bot?.num("stop")?.takeIf { it > 0 }, null, qty < 0, bot?.str("why").orEmpty(), o.num("pnl") ?: 0.0, emptyList(),
             )
         }.distinctBy { it.id }.sortedByDescending { it.worth }
+        val watched = j.optJSONArray("markets").objects().filter { it.optBoolean("enabled") && !(it.isNull("exposure") && it.isNull("reason_text")) } + bots
         val held = positions.map { it.id }.toSet()
         val a = j.optJSONObject("agent")
         val who = listOf(j.str("account_name"), j.str("mode_label")).filter { it.isNotEmpty() }.joinToString(", ")
@@ -251,7 +254,7 @@ object Live {
             j.optJSONObject("acts")?.optJSONObject("pos")?.let { o -> o.keys().asSequence().associate { k -> coin(k) to o.getJSONObject(k).let { Pages.cans(it.optJSONArray("do")) to it.str("note") } } }.orEmpty(),
             Pages.lines(j.optJSONArray("next")),
             j.num("equity") != null, j.str("safe"), j.optJSONObject("setup")?.let { Waits(it.str("step"), it.optInt("n", 1), it.optInt("of", 10), it.str("title"), it.str("say")) },
-            j.has("setup") && j.str("mode") != "live",
+            j.has("setup") && j.str("mode") != "live", watched.map { it.str("symbol") }.filter { it.isNotEmpty() }.distinct().size,
         )
     }
 

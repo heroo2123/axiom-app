@@ -10,6 +10,7 @@ import android.os.SystemClock
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.Animatable
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -17,6 +18,7 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -39,13 +41,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -56,6 +58,7 @@ import axiom.lite.app.MainActivity
 import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Api
 import axiom.lite.app.core.Can
+import axiom.lite.app.core.Home
 import axiom.lite.app.core.Live
 import axiom.lite.app.core.Store
 import java.net.URI
@@ -74,7 +77,7 @@ internal fun Main(p: Palette, can: Can, late: Boolean = false) {
     if (waits(late)) Press(p, "Updating\u2026", quiet = true, on = false) { } else Press(p, can.words) { tapped(here, can, false) }
 }
 
-/** One of the two buttons under the number on Home. */
+/** A quiet button in a card of Home. */
 @Composable
 internal fun Quick(p: Palette, can: Can, modifier: Modifier) {
     val here = LocalContext.current
@@ -185,10 +188,6 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
     val step = Acts.step
     if (step == Acts.Step.REST) return
     val view = LocalView.current
-    val scope = rememberCoroutineScope()
-    val up = remember { Animatable(if (moves) 0f else 1f) }
-    val pull = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { up.animateTo(1f, Springs.sheet()) }
     DisposableEffect(Unit) {      // no other app may draw over a card, and no touch through another window counts
         a.guard(true)
         onDispose { a.guard(false) }
@@ -202,17 +201,70 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
             roll.animateScrollTo(roll.maxValue)
         }
     }
+    Below(p, inset, roll, stays = step == Acts.Step.SENT, onGone = { Acts.close() }) {
+        when (step) {
+            Acts.Step.REST -> Unit
+            Acts.Step.MAKING -> Said(p, "One moment", "Axiom looks at how things stand now.")
+            Acts.Step.OFFER -> {
+                Said(
+                    p, "Confirm with your finger?",
+                    Acts.words.ifEmpty { "Then you touch the sensor on each card, and it is done at once. Telegram tells you each time." } +
+                        "\n\nOnly your finger counts, not the phone's PIN. You allow it once in Telegram.",
+                )
+                Press(p, "Use my finger") { Acts.allow(a) }
+                Spacer(Modifier.height(Std.GAP))
+                Press(p, "Say yes in Telegram each time", quiet = true) { Acts.telegram(a) }
+            }
+            Acts.Step.ALLOW -> {
+                Said(p, "One yes in Telegram", "Axiom has just asked you there whether your finger on this phone may count. Tap Yes, then come back.")
+                Press(p, "Open Telegram") { openTelegram(a) }
+            }
+            Acts.Step.CARD -> CardOf(a, p)
+            Acts.Step.SENT -> Said(p, "Axiom is at it", "It looks once more whether everything is as the card says, then it does it.", busy = true)
+            Acts.Step.TELEGRAM -> {
+                Said(p, "Your yes in Telegram", "The card is in your chat with Axiom, for five minutes. What came of it stands here then.")
+                Press(p, "Open Telegram") { openTelegram(a) }
+            }
+            Acts.Step.END -> if (Acts.page != null) Private(p) else {
+                val (title, sign) = when (Acts.ending) {
+                    "done" -> "Done" to "ok"
+                    "part" -> "Only partly done" to "info"
+                    "unknown" -> "Not certain" to "info"
+                    "sample" -> "Made-up numbers" to "info"
+                    "told" -> "Axiom\u2019s answer" to ""
+                    "alarm" -> "This is not your phone's key" to "close"
+                    else -> "Not done" to "close"
+                }
+                Said(p, title, plain(Acts.words), sign)
+                if (Acts.chat) {
+                    Press(p, "Open Telegram") { openTelegram(a) }
+                    Spacer(Modifier.height(Std.GAP))
+                }
+                Press(p, "Close", quiet = true) { Acts.close() }
+            }
+        }
+    }
+}
+
+/** A sheet from below. It goes away with a pull down at its top, a touch beside it, and Android's back; the content gets the same way out. [stays]: not now, only with back. */
+@Composable
+private fun Below(p: Palette, inset: PaddingValues, roll: ScrollState, stays: Boolean = false, onGone: () -> Unit, content: @Composable ColumnScope.(() -> Unit) -> Unit) {
+    val scope = rememberCoroutineScope()
+    val up = remember { Animatable(if (moves) 0f else 1f) }
+    val pull = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { up.animateTo(1f, Springs.sheet()) }
     fun leave() {
         scope.launch {
             up.animateTo(0f, Std.move())
-            Acts.close()
+            onGone()
         }
     }
     BackHandler { leave() }
     val drag = rememberDraggableState { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } }
     val far = with(LocalDensity.current) { 90.dp.toPx() }
+    val fixed by rememberUpdatedState(stays)
     Box(
-        Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).ground { if (step != Acts.Step.SENT) leave() },
+        Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).ground { if (!fixed) leave() },
         contentAlignment = Alignment.BottomCenter,
     ) {
         Column(
@@ -220,50 +272,71 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(p.card).ground(),
         ) {
             Box(
-                Modifier.fillMaxWidth().height(28.dp).draggable(drag, Orientation.Vertical, enabled = step != Acts.Step.SENT, onDragStopped = { v -> if (pull.value > far || v > 1500f) leave() else scope.launch { pull.animateTo(0f, Springs.page()) } }),
+                Modifier.fillMaxWidth().height(28.dp).draggable(drag, Orientation.Vertical, enabled = !stays, onDragStopped = { v -> if (pull.value > far || v > 1500f) leave() else scope.launch { pull.animateTo(0f, Springs.page()) } }),
                 contentAlignment = Alignment.Center,
             ) { Box(Modifier.size(36.dp, 4.dp).pill(p.line, 2.dp)) }
-            Column(Modifier.weight(1f, fill = false).verticalScroll(roll).padding(start = Std.INNER, end = Std.INNER, top = 4.dp, bottom = inset.calculateBottomPadding() + Std.INNER)) {
-                when (step) {
-                    Acts.Step.REST -> Unit
-                    Acts.Step.MAKING -> Said(p, "One moment", "Axiom looks at how things stand now.")
-                    Acts.Step.OFFER -> {
-                        Said(
-                            p, "Confirm with your finger?",
-                            Acts.words.ifEmpty { "Then you touch the sensor on each card, and it is done at once. Telegram tells you each time." } +
-                                "\n\nOnly your finger counts, not the phone's PIN. You allow it once in Telegram.",
-                        )
-                        Press(p, "Use my finger") { Acts.allow(a) }
-                        Spacer(Modifier.height(Std.GAP))
-                        Press(p, "Say yes in Telegram each time", quiet = true) { Acts.telegram(a) }
-                    }
-                    Acts.Step.ALLOW -> {
-                        Said(p, "One yes in Telegram", "Axiom has just asked you there whether your finger on this phone may count. Tap Yes, then come back.")
-                        Press(p, "Open Telegram") { openTelegram(a) }
-                    }
-                    Acts.Step.CARD -> CardOf(a, p)
-                    Acts.Step.SENT -> Said(p, "Axiom is at it", "It looks once more whether everything is as the card says, then it does it.", busy = true)
-                    Acts.Step.TELEGRAM -> {
-                        Said(p, "Your yes in Telegram", "The card is in your chat with Axiom, for five minutes. What came of it stands here then.")
-                        Press(p, "Open Telegram") { openTelegram(a) }
-                    }
-                    Acts.Step.END -> if (Acts.page != null) Private(p) else {
-                        val (title, sign) = when (Acts.ending) {
-                            "done" -> "Done" to "ok"
-                            "part" -> "Only partly done" to "info"
-                            "unknown" -> "Not certain" to "info"
-                            "sample" -> "Made-up numbers" to "info"
-                            "told" -> "Axiom\u2019s answer" to ""
-                            "alarm" -> "This is not your phone's key" to "close"
-                            else -> "Not done" to "close"
-                        }
-                        Said(p, title, plain(Acts.words), sign)
-                        if (Acts.chat) {
-                            Press(p, "Open Telegram") { openTelegram(a) }
-                            Spacer(Modifier.height(Std.GAP))
-                        }
-                        Press(p, "Close", quiet = true) { Acts.close() }
-                    }
+            Column(Modifier.weight(1f, fill = false).verticalScroll(roll).padding(start = Std.INNER, end = Std.INNER, top = 4.dp, bottom = inset.calculateBottomPadding() + Std.INNER)) { content(::leave) }
+        }
+    }
+}
+
+/** What he needs when it falls fast: pause (or resume) and close everything. The server says which of them there is now. */
+internal fun stopsOf(h: Home?): List<Can> {
+    val all = if (Store.connected) h?.can.orEmpty() else listOf(Can("Pause trading", listOf("pause"), true), Can("Close everything", listOf("closeall"), true))
+    return listOf("pause", "resume", "closeall").mapNotNull { k -> all.firstOrNull { it.ask == listOf(k) } }
+}
+
+/** What the sign under the number opens: what Axiom does now, and how he stops it. Each row leads to the same card and finger as every other action. */
+@Composable
+internal fun WorkSheet(p: Palette, inset: PaddingValues, onGone: () -> Unit) {
+    val here = LocalContext.current
+    val h = Live.home
+    val made = !Store.connected
+    val silent = !made && Live.trouble.isNotEmpty()
+    val can = stopsOf(h)
+    val open = if (made) Sample.positions.size else h?.positions?.size ?: 0
+    val markets = if (made) Sample.MARKETS else h?.markets ?: 0
+    val title = when {
+        silent -> "Your server does not answer now"
+        !made && h == null -> "Nothing has come from your server yet"
+        h != null && !h.known -> "Axiom does not trade yet"
+        h != null && h.paused.isNotEmpty() -> "Axiom is paused"
+        else -> "Axiom is working"
+    }
+    val words = when {
+        silent -> "The app tries again by itself. Until it answers, what you touch here may not reach it."
+        !made && h == null -> "It is being read. One moment."
+        h != null && !h.known -> h.safe.ifEmpty { "It does not reach your exchange." }
+        h != null && h.paused.isNotEmpty() -> "Nothing new is opened. Stops and targets keep working."
+        else -> (if (markets == 0) "" else if (markets == 1) "It watches 1 market. " else "It watches $markets markets. ") + (if (open == 0) "No position is open." else if (open == 1) "1 position is open." else "$open positions are open.")
+    }
+    Below(p, inset, rememberScrollState(), onGone = onGone) { leave ->
+        Tx(Ty.TITLE, title, p.ink)
+        Tx(Ty.TEXT, words, p.mut, Modifier.padding(top = 2.dp, bottom = Std.GAP))
+        if (h != null && h.known && can.isEmpty()) Tx(Ty.TEXT, "To stop something: Telegram or the terminal.", p.mut)
+        else if (can.isNotEmpty() && waits(false)) Press(p, "Updating\u2026", quiet = true, on = false) { }
+        else can.forEach { c ->
+            val tone = if (c.red) p.down else p.ink
+            Rule(p)
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 72.dp).touch(p, out = 8.dp) {
+                    tapped(here, c, false)
+                    leave()
+                }.padding(vertical = Std.ROW_V),
+                horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically,
+            ) {
+                SignOf(if (c.red) "close" else LineSigns.of(c), tone)
+                Column(Modifier.weight(1f)) {
+                    Tx(Ty.ROW, c.words, tone)
+                    Tx(
+                        Ty.NOTE,
+                        when (c.ask[0]) {
+                            "pause" -> "Nothing new is opened, stops stay"
+                            "resume" -> "New trades may open again"
+                            else -> if (Acts.may == false) "Shows a card first, then asks for your yes" else "Shows a card first, then asks for your finger"
+                        },
+                        p.mut,
+                    )
                 }
             }
         }
@@ -277,11 +350,7 @@ private fun Private(p: Palette) {
     Tx(Ty.TITLE, page.title, p.ink, Modifier.fillMaxWidth().padding(bottom = 4.dp), TextAlign.Center)
     page.blocks.forEachIndexed { i, it ->      // (a card on a card would only be a second edge: here a line parts them)
         if (i > 0) Rule(p)
-        Column(Modifier.fillMaxWidth().layout { m, c ->      // the margin of the sheet is the margin of the card
-            val out = Std.INNER.roundToPx()
-            val b = m.measure(c.copy(minWidth = c.maxWidth + 2 * out, maxWidth = c.maxWidth + 2 * out))
-            layout(c.maxWidth, b.height) { b.place(-out, 0) }
-        }) { BlockCard(p, it, whole = true) { } }
+        Column(Modifier.beyond(Std.INNER, Std.INNER)) { BlockCard(p, it, whole = true) { } }
     }
     Spacer(Modifier.height(Std.GAP))
     val out = page.can.any { it.words == "Cancel" }      // a way out is there already: then no second one, and what goes on is the blue button

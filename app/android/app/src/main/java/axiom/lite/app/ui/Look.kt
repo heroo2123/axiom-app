@@ -21,10 +21,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -140,9 +146,22 @@ fun LongText(p: Palette, text: String, c: Color, modifier: Modifier = Modifier, 
     }
 }
 
+/** On Home the light behind the top shines a little through the cards, and their upper edge catches it. */
+val LocalGlass = staticCompositionLocalOf { false }
+
+private fun Modifier.glass(p: Palette): Modifier = this.clip(RoundedCornerShape(Std.ROUND)).drawWithCache {
+    val round = CornerRadius(Std.ROUND.toPx())
+    fun card(down: Float) = Path().apply { addRoundRect(RoundRect(0f, down, size.width, size.height + down, round)) }
+    val edge = Path.combine(PathOperation.Difference, card(0f), card(1.dp.toPx()))
+    onDrawBehind {
+        drawRect(p.card, alpha = 0.88f)
+        drawPath(edge, p.ink, alpha = 0.05f)
+    }
+}
+
 @Composable
 fun Card(p: Palette, modifier: Modifier = Modifier, pad: PaddingValues = PaddingValues(Std.INNER), content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier.fillMaxWidth().clip(RoundedCornerShape(Std.ROUND)).background(p.card).padding(pad), content = content)
+    Column(modifier.fillMaxWidth().then(if (LocalGlass.current) Modifier.glass(p) else Modifier.pill(p.card, Std.ROUND)).padding(pad), content = content)
 }
 
 fun Modifier.pill(c: Color, r: Dp = 10.dp): Modifier = this.clip(RoundedCornerShape(r)).background(c)
