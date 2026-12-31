@@ -45,7 +45,7 @@ class Talk(val rows: List<Said>) : Drawing
 class Block(val title: String, val lead: String, val say: String, val about: String, val drawing: Drawing?, val more: String = "")
 
 class Head(val caption: String, val value: Double?, val unit: String, val tone: String, val signed: Boolean, val chip: String)
-class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>, val can: List<Can>, val chat: ChatPart? = null)
+class Page(val key: String, val title: String, val head: Head?, val blocks: List<Block>, val can: List<Can>, val chat: ChatPart? = null, val walk: Walk? = null)
 /** One thing the search can find. [go] empty: the app cannot show it; [title] is then the command that does it in Telegram. */
 class Found(val title: String, val under: String, val go: String, val words: String) {
     val all: String = "$title $under $words".lowercase()
@@ -254,6 +254,9 @@ object Pages {
             joined(blocks(j.getJSONArray("blocks"))),
             cans(j.optJSONArray("do")),
             if (j.has("say") || j.has("earlier")) runCatching { readChat(j) }.getOrNull() else null,
+            j.optJSONObject("guide")?.let { g ->
+                Walk(g.optJSONArray("names")?.lists().orEmpty().map { Triple(it.optString(0), it.optString(1), it.optString(2)) }, g.optInt("n", 1), g.str("back"), g.str("next"), g.str("say"), g.optBoolean("on"))
+            },
         )
     }
 

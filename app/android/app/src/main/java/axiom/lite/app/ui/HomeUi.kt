@@ -41,6 +41,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Goal
+import axiom.lite.app.core.Guide
 
 /** Light from one place that ends before any edge of it could be seen: an oval, [wide] and [high] to each side. */
 private class Glow(c: Color, alpha: Float, private val at: Offset, wide: Float, high: Float, end: Float) {
@@ -195,6 +196,10 @@ internal fun Tools(p: Palette, menu: List<Goal>, go: (String) -> Unit, all: () -
             }
         }
         Spacer(Modifier.height(4.dp))
+        if (menu.any { it.key == Guide.KEY }) {
+            RowOf(p, "Guided start", go = { go(Guide.KEY) })
+            Rule(p)
+        }
         RowOf(p, "Everything in the menu", go = all)
     }
     Spacer(Modifier.height(Std.GAP))

@@ -24,6 +24,8 @@ class Way(val words: String, val under: String, val go: String, val done: Boolea
 /** One step, as the server made it: title, words, questions, picture. Nothing in it was worked out on the phone. */
 class SetupStep(
     val step: String, val n: Int, val say: String, val f: Form, val groups: List<Group>, val ways: List<Way>, val names: List<Triple<String, String, String>>, val back: String, val next: String,
+    /** The words of the short way to the last step with nothing switched on, or "": there is none here. */
+    val skip: String = "",
 ) {
     /** The answers of this very step, as they stand on the screen. */
     val own: Map<String, String> get() = f.fields.associate { it.key to (f.chosen[it.key] ?: it.value) }
@@ -63,6 +65,12 @@ object Setup {
 
     val now: SetupStep? get() = steps[at]
 
+    /** Made up: he skipped the rest, so the last step has nothing in it. */
+    private var none = false
+
+    /** Axiom is on and only watches. */
+    val calm: Boolean get() = if (sample) none else "only watch" in on.orEmpty()
+
     private var left = false                                               // he went away from it himself: it does not come over him again until he opens it
     private var chosen: Map<String, String> = emptyMap()                  // of this step only, and empty until he touches something
     private val drafts = HashMap<String, Map<String, String>>()           // chosen but not yet "Next": still there when he comes back to the step
@@ -97,6 +105,7 @@ object Setup {
         placed = false
         last = ""
         made = null
+        none = false
     }
 
     /** With every look at Home: is a setup open, and at which step? */
@@ -171,7 +180,38 @@ object Setup {
     fun next() {
         val s = now ?: return
         if (keeping || behind || s.f.why.isNotEmpty() || s.next.isEmpty()) return
-        if (sample) return go(s.next)
+        if (sample) {
+            none = false
+            return go(s.next)
+        }
+        write(listOf("setup", "keep", s.step), s.own) {
+            kept += s.step
+            drafts.remove(s.step)
+            chosen = emptyMap()
+            reach = maxOf(reach, s.n + 1)
+            go(s.next)
+        }
+    }
+
+    /** "Skip this": straight to the last step with nothing switched on. What he chose in the steps between is put aside, here and on the server; the share and the limits stay. */
+    fun skip() {
+        val s = now ?: return
+        if (keeping || s.skip.isEmpty()) return
+        val past = {
+            drafts.clear()
+            chosen = emptyMap()
+            reach = maxOf(reach, s.names.size)
+            go("summary")
+        }
+        if (sample) {
+            none = true
+            return past()
+        }
+        write(listOf("setup", "skip"), emptyMap(), past)
+    }
+
+    /** Something is written down on the server, which starts nothing; and only when it says so, [then]. */
+    private fun write(ask: List<String>, own: Map<String, String>, then: () -> Unit) {
         val base = Store.base ?: return
         val secret = Vault.secret ?: return
         keeping = true
@@ -180,7 +220,7 @@ object Setup {
         job = Api.scope.launch(Dispatchers.Main) {
             var ok = false
             try {
-                val body = JSONObject().put("do", JSONArray(listOf("setup", "keep", s.step))).put("set", JSONObject(s.own))
+                val body = JSONObject().put("do", JSONArray(ask)).put("set", JSONObject(own))
                 val n = withContext(Dispatchers.IO) { Api.post("$base/api/ask", body, secret) }.getString("n")
                 for (i in 0 until 100) {
                     val j = withContext(Dispatchers.IO) { Api.get("$base/api/asked/$n", secret) }
@@ -203,11 +243,7 @@ object Setup {
                 job = null
             }
             if (ok) {
-                kept += s.step
-                drafts.remove(s.step)
-                chosen = emptyMap()
-                reach = maxOf(reach, s.n + 1)
-                go(s.next)
+                then()
             } else {
                 fault = trouble
                 ask(quiet = true)
@@ -327,7 +363,7 @@ object Setup {
                 )
             }.orEmpty(),
             j.optJSONArray("doors")?.each { Way(it.str("words"), it.str("under"), it.str("go"), it.optBoolean("done")) }.orEmpty(),
-            s.getJSONArray("names").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Triple(it.getString(0), it.getString(1), it.getString(2)) } } }, s.str("back"), s.str("next"),
+            s.getJSONArray("names").let { a -> (0 until a.length()).map { i -> a.getJSONArray(i).let { Triple(it.getString(0), it.getString(1), it.getString(2)) } } }, s.str("back"), s.str("next"), s.str("skip"),
         )
     }
 
@@ -360,7 +396,7 @@ object Setup {
 
     private fun pretend(): SetupStep {
         val all = made!!
-        val name = if (wanted == "key" && shut) "key!" else wanted
+        val name = if (wanted == "key" && shut) "key!" else if (wanted == "summary" && none && all.has("summary.quiet")) "summary.quiet" else wanted
         val base = all.getJSONObject(name)
         val old = base.getJSONObject("set")
         val other = chosen.filter { (k, v) -> old.has(k) && old.getString(k) != v }.toSortedMap().map { (k, v) -> "$k=$v" }

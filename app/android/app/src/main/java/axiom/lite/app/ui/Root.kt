@@ -108,6 +108,7 @@ import axiom.lite.app.core.Chat
 import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Frames
 import axiom.lite.app.core.Goal
+import axiom.lite.app.core.Guide
 import axiom.lite.app.core.Home
 import axiom.lite.app.core.Item
 import axiom.lite.app.core.Live
@@ -294,7 +295,7 @@ private fun Inside(a: MainActivity, p: Palette) {
         tab = HOME      // after a way back to an older Axiom
     }
     LaunchedEffect(connected) { if (!connected) Pages.sample(a.applicationContext) }      // while he looks around
-    LaunchedEffect(tab, find) { if (tab == HOME && !find) Pages.look(emptySet()) }
+    LaunchedEffect(tab, find, Guide.open) { if (tab == HOME && !find && !Guide.open) Pages.look(emptySet()) }
     var warm by remember { mutableStateOf<Position?>(null) }
     var open by rememberSaveable { mutableStateOf<String?>(null) }
     var period by rememberSaveable { mutableIntStateOf(0) }
@@ -326,6 +327,10 @@ private fun Inside(a: MainActivity, p: Palette) {
             start = if (k == SETTINGS) "" else k
             turn++
             tab = SETTINGS
+        } else if (k == Guide.KEY) {
+            Guide.start()
+        } else if (k == SETUP) {
+            Live.home?.setup?.let { Setup.open(it) }
         } else if (s == null) {
             search(k)
         } else {
@@ -338,6 +343,7 @@ private fun Inside(a: MainActivity, p: Palette) {
     LaunchedEffect(Chat.wish) {
         if (Chat.focus) {      // "Write to it": the chat's own field
             find = false
+            Guide.later()
             lead(Chat.KEY)
         }
     }
@@ -463,9 +469,9 @@ private fun Inside(a: MainActivity, p: Palette) {
         val air = if (!lit || data == null) Modifier.background(p.bg) else airOf(p, moodOf(p, data, period), inset.calculateTopPadding())
         val deep = with(LocalDensity.current) { 480.dp.toPx() }
         val near by remember(wide, deep) { derivedStateOf { (if (wide) left else narrow).value < deep } }      // the sign and the line are in sight
-        val pulse = beat(lit && near && !top && !find && !Setup.open && (wide || open == null) && dot != p.btc && dot != p.mut)
+        val pulse = beat(lit && near && !top && !find && !Setup.open && !Guide.open && (wide || open == null) && dot != p.btc && dot != p.mut)
         val out = if (wide) Std.PAGE else (maxWidth - minOf(560.dp, maxWidth - Std.PAGE * 2)) / 2      // from the page's words to the edge of the screen
-        Box(under(top || find || Setup.open)) {
+        Box(under(top || find || Setup.open || Guide.open)) {
             // ---- the board
             if (lit) Box(Modifier.fillMaxSize().then(air))
             if (tab == HOME && connected && home != null && !home.known) {      // a new server without a key: no number is known, and none is shown as 0
@@ -560,7 +566,7 @@ private fun Inside(a: MainActivity, p: Palette) {
                 OnePage(inset, rememberScrollState(), true) { Skeleton(p) }
                 TopBar(p, inset.calculateTopPadding(), null, true, onLeft = { menu = true }, onFind = null)
             } else {
-                SectionScreen(p, section ?: Section("Settings", SETTINGS, listOf(SETTINGS to "Settings")), start, turn, again, wide, inset, !find, { menu = true }) { search("") }
+                SectionScreen(p, section ?: Section("Settings", SETTINGS, listOf(SETTINGS to "Settings")), start, turn, again, wide, inset, !find && !Guide.open, { menu = true }) { search("") }
             }
 
             // ---- above it: the header of Home with the travelling number
@@ -634,13 +640,23 @@ private fun Inside(a: MainActivity, p: Palette) {
             }
         }
         Box(under(top)) {
+            GuideOver(p, wide, inset, !find) { k ->
+                if (k == HOME || k == SETTINGS || k == Chat.KEY || k.startsWith(":")) {      // these have their own place in the app; everything else opens over the guide, and back leads into it again
+                    Guide.later()
+                    lead(k)
+                } else {
+                    search(k)
+                }
+            }
             SetupOver(p, wide, inset, ::search)
             if (find) {
                 Search(p, wide, inset, seek, settings = {
                     find = false
+                    Guide.later()
                     lead(it.ifEmpty { SETTINGS })
                 }, home = {      // to what the button on Home does: the sheet with Pause and Close everything
                     find = false
+                    Guide.later()
                     lead(HOME)
                     scope.launch { narrow.scrollTo(0) }
                     scope.launch { left.scrollTo(0) }
@@ -649,7 +665,7 @@ private fun Inside(a: MainActivity, p: Palette) {
             }
         }
         // ---- the five signs, over every page; a form, the setup, a full chart and the menu lie over them
-        if (!Setup.open) BottomBar(
+        if (!Setup.open && !Guide.open) BottomBar(
             p, inset, if (!find) tab else if (seek.startsWith("set-")) SETTINGS else "", more,
             Modifier.align(Alignment.BottomCenter).graphicsLayer { translationY = down * size.height }.then(if (top) Modifier.clearAndSetSemantics { } else Modifier), ::sign,
         )

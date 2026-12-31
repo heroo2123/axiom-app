@@ -71,10 +71,15 @@ import axiom.lite.app.core.Fact
 import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Group
+import axiom.lite.app.core.Guide
 import axiom.lite.app.core.Home
+import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Live
+import axiom.lite.app.core.Page
 import axiom.lite.app.core.Pages
 import axiom.lite.app.core.Setup
+import axiom.lite.app.core.Store
+import axiom.lite.app.core.Walk
 import axiom.lite.app.core.SetupStep
 import axiom.lite.app.core.Way
 import java.time.LocalTime
@@ -86,7 +91,7 @@ import kotlinx.coroutines.delay
  */
 private object Word {
     const val LATER = "Later"
-    const val WATCH = "Nothing yet, only watch"
+    const val WATCH = "Go on without any"
     const val OTHER_PLACE = "Another place"
     const val MORE = "Fine adjustment"
     const val STRATEGIES = "Tested strategies"
@@ -95,6 +100,8 @@ private object Word {
     const val LOCKED_PAGE = "That page is on your own server. A key never passes through this app."
     const val ON = "Axiom is on"
     const val ON_SAY = "It works by the rules you chose, and writes to you when something happens. That can take days."
+    const val ON_CALM = "It only watches for now: your account is shown, and nothing is traded."
+    const val ON_MORE = "Guided start, in the menu, leads you through all of it whenever you want."
     const val ON_WHAT = "What stands now"
     const val ACCOUNT = "See my account"
     const val WHAT = "What they are"
@@ -161,7 +168,7 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
         if (on != null) {
             LaunchedEffect(Unit) { Knock.yes(view) }
             Frame(
-                p, wide, inset, true, { SignArt(p, 128, rings = true) }, Word.ON, Word.ON_SAY,
+                p, wide, inset, true, { SignArt(p, 128, rings = true) }, Word.ON, "${if (Setup.calm) Word.ON_CALM else Word.ON_SAY} ${Word.ON_MORE}",
                 { if (on.isNotEmpty()) Questions(p, listOf(Word.ON_WHAT to on)) },
             ) { Big(p, Word.ACCOUNT) { Setup.finish() } }
         } else if (now == null) {
@@ -189,7 +196,7 @@ internal fun SetupOver(p: Palette, wide: Boolean, inset: PaddingValues, see: (St
                 StepPage(p, wide, inset, held[0], at.inner, { inner = it }, see)
             }
         }
-        if (on == null) Top(p, inset, now, inner.isNotEmpty() || now?.back.orEmpty().isNotEmpty()) { back() }
+        if (on == null) Top(p, inset, now?.names.orEmpty(), now?.n ?: 1, Setup.sample, if (Setup.sample) "Close" else Word.LATER, inner.isNotEmpty() || now?.back.orEmpty().isNotEmpty(), { Setup.leave() }) { back() }
     }
 }
 
@@ -197,19 +204,19 @@ private val GLIDE = CubicBezierEasing(0.2f, 0.9f, 0.25f, 1f)
 
 /** Back, how far he is, and the way out: nothing is lost by it. */
 @Composable
-private fun Top(p: Palette, inset: PaddingValues, s: SetupStep?, back: Boolean, go: () -> Unit) {
+private fun Top(p: Palette, inset: PaddingValues, names: List<Triple<String, String, String>>, n: Int, made: Boolean, out: String, back: Boolean, leave: () -> Unit, go: () -> Unit) {
     Box(Modifier.fillMaxWidth().background(p.bg).padding(top = inset.calculateTopPadding()).height(Std.HEAD), contentAlignment = Alignment.Center) {
         if (back) {
             Box(Modifier.align(Alignment.CenterStart).offset(x = 1.dp).size(Std.TOUCH).touch(p, "Back", round = 24.dp, go = go), contentAlignment = Alignment.Center) { SignOf("back", p.ink) }
         }
-        if (s != null) {
+        if (names.isNotEmpty()) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                if (Setup.sample) Mark(p)
-                Dots(p, s.names, s.n)
+                if (made) Mark(p)
+                Dots(p, names, n)
             }
         }
-        Box(Modifier.align(Alignment.CenterEnd).height(Std.TOUCH).touch(p, round = 24.dp) { Setup.leave() }.padding(horizontal = Std.PAGE), contentAlignment = Alignment.Center) {
-            Tx(Ty.ROW, if (Setup.sample) "Close" else Word.LATER, p.mut)
+        Box(Modifier.align(Alignment.CenterEnd).height(Std.TOUCH).touch(p, round = 24.dp, go = leave).padding(horizontal = Std.PAGE), contentAlignment = Alignment.Center) {
+            Tx(Ty.ROW, out, p.mut)
         }
     }
 }
@@ -418,6 +425,7 @@ private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
             if (s.step == "key") Tx(Ty.NOTE, listOf(door.under, Word.LOCKED_PAGE).filter { it.isNotEmpty() }.joinToString(" "), p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
             else Big(p, "Come back later", quiet = true) { Setup.leave() }
         }
+        Skip(p, s)
         return
     }
     if (s.f.ask == Setup.START) {      // the only yes that lets it trade
@@ -434,6 +442,13 @@ private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
     val nothing = s.groups.isNotEmpty() && s.groups.none { it.on }
     Big(p, if (nothing) Word.WATCH else s.f.yes, busy = Setup.keeping) { Setup.next() }
     if (door != null && (s.step == "key" || s.step == "agent")) Big(p, door.words, quiet = true) { walk(door, see) }
+    Skip(p, s)
+}
+
+/** From the step about money on: nothing of the rest has to be answered. */
+@Composable
+private fun Skip(p: Palette, s: SetupStep) {
+    if (s.skip.isNotEmpty()) Big(p, s.skip, quiet = true, busy = Setup.keeping) { Setup.skip() }
 }
 
 /** What is done elsewhere. The page for keys opens in the browser, by his finger and for one use; a page of the app lies over the setup, and back leads here again. */
@@ -740,4 +755,103 @@ private fun Ways(p: Palette, all: List<Way>, title: String = "", go: (Way) -> Un
         }
     }
     Spacer(Modifier.height(Std.GAP))
+}
+
+// ================================================================================================ the guided start, at any time
+/** The same frame for the steps the server made for later ([Guide]). [seen]: nothing lies over it; [see]: to any other page, which opens over it, and back leads here again. */
+@Composable
+internal fun GuideOver(p: Palette, wide: Boolean, inset: PaddingValues, seen: Boolean, see: (String) -> Unit) {
+    if (!Guide.open || Setup.open) return
+    val at = Guide.at
+    val walk = Pages.pages[at]?.walk
+    LaunchedEffect(at, walk?.next, seen) { if (seen) Pages.look(setOf(at, walk?.next.orEmpty(), walk?.back.orEmpty())) }      // (the steps beside it are there before he turns the page)
+    fun back() {
+        val to = walk?.back ?: if (at == Guide.KEY) "" else Guide.KEY
+        if (to.isEmpty()) Guide.later() else Guide.go(to, deeper = false)
+    }
+    BackHandler(enabled = Acts.step == Acts.Step.REST) { back() }
+    Box(Modifier.fillMaxSize().background(p.bg).ground()) {
+        val far = with(LocalDensity.current) { 34.dp.roundToPx() }
+        AnimatedContent(
+            at, Modifier.fillMaxSize(),
+            transitionSpec = {
+                val d = if (Guide.deeper) far else -far
+                (fadeIn(tween(200, 50)) + slideInHorizontally(tween(250, easing = GLIDE)) { d }) togetherWith (fadeOut(tween(90)) + slideOutHorizontally(tween(200, easing = GLIDE)) { -d }) using null
+            },
+            label = "guide",
+        ) { k ->
+            val page = Pages.pages[k]
+            val w = page?.walk
+            if (page != null && w != null) GuidePage(p, wide, inset, k, page, w, see)
+            else Box(Modifier.fillMaxSize().padding(horizontal = 24.dp), contentAlignment = Alignment.Center) {
+                val why = Pages.trouble[k].orEmpty()
+                if (why.isEmpty()) Plumb(p, 72, busy = true) else Tx(Ty.TEXT, why, p.mut, align = TextAlign.Center)
+            }
+        }
+        Top(p, inset, walk?.names.orEmpty(), walk?.n ?: 1, !Store.connected, Word.LATER, walk == null || walk.back.isNotEmpty(), { Guide.later() }) { back() }
+    }
+}
+
+/** How a thing of the guide is drawn: Smart DCA has the picture of the first setup, and the bot with the similar name its own. */
+private fun drawn(k: String): String = when (val id = k.removePrefix(THING)) {
+    "smartdca" -> "dca"
+    "dca" -> "dcabot"
+    "strategies" -> "strategy"
+    else -> id
+}
+
+private const val THING = "guide-i-"
+
+/** One step, or one thing in it. Nothing starts here: a button leads to the form, the card or the page this thing has everywhere. */
+@Composable
+private fun GuidePage(p: Palette, wide: Boolean, inset: PaddingValues, k: String, page: Page, w: Walk, see: (String) -> Unit) {
+    val go: (String) -> Unit = { if (it.startsWith(Guide.KEY)) Guide.go(it) else see(it) }
+    val thing = k.startsWith(THING)
+    val share = if (k != Guide.KEY) null else (page.blocks.firstOrNull { it.drawing is Lines }?.drawing as? Lines)?.rows?.firstOrNull()
+    val part = share?.value?.removeSuffix("%")?.toFloatOrNull()
+    val art: (@Composable () -> Unit)? = when {
+        thing -> ({ ThingArt(p, drawn(k)) })
+        share != null && part != null -> ({
+            RingArt(p, part / 100, "${share.title}: ${share.value}") {
+                Tx(Ty.NOTE, share.title, p.mut, align = TextAlign.Center)
+                Tx(Ty.FIGURE, share.value, p.ink, lines = 1)
+            }
+        })
+        k == "guide-agent" -> ({ TalkArt(p) })
+        k == "guide-reach" -> ({ NoteArt(p) })
+        w.next.isEmpty() -> ({ SignArt(p, 128, rings = true) })
+        else -> null
+    }
+    val late = Pages.late(k) || Acts.running
+    Frame(p, wide, inset, false, art, page.title, w.say, {
+        Column(Modifier.animateContentSize(tween(220))) {
+            page.blocks.forEach { b ->
+                val rows = (b.drawing as? Lines)?.rows
+                if (rows != null && rows.isNotEmpty() && rows.all { it.go.startsWith(THING) }) {
+                    RowCard(p, b.title) {
+                        rows.forEachIndexed { i, r ->
+                            if (i > 0) Rule(p, Std.COIN + Std.SIGN_GAP)
+                            val on = r.tone == "up"
+                            ThingRow(p, drawn(r.go), r.title, r.under, on, { go(r.go) }) {
+                                Tx(Ty.ROW, r.value, if (on) p.up else p.mut)
+                                Arrow(p)
+                            }
+                        }
+                    }
+                } else {
+                    BlockCard(p, b, go = go)
+                }
+                Spacer(Modifier.height(Std.GAP))
+            }
+        }
+    }) {
+        if (!thing) {
+            Big(p, if (w.next.isEmpty()) "Done" else "Next") { if (w.next.isEmpty()) Guide.finish() else Guide.go(w.next) }
+            page.can.forEach { c -> Big(p, c.words, quiet = true, busy = late) { Acts.begin(c.ask) } }
+        } else {      // one blue button: to begin while it is off, and on through the guide when it runs or there is nothing to begin
+            val first = if (w.on) null else page.can.firstOrNull()
+            if (first != null) Main(p, first, late) else Big(p, "Go on") { Guide.go(w.back, deeper = false) }
+            page.can.filter { it !== first }.forEach { c -> Big(p, c.words, quiet = true, busy = late) { Acts.begin(c.ask) } }
+        }
+    }
 }

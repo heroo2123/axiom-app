@@ -40,7 +40,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import axiom.lite.app.core.Found
+import axiom.lite.app.core.Guide
+import axiom.lite.app.core.Live
 import axiom.lite.app.core.Pages
+import axiom.lite.app.core.Setup
 
 /** Words he may type when it falls fast. Then what stops the trading stands first, whether its words fit or not, and ending Axiom for good last. */
 private val URGENT = listOf("stop", "close", "sell", "pause", "panic", "halt", "emergency", "exit", "liquidate")
@@ -111,6 +114,14 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
             PHONE, CHECK -> settings(k)
             HOME_KEY -> home()
             base -> path = ""
+            Guide.KEY -> {      // it lies over everything by itself
+                Guide.start()
+                close()
+            }
+            SETUP -> {
+                Live.home?.setup?.let { Setup.open(it) }
+                close()
+            }
             else -> {
                 if (k.isNotEmpty() && (new.length > path.length || k !in path.split('|'))) {
                     scrolls.remove(k)
@@ -202,6 +213,8 @@ fun Search(p: Palette, wide: Boolean, inset: PaddingValues, start: String, setti
     }
 }
 
+/** The way to the first setup while it is open. */
+internal const val SETUP = "setup"
 private const val END_KEY = "tool-shutdown"
 private const val HOME_KEY = ":home"
 private const val ON_HOME = "on Home: "

@@ -752,6 +752,55 @@ class Life:
             ph.back()
             return menu and not any("NOTHING" in x for x in said), "; ".join(said) + f"; the menu {menu}"
 
+        def guide():
+            """The guided start from the card of tools: every step, one thing in it, "Later" and in again at the same step; and nothing starts by walking through it."""
+            ph.start()
+            said = lambda: ph.look().words | {n.text for n in ph.look().nodes}      # noqa: E731
+            self.go("Guided start")
+            a = "What may it use?" in said()
+            ph.shot("guide 1")
+            self.go("Next")
+            b = "What shall it do?" in said()
+            ph.shot("guide 2")
+            self.go("Grid bot")
+            c = ph.look().find("New grid bot") is not None or ph.look().find("Go on") is not None
+            ph.shot("guide, one thing")
+            ph.turn("open")
+            ph.shot("guide, one thing, open")
+            ph.turn("closed")
+            c = c and "Grid bot" in said()
+            ph.back()
+            ph.tap(ph.look().find("Later"), 1.0)
+            d = ph.look().tab == "Home"
+            self.go("Guided start")
+            e = "What shall it do?" in said()
+            for i in range(3, 6):
+                self.go("Next")
+                ph.shot(f"guide {i}")
+            f = "How things stand" in said()
+            self.go("Done")
+            g = ph.look().tab == "Home"
+            return all((a, b, c, d, e, f, g)), f"first step {a}, second {b}, one thing and folding {c}, Later {d}, in again where he was {e}, last {f}, Done leads home {g}"
+
+        def skipped():
+            """The first setup with made-up numbers: from the step about money straight to the end with nothing on."""
+            ph.start()
+            self.go("See the first setup")
+            for _ in range(8):
+                if ph.look().find("Skip this, only watch for now"):
+                    break
+                n = next((n for n in ph.look().taps() if n.label in ("Begin", "That\u2019s me", "Yes", "Next", "Next, the rest later", "Enter the key", "Go on")), None)
+                if n is None:
+                    raise LookupError(f"no way on; {places(ph.look())}")
+                ph.tap(n, 1.2)
+            self.go("Skip this, only watch for now")
+            time.sleep(0.6)
+            words = " ".join(ph.look().words)
+            ph.shot("the setup, skipped")
+            ok = "Nothing is switched on" in words
+            ph.tap(ph.look().find("Close"), 1.0)
+            return ok and ph.look().tab == "Home", f"the last step says that nothing is on {ok}"
+
         def chat():
             """The section Agent opens at the chat, the line over it leads to the agent, and words in the field ask for the card (made-up numbers: they say so)."""
             ph.start()
@@ -973,7 +1022,7 @@ class Life:
             self.go("Dark")
             return ph.look().ok and asked, f"dark, light and like the phone, without a new start. The app asks for dark buttons on a light page: {'yes' if asked else 'NO'}. Android's buttons, darkest to lightest point: " + "; ".join(seen)
 
-        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("pause and close from the sign and the search", stop_sheet), ("the tools", tools), ("the chat", chat), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
+        for name, f in (("start time", start), ("fold on an open page", fold), ("fold on Home, scrolled", fold_home), ("fold with the menu open", fold_menu), ("pause and close from the sign and the search", stop_sheet), ("the tools", tools), ("the guided start", guide), ("the first setup, skipped", skipped), ("the chat", chat), ("on its side", rotate), ("back gesture", gesture), ("back twice by accident", back_twice), ("back from Home", back_home), ("away and back", away), ("process killed", killed),
                         ("nothing kept in the background", none_kept), ("movement switched off", still), ("letters twice as large", letters), ("dark and light", dark), ("late pictures while scrolling", scrolling)):
             self.one(name, f)
         return {"rows": self.rows}

@@ -306,6 +306,31 @@ internal fun ThingArt(p: Palette, id: String) {
                 drawRoundRect(p.up, Offset(10f + i * 31f, 112f - h), Size(22f, h), CornerRadius(5f), alpha = 0.45f + i * 0.06f)
             }
         }
+        "grid" -> Pic(296, 132, "It buys a step lower and sells a step higher, again and again") {
+            for (i in 0 until 5) drawLine(p.line, Offset(8f, 20f + i * 23f), Offset(288f, 20f + i * 23f), 2f, StrokeCap.Round)
+            val ys = listOf(66f, 89f, 66f, 43f, 66f, 89f, 112f, 89f, 66f, 43f)
+            ys.forEachIndexed { i, y -> if (i > 0) drawLine(p.mut, Offset(17f + (i - 1) * 29f, ys[i - 1]), Offset(17f + i * 29f, y), 3f, StrokeCap.Round) }
+            ys.forEachIndexed { i, y -> if (i > 0) drawCircle(if (y > ys[i - 1]) p.acc else p.up, 6f * c.value.coerceIn(0f, 1.1f), Offset(17f + i * 29f, y)) }
+        }
+        "dcabot" -> Pic(296, 132, "It buys more while the price falls, and sells all of it a little above its average") {
+            val ys = listOf(28f, 52f, 76f, 104f, 66f)
+            ys.forEachIndexed { i, y -> if (i > 0) drawLine(p.line, Offset(24f + (i - 1) * 62f, ys[i - 1]), Offset(24f + i * 62f, y), 3f, StrokeCap.Round) }
+            ys.forEachIndexed { i, y -> drawCircle(if (i == 4) p.up else p.acc, (if (i == 4) 11f else 5f + i * 2.5f) * c.value.coerceIn(0f, 1.1f), Offset(24f + i * 62f, y)) }
+        }
+        "signal" -> Pic(296, 132, "A sign from outside comes in, and it does what the sign says") {
+            for (i in 1..3) drawArc(p.acc, -40f, 80f, false, Offset(70f - i * 26f, 66f - i * 26f), Size(i * 52f, i * 52f), alpha = c.value.coerceIn(0f, 1f) * (1.15f - i * 0.25f), style = pen(4f))
+            drawCircle(p.acc, 7f, Offset(70f, 66f))
+            drawLine(p.line, Offset(172f, 92f), Offset(214f, 66f), 3f, StrokeCap.Round)
+            drawLine(p.up, Offset(214f, 66f), Offset(268f, 34f), 4f, StrokeCap.Round)
+            drawCircle(p.up, 6f, Offset(214f, 66f))
+        }
+        "smart" -> Pic(296, 132, "One trade with its ends set at once: where it gains, and where it stops") {
+            drawLine(p.up, Offset(8f, 26f), Offset(288f, 26f), 3f, StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(2f, 10f)))
+            drawLine(p.down, Offset(8f, 108f), Offset(288f, 108f), 3f, StrokeCap.Round, PathEffect.dashPathEffect(floatArrayOf(2f, 10f)))
+            drawLine(p.line, Offset(24f, 80f), Offset(100f, 66f), 3f, StrokeCap.Round)
+            drawLine(p.acc, Offset(100f, 66f), Offset(100f + 160f * c.value.coerceIn(0f, 1f), 66f - 40f * c.value.coerceIn(0f, 1f)), 4f, StrokeCap.Round)
+            drawCircle(p.acc, 7f, Offset(100f, 66f))
+        }
         else -> Pic(296, 132, "It goes along with a long move, and gets out when it turns") {
             withTransform({ translate(0f, -8f) }) {
                 drawPath(WAVE, p.line, style = pen(3f))
@@ -323,6 +348,8 @@ private val SIGNS by lazy {
     mapOf(
         "autopilot" to "M3 15l4.5-5 4 3L17 5M17 5h-4M17 5v4", "pot" to "M4 8h12l-1.2 8H5.2zM7 8V5.5a3 3 0 0 1 6 0V8", "strategy" to "M4 16V9M10 16V4M16 16v-5",
         "dca" to "M10 3.5v13M13.4 6.2c-.8-1-2-1.4-3.4-1.4-2 0-3.3 1-3.3 2.6 0 3.6 6.8 1.8 6.8 5.4 0 1.6-1.4 2.6-3.5 2.6-1.6 0-2.9-.6-3.6-1.7", "savings" to "M10 17V9M10 9c0-3 2-5 6-5 0 4-2 5-6 5zM10 12c0-2.4-1.600-4-5-4 0 3 1.600 4 5 4z",
+        "grid" to "M3 5h14M3 10h14M3 15h14M7 3v14M13 3v14", "dcabot" to "M3 5l4 4 3 4 3-1 4-7M17 5h-3.500M17 5v3.500", "signal" to "M10 10h.01M6.500 13.500a5 5 0 0 1 0-7M13.500 6.500a5 5 0 0 1 0 7M4 16a8.500 8.500 0 0 1 0-12M16 4a8.500 8.500 0 0 1 0 12",
+        "smart" to "M3 5h14M3 15h14M5 11l4-2 3 1 3-3",
     ).mapValues { line(it.value) }
 }
 private val FINGER by lazy {

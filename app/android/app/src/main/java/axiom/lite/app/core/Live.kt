@@ -168,6 +168,7 @@ object Live {
         Acts.clear()
         Forms.close()
         Setup.clear()
+        Guide.clear()
     }
 
     /** The last days of a coin in 4-hour candles, for its page. */
