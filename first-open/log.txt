@@ -1,0 +1,114 @@
+== 19:59:32 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:32 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:00:05 Android 16
+== 20:00:59 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 133 ms
+== 20:00:59 no network
+device
+== 20:01:03 drive.py first first-open --size open --look dark --minutes 50 /home/runner/work/axiom-app/axiom-app/out
+   1     setup 1, an answer 
+   2       setup 1 
+   3         setup 2, without the key 
+   4           setup 2, the account 
+   5           setup 2, the account 1
+   6               setup 3, other places 
+   7                 setup 3, the time 
+   8                 setup 3, the time 1
+   9                     setup 4, a line opened 
+  10                       setup 4, the map 
+  11                       setup 4, the map 1
+  12                       setup 4, the map 2
+  13                       setup 4, the map 3
+  14                       setup 4, the map 4
+  15                       setup 4, the map 5
+  16                       setup 4, the map 6
+  17                           setup 5, Bold 
+  18                             setup 5, Careful 
+  19                               setup 5, fine adjustment 
+  20                                 setup 5, the brakes 
+  21                                   setup 6, what reaches you 
+  22                                     setup 7, watching 
+  23                                       setup, the end 
+  24                                         guide 1 
+  25                                         guide 1 1
+  26                                         guide 1 2
+  27                                           guide, Autopilot 
+  28                                           guide, Autopilot 1
+  29                                           guide, Autopilot 2
+  30                                           guide, Autopilot 3
+  31                                           guide, Tested strategies 
+  32                                           guide, Tested strategies 1
+  33                                           guide, Tested strategies 2
+  34                                           guide, Tested strategies 3
+  35                                           guide, Carry 
+  36                                           guide, Carry 1
+  37                                           guide, Carry 2
+  38                                           guide, Pot 
+  39                                           guide, Pot 1
+  40                                           guide, Pot 2
+  41                                           guide, Smart DCA 
+  42                                           guide, Smart DCA 1
+  43                                           guide, Smart DCA 2
+  44                                           guide, Spot Shield 
+  45                                           guide, Spot Shield 1
+  46                                           guide, Spot Shield 2
+  47                                           guide, Savings 
+  48                                           guide, Savings 1
+  49                                           guide, Savings 2
+  50                                           guide, Grid bot 
+  51                                           guide, Grid bot 1
+  52                                           guide, Grid bot 2
+  53                                           guide, Grid bot 3
+  54                                           guide, DCA bot 
+  55                                           guide, DCA bot 1
+  56                                           guide, DCA bot 2
+  57                                           guide, DCA bot 3
+  58                                           guide, Signal bot 
+  59                                           guide, Signal bot 1
+  60                                           guide, Signal bot 2
+  61                                           guide, SmartTrade 
+  62                                           guide, SmartTrade 1
+  63                                           guide, SmartTrade 2
+  64                                           guide, SmartTrade 3
+  65                                           guide 2 
+  66                                           guide 2 1
+  67                                           guide 2 2
+  68                                             guide 3 
+  69                                               guide 4 
+  70                                               guide 4 1
+done: first-open, 70 pages, 0 crashes, 0 freezes, 10 minutes
+RED: setup 3, the time: “It costs extra” does not stand there; setup 7, watching: “The guided start opens at any time: in the app's menu, or with /setup in Telegram.” does not stand there; guide, Tested strategies: “A to D work inside Autopilot's part, E to H on spot with an amount of their own. A higher number here counts from tomorrow, a lower one at once.” does not stand there
+--- stopped with 1; the emulator said last
+INFO         | Scanning /run/user/1001/avd/running/2498/jwks/9d39b893-7f48-4899-850c-80986400f238 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2498.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Setting display: 0 configuration to: 1812x2176, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1812x2176
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 39765 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+List of devices attached
+emulator-5554	device
+
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5670        5756          47        4647       10031

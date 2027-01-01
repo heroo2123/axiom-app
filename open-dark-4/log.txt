@@ -1,0 +1,76 @@
+== 20:29:00 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:29:00 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:29 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:29:31 Android 16
+== 20:30:45 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 144 ms
+== 20:30:45 no network
+device
+== 20:30:49 drive.py walk open-dark-4 --size open --look dark --minutes 60 --part 4/6 /home/runner/work/axiom-app/axiom-app/out
+SYSTEM WINDOW: {"package": "android", "words": ["System UI isn't responding", "Close app", "Wait"], "buttons": ["Close app", "Wait"], "did": "touched “Wait”", "file": "001-system-window.png"}
+   1 welcome 
+   2   menu 
+   3   Agent   ! 2
+   4     the sheet 
+   5     The agent 
+   6       The agent What this shows 
+   7       Nothing to do. No new high of the month yet, so the second half of Solana waits. 
+   8         Back 
+   9           Bought Chainlink for 126 USDT, near the lower end of its range. 
+  10           Bought Solana for 288 USDT, the first of two halves. 
+  11         Back 1
+  12           How the agent works 
+  13         Back 2
+  14       Nothing to do. No new high of the month yet, so the second half of Solana waits. 1
+  15       Nothing to do. No new high of the month yet, so the second half of Solana waits. 2
+  16       Nothing to do. No new high of the month yet, so the second half of Solana waits. 3
+  17       Nothing to do. No new high of the month yet, so the second half of Solana waits. 4
+  18       Nothing to do. No new high of the month yet, so the second half of Solana waits. 5
+  19     The agent 1
+  20     The agent 2
+  21     The agent 3
+  22     Alarms and dates 
+  23       Alarms and dates What this shows 
+  24       New price alarm 
+  25     TradingView 
+  26       Terminal and alert links 
+  27     Today   ! 1
+  28       Working on 6 markets. Pause, resume or close   ! 1
+  29       Today What are these lines?   ! 1
+  30       Today 13 USDT behind just holding Bitcoin. The line of Bitcoin is on   ! 1
+  31       Fill the screen 
+  32         Fill the screen 1W 
+  33         Fill the screen 1M 
+  34         Fill the screen 3M 
+  35         Fill the screen 1Y 
+  36         Fill the screen All 
+  37       Today Week   ! 1
+  38       Today Month   ! 1
+  39       Today All time   ! 1
+  40       Today Show all of it   ! 1
+  41       BTC   ! 1
+  42         SOL   ! 1
+  43           ETH   ! 1
+  44             LINK   ! 1
+  45             LINK 1  ! 1
+  46             BNB   ! 1
+  47             BNB 1  ! 1
+  48         SOL 1  ! 1
+  49       BTC 1  ! 1
+done: open-dark-4, 49 pages, 0 crashes, 0 freezes, 21 minutes
+== 20:52:04 end

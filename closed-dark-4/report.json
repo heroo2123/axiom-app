@@ -1,0 +1,4560 @@
+{
+ "broke": "",
+ "short": [],
+ "pages": [
+  {
+   "n": 1,
+   "title": "welcome",
+   "part": 0,
+   "path": [],
+   "file": "001-welcome.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     312.4,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     272.0,
+     60.2
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     272.0,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "menu",
+   "part": 0,
+   "path": [
+    "Menu"
+   ],
+   "file": "002-menu.png",
+   "problems": [],
+   "texts": [
+    [
+     "Everyday",
+     56.0,
+     16.8
+    ],
+    [
+     "Home",
+     40.8,
+     19.8
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Trades",
+     46.5,
+     19.8
+    ],
+    [
+     "Chat",
+     33.1,
+     19.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "Money",
+     46.9,
+     19.8
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "Tools",
+     32.0,
+     16.8
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Research",
+     65.1,
+     19.8
+    ],
+    [
+     "TradingView",
+     85.3,
+     19.8
+    ],
+    [
+     "Autopilot’s tools",
+     114.3,
+     19.8
+    ],
+    [
+     "Money and papers",
+     127.6,
+     19.8
+    ],
+    [
+     "Settings",
+     52.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent"
+   ],
+   "file": "003-agent.png",
+   "problems": [],
+   "texts": [
+    [
+     "It is, but only a little: 126 USDT, and it leaves the plan if it falls under 12.90.",
+     280.4,
+     38.9
+    ],
+    [
+     "The agent, 31 Dec, 10:22",
+     148.2,
+     16.8
+    ],
+    [
+     "What did fees cost me this month?",
+     235.4,
+     19.8
+    ],
+    [
+     "You, 1 Jan, 04:16",
+     101.7,
+     16.8
+    ],
+    [
+     "5.15 USDT, nearly half of it from four orders of Autopilot in Bitcoin and Solana. They were the largest.",
+     280.4,
+     60.2
+    ],
+    [
+     "Axiom, 1 Jan, 04:22",
+     117.0,
+     16.8
+    ],
+    [
+     "Do you buy more Solana now?",
+     205.0,
+     19.8
+    ],
+    [
+     "You, 1 Jan, 10:16",
+     101.7,
+     16.8
+    ],
+    [
+     "Not yet. I bought the first half because it held its low while others fell. For the second half I want a new high of the month; it is about two percent away.",
+     280.4,
+     80.4
+    ],
+    [
+     "The agent, 1 Jan, 10:22",
+     139.4,
+     16.8
+    ],
+    [
+     "Ask about the whole account instead",
+     257.5,
+     19.8
+    ],
+    [
+     "Chat",
+     30.1,
+     17.5
+    ],
+    [
+     "The agent",
+     62.1,
+     17.5
+    ],
+    [
+     "The agent answers, about its test money: running.",
+     185.5,
+     35.0
+    ],
+    [
+     "Its money and plan",
+     114.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "004-the-agent.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     239.2,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     232.4,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     232.4,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     232.4,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     272.0,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "after 24 days",
+     78.5,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "What this shows"
+   ],
+   "file": "005-the-agent-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     239.2,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     232.4,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     232.4,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     232.4,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Only what is the agent’s to use. Your other money is not in it.",
+     247.6,
+     40.0
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Agent",
+   "part": 1,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "006-the-agent-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "If nothing had been done",
+     157.0,
+     43.8
+    ],
+    [
+     "1,000.00 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "your coins and loans left as they were on day one",
+     272.0,
+     35.0
+    ],
+    [
+     "The agent against that",
+     155.4,
+     19.8
+    ],
+    [
+     "+9.91 USDT",
+     80.8,
+     19.8
+    ],
+    [
+     "+0.99%",
+     43.0,
+     16.8
+    ],
+    [
+     "Largest fall so far",
+     121.9,
+     19.8
+    ],
+    [
+     "1.4%",
+     33.5,
+     19.8
+    ],
+    [
+     "Fees of its orders",
+     118.9,
+     19.8
+    ],
+    [
+     "0.41 USDT",
+     72.4,
+     19.8
+    ],
+    [
+     "The fair question is: would doing nothing have been better? A few weeks say little.",
+     272.0,
+     35.0
+    ],
+    [
+     "Its plan",
+     239.2,
+     22.1
+    ],
+    [
+     "Written 9 Dec, 13:22, approved by you",
+     256.8,
+     19.8
+    ],
+    [
+     "Solana has held above its low of the autumn for five weeks while the rest of the market moved sideways. I want to own some of it, not a lot.",
+     272.0,
+     80.4
+    ],
+    [
+     "I buy in two halves. The second half needs a new high of the month; without one there is no second half.",
+     272.0,
+     60.2
+    ],
+    [
+     "If the reason is gone I sell all of it, also with a loss.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Agent",
+   "part": 2,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "007-the-agent-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "If the reason is gone I sell all of it, also with a loss.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it waits for",
+     272.0,
+     22.1
+    ],
+    [
+     "Solana in two halves · SOL",
+     182.1,
+     19.8
+    ],
+    [
+     "The first half is in. The second comes only after the highest price of the month. · Wrong if: two days in a row end under 84",
+     272.0,
+     53.3
+    ],
+    [
+     "288 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 600",
+     71.2,
+     16.8
+    ],
+    [
+     "Chainlink while it is calm · LINK",
+     214.5,
+     19.8
+    ],
+    [
+     "Bought near the lower end of its range, to be sold near the upper end. · Wrong if: it leaves the range at 12.90",
+     272.0,
+     53.3
+    ],
+    [
+     "126 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 150",
+     71.2,
+     16.8
+    ],
+    [
+     "Each plan has a limit that code checks before every purchase.",
+     272.0,
+     35.0
+    ],
+    [
+     "Pause its thinking",
+     123.8,
+     19.8
+    ],
+    [
+     "Its memory",
+     78.1,
+     19.8
+    ],
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "the sheet",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Pause its thinking"
+   ],
+   "file": "008-the-sheet.png",
+   "problems": [],
+   "texts": [
+    [
+     "Made-up numbers",
+     143.6,
+     22.1
+    ],
+    [
+     "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.",
+     304.0,
+     60.2
+    ],
+    [
+     "Close",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Agent",
+   "part": 3,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "009-the-agent-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ],
+    [
+     "Its level",
+     53.7,
+     19.8
+    ],
+    [
+     "Its choices and steps",
+     146.3,
+     19.8
+    ],
+    [
+     "What it costs, and what it may use",
+     272.0,
+     22.1
+    ],
+    [
+     "What the AI costs this month",
+     200.0,
+     19.8
+    ],
+    [
+     "about 0.93 a day",
+     98.3,
+     16.8
+    ],
+    [
+     "21.40 USD",
+     63.2,
+     16.8
+    ],
+    [
+     "at most 30",
+     63.6,
+     16.8
+    ],
+    [
+     "What it did, and why",
+     272.0,
+     22.1
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     251.8,
+     67.8
+    ],
+    [
+     "Thought · 1 Jan, 06:22",
+     131.8,
+     16.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     251.8,
+     43.8
+    ],
+    [
+     "Did · 21 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     251.8,
+     43.8
+    ],
+    [
+     "Did · 10 Dec, 13:22",
+     112.4,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Nothing to do",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "010-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it did",
+     272.0,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     272.0,
+     60.2
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     272.0,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Bought Chainlink",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Bought Chainlink for 126 USDT, near the lower end of its range. | Did · 21 Dec, 13:22"
+   ],
+   "file": "011-bought-chainlink-for-126-usdt-near-the-lower-end.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it did",
+     272.0,
+     22.1
+    ],
+    [
+     "21 Dec, 13:22",
+     94.9,
+     19.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     272.0,
+     40.0
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "It has turned at the same price four times since the summer.",
+     272.0,
+     40.0
+    ],
+    [
+     "Facts that were checked",
+     169.9,
+     19.8
+    ],
+    [
+     "The spread, the smallest order, the free cash, the limit of this plan.",
+     272.0,
+     40.0
+    ],
+    [
+     "I am wrong if",
+     88.8,
+     19.8
+    ],
+    [
+     "It leaves the range at 12.90.",
+     187.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Bought Solana",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Bought Solana for 288 USDT, the first of two halves. | Did · 10 Dec, 13:22"
+   ],
+   "file": "012-bought-solana-for-288-usdt-the-first-of-two-halv.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it did",
+     272.0,
+     22.1
+    ],
+    [
+     "10 Dec, 13:22",
+     94.9,
+     19.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     272.0,
+     40.0
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "It holds its low while others make new ones.",
+     272.0,
+     40.0
+    ],
+    [
+     "I am wrong if",
+     88.8,
+     19.8
+    ],
+    [
+     "Two days in a row end under 84.",
+     217.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Agent",
+   "part": 4,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "013-the-agent-4.png",
+   "problems": [],
+   "texts": [
+    [
+     "The limits it cannot move",
+     272.0,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     272.0,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     272.0,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     251.8,
+     35.0
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "How the agent works | An AI that looks after money inside limits it cannot move"
+   ],
+   "file": "014-how-the-agent-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "An AI that looks after money inside limits it cannot move.",
+     272.0,
+     40.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It reads the market and the account, writes a plan, asks for your yes, and then acts on it. Every step comes with its reason.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Nobody knows yet whether it is good. Its scoreboard compares it with doing nothing at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It misreads the market. Then its limits stop it: a day’s loss, a total loss, a cap on every plan.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "The AI is paid by use, with a cap for each month, and its orders cost the usual fees.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "The limits are checked by code, never by the AI. It can never withdraw.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You want to decide every step yourself.",
+     263.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Agent",
+   "part": 5,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "015-the-agent-5.png",
+   "problems": [],
+   "texts": [
+    [
+     "The limits it cannot move",
+     272.0,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     272.0,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     272.0,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     251.8,
+     35.0
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Alarms and dates",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Alarms and dates"
+   ],
+   "file": "016-alarms-and-dates.png",
+   "problems": [],
+   "texts": [
+    [
+     "US dates that move prices",
+     239.2,
+     22.1
+    ],
+    [
+     "Next: US inflation (CPI), Wed 6 Jan 13:30",
+     272.0,
+     40.0
+    ],
+    [
+     "US inflation (CPI)",
+     116.6,
+     19.8
+    ],
+    [
+     "in 5 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Wed 6 Jan 13:30",
+     101.3,
+     16.8
+    ],
+    [
+     "US jobs report",
+     99.0,
+     19.8
+    ],
+    [
+     "in 9 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Sun 10 Jan 13:30",
+     105.9,
+     16.8
+    ],
+    [
+     "Fed decision",
+     87.2,
+     19.8
+    ],
+    [
+     "in 16 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Sun 17 Jan 19:00",
+     105.9,
+     16.8
+    ],
+    [
+     "US growth (GDP)",
+     115.4,
+     19.8
+    ],
+    [
+     "in 21 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Fri 22 Jan 13:30",
+     97.1,
+     16.8
+    ],
+    [
+     "Prices can jump both ways in the minutes after such a time, and the order books are thin just before it. The date says nothing about the direction and is no reason to trade.",
+     272.0,
+     71.6
+    ],
+    [
+     "New price alarm",
+     112.0,
+     19.8
+    ],
+    [
+     "New date",
+     65.5,
+     19.8
+    ],
+    [
+     "Quiet hours",
+     80.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Alarms and dates",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Alarms and dates",
+    "What this shows"
+   ],
+   "file": "017-alarms-and-dates-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "US dates that move prices",
+     239.2,
+     22.1
+    ],
+    [
+     "Next: US inflation (CPI), Wed 6 Jan 13:30",
+     272.0,
+     40.0
+    ],
+    [
+     "US inflation (CPI)",
+     116.6,
+     19.8
+    ],
+    [
+     "in 5 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Wed 6 Jan 13:30",
+     101.3,
+     16.8
+    ],
+    [
+     "US jobs report",
+     99.0,
+     19.8
+    ],
+    [
+     "in 9 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Sun 10 Jan 13:30",
+     105.9,
+     16.8
+    ],
+    [
+     "Fed decision",
+     87.2,
+     19.8
+    ],
+    [
+     "in 16 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Sun 17 Jan 19:00",
+     105.9,
+     16.8
+    ],
+    [
+     "US growth (GDP)",
+     115.4,
+     19.8
+    ],
+    [
+     "in 21 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Fri 22 Jan 13:30",
+     97.1,
+     16.8
+    ],
+    [
+     "In your time. Axiom does not trade by them.",
+     247.6,
+     40.0
+    ],
+    [
+     "Prices can jump both ways in the minutes after such a time, and the order books are thin just before it. The date says nothing about the direction and is no reason to trade.",
+     272.0,
+     71.6
+    ],
+    [
+     "New price alarm",
+     112.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "No answer",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Alarms and dates",
+    "New price alarm"
+   ],
+   "file": "018-new-price-alarm.png",
+   "problems": [],
+   "texts": [
+    [
+     "Nothing to show",
+     272.0,
+     22.1
+    ],
+    [
+     "Connect your own Axiom first: its server works these numbers out.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "TradingView",
+   "part": 0,
+   "path": [
+    "Menu",
+    "TradingView"
+   ],
+   "file": "019-tradingview.png",
+   "problems": [],
+   "texts": [
+    [
+     "Is the way from TradingView open?",
+     240.8,
+     19.8
+    ],
+    [
+     "Whether alerts from TradingView can reach Axiom, which bots listen, and what has come.",
+     251.8,
+     53.3
+    ],
+    [
+     "The last alerts",
+     97.5,
+     19.8
+    ],
+    [
+     "The last 10 TradingView alerts received (and tests), with what happened to each.",
+     251.8,
+     35.0
+    ],
+    [
+     "Try an alert",
+     77.3,
+     19.8
+    ],
+    [
+     "Sends a try-out alert to a signal bot and shows exactly what it would do: side, size, price, stop and target.",
+     251.8,
+     53.3
+    ],
+    [
+     "Terminal and alert links",
+     160.0,
+     19.8
+    ],
+    [
+     "One opens the terminal, one receives the alerts from TradingView.",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Terminal and alert links",
+   "part": 0,
+   "path": [
+    "Menu",
+    "TradingView",
+    "Terminal and alert links | One opens the terminal, one receives the alerts from TradingView."
+   ],
+   "file": "020-terminal-and-alert-links.png",
+   "problems": [],
+   "texts": [
+    [
+     "One opens the terminal, one receives the alerts from TradingView. They are private, so they come only into your Telegram chat.",
+     272.0,
+     80.4
+    ],
+    [
+     "Send them to my chat",
+     152.4,
+     19.8
+    ],
+    [
+     "Make a new link",
+     111.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Accounts",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Accounts"
+   ],
+   "file": "021-accounts.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where your money is",
+     272.0,
+     22.1
+    ],
+    [
+     "15,781 USD together",
+     143.2,
+     19.8
+    ],
+    [
+     "Main",
+     211.0,
+     19.8
+    ],
+    [
+     "12,481",
+     48.8,
+     19.8
+    ],
+    [
+     "Second exchange",
+     220.2,
+     19.8
+    ],
+    [
+     "3,300",
+     39.6,
+     19.8
+    ],
+    [
+     "Only real accounts that were read. Loans outstanding 404, after loans 15,377.",
+     272.0,
+     35.0
+    ],
+    [
+     "Add an account",
+     108.6,
+     19.8
+    ],
+    [
+     "The keys",
+     61.0,
+     19.8
+    ],
+    [
+     "Exchange accounts",
+     272.0,
+     22.1
+    ],
+    [
+     "Main",
+     34.3,
+     19.8
+    ],
+    [
+     "12,481 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Binance LIVE, Axiom trades here",
+     192.8,
+     16.8
+    ],
+    [
+     "Second exchange",
+     123.4,
+     19.8
+    ],
+    [
+     "3,300 USDC",
+     84.6,
+     19.8
+    ],
+    [
+     "Hyperliquid LIVE, the main one there",
+     214.5,
+     16.8
+    ],
+    [
+     "Axiom trades on one of them. The others rest: they are looked at, never traded.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Main",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Accounts",
+    "Main | 12,481 USDT | Binance LIVE, Axiom trades here"
+   ],
+   "file": "022-main.png",
+   "problems": [],
+   "texts": [
+    [
+     "What is in it",
+     272.0,
+     22.1
+    ],
+    [
+     "12,481 USDT",
+     88.8,
+     19.8
+    ],
+    [
+     "Futures",
+     220.2,
+     19.8
+    ],
+    [
+     "5,312",
+     39.6,
+     19.8
+    ],
+    [
+     "Spot",
+     220.2,
+     19.8
+    ],
+    [
+     "4,118",
+     39.6,
+     19.8
+    ],
+    [
+     "Earn",
+     220.2,
+     19.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "Opened by you",
+     220.2,
+     19.8
+    ],
+    [
+     "1,141",
+     39.6,
+     19.8
+    ],
+    [
+     "Read 1 Jan, 13:12. Loans outstanding 404, after loans 12,077.",
+     272.0,
+     35.0
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Binance LIVE",
+     91.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Axiom trades here",
+     126.1,
+     19.8
+    ],
+    [
+     "Its key",
+     45.7,
+     19.8
+    ],
+    [
+     "41 days here",
+     88.8,
+     19.8
+    ],
+    [
+     "Read it, test its key",
+     132.2,
+     19.8
+    ],
+    [
+     "A new key",
+     70.9,
+     19.8
+    ],
+    [
+     "Another name",
+     97.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Second exchange",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Accounts",
+    "Second exchange | 3,300 USDC | Hyperliquid LIVE, the main one there"
+   ],
+   "file": "023-second-exchange.png",
+   "problems": [],
+   "texts": [
+    [
+     "What is in it",
+     272.0,
+     22.1
+    ],
+    [
+     "3,300 USDC",
+     82.7,
+     19.8
+    ],
+    [
+     "Futures",
+     220.2,
+     19.8
+    ],
+    [
+     "3,300",
+     39.6,
+     19.8
+    ],
+    [
+     "Read 1 Jan, 13:07.",
+     110.9,
+     16.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Hyperliquid LIVE",
+     113.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "the main one there",
+     129.1,
+     19.8
+    ],
+    [
+     "Its key",
+     45.7,
+     19.8
+    ],
+    [
+     "12 days here",
+     88.8,
+     19.8
+    ],
+    [
+     "The key ends",
+     90.3,
+     19.8
+    ],
+    [
+     "22 Mar 2027",
+     89.1,
+     19.8
+    ],
+    [
+     "Read it, test its key",
+     132.2,
+     19.8
+    ],
+    [
+     "A new key",
+     70.9,
+     19.8
+    ],
+    [
+     "Another name",
+     97.5,
+     19.8
+    ],
+    [
+     "Remove it",
+     69.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "How it works",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works"
+   ],
+   "file": "024-how-it-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots you start",
+     272.0,
+     22.1
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     251.8,
+     35.0
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     251.8,
+     35.0
+    ],
+    [
+     "Signal bot",
+     70.9,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     251.8,
+     35.0
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "Works by itself",
+     272.0,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     251.8,
+     53.3
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     251.8,
+     35.0
+    ],
+    [
+     "Agent",
+     41.5,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Grid bot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Grid bot | Buys low and sells high between two prices, again and again"
+   ],
+   "file": "025-grid-bot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys low and sells high between two prices, again and again.",
+     272.0,
+     40.0
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "5 levels sell, 5 levels buy",
+     166.1,
+     19.8
+    ],
+    [
+     "Above the price a sell waits at every level, below it a buy. Each time a buy and the sell above it are done, one step is earned.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Grid bot",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Grid bot | Buys low and sells high between two prices, again and again"
+   ],
+   "file": "026-grid-bot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Between two prices the market often goes up and down without getting anywhere. The grid buys a step on the way down and sells it one step higher.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "The price stays in the range and swings a lot inside it.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The price leaves the range. Falling through it, the bot holds coins from every step. Rising out of it, it has sold everything early.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every buy and every sell, and a funding fee on what it holds. A step must be clearly larger than that.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "Never proven to earn. Using it means you expect the coin to go sideways for a while.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You think the coin is about to move strongly, up or down.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "DCA bot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "DCA bot | Buys more as the price drops, sells a little above the average"
+   ],
+   "file": "027-dca-bot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys more as the price drops, sells a little above the average.",
+     272.0,
+     40.0
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "3 of 5 steps bought",
+     131.0,
+     19.8
+    ],
+    [
+     "Every step pulls the average down, so the target comes nearer. A large fall fills all steps and then only waits.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Prices swing back. Buying more at lower prices pulls the average down, so a small swing up is enough for a gain.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "DCA bot",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "DCA bot | Buys more as the price drops, sells a little above the average"
+   ],
+   "file": "028-dca-bot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every step pulls the average down, so the target comes nearer. A large fall fills all steps and then only waits.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Prices swing back. Buying more at lower prices pulls the average down, so a small swing up is enough for a gain.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Calm markets that go sideways.",
+     214.9,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The price keeps falling. All steps are bought exactly when it is wrong, and one large loss eats many small gains.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order, and a funding fee every 8 hours.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "Never tested as a strategy of its own here. Its nearest relative, buying short dips, lost money in Axiom’s tests.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You want to hold the coin for years. A pot fits that better.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "title": "Signal bot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Signal bot | Trades when your TradingView alert says so"
+   ],
+   "file": "029-signal-bot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Trades when your TradingView alert says so.",
+     272.0,
+     40.0
+    ],
+    [
+     "New signal bot",
+     103.2,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "Opened by an alert",
+     128.8,
+     19.8
+    ],
+    [
+     "The alert opened the trade at Entry. The stop or the target ends it, or the next alert does.",
+     272.0,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It has no opinion of its own. Your alert in TradingView says buy or sell; the bot does it in seconds and guards the trade with a stop and a target.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Signal bot",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Signal bot | Trades when your TradingView alert says so"
+   ],
+   "file": "030-signal-bot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The alert opened the trade at Entry. The stop or the target ends it, or the next alert does.",
+     272.0,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It has no opinion of its own. Your alert in TradingView says buy or sell; the bot does it in seconds and guards the trade with a stop and a target.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Your alert is good and you cannot watch the screen all day.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The alert is poor, or changes its mind again and again in a market without direction. The bot does exactly what it says.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order. TradingView needs a paid plan for this.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "The way from alert to order was tested with real orders. That says nothing about your alert.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You have not tried your alert for a while. Start it without money first.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "title": "SmartTrade",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "SmartTrade | One trade that guards itself"
+   ],
+   "file": "031-smarttrade.png",
+   "problems": [],
+   "texts": [
+    [
+     "One trade that guards itself.",
+     188.6,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "Two targets and a stop",
+     154.3,
+     19.8
+    ],
+    [
+     "Half is sold at the first target, the rest at the second. The stop limits what a wrong idea can cost.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "You choose the coin and the direction. It opens the trade, sells parts at your targets, moves the stop and ends the trade while you sleep.",
+     272.0,
+     80.4
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "SmartTrade",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "SmartTrade | One trade that guards itself"
+   ],
+   "file": "032-smarttrade-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Half is sold at the first target, the rest at the second. The stop limits what a wrong idea can cost.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "You choose the coin and the direction. It opens the trade, sells parts at your targets, moves the stop and ends the trade while you sleep.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Your idea is right, and a plan keeps you from selling too early or too late.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The idea is wrong: then the stop ends it with the loss you allowed. Without a stop the loss can grow.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for opening and for every part that is sold, and a funding fee while it is open.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It carries out your idea exactly. A vague idea stays vague.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You have no price in mind at which you are wrong.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Autopilot | Follows the trend, but buys only while cheap and bets on a fall only while expensive"
+   ],
+   "file": "033-autopilot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive.",
+     272.0,
+     60.2
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Large moves go on longer than most people expect. Autopilot pays for many small wrong starts to be there in the few long moves. A risk score holds it back on the wrong side.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long trends, up or down. It loses little in a crash, because it is usually out before the worst.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Months without direction: every wrong start costs. A crash that begins from a low price earns it nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order and funding on what it holds. With little money it misses some of its own signals, because the exchange has a smallest order.",
+     272.0,
+     80.4
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well over many years of the past, but most of that came in a few long moves, and the last years brought little.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Autopilot",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Autopilot | Follows the trend, but buys only while cheap and bets on a fall only while expensive"
+   ],
+   "file": "034-autopilot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Large moves go on longer than most people expect. Autopilot pays for many small wrong starts to be there in the few long moves. A risk score holds it back on the wrong side.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long trends, up or down. It loses little in a crash, because it is usually out before the worst.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Months without direction: every wrong start costs. A crash that begins from a low price earns it nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order and funding on what it holds. With little money it misses some of its own signals, because the exchange has a smallest order.",
+     272.0,
+     80.4
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well over many years of the past, but most of that came in a few long moves, and the last years brought little.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "A year without a new high would make you switch it off.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Carry | Owns a coin and bets against it with the same amount: only a fee is left"
+   ],
+   "file": "035-carry.png",
+   "problems": [],
+   "texts": [
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left.",
+     272.0,
+     40.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "In good times many people bet on rising prices with borrowed money, and they pay a fee every 8 hours to the other side. Own the coin and short the same amount: the price cancels out and the fee stays.",
+     272.0,
+     120.8
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Rising, crowded markets. It needs no opinion about the price.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Falling markets: the fee gets small or negative, and it waits. Going in and out again and again only costs.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "Four orders for going in and out, so it needs some weeks to pay for itself.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "Steady but small. Most of what it earned came in years when everybody was buying; compare it with what savings pay.",
+     272.0,
+     80.4
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "Savings pay more at the moment.",
+     226.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Agent | An AI that looks after money inside limits it cannot move"
+   ],
+   "file": "036-agent.png",
+   "problems": [],
+   "texts": [
+    [
+     "An AI that looks after money inside limits it cannot move.",
+     272.0,
+     40.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It reads the market and the account, writes a plan, asks for your yes, and then acts on it. Every step comes with its reason.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Nobody knows yet whether it is good. Its scoreboard compares it with doing nothing at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It misreads the market. Then its limits stop it: a day’s loss, a total loss, a cap on every plan.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "The AI is paid by use, with a cap for each month, and its orders cost the usual fees.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "The limits are checked by code, never by the AI. It can never withdraw.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You want to decide every step yourself.",
+     263.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 37,
+   "title": "How it works",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works"
+   ],
+   "file": "037-how-it-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Agent",
+     41.5,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     251.8,
+     35.0
+    ],
+    [
+     "For your own coins and cash",
+     272.0,
+     22.1
+    ],
+    [
+     "Pot",
+     24.0,
+     19.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     251.8,
+     35.0
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     251.8,
+     35.0
+    ],
+    [
+     "Spot Shield",
+     80.8,
+     19.8
+    ],
+    [
+     "Protects a part of your coins while they are expensive",
+     251.8,
+     35.0
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "Strategies",
+     239.2,
+     22.1
+    ],
+    [
+     "BTC trend",
+     69.0,
+     19.8
+    ],
+    [
+     "Follows BTC’s slow trend, long or short, for weeks and months.",
+     251.8,
+     35.0
+    ],
+    [
+     "Alt shorts",
+     67.0,
+     19.8
+    ],
+    [
+     "Many small shorts on the 20 most traded alts while they fall.",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Pot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Pot | Buys a coin in slices while it is cheap, sells slices when it is expensive"
+   ],
+   "file": "038-pot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive.",
+     272.0,
+     40.0
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "Cheap: it buys. Expensive: it sells",
+     225.5,
+     19.8
+    ],
+    [
+     "The number below is the risk score: 0 is as cheap as the coin has ever been, 100 as expensive. Filled bars buy, hollow ones sell.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Pot",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Pot | Buys a coin in slices while it is cheap, sells slices when it is expensive"
+   ],
+   "file": "039-pot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Coins move in cycles of years, in which fear and greed go too far. A risk score from 0 to 100 says where in the cycle the price stands. The pot buys small parts while others give up, and sells parts while they are greedy.",
+     272.0,
+     120.8
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long falls and whole cycles: its average comes down while others stop buying.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It can stand below what it paid for months or years. If the coin never gets cheap it buys nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order, and the smallest order of the exchange must be reached.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well in the past, but the past holds only one or two whole cycles. That proves little.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You need this money within the next years.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Smart DCA",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Smart DCA | Buys a little of one coin every few days, more while it is cheap"
+   ],
+   "file": "040-smart-dca.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys a little of one coin every few days, more while it is cheap.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Nobody hits the lowest price. Many small buys spread the luck, and the risk score makes them larger while the coin is cheap.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long falls and slow markets, if you want to own the coin for years.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A coin that never comes back. It uses your own money without borrowing, so nothing can be forced, but the value can fall far.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every buy.",
+     129.9,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It follows your own AlphaSquared plan. A pot does the same with a budget and a brake of its own.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Smart DCA",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Smart DCA | Buys a little of one coin every few days, more while it is cheap"
+   ],
+   "file": "041-smart-dca-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Nobody hits the lowest price. Many small buys spread the luck, and the risk score makes them larger while the coin is cheap.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long falls and slow markets, if you want to own the coin for years.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A coin that never comes back. It uses your own money without borrowing, so nothing can be forced, but the value can fall far.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every buy.",
+     129.9,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It follows your own AlphaSquared plan. A pot does the same with a budget and a brake of its own.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You need this money soon.",
+     179.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Spot Shield",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Spot Shield | Protects a part of your coins while they are expensive"
+   ],
+   "file": "042-spot-shield.png",
+   "problems": [],
+   "texts": [
+    [
+     "Protects a part of your coins while they are expensive.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "When a coin is expensive, keep it but take away a part of the pain: a bet against the same coin earns what the coin loses.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "A long slide that begins at a high price.",
+     261.7,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A rise that goes on: the bet costs. A crash that begins while the coin is cheap: it is off then, on purpose.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every change, and some money on futures to hold the bet.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It made the worst fall of the past a little smaller, not more.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Spot Shield",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Spot Shield | Protects a part of your coins while they are expensive"
+   ],
+   "file": "043-spot-shield-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "When a coin is expensive, keep it but take away a part of the pain: a bet against the same coin earns what the coin loses.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "A long slide that begins at a high price.",
+     261.7,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A rise that goes on: the bet costs. A crash that begins while the coin is cheap: it is off then, on purpose.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every change, and some money on futures to hold the bet.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It made the worst fall of the past a little smaller, not more.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You hold only a few coins, or mean to sell them soon anyway.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Savings",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Savings | Lends out money that lies idle"
+   ],
+   "file": "044-savings.png",
+   "problems": [],
+   "texts": [
+    [
+     "Lends out money that lies idle.",
+     205.7,
+     19.8
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "It is on now. You see first what changes.",
+     235.8,
+     16.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Others borrow your USDT for a day and you get the rent. Binance calls it Simple Earn. Axiom puts spare money there and takes it back when something needs it.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Any time the money only waits, and more when many want to borrow.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It never makes up for a loss elsewhere. The exchange itself is the risk.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "Nothing.",
+     57.5,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "A paid rate that changes from day to day. Small and nearly certain.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Savings",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Savings | Lends out money that lies idle"
+   ],
+   "file": "045-savings-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "It is on now. You see first what changes.",
+     235.8,
+     16.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Others borrow your USDT for a day and you get the rent. Binance calls it Simple Earn. Axiom puts spare money there and takes it back when something needs it.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Any time the money only waits, and more when many want to borrow.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It never makes up for a loss elsewhere. The exchange itself is the risk.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "Nothing.",
+     57.5,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "A paid rate that changes from day to day. Small and nearly certain.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You do not want to leave money at the exchange. It works only with real money on Binance.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 46,
+   "title": "BTC trend",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "BTC trend | Follows BTC’s slow trend, long or short, for weeks and months."
+   ],
+   "file": "046-btc-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows BTC’s slow trend, long or short, for weeks and months.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     221.0,
+     19.8
+    ],
+    [
+     "+11%",
+     38.9,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−18%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "A",
+     10.3,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 20 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Alt shorts",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Alt shorts | Many small shorts on the 20 most traded alts while they fall."
+   ],
+   "file": "047-alt-shorts.png",
+   "problems": [],
+   "texts": [
+    [
+     "Many small shorts on the 20 most traded alts while they fall.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     221.0,
+     19.8
+    ],
+    [
+     "+14%",
+     38.9,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−26%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "B",
+     10.3,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 23 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "How it works",
+   "part": 2,
+   "path": [
+    "Menu",
+    "How it works"
+   ],
+   "file": "048-how-it-works-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows BTC’s slow trend, long or short, for weeks and months.",
+     251.8,
+     35.0
+    ],
+    [
+     "Alt shorts",
+     67.0,
+     19.8
+    ],
+    [
+     "Many small shorts on the 20 most traded alts while they fall.",
+     251.8,
+     35.0
+    ],
+    [
+     "Macro trend",
+     84.6,
+     19.8
+    ],
+    [
+     "Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short.",
+     251.8,
+     53.3
+    ],
+    [
+     "4h trend",
+     58.7,
+     19.8
+    ],
+    [
+     "Three trend signals on 4-hour bars of BTC and ETH, long or nothing.",
+     251.8,
+     35.0
+    ],
+    [
+     "Double Seven",
+     96.0,
+     19.8
+    ],
+    [
+     "Buys the S&P, the Nasdaq and gold after a weak week inside a long rise, sells after a strong one.",
+     251.8,
+     53.3
+    ],
+    [
+     "Turnaround Tuesday",
+     139.8,
+     19.8
+    ],
+    [
+     "Buys the S&P after a weak Friday and Monday and sells within days.",
+     251.8,
+     35.0
+    ],
+    [
+     "Daily trend",
+     75.4,
+     19.8
+    ],
+    [
+     "Holds the S&P, the Nasdaq and gold while they rise, in up to three steps each.",
+     251.8,
+     35.0
+    ],
+    [
+     "Dips and highs",
+     102.5,
+     19.8
+    ],
+    [
+     "Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold.",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 49,
+   "title": "Macro trend",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Macro trend | Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short."
+   ],
+   "file": "049-macro-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short.",
+     272.0,
+     60.2
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     221.0,
+     19.8
+    ],
+    [
+     "+17%",
+     38.9,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−31%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "C",
+     10.7,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 26 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Macro trend",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Macro trend | Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short."
+   ],
+   "file": "050-macro-trend-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Years with one big theme",
+     171.0,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Years of turning; it lost through most of 2023",
+     272.0,
+     40.0
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "Once a week, up to 16 small orders",
+     237.7,
+     19.8
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 650 USDT of its own; under 200 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "What guards it",
+     272.0,
+     22.1
+    ],
+    [
+     "Its loss brake closes it when it falls deeper than its backtest ever did",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "title": "4h trend",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "4h trend | Three trend signals on 4-hour bars of BTC and ETH, long or nothing."
+   ],
+   "file": "051-4h-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Three trend signals on 4-hour bars of BTC and ETH, long or nothing.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+9%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−22%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "D",
+     10.3,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 29 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Double Seven",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Double Seven | Buys the S&P, the Nasdaq and gold after a weak week inside a long rise, sells after a strong one."
+   ],
+   "file": "052-double-seven.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it was switched on",
+     187.0,
+     16.8
+    ],
+    [
+     "+2.10",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "On",
+     17.5,
+     16.8
+    ],
+    [
+     "Buys the S&P, the Nasdaq and gold after a weak week inside a long rise, sells after a strong one.",
+     272.0,
+     60.2
+    ],
+    [
+     "Another amount of money",
+     180.2,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+6%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−14%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 53,
+   "title": "Turnaround Tuesday",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Turnaround Tuesday | Buys the S&P after a weak Friday and Monday and sells within days."
+   ],
+   "file": "053-turnaround-tuesday.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys the S&P after a weak Friday and Monday and sells within days.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+7%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−12%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "F",
+     8.8,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 35 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Binance spot, its own pot",
+     174.5,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 54,
+   "title": "Turnaround Tuesday",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Turnaround Tuesday | Buys the S&P after a weak Friday and Monday and sells within days."
+   ],
+   "file": "054-turnaround-tuesday-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys the S&P after a weak Friday and Monday and sells within days.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Nervous markets that calm down",
+     223.6,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A slide that goes on through the week",
+     257.5,
+     19.8
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "About 15 orders a year; its money waits most of the time",
+     272.0,
+     40.0
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 50 USDT of its own; under 25 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "What guards it",
+     272.0,
+     22.1
+    ],
+    [
+     "Its loss brake closes it when it falls deeper than its backtest ever did",
+     272.0,
+     40.0
+    ],
+    [
+     "It has no stop at the exchange: its loss brake sells while Axiom runs",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 55,
+   "title": "Daily trend",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Daily trend | Holds the S&P, the Nasdaq and gold while they rise, in up to three steps each."
+   ],
+   "file": "055-daily-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it was switched on",
+     187.0,
+     16.8
+    ],
+    [
+     "−0.60",
+     101.7,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "On",
+     17.5,
+     16.8
+    ],
+    [
+     "Holds the S&P, the Nasdaq and gold while they rise, in up to three steps each.",
+     272.0,
+     60.2
+    ],
+    [
+     "Another amount of money",
+     180.2,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+8%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−19%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 56,
+   "title": "Dips and highs",
+   "part": 0,
+   "path": [
+    "Menu",
+    "How it works",
+    "Dips and highs | Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold."
+   ],
+   "file": "056-dips-and-highs.png",
+   "problems": [],
+   "texts": [
+    [
+     "Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+5%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−16%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "H",
+     10.7,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 41 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Binance spot, its own pot",
+     174.5,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 57,
+   "title": "Dips and highs",
+   "part": 1,
+   "path": [
+    "Menu",
+    "How it works",
+    "Dips and highs | Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold."
+   ],
+   "file": "057-dips-and-highs-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Steady rises",
+     83.8,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Falling years; the weakest backtest of the eight",
+     272.0,
+     40.0
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "About 20 orders a year",
+     153.9,
+     19.8
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 60 USDT of its own; under 30 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "What guards it",
+     272.0,
+     22.1
+    ],
+    [
+     "Its loss brake closes it when it falls deeper than its backtest ever did",
+     272.0,
+     40.0
+    ],
+    [
+     "It has no stop at the exchange: its loss brake sells while Axiom runs",
+     272.0,
+     40.0
+    ]
+   ]
+  }
+ ],
+ "not reached": [],
+ "from the start again": 4,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "walk",
+ "name": "closed-dark-4",
+ "android": "16",
+ "screen": "904x2316 at 420",
+ "minutes": 16,
+ "red": []
+}

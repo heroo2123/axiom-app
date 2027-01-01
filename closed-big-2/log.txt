@@ -1,0 +1,274 @@
+== 19:59:26 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:26 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:00:10 Android 16
+== 20:00:58 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 60 ms
+== 20:00:58 no network
+device
+== 20:01:02 drive.py walk closed-big-2 --size closed --font 1.3 --minutes 60 --part 2/3 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Home 
+   4     Working on 6 markets. Pause, resume or close   ! 1
+   5       the sheet 
+   6     What are these lines? 
+   7       What are these lines? 13 USDT behind just holding Bitcoin. The line of Bitcoin is on 
+   8       Fill the screen 
+   9         Fill the screen 1W 
+  10         Fill the screen 1M 
+  11         Fill the screen 3M 
+  12         Fill the screen 1Y 
+  13         Fill the screen All 
+  14     What are these lines? 1
+  15       Autopilot 
+  16         How it stands 
+  17           How it stands What this shows 
+  18           Give it another coin 
+  19         The carry 
+  20         The carry 1
+  21         The team: Core and the tested strategies 
+  22           How Autopilot works 
+  23           How Autopilot works 1
+  24         Coins you trade yourself 
+  25       Autopilot 1
+  26       Autopilot 2
+  27       Papers 
+  28         Every wallet, coin by coin 
+  29           Every wallet, coin by coin What this shows 
+  30         Every wallet, coin by coin 1
+  31           Cross margin 
+  32             Cross margin What this shows 
+  33           Cross margin 1
+  34           Cross margin 2
+  35           Cross margin 3
+  36           Cross margin 4
+  37         What it was worth over time 
+  38           What it was worth over time What this shows 
+  39         What it was worth over time 1
+  40         What it was worth over time 2
+  41         What trading costs 
+  42           What trading costs What this shows 
+  43         What trading costs 1
+  44         What trading costs 2
+  45       Papers 1
+  46         The week 
+  47           The week What this shows 
+  48         What happened since then? 
+  49         What happened since then? 1
+  50       Papers 2
+  51       Papers 3
+  52       Alarms 
+  53         Alarms What this shows 
+  54       Alarms 1
+  55       Alarms 2
+  56       Backups 
+  57         Go back to an earlier version 
+  58       Backups 1
+  59       Backups 2
+  60         Your keys: which there are and how old 
+  61       Backups 3
+  62       Guided start 
+  63         Autopilot 
+  64         Autopilot 1
+  65         Autopilot 2
+  66         Autopilot 3
+  67         Tested strategies 
+  68           BTC trend 
+  69           BTC trend 1
+  70           BTC trend 2
+  71           Alt shorts 
+  72           Alt shorts 1
+  73           Alt shorts 2
+  74         Tested strategies 1
+  75           Macro trend 
+  76           Macro trend 1
+  77           Macro trend 2
+  78           4h trend 
+  79           4h trend 1
+  80           4h trend 2
+  81           Double Seven 
+  82           Double Seven 1
+  83           Double Seven 2
+  84           Turnaround Tuesday 
+  85           Turnaround Tuesday 1
+  86           Turnaround Tuesday 2
+  87         Tested strategies 2
+  88           Daily trend 
+  89           Dips and highs 
+  90           Dips and highs 1
+  91           Dips and highs 2
+  92         Tested strategies 3
+  93         Tested strategies 4
+  94         Carry 
+  95         Carry 1
+  96         Carry 2
+  97           How the carry works 
+  98           How the carry works 1
+  99         Carry 3
+ 100         Next 
+ 101           Next 
+ 102             Next 
+ 103             Next 1
+ 104             Next 2
+ 105           Next 1
+ 106         Next 1
+ 107         Next 2
+ 108         Next 3
+ 109           How the agent works 
+ 110           How the agent works 1
+ 111       Guided start 1
+ 112         Pot 
+ 113         Pot 1
+ 114         Pot 2
+ 115           How a Pot works 
+ 116           How a Pot works 1
+ 117           How a Pot works 2
+ 118         Smart DCA 
+ 119         Smart DCA 1
+ 120         Smart DCA 2
+ 121           How Smart DCA works 
+ 122           How Smart DCA works 1
+ 123         Spot Shield 
+ 124         Spot Shield 1
+ 125         Spot Shield 2
+ 126           How Spot Shield works 
+ 127           How Spot Shield works 1
+ 128         Savings 
+ 129         Savings 1
+ 130         Savings 2
+ 131           To its page 
+ 132             To its page Read all 
+ 133         Savings 3
+ 134           How Savings work 
+ 135           How Savings work 1
+ 136       Guided start 2
+ 137         Grid bot 
+ 138         Grid bot 1
+ 139         Grid bot 2
+ 140         Grid bot 3
+ 141           How a Grid bot works 
+ 142           How a Grid bot works 1
+ 143         DCA bot 
+ 144         DCA bot 1
+ 145         DCA bot 2
+ 146         DCA bot 3
+ 147           How a DCA bot works 
+ 148           How a DCA bot works 1
+ 149           How a DCA bot works 2
+ 150         Signal bot 
+ 151         Signal bot 1
+ 152         Signal bot 2
+ 153         Signal bot 3
+ 154           How a Signal bot works 
+ 155           How a Signal bot works 1
+ 156         SmartTrade 
+ 157         SmartTrade 1
+ 158         SmartTrade 2
+ 159         SmartTrade 3
+ 160           How a SmartTrade works 
+ 161           How a SmartTrade works 1
+ 162       Guided start 3
+ 163       Everything in the menu 
+ 164         Home 
+ 165           Show all of it 
+ 166         Trades 
+ 167           Pots 
+ 168             Strategies 
+ 169             Strategies 1
+ 170             Strategies 2
+ 171             Strategies 3
+ 172             Pots What this shows 
+ 173             Bitcoin pot 
+ 174             Smart DCA 
+ 175             Smart DCA 1
+ 176           Pots 1
+ 177             Spot Shield 
+ 178             Spot Shield 1
+ 179             Savings 
+ 180             Savings 1
+ 181           BNB grid 
+ 182             BNB grid What this shows 
+ 183           BNB grid 1
+ 184           BNB grid 2
+ 185           Evening ETH 
+ 186             Evening ETH What this shows 
+ 187           Evening ETH 1
+ 188           Evening ETH 2
+ 189           Link idea 
+ 190           Link idea 1
+ 191           Link idea 2
+ 192         Trades 1
+ 193           TV breakout 
+ 194         Trades 2
+ 195         Chat   ! 2
+ 196           The agent 
+ 197           The agent 1
+ 198           The agent 2
+ 199           The agent 3
+ 200           The agent 4
+ 201             Bought Chainlink for 126 USDT, near the lower end of its range. 
+ 202             Bought Solana for 288 USDT, the first of two halves. 
+ 203           The agent 5
+ 204         Money 
+ 205           Results 
+ 206             Risk 
+ 207             Risk 1
+ 208             Risk 2
+ 209             Risk 3
+ 210             Risk 4
+ 211           Results 1
+ 212           Results 2
+ 213           Results 3
+ 214           Results 4
+ 215           Results 5
+ 216             All finished trades 
+ 217             Worth over the years 
+ 218             The last 30 days 
+ 219             Week by week 
+ 220             What trading costs 
+ 221             What trading costs 1
+ 222             What trading costs 2
+ 223             What trading costs 3
+ 224         Money 1
+ 225         Money 2
+ 226         Money 3
+ 227           The mix 
+ 228         Money 4
+ 229         Messages 
+ 230           The day in short 
+done: closed-big-2, 230 pages, 0 crashes, 0 freezes, 61 minutes
+RED: the time was over before everything was opened; never begun: Money, Guided start, The agent, Alarms and dates, Research, Autopilot’s tools, Accounts, If something happens
+--- stopped with 1; the emulator said last
+ERROR        | Failed to find ColorBuffer: 891
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 937
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 949
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1074
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1091
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1107
+ERROR        | Failed to bind to texture: invalid color buffer.
+List of devices attached
+emulator-5554	device
+
+               total        used        free      shared  buff/cache   available
+Mem:           15983        6044        5605          49        4718        9939

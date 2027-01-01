@@ -1,0 +1,46 @@
+== 20:31:38 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:31:38 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:31 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:32:12 Android 16
+== 20:33:07 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 135 ms
+== 20:33:07 no network
+device
+== 20:33:10 drive.py life life /home/runner/work/axiom-app/axiom-app/out
+ok   start time - cold start on the emulator, ms: [1168, 1321, 1325, 1332, 1337, 1371]
+ok   fold on an open page - BNB grid; open: the same page; closed: the same page; open: the same page; closed: the same page
+ok   fold on Home, scrolled - Home after opening and closing: 100% of its words where they were
+ok   fold with the menu open - the menu stays: open True, closed again True
+ok   pause and close from the sign and the search - by the sign True, on the open phone True, back closes it True, from the search True
+ok   the tools - Strategy lab: Strategy lab; Research: Research; TradingView: TradingView; Autopilot: Autopilot; Papers: Money and papers; Alarms: Alarms and dates; Backups: Axiom and its server; the menu True
+ok   the guided start - first step True, second True, one thing and folding True, Later True, in again where he was True, last True, Done leads home True
+ok   the first setup, skipped - the last step says that nothing is on True
+ok   the chat - opens at the chat True, the line leads to the agent True, Write to it leads back True, sending asks True
+ok   on its side - Money on its side and upright again
+ok   back gesture - NOT PROVEN: Android's gesture took none of 4 swipes on this emulator. The key for back leads from “BNB grid” to ('', 'Trades')
+ok   back twice by accident - twice back, quickly, from a page of Trades: ('', 'Home')
+ok   back from Home - back from Trades and from Home: it leaves the app; in again: ('', 'Home')
+ok   away and back - after Home and back: ('', 'Agent'), 100% the same
+ok   process killed - the process was gone: True; from Money, then: ('', 'Money')
+ok   nothing kept in the background - with “don't keep activities”, from Money: ('', 'Money')
+ok   movement switched off - the menu and a page come at once, without a movement
+ok   letters twice as large - letters twice as large, the five signs: 1 findings: left edge 28.2 beside 32.0: The agent, 1 Jan, 10:22
+ok   dark and light - dark, light and like the phone, without a new start. The app asks for dark buttons on a light page: yes. Android's buttons, darkest to lightest point: light, changed while open: 244 to 255; Home 244 to 255; Trades 244 to 255; Agent 244 to 255; Money 244 to 255; menu 146 to 255; full screen 244 to 255; like the phone, by day 244 to 255; by night 13 to 255
+ok   late pictures while scrolling - {"closed Home": {"pictures": "76", "late": "76 (100.00%)", "half under ms": "129", "nine of ten under ms": "150", "99 of 100 under ms": "200"}, "closed Trades": {"pictures": "176", "late": "140 (79.55%)", "half under ms": "65", "nine of ten under ms": "101", "99 of 100 under ms": "150"}, "closed Money": {"pictures": "163", "late": "128 (78.53%)", "half under ms": "57", "nine of ten under ms": "81", "99 of 100 under ms": "133"}, "open Home": {"pictures": "64", "late": "64 (100.00%)", "half under ms": "200", "nine of ten under ms": "250", "99 of 100 under ms": "350"}, "open Trades": {"pictures": "60", "late": "57 (95.00%)", "half under ms": "85", "nine of ten under ms": "150", "99 of 100 under ms": "150"}, "open Money": {"pictures": "49", "late": "48 (97.96%)", "half under ms": "69", "nine of ten under ms": "121", "99 of 100 under ms": "150"}}
+done: life, 20 rows, 0 crashes, 0 freezes, 14 minutes
+== 20:47:32 end

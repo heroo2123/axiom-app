@@ -1,0 +1,123 @@
+== 20:16:02 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:16:02 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:16 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:16:33 Android 16
+== 20:17:22 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 81 ms
+== 20:17:22 no network
+device
+== 20:17:25 drive.py first first-big --size closed --font 1.3 --minutes 50 /home/runner/work/axiom-app/axiom-app/out
+   1     setup 1, an answer 
+   2       setup 1 
+   3         setup 2, without the key 
+   4           setup 2, the account 
+   5           setup 2, the account 1
+   6           setup 2, the account 2
+   7               setup 3, other places 
+   8                 setup 3, the time 
+   9                 setup 3, the time 1
+  10                     setup 4, a line opened 
+  11                       setup 4, the map 
+  12                       setup 4, the map 1
+  13                       setup 4, the map 2
+  14                       setup 4, the map 3
+  15                       setup 4, the map 4
+  16                       setup 4, the map 5
+  17                       setup 4, the map 6
+  18                           setup 5, Bold 
+  19                             setup 5, Careful 
+  20                               setup 5, fine adjustment 
+  21                                 setup 5, the brakes 
+  22                                   setup 6, what reaches you 
+  23                                   setup 6, what reaches you 1
+  24                                     setup 7, watching 
+  25                                     setup 7, watching 1
+  26                                       setup, the end 
+  27                                         guide 1 
+  28                                         guide 1 1
+  29                                         guide 1 2
+  30                                           guide, Autopilot 
+  31                                           guide, Autopilot 1
+  32                                           guide, Autopilot 2
+  33                                           guide, Autopilot 3
+  34                                           guide, Tested strategies 
+  35                                           guide, Tested strategies 1
+  36                                           guide, Tested strategies 2
+  37                                           guide, Tested strategies 3
+  38                                           guide, Tested strategies 4
+  39                                           guide, Carry 
+  40                                           guide, Carry 1
+  41                                           guide, Carry 2
+  42                                           guide, Carry 3
+  43                                           guide, Pot 
+  44                                           guide, Pot 1
+  45                                           guide, Pot 2
+  46                                           guide, Smart DCA 
+  47                                           guide, Smart DCA 1
+  48                                           guide, Smart DCA 2
+  49                                           guide, Spot Shield 
+  50                                           guide, Spot Shield 1
+  51                                           guide, Spot Shield 2
+  52                                           guide, Savings 
+  53                                           guide, Savings 1
+  54                                           guide, Savings 2
+  55                                           guide, Grid bot 
+  56                                           guide, Grid bot 1
+  57                                           guide, Grid bot 2
+  58                                           guide, Grid bot 3
+  59                                           guide, DCA bot 
+  60                                           guide, DCA bot 1
+  61                                           guide, DCA bot 2
+  62                                           guide, DCA bot 3
+  63                                           guide, Signal bot 
+  64                                           guide, Signal bot 1
+  65                                           guide, Signal bot 2
+  66                                           guide, Signal bot 3
+  67                                           guide, SmartTrade 
+  68                                           guide, SmartTrade 1
+  69                                           guide, SmartTrade 2
+  70                                           guide, SmartTrade 3
+  71                                           guide 2 
+  72                                           guide 2 1
+  73                                           guide 2 2
+  74                                           guide 2 3
+  75                                             guide 3 
+  76                                             guide 3 1
+  77                                               guide 4 
+  78                                               guide 4 1
+  79                                               guide 4 2
+done: first-big, 79 pages, 0 crashes, 0 freezes, 10 minutes
+RED: setup 3, the time: “It costs extra” does not stand there; setup 4, the map: “What Axiom can do” does not stand there; setup 4, the map: “Watching and records” does not stand there; setup 4, the map: “Your whole account” does not stand there; setup 5, the brakes: “The brakes” does not stand there; setup 7, watching: “The guided start opens at any time: in the app's menu, or with /setup in Telegram.” does not stand there; guide, Tested strategies: “A to D work inside Autopilot's part, E to H on spot with an amount of their own. A higher number here counts from tomorrow, a lower one at once.” does not stand there
+--- stopped with 1; the emulator said last
+INFO         | Scanning /run/user/1001/avd/running/2537/jwks/74aff5f2-060a-4f50-8cbc-7a77dc40dd20 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: /run/user/1001/avd/running/pid_2537.ini
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for uwb emulation
+INFO         | Setting display: 0 configuration to: 904x2316, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 904x2316
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 37977 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+List of devices attached
+emulator-5554	device
+
+               total        used        free      shared  buff/cache   available
+Mem:           15701        5404        6035          47        4634       10297

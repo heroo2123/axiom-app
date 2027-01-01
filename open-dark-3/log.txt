@@ -1,0 +1,188 @@
+== 19:59:30 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:30 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:00:00 Android 16
+== 20:00:55 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 109 ms
+== 20:00:56 no network
+device
+== 20:00:59 drive.py walk open-dark-3 --size open --look dark --minutes 60 --part 3/6 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Settings 
+   4     This phone 
+   5       Connect your own Axiom 
+   6         Connect your own Axiom Paste the code 
+   7         Look around with made-up numbers   ! 1
+   8           Working on 6 markets. Pause, resume or close   ! 1
+   9             the sheet 
+  10           Look around with made-up numbers What are these lines?   ! 1
+  11           Look around with made-up numbers 13 USDT behind just holding Bitcoin. The line of Bitcoin is on   ! 1
+  12           Fill the screen 
+  13             Fill the screen 1W 
+  14             Fill the screen 1M 
+  15             Fill the screen 3M 
+  16             Fill the screen 1Y 
+  17             Fill the screen All 
+  18           Look around with made-up numbers Week   ! 1
+  19           Look around with made-up numbers Month   ! 1
+  20           Look around with made-up numbers All time   ! 1
+  21           Look around with made-up numbers Show all of it   ! 1
+  22           BTC   ! 1
+  23             SOL   ! 1
+  24             SOL 1  ! 1
+  25             ETH   ! 1
+  26             ETH 1  ! 1
+  27             LINK   ! 1
+  28             LINK 1  ! 1
+  29             BNB   ! 1
+  30             BNB 1  ! 1
+WENT BACK OUT OF THE APP, from “” 
+  31     Check this phone 
+  32     Check this phone 1
+  33     Check this phone 2
+  34     Safety 
+  35       Daily loss stop 
+  36         Read all 
+  37           Change it 
+  38       Total loss stop 
+  39         Read all 
+  40       Most in the market 
+  41         Read all 
+  42       All bots together 
+  43         Read all 
+  44       Most in one coin 
+  45         Read all 
+  46       Liquidation alert 
+  47         Read all 
+  48       Raises wait a day 
+  49         Read all 
+  50       Coins move together 
+  51         Read all 
+  52       Old AlphaSquared reading 
+  53         Read all 
+  54       My goal 
+  55         Read all 
+  56       Goal: a year 
+  57         Read all 
+  58       Goal: most it may fall 
+  59         Read all 
+  60     Safety 1
+  61     Autopilot 
+  62       Autopilot’s share 
+  63         Read all 
+  64       Money split 
+  65         Read all 
+  66       Rotation coins 
+  67         Read all 
+  68       Carry 
+  69         Read all 
+  70       Carry coin 
+  71         Read all 
+  72       Carry size 
+  73         Read all 
+  74       Carry at most 
+  75         Read all 
+  76       Health check every 
+  77         Read all 
+  78       Autopilot cost gate 
+  79         Read all 
+  80       First week routine 
+  81         Read all 
+  82     Pots and spot 
+  83       Smart DCA 
+  84         Read all 
+  85       Smart DCA coin 
+  86         Read all 
+  87       Smart DCA amount 
+  88         Read all 
+  89       Smart DCA every 
+  90         Read all 
+  91       Smart DCA sells 
+  92         Read all 
+  93       Spot Shield 
+  94         Read all 
+  95       Shield coins 
+  96         Read all 
+  97       Shield part of spot 
+  98         Read all 
+  99       Shield on above risk 
+ 100         Read all 
+ 101       Idle USDT into Earn 
+ 102         Read all 
+ 103       Kept in spot 
+ 104         Read all 
+ 105       Rebalance by itself 
+ 106         Read all 
+ 107     Pots and spot 1
+ 108       Rebalance coin 
+ 109         Read all 
+ 110       Target mix 
+ 111         Read all 
+ 112       Mix drift alert 
+ 113         Read all 
+ 114       Rebalance cost gate 
+ 115         Read all 
+ 116       Practice: spot USDT 
+ 117         Read all 
+ 118     Messages and alerts 
+ 119       The phone buzzes for 
+ 120         Read all 
+ 121       Daily digest 
+ 122         Read all 
+ 123       Daily summary 
+ 124         Read all 
+ 125       Alert below the peak 
+ 126         Read all 
+ 127       Alert on idle USDT 
+ 128         Read all 
+ 129       Watch my loans 
+ 130         Read all 
+ 131       Watch all my coins 
+ 132         Read all 
+ 133       Money in and out 
+ 134         Read all 
+ 135       Count what I opened 
+ 136         Read all 
+ 137       Risk & funding alerts 
+ 138         Read all 
+ 139       Alert coins 
+ 140         Read all 
+ 141     Messages and alerts 1
+ 142       Risk alert below 
+ 143         Read all 
+done: open-dark-3, 143 pages, 0 crashes, 0 freezes, 61 minutes
+RED: the time was over before everything was opened
+--- stopped with 1; the emulator said last
+ERROR        | Failed to find ColorBuffer: 1159
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1272
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1292
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1310
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1372
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 1388
+ERROR        | Failed to bind to texture: invalid color buffer.
+List of devices attached
+emulator-5554	device
+
+               total        used        free      shared  buff/cache   available
+Mem:           15701        6370        5010          49        4695        9330

@@ -1,0 +1,155 @@
+== 19:59:28 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:29 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:00:03 Android 16
+== 20:01:04 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 103 ms
+== 20:01:04 no network
+device
+== 20:01:08 drive.py walk open-dark-6 --size open --look dark --minutes 60 --part 6/6 /home/runner/work/axiom-app/axiom-app/out
+SYSTEM WINDOW: {"package": "android", "words": ["System UI isn't responding", "Close app", "Wait"], "buttons": ["Close app", "Wait"], "did": "touched “Wait”", "file": "001-system-window.png"}
+   1 welcome 
+   2   menu 
+   3     Guided start 
+   4       Autopilot 
+   5         Give it another coin 
+   6       Autopilot 1
+   7       Autopilot 2
+   8         To its page 
+   9           To its page What this shows 
+  10           the sheet 
+  11           To its page What this shows 
+  12         How Autopilot works 
+  13       Autopilot 3
+  14       Tested strategies 
+  15         BTC trend 
+  16         Alt shorts 
+ANDROID STANDS ELSEWHERE: {"in front": "com.android.launcher3", "words": ["Search", "Home", "Calendar"], "Android itself began anew": false, "crash of the app": false}
+  17           Switch it on   ! 1
+  18             Working on 6 markets. Pause, resume or close   ! 1
+  19             Switch it on What are these lines?   ! 1
+  20             Switch it on 13 USDT behind just holding Bitcoin. The line of Bitcoin is on   ! 1
+  21             Fill the screen 
+  22             Switch it on Week   ! 1
+  23             Switch it on Month   ! 1
+  24             Switch it on All time   ! 1
+  25             Switch it on Show all of it   ! 1
+  26             BTC   ! 1
+  27             BTC 1  ! 1
+  28             SOL 
+  29             SOL 1
+  30             ETH 
+  31             ETH 1
+  32             LINK   ! 1
+  33             LINK 1  ! 1
+  34             BNB 
+  35             BNB 1
+  36         Macro trend 
+ANDROID STANDS ELSEWHERE: {"in front": "com.android.launcher3", "words": ["Search", "Home", "Calendar"], "Android itself began anew": false, "crash of the app": false}
+  37           Switch it on   ! 1
+  38             Switch it on Compare with just holding Bitcoin. The line of Bitcoin is off   ! 1
+  39           Switch it on 1  ! 1
+  40             Papers 
+  41             Alarms 
+  42             Backups 
+  43             Backups 1
+  44             Backups 2
+  45             Backups 3
+  46             Everything in the menu 
+  47           Switch it on 2  ! 1
+  48             Connect your own Axiom 
+WENT BACK OUT OF THE APP, from “” 
+  49             See the first setup 
+  50         Macro trend 1
+  51         4h trend 
+  52         Double Seven 
+  53       Tested strategies 1
+  54         Turnaround Tuesday 
+  55         Daily trend 
+  56         Dips and highs 
+  57       Tested strategies 2
+  58       Tested strategies 3
+  59       Carry 
+  60       Carry 1
+  61       Carry 2
+  62         How the carry works 
+  63       Pot 
+  64       Pot 1
+  65       Pot 2
+  66         How a Pot works 
+  67       Smart DCA 
+  68       Smart DCA 1
+  69       Smart DCA 2
+  70         How Smart DCA works 
+  71       Next 
+  72         Next 
+  73           Next 
+  74             Tested strategies 
+  75             Carry 
+  76             Pot 
+  77             Savings 
+  78             Grid bot 
+  79           Next 1
+  80             The agent 
+  81             How everything works 
+  82             How everything works 1
+  83             How everything works 2
+  84       Next 1
+  85       Next 2
+  86         How the agent works 
+  87     Guided start 1
+  88       Spot Shield 
+  89       Spot Shield 1
+  90       Spot Shield 2
+  91         How Spot Shield works 
+  92       Savings 
+  93       Savings 1
+  94       Savings 2
+  95         How Savings work 
+  96       Grid bot 
+  97       Grid bot 1
+  98       Grid bot 2
+  99         How a Grid bot works 
+ 100       Grid bot 3
+ 101       DCA bot 
+ 102       DCA bot 1
+ 103       DCA bot 2
+ 104         How a DCA bot works 
+ 105       DCA bot 3
+ 106       Signal bot 
+ 107       Signal bot 1
+ 108       Signal bot 2
+ 109         How a Signal bot works 
+ 110       SmartTrade 
+ 111       SmartTrade 1
+ 112       SmartTrade 2
+ 113         How a SmartTrade works 
+ 114       SmartTrade 3
+ 115     Guided start 2
+ 116     Guided start 3
+ 117     Messages 
+ 118       Messages The day in short 
+ 119       After 30, 60 and 90 days 
+ 120         After 30, 60 and 90 days What this shows 
+ 121     Research 
+ 122       Research What this shows 
+ 123     What are these lines?   ! 1
+ 124     What are these lines? 1  ! 1
+ 125     What are these lines? 2  ! 1
+done: open-dark-6, 125 pages, 0 crashes, 0 freezes, 36 minutes
+== 20:37:36 end

@@ -1,0 +1,3001 @@
+{
+ "broke": "",
+ "short": [],
+ "pages": [
+  {
+   "n": 1,
+   "title": "welcome",
+   "part": 0,
+   "path": [],
+   "file": "001-welcome.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     312.4,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     272.0,
+     60.2
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     272.0,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "menu",
+   "part": 0,
+   "path": [
+    "Menu"
+   ],
+   "file": "002-menu.png",
+   "problems": [],
+   "texts": [
+    [
+     "Everyday",
+     56.0,
+     16.8
+    ],
+    [
+     "Home",
+     40.8,
+     19.8
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Trades",
+     46.5,
+     19.8
+    ],
+    [
+     "Chat",
+     33.1,
+     19.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "Money",
+     46.9,
+     19.8
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "Tools",
+     32.0,
+     16.8
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Research",
+     65.1,
+     19.8
+    ],
+    [
+     "TradingView",
+     85.3,
+     19.8
+    ],
+    [
+     "Autopilot’s tools",
+     114.3,
+     19.8
+    ],
+    [
+     "Money and papers",
+     127.6,
+     19.8
+    ],
+    [
+     "Axiom",
+     38.1,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home"
+   ],
+   "file": "003-home.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Working on 6 markets. Pause, resume or close",
+   "part": 0,
+   "path": [
+    "Home",
+    "Working on 6 markets. Pause, resume or close | Working on 6 markets"
+   ],
+   "file": "004-working-on-6-markets-pause-resume-or-close.png",
+   "problems": [
+    "nothing says here that the numbers are made up"
+   ],
+   "texts": [
+    [
+     "Axiom is working",
+     134.5,
+     22.1
+    ],
+    [
+     "It watches 6 markets. 5 positions are open.",
+     288.0,
+     19.8
+    ],
+    [
+     "Pause trading",
+     96.4,
+     19.8
+    ],
+    [
+     "Nothing new is opened, stops stay",
+     203.0,
+     16.8
+    ],
+    [
+     "Close everything",
+     117.0,
+     19.8
+    ],
+    [
+     "Shows a card first, then asks for your yes",
+     245.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "the sheet",
+   "part": 0,
+   "path": [
+    "Home",
+    "Working on 6 markets. Pause, resume or close | Working on 6 markets",
+    "Pause trading | Nothing new is opened, stops stay"
+   ],
+   "file": "005-the-sheet.png",
+   "problems": [],
+   "texts": [
+    [
+     "Made-up numbers",
+     143.6,
+     22.1
+    ],
+    [
+     "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.",
+     304.0,
+     60.2
+    ],
+    [
+     "Close",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?"
+   ],
+   "file": "006-what-are-these-lines.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either.\n\nIn this time you are 13 USDT (0.1%) behind just holding Bitcoin.",
+     288.0,
+     241.9
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "13 USDT behind just holding Bitcoin. The line of Bitcoin is on | 13 USDT behind just holding Bitcoin"
+   ],
+   "file": "007-what-are-these-lines-13-usdt-behind-just-holding.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either.\n\nIn this time you are 13 USDT (0.1%) behind just holding Bitcoin.",
+     288.0,
+     241.9
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Fill the screen"
+   ],
+   "file": "008-fill-the-screen.png",
+   "problems": [],
+   "texts": [
+    [
+     "+351 (+3.0%) since 2 Dec",
+     152.4,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Fill the screen",
+    "1W"
+   ],
+   "file": "009-fill-the-screen-1w.png",
+   "problems": [],
+   "texts": [
+    [
+     "+110.6 (+0.9%) since 25 Dec",
+     171.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Fill the screen",
+    "1M"
+   ],
+   "file": "010-fill-the-screen-1m.png",
+   "problems": [],
+   "texts": [
+    [
+     "+351 (+3.0%) since 2 Dec",
+     152.4,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Fill the screen",
+    "3M"
+   ],
+   "file": "011-fill-the-screen-3m.png",
+   "problems": [],
+   "texts": [
+    [
+     "+221 (+1.8%) since 2 Oct 2026",
+     185.5,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Fill the screen",
+    "1Y"
+   ],
+   "file": "012-fill-the-screen-1y.png",
+   "problems": [],
+   "texts": [
+    [
+     "−2,319 (−15.3%) since 1 Jan 2026",
+     185.9,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Fill the screen",
+    "All"
+   ],
+   "file": "013-fill-the-screen-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "+12,101 (+1,572%) since Aug 2017",
+     185.9,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Home",
+    "What are these lines?"
+   ],
+   "file": "014-what-are-these-lines-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "5,312",
+     39.6,
+     19.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "4,118",
+     39.6,
+     19.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "1,141",
+     39.6,
+     19.8
+    ],
+    [
+     "What made today",
+     272.0,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     211.8,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     221.0,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     221.0,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     221.0,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     221.3,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ],
+    [
+     "By hand",
+     221.3,
+     19.8
+    ],
+    [
+     "−6.25",
+     38.5,
+     19.8
+    ],
+    [
+     "Your own coins",
+     221.0,
+     19.8
+    ],
+    [
+     "+2.46",
+     38.9,
+     19.8
+    ],
+    [
+     "Autopilot brought the most, a trade by hand cost the most.",
+     272.0,
+     35.0
+    ],
+    [
+     "Connect your own Axiom",
+     176.8,
+     19.8
+    ],
+    [
+     "See the first setup",
+     132.2,
+     19.8
+    ],
+    [
+     "Connected to your own Axiom, you trade and change everything from here.",
+     312.4,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Connect your own Axiom",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom"
+   ],
+   "file": "015-connect-your-own-axiom.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     312.4,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     272.0,
+     60.2
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     272.0,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Connect your own Axiom Paste the code",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Paste the code"
+   ],
+   "file": "016-connect-your-own-axiom-paste-the-code.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     312.4,
+     40.0
+    ],
+    [
+     "That is not a code of an Axiom.",
+     210.3,
+     19.8
+    ],
+    [
+     "Connect it to your Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     272.0,
+     60.2
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     272.0,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers"
+   ],
+   "file": "017-look-around-with-made-up-numbers.png",
+   "problems": [
+    "left edge 83.0 beside 84.6: Compare with just holding Bitcoin"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "Compare with just holding Bitcoin. The line of Bitcoin is off | Compare with just holding Bitcoin"
+   ],
+   "file": "018-look-around-with-made-up-numbers-compare-with-ju.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "Week"
+   ],
+   "file": "019-look-around-with-made-up-numbers-week.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+110.60 USDT in 7 days",
+     163.4,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "143 USDT behind just holding Bitcoin",
+     220.2,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "Month"
+   ],
+   "file": "020-look-around-with-made-up-numbers-month.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+350.60 USDT in 30 days",
+     172.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "483 USDT behind just holding Bitcoin",
+     220.2,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "All time"
+   ],
+   "file": "021-all-time.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Held all the time: 1,065 USDT ahead of just holding Bitcoin",
+     225.1,
+     35.0
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     312.4,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "All time",
+    "Held all the time: 1,065 USDT ahead of just holding Bitcoin. The line of Bitcoin is on | Held all the time: 1,065 USDT ahead of just holding Bitcoin"
+   ],
+   "file": "022-all-time-held-all-the-time-1-065-usdt-ahead-of-j.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     312.4,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "All time",
+    "Percent scale, off | Percent scale"
+   ],
+   "file": "023-all-time-percent-scale-off.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     312.4,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "All time",
+    "Read all"
+   ],
+   "file": "024-all-time-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     312.4,
+     108.2
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Bitcoin",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "All time",
+    "BTC | Bitcoin | +36.64"
+   ],
+   "file": "025-btc.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     239.2,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "1,581.30 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.035 BTC",
+     71.2,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "44,133",
+     48.8,
+     19.8
+    ],
+    [
+     "Stop",
+     33.5,
+     19.8
+    ],
+    [
+     "42,600",
+     48.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Solana",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "SOL | Solana | Autopilot | +87.49"
+   ],
+   "file": "026-sol.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     239.2,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "1,298.70 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "13 SOL",
+     51.4,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "93.17",
+     39.6,
+     19.8
+    ],
+    [
+     "Stop",
+     33.5,
+     19.8
+    ],
+    [
+     "84.00",
+     39.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "SOL | Solana | Autopilot | +87.49",
+    "Fill the screen"
+   ],
+   "file": "027-fill-the-screen.png",
+   "problems": [],
+   "texts": [
+    [
+     "+4.60 (+4.8%) since 2 Dec 2026",
+     185.9,
+     16.8
+    ],
+    [
+     "Candle",
+     35.4,
+     14.5
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Ether",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "ETH | Ether | Evening ETH | +8.63"
+   ],
+   "file": "028-eth.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+8.63",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     239.2,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "572.58 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.1906 ETH",
+     80.0,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "2,959",
+     39.6,
+     19.8
+    ],
+    [
+     "Target",
+     44.2,
+     19.8
+    ],
+    [
+     "3,048",
+     39.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "Connect your own Axiom",
+    "Look around with made-up numbers",
+    "ETH | Ether | Evening ETH | +8.63",
+    "Fill the screen"
+   ],
+   "file": "029-fill-the-screen.png",
+   "problems": [],
+   "texts": [
+    [
+     "+97.2 (+3.3%) since 2 Dec 2026",
+     185.9,
+     16.8
+    ],
+    [
+     "Candle",
+     35.4,
+     14.5
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup"
+   ],
+   "file": "030-see-the-first-setup.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     312.4,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     312.4,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     243.8,
+     19.8
+    ],
+    [
+     "Does it start anything?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can I lose money?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can Axiom take money out?",
+     243.8,
+     19.8
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "How long does this take?"
+   ],
+   "file": "031-see-the-first-setup-how-long-does-this-take.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     312.4,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     312.4,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     243.8,
+     19.8
+    ],
+    [
+     "About five minutes. You can stop at any time and go on later, here or on another device.",
+     272.0,
+     60.2
+    ],
+    [
+     "Does it start anything?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can I lose money?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can Axiom take money out?",
+     243.8,
+     19.8
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Does it start anything?"
+   ],
+   "file": "032-see-the-first-setup-does-it-start-anything.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     312.4,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     312.4,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     243.8,
+     19.8
+    ],
+    [
+     "Does it start anything?",
+     243.8,
+     19.8
+    ],
+    [
+     "No. At the end Axiom watches, and nothing trades. The guided start opens at any time: in the app’s menu, or with /setup in Telegram. There you choose what it shall do.",
+     272.0,
+     100.6
+    ],
+    [
+     "Can I lose money?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can Axiom take money out?",
+     243.8,
+     19.8
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Can I lose money?"
+   ],
+   "file": "033-see-the-first-setup-can-i-lose-money.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     312.4,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     312.4,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     243.8,
+     19.8
+    ],
+    [
+     "Does it start anything?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can I lose money?",
+     243.8,
+     19.8
+    ],
+    [
+     "Not by this setup. Once you start something, yes: prices fall, and every way of trading loses at times.",
+     272.0,
+     60.2
+    ],
+    [
+     "Can Axiom take money out?",
+     243.8,
+     19.8
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Can Axiom take money out?"
+   ],
+   "file": "034-see-the-first-setup-can-axiom-take-money-out.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     312.4,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     312.4,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     243.8,
+     19.8
+    ],
+    [
+     "Does it start anything?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can I lose money?",
+     243.8,
+     19.8
+    ],
+    [
+     "Can Axiom take money out?",
+     243.8,
+     19.8
+    ],
+    [
+     "No. The key you give it cannot withdraw; Axiom refuses one that can.",
+     272.0,
+     40.0
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Step 2 of 7: Your account",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Begin"
+   ],
+   "file": "035-begin.png",
+   "problems": [],
+   "texts": [
+    [
+     "looks, trades",
+     78.1,
+     16.8
+    ],
+    [
+     "never takes out",
+     92.2,
+     16.8
+    ],
+    [
+     "Connect your exchange",
+     312.4,
+     36.6
+    ],
+    [
+     "A key lets Axiom look and trade. A key that could take money out is refused.",
+     312.4,
+     43.8
+    ],
+    [
+     "Allow this address",
+     109.3,
+     16.8
+    ],
+    [
+     "203.0.113.7",
+     82.3,
+     19.8
+    ],
+    [
+     "in the settings of the key at your exchange",
+     239.6,
+     35.0
+    ],
+    [
+     "The key comes first. Enter it on the page for keys, then come back.",
+     312.4,
+     40.0
+    ],
+    [
+     "Enter the key",
+     94.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Step 2 of 7: Your account",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Begin",
+    "Allow this address | 203.0.113.7 | in the settings of the key at your exchange"
+   ],
+   "file": "036-begin-allow-this-address.png",
+   "problems": [],
+   "texts": [
+    [
+     "looks, trades",
+     78.1,
+     16.8
+    ],
+    [
+     "never takes out",
+     92.2,
+     16.8
+    ],
+    [
+     "Connect your exchange",
+     312.4,
+     36.6
+    ],
+    [
+     "A key lets Axiom look and trade. A key that could take money out is refused.",
+     312.4,
+     43.8
+    ],
+    [
+     "Allow this address",
+     109.3,
+     16.8
+    ],
+    [
+     "203.0.113.7",
+     82.3,
+     19.8
+    ],
+    [
+     "in the settings of the key at your exchange",
+     185.9,
+     35.0
+    ],
+    [
+     "Copied",
+     41.5,
+     16.8
+    ],
+    [
+     "The key comes first. Enter it on the page for keys, then come back.",
+     312.4,
+     40.0
+    ],
+    [
+     "Enter the key",
+     94.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Step 2 of 7: Your account",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Begin",
+    "Enter the key"
+   ],
+   "file": "037-enter-the-key.png",
+   "problems": [],
+   "texts": [
+    [
+     "Binance: everything there, loans not taken off",
+     309.3,
+     19.8
+    ],
+    [
+     "3,300",
+     105.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Pledged for loans 1,500",
+     140.6,
+     16.8
+    ],
+    [
+     "Spot, free 700",
+     83.8,
+     16.8
+    ],
+    [
+     "Earn 700",
+     53.7,
+     16.8
+    ],
+    [
+     "Futures 400",
+     72.0,
+     16.8
+    ],
+    [
+     "Loans",
+     42.3,
+     19.8
+    ],
+    [
+     "500 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "what you owe, with interest",
+     162.3,
+     16.8
+    ],
+    [
+     "After your loans",
+     110.9,
+     19.8
+    ],
+    [
+     "2,800 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "This is your account",
+     312.4,
+     36.6
+    ],
+    [
+     "The key works and cannot take money out. Axiom has only looked. What you opened yourself stays yours: it is watched, never touched.",
+     312.4,
+     91.8
+    ],
+    [
+     "Where it lies",
+     272.0,
+     22.1
+    ],
+    [
+     "Pledged for loans",
+     122.3,
+     19.8
+    ],
+    [
+     "1,500 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "locked until the loan is paid back",
+     195.4,
+     16.8
+    ],
+    [
+     "Spot, free",
+     67.8,
+     19.8
+    ],
+    [
+     "700 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "for pots and regular buying",
+     160.8,
+     11.4
+    ],
+    [
+     "That’s me",
+     69.0,
+     19.8
+    ],
+    [
+     "Change the key",
+     108.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Step 3 of 7: Your time",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Begin",
+    "Enter the key",
+    "That’s me"
+   ],
+   "file": "038-that-s-me.png",
+   "problems": [],
+   "texts": [
+    [
+     "Is it 21:09 where you are?",
+     312.4,
+     72.8
+    ],
+    [
+     "Every time that Axiom names is meant like this.",
+     312.4,
+     43.8
+    ],
+    [
+     "21:09",
+     108.6,
+     52.2
+    ],
+    [
+     "Berlin",
+     46.9,
+     22.1
+    ],
+    [
+     "Another place",
+     97.1,
+     19.8
+    ],
+    [
+     "One helper can be added",
+     272.0,
+     22.1
+    ],
+    [
+     "An AI key (DeepSeek)",
+     243.8,
+     19.8
+    ],
+    [
+     "AI key",
+     42.3,
+     19.8
+    ],
+    [
+     "The agent, questions, the lab",
+     170.3,
+     16.8
+    ],
+    [
+     "Set up",
+     45.7,
+     19.8
+    ],
+    [
+     "Yes",
+     25.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Step 2 of 7: Your account",
+   "part": 1,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Begin",
+    "Enter the key"
+   ],
+   "file": "039-enter-the-key-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Earn",
+     31.6,
+     19.8
+    ],
+    [
+     "700 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "earns interest",
+     81.9,
+     16.8
+    ],
+    [
+     "Futures",
+     53.0,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "for Autopilot, the bots and your own positions",
+     268.6,
+     16.8
+    ],
+    [
+     "Your coins",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "1,600 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "0.032: 1,500 pledged, 100 on spot",
+     201.5,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,700 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "1,700: 700 in Earn, 600 on spot, 400 in futures",
+     272.0,
+     35.0
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "SOL futures",
+     83.8,
+     19.8
+    ],
+    [
+     "200.00 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "opened by you, long 2",
+     129.1,
+     16.8
+    ],
+    [
+     "What you opened stays yours: Axiom counts it, watches it and warns you.",
+     272.0,
+     35.0
+    ],
+    [
+     "Your loans",
+     272.0,
+     22.1
+    ],
+    [
+     "That’s me",
+     69.0,
+     19.8
+    ],
+    [
+     "Change the key",
+     108.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Step 2 of 7: Your account",
+   "part": 2,
+   "path": [
+    "Home",
+    "What are these lines?",
+    "See the first setup",
+    "Begin",
+    "Enter the key"
+   ],
+   "file": "040-enter-the-key-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Your coins",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "1,600 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "0.032: 1,500 pledged, 100 on spot",
+     201.5,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,700 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "1,700: 700 in Earn, 600 on spot, 400 in futures",
+     272.0,
+     35.0
+    ],
+    [
+     "Open positions",
+     272.0,
+     22.1
+    ],
+    [
+     "SOL futures",
+     83.8,
+     19.8
+    ],
+    [
+     "200.00 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "opened by you, long 2",
+     129.1,
+     16.8
+    ],
+    [
+     "What you opened stays yours: Axiom counts it, watches it and warns you.",
+     272.0,
+     35.0
+    ],
+    [
+     "Your loans",
+     272.0,
+     22.1
+    ],
+    [
+     "USDT loan",
+     72.0,
+     19.8
+    ],
+    [
+     "500 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Flexible loan, pledged: 0.03 BTC (1,500 USDT), 33% of that is borrowed",
+     272.0,
+     35.0
+    ],
+    [
+     "Axiom warns you when one comes near its limit.",
+     272.0,
+     35.0
+    ],
+    [
+     "That’s me",
+     69.0,
+     19.8
+    ],
+    [
+     "Change the key",
+     108.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Search",
+   "part": 0,
+   "path": [
+    "Search"
+   ],
+   "file": "041-search.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots you start",
+     272.0,
+     22.1
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     251.8,
+     35.0
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     251.8,
+     35.0
+    ],
+    [
+     "Signal bot",
+     70.9,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     251.8,
+     35.0
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "Works by itself",
+     272.0,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     251.8,
+     53.3
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     251.8,
+     35.0
+    ],
+    [
+     "Agent",
+     41.5,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Search",
+   "part": 0,
+   "path": [
+    "Search"
+   ],
+   "file": "042-search-stop.png",
+   "problems": [],
+   "texts": [
+    [
+     "stop",
+     248.4,
+     48.0
+    ],
+    [
+     "Pause trading (at once)",
+     159.2,
+     19.8
+    ],
+    [
+     "on Home",
+     53.0,
+     16.8
+    ],
+    [
+     "Close everything and pause",
+     192.0,
+     19.8
+    ],
+    [
+     "on Home",
+     53.0,
+     16.8
+    ],
+    [
+     "Stop a bot",
+     72.0,
+     19.8
+    ],
+    [
+     "on the page Bots",
+     101.3,
+     16.8
+    ],
+    [
+     "Daily loss stop",
+     101.3,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Total loss stop",
+     100.6,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Emergency stop, BTC",
+     147.4,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Emergency stop, SOL",
+     148.6,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Emergency stop, XRP",
+     148.6,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Pause one bot (its stops stay)",
+     203.4,
+     19.8
+    ],
+    [
+     "on the page Bots",
+     101.3,
+     16.8
+    ],
+    [
+     "One pot: pause, resume, stop, change, backtest",
+     251.8,
+     43.8
+    ],
+    [
+     "on the page Pots",
+     100.6,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Search",
+   "part": 0,
+   "path": [
+    "Search"
+   ],
+   "file": "043-search-zebra.png",
+   "problems": [],
+   "texts": [
+    [
+     "zebra",
+     248.4,
+     48.0
+    ],
+    [
+     "Nothing has that name",
+     272.0,
+     22.1
+    ],
+    [
+     "Try another word, or ask Axiom in Telegram: /help and the word.",
+     272.0,
+     40.0
+    ]
+   ]
+  }
+ ],
+ "not reached": [],
+ "from the start again": 4,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [],
+ "restarts": [],
+ "went back out": [
+  "“” "
+ ],
+ "buttons not seen on": 5,
+ "Android fell": "",
+ "mode": "walk",
+ "name": "closed-17",
+ "android": "17",
+ "screen": "904x2316 at 420",
+ "minutes": 10,
+ "red": []
+}

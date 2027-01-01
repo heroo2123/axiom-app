@@ -1,0 +1,20 @@
+{
+ "seed": 22,
+ "events": 10000,
+ "stopped": [],
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "end": "nActivity } in package axiom.lite.app\n    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivityLauncher } in package com.android.intentresolver\n    // Rejecting start of Intent { act=android.intent.action.CHOOSER cmp=com.android.intentresolver/.ChooserActivityLauncher } in package com.android.intentresolver\nEvents injected: 10000\n:Sending rotation degree=0, persist=false\n:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0\n## Network stats: elapsed time=198931ms (0ms mobile, 0ms wifi, 198931ms not connected)\n// Monkey finished\n",
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "monkey",
+ "name": "monkey-2",
+ "android": "16",
+ "screen": "904x2316 at 420",
+ "minutes": 4,
+ "red": []
+}

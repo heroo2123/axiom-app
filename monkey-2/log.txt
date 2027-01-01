@@ -1,0 +1,26 @@
+== 19:59:27 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:27 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 19:59:56 Android 16
+== 20:00:45 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 281 ms
+== 20:00:45 no network
+device
+== 20:00:48 drive.py monkey monkey-2 --size closed --seed 22 /home/runner/work/axiom-app/axiom-app/out
+done: monkey-2, 10000 events, 0 crashes, 0 freezes, 4 minutes
+== 20:04:29 end

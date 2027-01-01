@@ -1,0 +1,162 @@
+== 20:30:06 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:30:07 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:30 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:30:43 Android 16
+== 20:31:51 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 126 ms
+== 20:31:51 no network
+device
+== 20:31:55 drive.py walk closed-light-2 --size closed --look light --minutes 60 --part 2/6 /home/runner/work/axiom-app/axiom-app/out
+SYSTEM WINDOW: {"package": "android", "words": ["System UI isn't responding", "Close app", "Wait"], "buttons": ["Close app", "Wait"], "did": "touched “Wait”", "file": "001-system-window.png"}
+   1 welcome 
+   2   menu 
+   3   Trades 
+   4     Pots 
+   5       Autopilot 
+   6         Strategies 
+   7         Strategies 1
+   8           BTC trend 
+   9             Switch it on 
+  10           BTC trend 1
+  11           Alt shorts 
+  12           Macro trend 
+  13           Macro trend 1
+  14           4h trend 
+  15           4h trend 1
+  16         Strategies 2
+  17           Double Seven 
+  18             the sheet 
+  19           Double Seven 1
+  20           Turnaround Tuesday 
+  21           Daily trend 
+  22           Dips and highs 
+  23           Calm Ether 
+  24           Calm Ether 1
+  25           Calm Ether 2
+  26           The strategy lab 
+  27             The strategy lab What this shows 
+  28             The strategy lab Read all 
+  29             Asks you 
+  30           The strategy lab 1
+  31             40-day breakout 
+  32             Monday dip 
+  33             Research room 
+  34             Ideas from outside 
+  35             Ideas from outside 1
+  36           The strategy lab 2
+  37             After 30, 60 and 90 days 
+  38       Autopilot 1
+  39         BTC 
+  40         SOL 
+  41         SOL 1
+  42           SOL What this shows 
+  43         SOL 2
+  44         SOL 3
+  45           Its safety 
+  46             This coin 
+  47             Emergency stop 
+  48             Most of its share 
+  49             May buy (long) 
+  50             May short 
+  51         XRP 
+  52         XRP 1
+  53           XRP What this shows 
+  54         XRP 2
+  55           When it trades 
+  56             3-hour signal 
+  57             12-hour signal 
+  58             45-minute signal 
+  59             Risk coin 
+  60             Buy when risk below 
+  61             Short when risk above 
+  62             Risk in the middle 
+  63             Share of the balance 
+  64             Position size 
+  65           Fine tuning 
+  66             Size by risk 
+  67             Smallest size 
+  68             Volatility target 
+  69             Resize from 
+  70             Orders 
+  71             Wait for a better price 
+  72           How Autopilot works 
+  73           How Autopilot works 1
+  74       Autopilot 2
+  75         Carry 
+  76         Carry 1
+  77           How the carry works 
+  78         Team 
+  79         Market mood 
+  80           Market mood What this shows 
+  81         Market mood 1
+  82         Market mood 2
+  83         Your own trades 
+  84         Its settings 
+  85           Autopilot’s share 
+  86             Autopilot’s share Read all 
+  87           Money split 
+  88             Money split Read all 
+  89           Rotation coins 
+  90             Rotation coins Read all 
+  91           Carry 
+  92             Carry Read all 
+  93           Carry coin 
+  94             Carry coin Read all 
+  95           Carry size 
+  96             Carry size Read all 
+  97           Carry at most 
+  98             Carry at most Read all 
+  99           Health check every 
+ 100             Health check every Read all 
+ 101           Autopilot cost gate 
+ 102             Autopilot cost gate Read all 
+ 103           First week routine 
+ 104             First week routine Read all 
+ 105       Autopilot 3
+ 106       Bitcoin pot 
+ 107         Bitcoin pot What this shows 
+ 108       Smart DCA 
+ 109       Smart DCA 1
+ 110       Spot Shield 
+ 111       Spot Shield 1
+ 112     Pots 1
+ 113       Savings 
+ 114       Savings 1
+ 115       How a Pot works 
+ 116       How a Pot works 1
+ 117     BNB grid 
+ 118       BNB grid What this shows 
+ 119     Evening ETH 
+ 120       Evening ETH What this shows 
+ 121     Link idea 
+ 122     Link idea 1
+ 123     Link idea 2
+ 124       How a SmartTrade works 
+ 125       How a SmartTrade works 1
+ 126   Trades 1
+ 127     TV breakout 
+ 128     TV breakout 1
+ 129       How a Signal bot works 
+ 130       How a Signal bot works 1
+ 131   Trades 2
+ 132     How a Grid bot works 
+ 133     How a Grid bot works 1
+ 134     How a DCA bot works 
+ 135     How a DCA bot works 1
+done: closed-light-2, 135 pages, 0 crashes, 0 freezes, 32 minutes
+== 21:03:53 end

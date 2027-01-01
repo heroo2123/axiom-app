@@ -1,0 +1,2803 @@
+{
+ "broke": "",
+ "short": [],
+ "pages": [
+  {
+   "n": 1,
+   "title": "welcome",
+   "part": 0,
+   "path": [],
+   "file": "002-welcome.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     420.2,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     379.8,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     379.8,
+     40.0
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     379.8,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "menu",
+   "part": 0,
+   "path": [
+    "Menu"
+   ],
+   "file": "003-menu.png",
+   "problems": [],
+   "texts": [
+    [
+     "Everyday",
+     56.0,
+     16.8
+    ],
+    [
+     "Home",
+     40.8,
+     19.8
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Trades",
+     46.5,
+     19.8
+    ],
+    [
+     "Chat",
+     33.1,
+     19.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "Money",
+     46.9,
+     19.8
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "Tools",
+     32.0,
+     16.8
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Research",
+     65.1,
+     19.8
+    ],
+    [
+     "TradingView",
+     85.3,
+     19.8
+    ],
+    [
+     "Autopilot’s tools",
+     114.3,
+     11.0
+    ],
+    [
+     "Settings",
+     52.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home"
+   ],
+   "file": "004-home.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Where the money is",
+     248.0,
+     22.1
+    ],
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     74.7,
+     16.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "LINK",
+     24.0,
+     14.5
+    ],
+    [
+     "Chainlink",
+     65.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     53.7,
+     16.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB",
+     22.5,
+     14.5
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "BNB grid",
+     53.0,
+     16.8
+    ],
+    [
+     "−0.47",
+     38.5,
+     19.8
+    ],
+    [
+     "Tools",
+     280.8,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Write an idea, test it on years of prices",
+     182.5,
+     35.0
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Working on 6 markets. Pause, resume or close",
+   "part": 0,
+   "path": [
+    "Home",
+    "Working on 6 markets. Pause, resume or close | Working on 6 markets"
+   ],
+   "file": "005-working-on-6-markets-pause-resume-or-close.png",
+   "problems": [
+    "nothing says here that the numbers are made up"
+   ],
+   "texts": [
+    [
+     "Axiom is working",
+     134.5,
+     22.1
+    ],
+    [
+     "It watches 6 markets. 5 positions are open.",
+     288.0,
+     19.8
+    ],
+    [
+     "Pause trading",
+     96.4,
+     19.8
+    ],
+    [
+     "Nothing new is opened, stops stay",
+     203.0,
+     16.8
+    ],
+    [
+     "Close everything",
+     117.0,
+     19.8
+    ],
+    [
+     "Shows a card first, then asks for your yes",
+     245.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "the sheet",
+   "part": 0,
+   "path": [
+    "Home",
+    "Working on 6 markets. Pause, resume or close | Working on 6 markets",
+    "Pause trading | Nothing new is opened, stops stay"
+   ],
+   "file": "006-the-sheet.png",
+   "problems": [],
+   "texts": [
+    [
+     "Made-up numbers",
+     143.6,
+     22.1
+    ],
+    [
+     "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.",
+     439.6,
+     40.0
+    ],
+    [
+     "Close",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "What are these lines?"
+   ],
+   "file": "007-home-what-are-these-lines.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     74.7,
+     16.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "LINK",
+     24.0,
+     14.5
+    ],
+    [
+     "Chainlink",
+     65.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     53.7,
+     16.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB",
+     22.5,
+     14.5
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "BNB grid",
+     53.0,
+     16.8
+    ],
+    [
+     "−0.47",
+     38.5,
+     19.8
+    ],
+    [
+     "Tools",
+     280.8,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Write an idea, test it on years of prices",
+     182.5,
+     35.0
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "13 USDT behind just holding Bitcoin. The line of Bitcoin is on | 13 USDT behind just holding Bitcoin"
+   ],
+   "file": "008-home-13-usdt-behind-just-holding-bitcoin-the-lin.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     74.7,
+     16.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "LINK",
+     24.0,
+     14.5
+    ],
+    [
+     "Chainlink",
+     65.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     53.7,
+     16.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB",
+     22.5,
+     14.5
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "BNB grid",
+     53.0,
+     16.8
+    ],
+    [
+     "−0.47",
+     38.5,
+     19.8
+    ],
+    [
+     "Tools",
+     280.8,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Write an idea, test it on years of prices",
+     182.5,
+     35.0
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "Fill the screen"
+   ],
+   "file": "009-fill-the-screen.png",
+   "problems": [],
+   "texts": [
+    [
+     "+351 (+3.0%) since 2 Dec",
+     152.4,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     20.6,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "Fill the screen",
+    "1W"
+   ],
+   "file": "010-fill-the-screen-1w.png",
+   "problems": [],
+   "texts": [
+    [
+     "+110.6 (+0.9%) since 25 Dec",
+     171.0,
+     16.8
+    ],
+    [
+     "1W",
+     21.7,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "Fill the screen",
+    "1M"
+   ],
+   "file": "011-fill-the-screen-1m.png",
+   "problems": [],
+   "texts": [
+    [
+     "+351 (+3.0%) since 2 Dec",
+     152.4,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     20.6,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "Fill the screen",
+    "3M"
+   ],
+   "file": "012-fill-the-screen-3m.png",
+   "problems": [],
+   "texts": [
+    [
+     "+221 (+1.8%) since 2 Oct 2026",
+     185.5,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     20.6,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "Fill the screen",
+    "1Y"
+   ],
+   "file": "013-fill-the-screen-1y.png",
+   "problems": [],
+   "texts": [
+    [
+     "−2,319 (−15.3%) since 1 Jan 2026",
+     204.2,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.4,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Home",
+    "Fill the screen",
+    "All"
+   ],
+   "file": "014-fill-the-screen-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "+12,101 (+1,572%) since Aug 2017",
+     211.0,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.8,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "Week"
+   ],
+   "file": "015-home-week.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either.\n\nIn this time you are 143 USDT (1.1%) behind just holding Bitcoin.",
+     296.8,
+     241.9
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Where the money is",
+     248.0,
+     22.1
+    ],
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "5,312",
+     39.6,
+     19.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "4,118",
+     39.6,
+     19.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "1,141",
+     39.6,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "Month"
+   ],
+   "file": "016-home-month.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either.\n\nIn this time you are 483 USDT (3.7%) behind just holding Bitcoin.",
+     296.8,
+     241.9
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Where the money is",
+     248.0,
+     22.1
+    ],
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "5,312",
+     39.6,
+     19.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "4,118",
+     39.6,
+     19.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "1,141",
+     39.6,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "All time"
+   ],
+   "file": "017-home-all-time.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either. Percent scale: the same height is the same percent.\n\nHeld all the time, this would be 1,065 USDT (9.3%) ahead of just holding Bitcoin.",
+     296.8,
+     262.1
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     321.1,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "Show all of it"
+   ],
+   "file": "018-home-show-all-of-it.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either. Percent scale: the same height is the same percent.\n\nHeld all the time, this would be 1,065 USDT (9.3%) ahead of just holding Bitcoin.",
+     296.8,
+     262.1
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     321.1,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64"
+   ],
+   "file": "019-btc.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Bitcoin",
+     56.8,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL"
+   ],
+   "file": "020-sol.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Solana",
+     55.6,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     27.0,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH"
+   ],
+   "file": "021-eth.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Ether",
+     43.0,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.5,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+8.63",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "LINK"
+   ],
+   "file": "022-link.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Chainlink",
+     75.0,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     30.5,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+7.80",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "LINK",
+    "BNB"
+   ],
+   "file": "023-bnb.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "BNB",
+     36.2,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "−0.47",
+     101.7,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "LINK",
+    "BNB"
+   ],
+   "file": "024-bnb-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "107.71 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.18 BNB",
+     65.1,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "601.00",
+     48.8,
+     19.8
+    ],
+    [
+     "A grid bot. It holds what it bought on the way down and sells it step by step.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL"
+   ],
+   "file": "025-sol-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "107.71 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.18 BNB",
+     65.1,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "601.00",
+     48.8,
+     19.8
+    ],
+    [
+     "A grid bot. It holds what it bought on the way down and sells it step by step.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Home",
+    "BTC | Bitcoin | Autopilot | +36.64"
+   ],
+   "file": "026-btc-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "107.71 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.18 BNB",
+     65.1,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "601.00",
+     48.8,
+     19.8
+    ],
+    [
+     "A grid bot. It holds what it bought on the way down and sells it step by step.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Search",
+   "part": 0,
+   "path": [
+    "Search"
+   ],
+   "file": "027-search.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots you start",
+     280.8,
+     22.1
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     260.6,
+     35.0
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     260.6,
+     35.0
+    ],
+    [
+     "Signal bot",
+     70.9,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     259.8,
+     16.8
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "Works by itself",
+     280.8,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     260.6,
+     53.3
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "Everything is here",
+     280.8,
+     22.1
+    ],
+    [
+     "Type a word: pages, bots, settings, and what each thing means. What you open stands on this side.",
+     280.8,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Search",
+   "part": 0,
+   "path": [
+    "Search"
+   ],
+   "file": "028-search-stop.png",
+   "problems": [],
+   "texts": [
+    [
+     "stop",
+     257.1,
+     48.0
+    ],
+    [
+     "Pause trading (at once)",
+     159.2,
+     19.8
+    ],
+    [
+     "on Home",
+     53.0,
+     16.8
+    ],
+    [
+     "Close everything and pause",
+     192.0,
+     19.8
+    ],
+    [
+     "on Home",
+     53.0,
+     16.8
+    ],
+    [
+     "Stop a bot",
+     72.0,
+     19.8
+    ],
+    [
+     "on the page Bots",
+     101.3,
+     16.8
+    ],
+    [
+     "Daily loss stop",
+     101.3,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Total loss stop",
+     100.6,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Emergency stop, BTC",
+     147.4,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Emergency stop, SOL",
+     148.6,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Emergency stop, XRP",
+     148.6,
+     19.8
+    ],
+    [
+     "setting",
+     40.8,
+     16.8
+    ],
+    [
+     "Pause one bot (its stops stay)",
+     203.4,
+     19.8
+    ],
+    [
+     "on the page Bots",
+     101.3,
+     16.8
+    ],
+    [
+     "Everything is here",
+     280.8,
+     22.1
+    ],
+    [
+     "Type a word: pages, bots, settings, and what each thing means. What you open stands on this side.",
+     280.8,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Search",
+   "part": 0,
+   "path": [
+    "Search"
+   ],
+   "file": "029-search-zebra.png",
+   "problems": [],
+   "texts": [
+    [
+     "zebra",
+     257.1,
+     48.0
+    ],
+    [
+     "Nothing has that name",
+     280.8,
+     22.1
+    ],
+    [
+     "Try another word, or ask Axiom in Telegram: /help and the word.",
+     280.8,
+     40.0
+    ],
+    [
+     "Everything is here",
+     280.8,
+     22.1
+    ],
+    [
+     "Type a word: pages, bots, settings, and what each thing means. What you open stands on this side.",
+     280.8,
+     60.2
+    ]
+   ]
+  }
+ ],
+ "not reached": [
+  [
+   "Home",
+   "Strategy lab | Write an idea, test it on years of prices"
+  ],
+  [
+   "Home",
+   "Research"
+  ],
+  [
+   "Home",
+   "TradingView"
+  ],
+  [
+   "Home",
+   "Autopilot"
+  ]
+ ],
+ "from the start again": 2,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [
+  {
+   "package": "android",
+   "words": [
+    "System UI isn't responding",
+    "Close app",
+    "Wait"
+   ],
+   "buttons": [
+    "Close app",
+    "Wait"
+   ],
+   "did": "touched “Wait”",
+   "file": "001-system-window.png"
+  }
+ ],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "walk",
+ "name": "open-dark-1",
+ "android": "16",
+ "screen": "1812x2176 at 420",
+ "minutes": 13,
+ "red": []
+}

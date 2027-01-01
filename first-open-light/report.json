@@ -1,0 +1,8810 @@
+{
+ "broke": "",
+ "short": [
+  "setup 3, the time: “It costs extra” does not stand there",
+  "setup 7, watching: “The guided start opens at any time: in the app's menu, or with /setup in Telegram.” does not stand there",
+  "guide, Tested strategies: “A to D work inside Autopilot's part, E to H on spot with an amount of their own. A higher number here counts from tomorrow, a lower one at once.” does not stand there"
+ ],
+ "pages": [
+  {
+   "n": 1,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?"
+   ],
+   "file": "002-setup-1-an-answer.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     388.2,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     388.2,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     319.6,
+     19.8
+    ],
+    [
+     "Does it start anything?",
+     319.6,
+     19.8
+    ],
+    [
+     "Can I lose money?",
+     319.6,
+     19.8
+    ],
+    [
+     "Not by this setup. Once you start something, yes: prices fall, and every way of trading loses at times.",
+     347.8,
+     40.0
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Step 1 of 7: Welcome to Axiom",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?"
+   ],
+   "file": "003-setup-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Welcome to Axiom",
+     388.2,
+     36.6
+    ],
+    [
+     "It watches your exchange account and shows you all of it. Trading is something you may add later, one thing at a time.",
+     388.2,
+     67.8
+    ],
+    [
+     "How long does this take?",
+     319.6,
+     19.8
+    ],
+    [
+     "Does it start anything?",
+     319.6,
+     19.8
+    ],
+    [
+     "Can I lose money?",
+     319.6,
+     19.8
+    ],
+    [
+     "Can Axiom take money out?",
+     319.6,
+     19.8
+    ],
+    [
+     "Begin",
+     40.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Step 2 of 7: Your account",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin"
+   ],
+   "file": "004-setup-2-without-the-key.png",
+   "problems": [],
+   "texts": [
+    [
+     "looks, trades",
+     78.1,
+     16.8
+    ],
+    [
+     "never takes out",
+     92.2,
+     16.8
+    ],
+    [
+     "Connect your exchange",
+     321.1,
+     36.6
+    ],
+    [
+     "A key lets Axiom look and trade. A key that could take money out is refused.",
+     321.1,
+     43.8
+    ],
+    [
+     "Allow this address",
+     109.3,
+     16.8
+    ],
+    [
+     "203.0.113.7",
+     82.3,
+     19.8
+    ],
+    [
+     "in the settings of the key at your exchange",
+     248.4,
+     35.0
+    ],
+    [
+     "The key comes first. Enter it on the page for keys, then come back.",
+     321.1,
+     40.0
+    ],
+    [
+     "Enter the key",
+     94.1,
+     19.8
+    ],
+    [
+     "On the locked page for keys. It is tested before it is saved. That page is on your own server. A key never passes through this app.",
+     321.1,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Step 2 of 7: Your account",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key"
+   ],
+   "file": "005-setup-2-the-account.png",
+   "problems": [],
+   "texts": [
+    [
+     "Binance: everything there, loans not taken off",
+     309.3,
+     19.8
+    ],
+    [
+     "3,300",
+     105.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Pledged for loans 1,500",
+     140.6,
+     16.8
+    ],
+    [
+     "Spot, free 700",
+     83.8,
+     16.8
+    ],
+    [
+     "Earn 700",
+     53.7,
+     16.8
+    ],
+    [
+     "Futures 400",
+     72.0,
+     16.8
+    ],
+    [
+     "Loans",
+     42.3,
+     19.8
+    ],
+    [
+     "500 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "what you owe, with interest",
+     162.3,
+     16.8
+    ],
+    [
+     "After your loans",
+     110.9,
+     19.8
+    ],
+    [
+     "2,800 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "This is your account",
+     321.1,
+     36.6
+    ],
+    [
+     "The key works and cannot take money out. Axiom has only looked. What you opened yourself stays yours: it is watched, never touched.",
+     321.1,
+     91.8
+    ],
+    [
+     "Where it lies",
+     280.8,
+     22.1
+    ],
+    [
+     "Pledged for loans",
+     122.3,
+     19.8
+    ],
+    [
+     "1,500 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "locked until the loan is paid back",
+     195.4,
+     16.8
+    ],
+    [
+     "Spot, free",
+     67.8,
+     19.8
+    ],
+    [
+     "700 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "for pots and regular buying",
+     160.8,
+     16.8
+    ],
+    [
+     "Earn",
+     31.6,
+     19.8
+    ],
+    [
+     "700 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "earns interest",
+     81.9,
+     16.8
+    ],
+    [
+     "Futures",
+     53.0,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "for Autopilot, the bots and your own positions",
+     268.6,
+     16.8
+    ],
+    [
+     "Your coins",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "1,600 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "0.032: 1,500 pledged, 100 on spot",
+     201.5,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,700 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "1,700: 700 in Earn, 600 on spot, 400 in futures",
+     274.7,
+     10.3
+    ],
+    [
+     "That’s me",
+     69.0,
+     19.8
+    ],
+    [
+     "Change the key",
+     108.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Step 2 of 7: Your account",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key"
+   ],
+   "file": "006-setup-2-the-account-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Binance: everything there, loans not taken off",
+     309.3,
+     19.8
+    ],
+    [
+     "3,300",
+     105.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Pledged for loans 1,500",
+     140.6,
+     16.8
+    ],
+    [
+     "Spot, free 700",
+     83.8,
+     16.8
+    ],
+    [
+     "Earn 700",
+     53.7,
+     16.8
+    ],
+    [
+     "Futures 400",
+     72.0,
+     16.8
+    ],
+    [
+     "Loans",
+     42.3,
+     19.8
+    ],
+    [
+     "500 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "what you owe, with interest",
+     162.3,
+     16.8
+    ],
+    [
+     "After your loans",
+     110.9,
+     19.8
+    ],
+    [
+     "2,800 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "This is your account",
+     321.1,
+     36.6
+    ],
+    [
+     "The key works and cannot take money out. Axiom has only looked. What you opened yourself stays yours: it is watched, never touched.",
+     321.1,
+     91.8
+    ],
+    [
+     "0.032: 1,500 pledged, 100 on spot",
+     201.5,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,700 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "1,700: 700 in Earn, 600 on spot, 400 in futures",
+     274.7,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "SOL futures",
+     83.8,
+     19.8
+    ],
+    [
+     "200.00 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "opened by you, long 2",
+     129.1,
+     16.8
+    ],
+    [
+     "What you opened stays yours: Axiom counts it, watches it and warns you.",
+     280.8,
+     35.0
+    ],
+    [
+     "Your loans",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT loan",
+     72.0,
+     19.8
+    ],
+    [
+     "500 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Flexible loan, pledged: 0.03 BTC (1,500 USDT), 33% of that is borrowed",
+     280.8,
+     35.0
+    ],
+    [
+     "Axiom warns you when one comes near its limit.",
+     280.8,
+     35.0
+    ],
+    [
+     "That’s me",
+     69.0,
+     19.8
+    ],
+    [
+     "Change the key",
+     108.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Step 3 of 7: Your time",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place"
+   ],
+   "file": "007-setup-3-other-places.png",
+   "problems": [],
+   "texts": [
+    [
+     "Is it 21:03 where you are?",
+     388.2,
+     36.6
+    ],
+    [
+     "Every time that Axiom names is meant like this.",
+     388.2,
+     19.8
+    ],
+    [
+     "21:03",
+     108.6,
+     52.2
+    ],
+    [
+     "Berlin",
+     46.9,
+     22.1
+    ],
+    [
+     "Berlin",
+     40.8,
+     19.8
+    ],
+    [
+     "Dubai",
+     40.4,
+     19.8
+    ],
+    [
+     "London",
+     51.8,
+     19.8
+    ],
+    [
+     "Istanbul",
+     56.8,
+     19.8
+    ],
+    [
+     "New York",
+     65.5,
+     19.8
+    ],
+    [
+     "Los Angeles",
+     84.6,
+     19.8
+    ],
+    [
+     "Singapore",
+     71.2,
+     7.2
+    ],
+    [
+     "UTC",
+     29.0,
+     7.2
+    ],
+    [
+     "Yes",
+     25.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Step 3 of 7: Your time",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin"
+   ],
+   "file": "008-setup-3-the-time.png",
+   "problems": [],
+   "texts": [
+    [
+     "Is it 21:03 where you are?",
+     388.2,
+     36.6
+    ],
+    [
+     "Every time that Axiom names is meant like this.",
+     388.2,
+     19.8
+    ],
+    [
+     "21:03",
+     108.6,
+     52.2
+    ],
+    [
+     "Berlin",
+     46.9,
+     22.1
+    ],
+    [
+     "Berlin",
+     40.8,
+     19.8
+    ],
+    [
+     "Dubai",
+     40.4,
+     19.8
+    ],
+    [
+     "London",
+     51.8,
+     19.8
+    ],
+    [
+     "Istanbul",
+     56.8,
+     19.8
+    ],
+    [
+     "New York",
+     65.5,
+     19.8
+    ],
+    [
+     "Los Angeles",
+     84.6,
+     19.8
+    ],
+    [
+     "Singapore",
+     71.2,
+     7.2
+    ],
+    [
+     "UTC",
+     29.0,
+     7.2
+    ],
+    [
+     "Yes",
+     25.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Step 3 of 7: Your time",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin"
+   ],
+   "file": "009-setup-3-the-time-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every time that Axiom names is meant like this.",
+     388.2,
+     19.8
+    ],
+    [
+     "21:03",
+     108.6,
+     52.2
+    ],
+    [
+     "Berlin",
+     46.9,
+     22.1
+    ],
+    [
+     "Berlin",
+     40.8,
+     19.8
+    ],
+    [
+     "Dubai",
+     40.4,
+     19.8
+    ],
+    [
+     "London",
+     51.8,
+     19.8
+    ],
+    [
+     "Istanbul",
+     56.8,
+     19.8
+    ],
+    [
+     "New York",
+     65.5,
+     19.8
+    ],
+    [
+     "Los Angeles",
+     84.6,
+     19.8
+    ],
+    [
+     "Singapore",
+     71.2,
+     19.8
+    ],
+    [
+     "UTC",
+     29.0,
+     19.8
+    ],
+    [
+     "One helper can be added",
+     347.8,
+     22.1
+    ],
+    [
+     "An AI key (DeepSeek)",
+     319.6,
+     19.8
+    ],
+    [
+     "AI key",
+     42.3,
+     19.8
+    ],
+    [
+     "The agent, questions, the lab",
+     170.3,
+     16.8
+    ],
+    [
+     "Set up",
+     45.7,
+     19.8
+    ],
+    [
+     "Yes",
+     25.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot"
+   ],
+   "file": "010-setup-4-a-line-opened.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Watching and records",
+     248.0,
+     22.1
+    ],
+    [
+     "Your whole account",
+     136.0,
+     19.8
+    ],
+    [
+     "Every coin, position, order and loan on one page, also what you opened yourself",
+     250.7,
+     35.0
+    ],
+    [
+     "Your own trades",
+     111.6,
+     19.8
+    ],
+    [
+     "It watches what you trade yourself, and sets a stop for it when you ask",
+     250.7,
+     35.0
+    ],
+    [
+     "Results and papers",
+     133.3,
+     19.8
+    ],
+    [
+     "What came in and what it cost, by day, month and year, also as files",
+     250.7,
+     35.0
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "A message when a coin reaches a price, or when a bill is due",
+     250.7,
+     35.0
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "It writes to you when something happened, with a short summary each day",
+     250.7,
+     53.3
+    ],
+    [
+     "Trades by itself",
+     248.0,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     16.4
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "011-setup-4-the-map.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Watching and records",
+     248.0,
+     22.1
+    ],
+    [
+     "Your whole account",
+     136.0,
+     19.8
+    ],
+    [
+     "Every coin, position, order and loan on one page, also what you opened yourself",
+     250.7,
+     35.0
+    ],
+    [
+     "Your own trades",
+     111.6,
+     19.8
+    ],
+    [
+     "It watches what you trade yourself, and sets a stop for it when you ask",
+     250.7,
+     35.0
+    ],
+    [
+     "Results and papers",
+     133.3,
+     19.8
+    ],
+    [
+     "What came in and what it cost, by day, month and year, also as files",
+     250.7,
+     35.0
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "A message when a coin reaches a price, or when a bill is due",
+     250.7,
+     35.0
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "It writes to you when something happened, with a short summary each day",
+     250.7,
+     53.3
+    ],
+    [
+     "Trades by itself",
+     248.0,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     16.4
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "012-setup-4-the-map-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Trades by itself",
+     248.0,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     250.7,
+     53.3
+    ],
+    [
+     "Tested strategies",
+     119.2,
+     19.8
+    ],
+    [
+     "Eight sets of rules, four inside Autopilot and four on spot, each with a part of your money",
+     250.7,
+     53.3
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     250.7,
+     35.0
+    ],
+    [
+     "Money steps",
+     89.1,
+     19.8
+    ],
+    [
+     "It says when the record is long enough to trust it with more, and never moves money without your yes",
+     250.7,
+     53.3
+    ],
+    [
+     "Bots you start",
+     248.0,
+     22.1
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     250.7,
+     35.0
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "013-setup-4-the-map-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     250.7,
+     35.0
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     250.7,
+     35.0
+    ],
+    [
+     "Signal bot",
+     70.9,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     250.7,
+     35.0
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "Pots and regular buying",
+     248.0,
+     22.1
+    ],
+    [
+     "Pot",
+     24.0,
+     19.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     250.7,
+     35.0
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     250.7,
+     35.0
+    ],
+    [
+     "The mix",
+     54.1,
+     2.7
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 3,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "014-setup-4-the-map-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     250.7,
+     35.0
+    ],
+    [
+     "The mix",
+     54.1,
+     19.8
+    ],
+    [
+     "It works out what to buy or sell so that your money is divided as you want it",
+     250.7,
+     35.0
+    ],
+    [
+     "Savings",
+     248.0,
+     22.1
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "The agent and the chat",
+     248.0,
+     22.1
+    ],
+    [
+     "Agent",
+     41.5,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     250.7,
+     35.0
+    ],
+    [
+     "The chat",
+     59.0,
+     19.8
+    ],
+    [
+     "Ask about your account or the market in plain words, or say what you want to have",
+     250.7,
+     35.0
+    ],
+    [
+     "Lab and research",
+     248.0,
+     9.5
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 4,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "015-setup-4-the-map-4.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Lab and research",
+     248.0,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Your idea becomes clear rules, and eleven tests try to break them on years of prices",
+     250.7,
+     35.0
+    ],
+    [
+     "Research room",
+     104.4,
+     19.8
+    ],
+    [
+     "An AI that looks into a question with you and shows what the prices say",
+     250.7,
+     35.0
+    ],
+    [
+     "Tests on the past",
+     118.5,
+     19.8
+    ],
+    [
+     "How Autopilot, a bot or another setting would have done",
+     250.7,
+     35.0
+    ],
+    [
+     "Practice records",
+     113.1,
+     19.8
+    ],
+    [
+     "The strategies followed on live prices without money, day by day",
+     250.7,
+     35.0
+    ],
+    [
+     "Market radar",
+     89.1,
+     19.8
+    ],
+    [
+     "Which of the 50 most traded coins are in a trend",
+     250.7,
+     35.0
+    ],
+    [
+     "Protection",
+     248.0,
+     22.1
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 5,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "016-setup-4-the-map-5.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Protection",
+     248.0,
+     22.1
+    ],
+    [
+     "The brakes",
+     75.4,
+     19.8
+    ],
+    [
+     "Limits for the loss of a day and in all, and Pause and Close all by one touch",
+     250.7,
+     35.0
+    ],
+    [
+     "Spot Shield",
+     80.8,
+     19.8
+    ],
+    [
+     "Protects a part of your coins while they are expensive",
+     250.7,
+     35.0
+    ],
+    [
+     "If something happens",
+     150.1,
+     19.8
+    ],
+    [
+     "A way back when a phone, the server or Telegram is lost, and a page for your family",
+     250.7,
+     53.3
+    ],
+    [
+     "Backups and updates",
+     150.9,
+     19.8
+    ],
+    [
+     "A copy of all records each day, and new versions only after your yes",
+     250.7,
+     35.0
+    ],
+    [
+     "Settings and keys",
+     123.8,
+     19.8
+    ],
+    [
+     "Every setting can be changed and put back; keys are typed on a locked page of your own server",
+     250.7,
+     53.3
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Step 4 of 7: What Axiom can do",
+   "part": 6,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot"
+   ],
+   "file": "017-setup-4-the-map-6.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom can do",
+     321.1,
+     36.6
+    ],
+    [
+     "This is everything it has now. Nothing is switched on here: look, and go on.",
+     321.1,
+     43.8
+    ],
+    [
+     "Backups and updates",
+     150.9,
+     19.8
+    ],
+    [
+     "A copy of all records each day, and new versions only after your yes",
+     250.7,
+     35.0
+    ],
+    [
+     "Settings and keys",
+     123.8,
+     19.8
+    ],
+    [
+     "Every setting can be changed and put back; keys are typed on a locked page of your own server",
+     250.7,
+     53.3
+    ],
+    [
+     "Other exchanges and accounts",
+     248.0,
+     22.1
+    ],
+    [
+     "Hyperliquid",
+     79.6,
+     19.8
+    ],
+    [
+     "Axiom can work there instead of Binance, and the agent can trade there beside it",
+     250.7,
+     35.0
+    ],
+    [
+     "Several accounts",
+     119.6,
+     19.8
+    ],
+    [
+     "Keep more than one account and change between them",
+     250.7,
+     35.0
+    ],
+    [
+     "Copy accounts",
+     104.0,
+     19.8
+    ],
+    [
+     "Another account repeats what Autopilot trades, by its own size",
+     250.7,
+     35.0
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Step 5 of 7: The brakes",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold"
+   ],
+   "file": "018-setup-5-bold.png",
+   "problems": [],
+   "texts": [
+    [
+     "Here it stops",
+     75.0,
+     16.8
+    ],
+    [
+     "The brakes",
+     321.1,
+     36.6
+    ],
+    [
+     "When a loss limit is full, Axiom closes its own futures and pauses. What you opened yourself stays. Coins bought on spot are not sold, except the carry’s own. The limits count from the end of this setup, whatever you start later.",
+     321.1,
+     115.8
+    ],
+    [
+     "Careful",
+     46.5,
+     17.5
+    ],
+    [
+     "Normal",
+     45.7,
+     17.5
+    ],
+    [
+     "Bold",
+     29.3,
+     17.5
+    ],
+    [
+     "A stop after 8% in a day, or 30% in total",
+     232.0,
+     16.8
+    ],
+    [
+     "In a day",
+     53.7,
+     19.8
+    ],
+    [
+     "32.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "8% of the futures balance",
+     153.5,
+     16.8
+    ],
+    [
+     "In total",
+     49.1,
+     19.8
+    ],
+    [
+     "120 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "30% of the futures balance",
+     161.1,
+     16.8
+    ],
+    [
+     "In a fast market it can be more: a limit closes at the price that is there.",
+     280.8,
+     35.0
+    ],
+    [
+     "Fine adjustment",
+     112.0,
+     19.8
+    ],
+    [
+     "Accept",
+     51.4,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Step 5 of 7: The brakes",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful"
+   ],
+   "file": "019-setup-5-careful.png",
+   "problems": [],
+   "texts": [
+    [
+     "Here it stops",
+     75.0,
+     16.8
+    ],
+    [
+     "The brakes",
+     321.1,
+     36.6
+    ],
+    [
+     "When a loss limit is full, Axiom closes its own futures and pauses. What you opened yourself stays. Coins bought on spot are not sold, except the carry’s own. The limits count from the end of this setup, whatever you start later.",
+     321.1,
+     115.8
+    ],
+    [
+     "Careful",
+     47.2,
+     17.5
+    ],
+    [
+     "Normal",
+     45.7,
+     17.5
+    ],
+    [
+     "Bold",
+     29.0,
+     17.5
+    ],
+    [
+     "A stop after 3% in a day, or 10% in total",
+     232.0,
+     16.8
+    ],
+    [
+     "In a day",
+     53.7,
+     19.8
+    ],
+    [
+     "12.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "3% of the futures balance",
+     153.5,
+     16.8
+    ],
+    [
+     "In total",
+     49.1,
+     19.8
+    ],
+    [
+     "40.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "10% of the futures balance",
+     161.1,
+     16.8
+    ],
+    [
+     "In a fast market it can be more: a limit closes at the price that is there.",
+     280.8,
+     35.0
+    ],
+    [
+     "Fine adjustment",
+     112.0,
+     19.8
+    ],
+    [
+     "Accept",
+     51.4,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Step 5 of 7: The brakes",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment"
+   ],
+   "file": "020-setup-5-fine-adjustment.png",
+   "problems": [],
+   "texts": [
+    [
+     "Here it stops",
+     75.0,
+     16.8
+    ],
+    [
+     "The brakes",
+     321.1,
+     36.6
+    ],
+    [
+     "When a loss limit is full, Axiom closes its own futures and pauses. What you opened yourself stays. Coins bought on spot are not sold, except the carry’s own. The limits count from the end of this setup, whatever you start later.",
+     321.1,
+     115.8
+    ],
+    [
+     "Careful",
+     47.2,
+     17.5
+    ],
+    [
+     "Normal",
+     45.7,
+     17.5
+    ],
+    [
+     "Bold",
+     29.0,
+     17.5
+    ],
+    [
+     "A stop after 3% in a day, or 10% in total",
+     232.0,
+     16.8
+    ],
+    [
+     "In a day",
+     53.7,
+     19.8
+    ],
+    [
+     "12.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "3% of the futures balance",
+     153.5,
+     16.8
+    ],
+    [
+     "In total",
+     49.1,
+     19.8
+    ],
+    [
+     "40.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "10% of the futures balance",
+     161.1,
+     16.8
+    ],
+    [
+     "In a fast market it can be more: a limit closes at the price that is there.",
+     280.8,
+     35.0
+    ],
+    [
+     "Less",
+     32.4,
+     19.8
+    ],
+    [
+     "Most it may lose in a day",
+     280.8,
+     22.1
+    ],
+    [
+     "3%",
+     280.8,
+     36.6
+    ],
+    [
+     "Accept",
+     51.4,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Step 5 of 7: The brakes",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less"
+   ],
+   "file": "021-setup-5-the-brakes.png",
+   "problems": [],
+   "texts": [
+    [
+     "Here it stops",
+     75.0,
+     16.8
+    ],
+    [
+     "The brakes",
+     321.1,
+     36.6
+    ],
+    [
+     "When a loss limit is full, Axiom closes its own futures and pauses. What you opened yourself stays. Coins bought on spot are not sold, except the carry’s own. The limits count from the end of this setup, whatever you start later.",
+     321.1,
+     115.8
+    ],
+    [
+     "Careful",
+     47.2,
+     17.5
+    ],
+    [
+     "Normal",
+     45.7,
+     17.5
+    ],
+    [
+     "Bold",
+     29.0,
+     17.5
+    ],
+    [
+     "A stop after 3% in a day, or 10% in total",
+     232.0,
+     16.8
+    ],
+    [
+     "In a day",
+     53.7,
+     19.8
+    ],
+    [
+     "12.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "3% of the futures balance",
+     153.5,
+     16.8
+    ],
+    [
+     "In total",
+     49.1,
+     19.8
+    ],
+    [
+     "40.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "10% of the futures balance",
+     161.1,
+     16.8
+    ],
+    [
+     "In a fast market it can be more: a limit closes at the price that is there.",
+     280.8,
+     35.0
+    ],
+    [
+     "Fine adjustment",
+     112.0,
+     19.8
+    ],
+    [
+     "Accept",
+     51.4,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Step 6 of 7: What reaches you",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept"
+   ],
+   "file": "022-setup-6-what-reaches-you.png",
+   "problems": [],
+   "texts": [
+    [
+     "20:04",
+     281.1,
+     52.2
+    ],
+    [
+     "Axiom",
+     38.9,
+     16.8
+    ],
+    [
+     "Today’s limit is reached. I wait for you.",
+     198.9,
+     35.0
+    ],
+    [
+     "What reaches you",
+     321.1,
+     36.6
+    ],
+    [
+     "What may make your phone sound, and how you stay in control when something happens to a phone or a server.",
+     321.1,
+     67.8
+    ],
+    [
+     "What may make the phone sound?",
+     205.7,
+     16.8
+    ],
+    [
+     "Important things",
+     116.2,
+     19.8
+    ],
+    [
+     "Change",
+     53.7,
+     19.8
+    ],
+    [
+     "A short summary each day",
+     159.2,
+     16.8
+    ],
+    [
+     "At 8 in the morning",
+     131.0,
+     19.8
+    ],
+    [
+     "Change",
+     53.7,
+     19.8
+    ],
+    [
+     "Outside alive check",
+     136.0,
+     19.8
+    ],
+    [
+     "A mail when this server is silent. Free, five minutes.",
+     222.9,
+     35.0
+    ],
+    [
+     "Set up",
+     45.7,
+     19.8
+    ],
+    [
+     "Recovery code",
+     102.9,
+     19.8
+    ],
+    [
+     "Written on a sheet: the way back when you lose Telegram.",
+     222.9,
+     35.0
+    ],
+    [
+     "Set up",
+     45.7,
+     19.8
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ],
+    [
+     "Skip to the end",
+     105.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Step 7 of 7: Axiom is watching",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next"
+   ],
+   "file": "023-setup-7-watching.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom is watching",
+     321.1,
+     36.6
+    ],
+    [
+     "Nothing trades. Finish keeps what stands here; starting something is up to you, on any day.",
+     321.1,
+     43.8
+    ],
+    [
+     "Switched on",
+     86.1,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "you start things later, one at a time",
+     206.1,
+     16.8
+    ],
+    [
+     "The brakes",
+     75.4,
+     19.8
+    ],
+    [
+     "3% in a day, 10% in all",
+     150.5,
+     19.8
+    ],
+    [
+     "that is 12.00 USDT and 40.00 USDT of the futures balance now",
+     280.8,
+     35.0
+    ],
+    [
+     "Your time",
+     65.9,
+     19.8
+    ],
+    [
+     "Europe/Berlin",
+     96.4,
+     19.8
+    ],
+    [
+     "The phone sounds for",
+     149.3,
+     19.8
+    ],
+    [
+     "important things",
+     115.8,
+     19.8
+    ],
+    [
+     "a summary at 8 in the morning",
+     181.3,
+     16.8
+    ],
+    [
+     "Yours",
+     38.5,
+     19.8
+    ],
+    [
+     "SOL futures",
+     83.8,
+     19.8
+    ],
+    [
+     "stays as it is, watched",
+     130.3,
+     16.8
+    ],
+    [
+     "The guided start opens at any time: in the app’s menu, or with /setup in Telegram.",
+     280.8,
+     35.0
+    ],
+    [
+     "Finish",
+     47.2,
+     22.1
+    ],
+    [
+     "You read it once more, then you confirm with your finger.",
+     321.1,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "setup, the end",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish"
+   ],
+   "file": "024-setup-the-end.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom is watching",
+     388.2,
+     36.6
+    ],
+    [
+     "Your account is shown, and nothing trades. To start something, open the guided start: now, or on any other day in the menu.",
+     388.2,
+     67.8
+    ],
+    [
+     "Made-up numbers",
+     91.4,
+     14.5
+    ],
+    [
+     "Guided start",
+     88.4,
+     19.8
+    ],
+    [
+     "See my account",
+     111.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start"
+   ],
+   "file": "025-guide-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "What do you want?",
+     321.1,
+     36.6
+    ],
+    [
+     "Tap one to see what it is, what it can use of your money and what it can cost. Each begins on its own, after your yes, and nothing here has to be on.",
+     321.1,
+     91.8
+    ],
+    [
+     "Trades by itself",
+     280.8,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     19.8
+    ],
+    [
+     "On: BTC, SOL, XRP",
+     127.2,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     214.1,
+     53.3
+    ],
+    [
+     "Tested strategies",
+     119.2,
+     19.8
+    ],
+    [
+     "Eight sets of rules that were tested on the past, each with a part of your money",
+     171.8,
+     53.3
+    ],
+    [
+     "2 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     182.1,
+     53.3
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "For your own coins and cash",
+     280.8,
+     22.1
+    ],
+    [
+     "Pot",
+     24.0,
+     19.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     171.8,
+     53.3
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     180.2,
+     50.3
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start"
+   ],
+   "file": "026-guide-1-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "What do you want?",
+     321.1,
+     36.6
+    ],
+    [
+     "Tap one to see what it is, what it can use of your money and what it can cost. Each begins on its own, after your yes, and nothing here has to be on.",
+     321.1,
+     91.8
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     11.0
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     180.2,
+     53.3
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Spot Shield",
+     80.8,
+     19.8
+    ],
+    [
+     "Protects a part of your coins while they are expensive",
+     180.2,
+     35.0
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Bots you start",
+     280.8,
+     22.1
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     171.8,
+     53.3
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     171.8,
+     53.3
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Signal bot",
+     70.9,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     180.2,
+     35.0
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     15.2
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start"
+   ],
+   "file": "027-guide-1-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "What do you want?",
+     321.1,
+     36.6
+    ],
+    [
+     "Tap one to see what it is, what it can use of your money and what it can cost. Each begins on its own, after your yes, and nothing here has to be on.",
+     321.1,
+     91.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     180.2,
+     30.5
+    ],
+    [
+     "Off",
+     21.7,
+     3.8
+    ],
+    [
+     "Spot Shield",
+     80.8,
+     19.8
+    ],
+    [
+     "Protects a part of your coins while they are expensive",
+     180.2,
+     35.0
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Bots you start",
+     280.8,
+     22.1
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     171.8,
+     53.3
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     171.8,
+     53.3
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Signal bot",
+     70.9,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     180.2,
+     35.0
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Autopilot"
+   ],
+   "file": "028-guide-autopilot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot",
+     321.1,
+     36.6
+    ],
+    [
+     "It follows the trend of a coin, long or short, for days and weeks. It earns in long moves and loses a little again and again when the market has no direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On: BTC, SOL, XRP",
+     128.0,
+     19.8
+    ],
+    [
+     "Worst fall in its past",
+     138.3,
+     19.8
+    ],
+    [
+     "10%",
+     30.5,
+     19.8
+    ],
+    [
+     "of its own money; it can fall further than ever before",
+     280.8,
+     35.0
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "about 53 USDT",
+     104.0,
+     19.8
+    ],
+    [
+     "for Bitcoin alone; it follows every step of its rules from about 526",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 100%",
+     97.5,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "A higher number here counts from tomorrow, a lower one at once.",
+     280.8,
+     35.0
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     9.9
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     9.9
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Autopilot"
+   ],
+   "file": "029-guide-autopilot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot",
+     321.1,
+     36.6
+    ],
+    [
+     "It follows the trend of a coin, long or short, for days and weeks. It earns in long moves and loses a little again and again when the market has no direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Autopilot"
+   ],
+   "file": "030-guide-autopilot-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot",
+     321.1,
+     36.6
+    ],
+    [
+     "It follows the trend of a coin, long or short, for days and weeks. It earns in long moves and loses a little again and again when the market has no direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Autopilot may use",
+     125.3,
+     19.8
+    ],
+    [
+     "100%",
+     39.6,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How Autopilot works",
+     144.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     260.6,
+     53.3
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 3,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Autopilot"
+   ],
+   "file": "031-guide-autopilot-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot",
+     321.1,
+     36.6
+    ],
+    [
+     "It follows the trend of a coin, long or short, for days and weeks. It earns in long moves and loses a little again and again when the market has no direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Autopilot may use",
+     125.3,
+     19.8
+    ],
+    [
+     "100%",
+     39.6,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How Autopilot works",
+     144.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     260.6,
+     53.3
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Tested strategies"
+   ],
+   "file": "032-guide-tested-strategies.png",
+   "problems": [],
+   "texts": [
+    [
+     "Tested strategies",
+     321.1,
+     36.6
+    ],
+    [
+     "Eight sets of rules that were tested on the past, each with a part of your money. Some work inside Autopilot, the others on spot in a pot of their own.",
+     321.1,
+     91.8
+    ],
+    [
+     "Inside Autopilot",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC trend",
+     69.0,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Follows BTC’s slow trend, long or short, for weeks and months. Worst fall 18%, from 90 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "Alt shorts",
+     67.0,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Many small shorts on the 20 most traded alts while they fall. Worst fall 26%, from 140 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "Macro trend",
+     84.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short. Worst fall 31%, from 200 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "4h trend",
+     58.7,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Three trend signals on 4-hour bars of BTC and ETH, long or nothing. Worst fall 22%, from 160 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "On spot",
+     280.8,
+     22.1
+    ],
+    [
+     "Double Seven",
+     96.0,
+     17.9
+    ],
+    [
+     "On",
+     19.8,
+     17.9
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Tested strategies"
+   ],
+   "file": "033-guide-tested-strategies-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Tested strategies",
+     321.1,
+     36.6
+    ],
+    [
+     "Eight sets of rules that were tested on the past, each with a part of your money. Some work inside Autopilot, the others on spot in a pot of their own.",
+     321.1,
+     91.8
+    ],
+    [
+     "On spot",
+     280.8,
+     22.1
+    ],
+    [
+     "Double Seven",
+     96.0,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Buys the S&P, the Nasdaq and gold after a weak week inside a long rise, sells after a strong one. Worst fall 14%, from 25 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "Turnaround Tuesday",
+     139.8,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Buys the S&P after a weak Friday and Monday and sells within days. Worst fall 12%, from 25 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "Daily trend",
+     75.4,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Holds the S&P, the Nasdaq and gold while they rise, in up to three steps each. Worst fall 19%, from 30 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "Dips and highs",
+     102.5,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold. Worst fall 16%, from 30 USDT",
+     260.6,
+     53.3
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Tested strategies"
+   ],
+   "file": "034-guide-tested-strategies-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Tested strategies",
+     321.1,
+     36.6
+    ],
+    [
+     "Eight sets of rules that were tested on the past, each with a part of your money. Some work inside Autopilot, the others on spot in a pot of their own.",
+     321.1,
+     91.8
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 100%",
+     97.5,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT on spot, free",
+     128.4,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when it is needed; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "A to D work inside Autopilot’s part, E to H on spot with an amount of their own. A higher number here counts from tomorrow, a lower one at once.",
+     280.8,
+     71.6
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 3,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Tested strategies"
+   ],
+   "file": "035-guide-tested-strategies-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Tested strategies",
+     321.1,
+     36.6
+    ],
+    [
+     "Eight sets of rules that were tested on the past, each with a part of your money. Some work inside Autopilot, the others on spot in a pot of their own.",
+     321.1,
+     91.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Autopilot may use",
+     125.3,
+     19.8
+    ],
+    [
+     "100%",
+     39.6,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Carry"
+   ],
+   "file": "036-guide-carry.png",
+   "problems": [],
+   "texts": [
+    [
+     "Carry",
+     321.1,
+     36.6
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left. Worst for it: falling markets: the fee gets small or negative, and it waits.",
+     321.1,
+     91.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Its coin",
+     50.7,
+     19.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "one that Autopilot does not trade",
+     195.4,
+     16.8
+    ],
+    [
+     "Worst for it",
+     77.3,
+     19.8
+    ],
+    [
+     "the fee turns",
+     88.4,
+     19.8
+    ],
+    [
+     "then it waits outside; each way in and out costs four orders",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 30%",
+     88.4,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "the setting “Carry size” allows no more",
+     229.0,
+     16.8
+    ],
+    [
+     "USDT on spot, free",
+     128.4,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when it is needed; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "It needs both: the coin is bought on spot, and the same amount is bet against it in futures.",
+     280.8,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Carry"
+   ],
+   "file": "037-guide-carry-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Carry",
+     321.1,
+     36.6
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left. Worst for it: falling markets: the fee gets small or negative, and it waits.",
+     321.1,
+     91.8
+    ],
+    [
+     "comes back by itself when it is needed; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "It needs both: the coin is bought on spot, and the same amount is bet against it in futures.",
+     280.8,
+     35.0
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "The carry may use",
+     125.3,
+     19.8
+    ],
+    [
+     "30%",
+     30.5,
+     19.8
+    ],
+    [
+     "of Autopilot’s part of the futures balance",
+     240.8,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     12.2
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Carry"
+   ],
+   "file": "038-guide-carry-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Carry",
+     321.1,
+     36.6
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left. Worst for it: falling markets: the fee gets small or negative, and it waits.",
+     321.1,
+     91.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "The carry may use",
+     125.3,
+     19.8
+    ],
+    [
+     "30%",
+     30.5,
+     19.8
+    ],
+    [
+     "of Autopilot’s part of the futures balance",
+     240.8,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How the carry works",
+     142.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     260.6,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Pot"
+   ],
+   "file": "039-guide-pot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Pot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive. It can stand below what it paid for months or years.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Worst fall",
+     67.0,
+     19.8
+    ],
+    [
+     "no limit",
+     51.4,
+     19.8
+    ],
+    [
+     "a coin can stay far below what you paid, for years",
+     280.8,
+     35.0
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "the amount there begins at the smallest one that works now",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot, free",
+     128.4,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when it is needed; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "You give it an amount of its own in its form.",
+     253.3,
+     16.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Pot"
+   ],
+   "file": "040-guide-pot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Pot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive. It can stand below what it paid for months or years.",
+     321.1,
+     67.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are, unless you give them to the pot in its form (“Coins you hold already”)",
+     280.8,
+     35.0
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "what nothing uses there goes to spot with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     20.2
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Pot"
+   ],
+   "file": "041-guide-pot-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Pot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive. It can stand below what it paid for months or years.",
+     321.1,
+     67.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "what nothing uses there goes to spot with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a Pot works",
+     115.8,
+     19.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     260.6,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Smart DCA"
+   ],
+   "file": "042-guide-smart-dca.png",
+   "problems": [],
+   "texts": [
+    [
+     "Smart DCA",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap. Worst for it: a coin that never comes back.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Worst fall",
+     67.0,
+     19.8
+    ],
+    [
+     "no limit",
+     51.4,
+     19.8
+    ],
+    [
+     "a coin can stay far below what you paid, for years",
+     280.8,
+     35.0
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "5 USDT a buy",
+     92.2,
+     19.8
+    ],
+    [
+     "the setting takes no less",
+     145.9,
+     16.8
+    ],
+    [
+     "Its largest buy now",
+     131.4,
+     19.8
+    ],
+    [
+     "50 USDT",
+     60.2,
+     19.8
+    ],
+    [
+     "of BTC, every 7 days",
+     120.0,
+     16.8
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot, free",
+     128.4,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when it is needed; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "The amount of each buy is its own setting, below.",
+     280.8,
+     35.0
+    ],
+    [
+     "Switch it on",
+     83.4,
+     19.8
+    ],
+    [
+     "Its largest buy",
+     99.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Smart DCA"
+   ],
+   "file": "043-guide-smart-dca-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Smart DCA",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap. Worst for it: a coin that never comes back.",
+     321.1,
+     67.8
+    ],
+    [
+     "The amount of each buy is its own setting, below.",
+     280.8,
+     35.0
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it sells only what it bought itself",
+     280.8,
+     35.0
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "what nothing uses there goes to spot with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "Switch it on",
+     83.4,
+     19.8
+    ],
+    [
+     "Its largest buy",
+     99.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Smart DCA"
+   ],
+   "file": "044-guide-smart-dca-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Smart DCA",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap. Worst for it: a coin that never comes back.",
+     321.1,
+     67.8
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it sells only what it bought itself",
+     280.8,
+     35.0
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "what nothing uses there goes to spot with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How Smart DCA works",
+     157.0,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     260.6,
+     35.0
+    ],
+    [
+     "Switch it on",
+     83.4,
+     19.8
+    ],
+    [
+     "Its largest buy",
+     99.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Spot Shield"
+   ],
+   "file": "045-guide-spot-shield.png",
+   "problems": [],
+   "texts": [
+    [
+     "Spot Shield",
+     321.1,
+     36.6
+    ],
+    [
+     "Protects a part of your coins while they are expensive. Worst for it: a rise that goes on: the bet costs.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Works when",
+     85.3,
+     19.8
+    ],
+    [
+     "the risk is above 60",
+     134.5,
+     19.8
+    ],
+    [
+     "of 100; it ends 5 points lower",
+     172.2,
+     16.8
+    ],
+    [
+     "What it can lose",
+     110.9,
+     19.8
+    ],
+    [
+     "the bet, while the price rises",
+     192.4,
+     19.8
+    ],
+    [
+     "your coins gain then, and it is only a part of them",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your BTC",
+     62.5,
+     19.8
+    ],
+    [
+     "1,997 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "on spot, in Earn or behind a loan; without what pots and Smart DCA bought",
+     280.8,
+     35.0
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "It needs some money in futures for the bet, and never uses more than half of the futures balance.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your other coins",
+     112.0,
+     6.9
+    ],
+    [
+     "905 USDT",
+     69.3,
+     6.9
+    ],
+    [
+     "Switch it on",
+     83.4,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Spot Shield"
+   ],
+   "file": "046-guide-spot-shield-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Spot Shield",
+     321.1,
+     36.6
+    ],
+    [
+     "Protects a part of your coins while they are expensive. Worst for it: a rise that goes on: the bet costs.",
+     321.1,
+     67.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your other coins",
+     112.0,
+     19.8
+    ],
+    [
+     "905 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "it looks after the coins above; the setting “Shield coins” adds others",
+     280.8,
+     35.0
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     8.0
+    ],
+    [
+     "Switch it on",
+     83.4,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 46,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Spot Shield"
+   ],
+   "file": "047-guide-spot-shield-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Spot Shield",
+     321.1,
+     36.6
+    ],
+    [
+     "Protects a part of your coins while they are expensive. Worst for it: a rise that goes on: the bet costs.",
+     321.1,
+     67.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "It protects",
+     71.6,
+     19.8
+    ],
+    [
+     "40%",
+     30.5,
+     19.8
+    ],
+    [
+     "of these coins",
+     83.8,
+     16.8
+    ],
+    [
+     "How Spot Shield works",
+     160.8,
+     19.8
+    ],
+    [
+     "Protects a part of your coins while they are expensive",
+     260.6,
+     35.0
+    ],
+    [
+     "Switch it on",
+     83.4,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Savings"
+   ],
+   "file": "048-guide-savings.png",
+   "problems": [],
+   "texts": [
+    [
+     "Savings",
+     321.1,
+     36.6
+    ],
+    [
+     "Lends out money that lies idle. Any time the money only waits, and more when many want to borrow.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Worst fall",
+     67.0,
+     19.8
+    ],
+    [
+     "none by the market",
+     133.7,
+     19.8
+    ],
+    [
+     "the exchange itself is the risk",
+     174.9,
+     16.8
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "10 USDT",
+     60.2,
+     19.8
+    ],
+    [
+     "over the 100 USDT that always stay ready on spot",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot, free",
+     128.4,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Stays there",
+     79.2,
+     19.8
+    ],
+    [
+     "100 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "always kept ready: the setting below",
+     217.1,
+     16.8
+    ],
+    [
+     "Kept for others",
+     103.2,
+     19.8
+    ],
+    [
+     "536 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "the next buys of pots, Smart DCA and the carry",
+     280.0,
+     16.8
+    ],
+    [
+     "It can lend",
+     72.4,
+     19.8
+    ],
+    [
+     "580 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Lent already",
+     86.1,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when something needs it; what is locked, only at its end",
+     280.8,
+     11.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Savings"
+   ],
+   "file": "049-guide-savings-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Savings",
+     321.1,
+     36.6
+    ],
+    [
+     "Lends out money that lies idle. Any time the money only waits, and more when many want to borrow.",
+     321.1,
+     67.8
+    ],
+    [
+     "Lent already",
+     86.1,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when something needs it; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "what nothing uses there goes to spot with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 49,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Savings"
+   ],
+   "file": "050-guide-savings-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Savings",
+     321.1,
+     36.6
+    ],
+    [
+     "Lends out money that lies idle. Any time the money only waits, and more when many want to borrow.",
+     321.1,
+     67.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "what nothing uses there goes to spot with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Always kept ready",
+     127.2,
+     19.8
+    ],
+    [
+     "100 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "on spot, never lent",
+     109.7,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How Savings work",
+     128.8,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Grid bot"
+   ],
+   "file": "051-guide-grid-bot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Grid bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys low and sells high between two prices, again and again. It loses when the price leaves the range.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "The most it can lose",
+     137.9,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "for the amount you choose, before your yes",
+     256.0,
+     16.8
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "the amount there begins at the smallest one that works now",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 25%",
+     88.4,
+     19.8
+    ],
+    [
+     "1,328 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "the rest is not for it",
+     112.8,
+     16.8
+    ],
+    [
+     "You give each bot its own amount in its form. A higher number here counts from tomorrow, a lower one at once.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Grid bot"
+   ],
+   "file": "052-guide-grid-bot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Grid bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys low and sells high between two prices, again and again. It loses when the price leaves the range.",
+     321.1,
+     67.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     12.6
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Grid bot"
+   ],
+   "file": "053-guide-grid-bot-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Grid bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys low and sells high between two prices, again and again. It loses when the price leaves the range.",
+     321.1,
+     67.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a Grid bot works",
+     147.4,
+     11.4
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 53,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 3,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Grid bot"
+   ],
+   "file": "054-guide-grid-bot-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Grid bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys low and sells high between two prices, again and again. It loses when the price leaves the range.",
+     321.1,
+     67.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a Grid bot works",
+     147.4,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     260.6,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 54,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "DCA bot"
+   ],
+   "file": "055-guide-dca-bot.png",
+   "problems": [],
+   "texts": [
+    [
+     "DCA bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average. It loses when the price keeps falling.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "The most it can lose",
+     137.9,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "for the amount you choose, before your yes",
+     256.0,
+     16.8
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "the amount there begins at the smallest one that works now",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 25%",
+     88.4,
+     19.8
+    ],
+    [
+     "1,328 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "the rest is not for it",
+     112.8,
+     16.8
+    ],
+    [
+     "You give each bot its own amount in its form. A higher number here counts from tomorrow, a lower one at once.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 55,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "DCA bot"
+   ],
+   "file": "056-guide-dca-bot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "DCA bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average. It loses when the price keeps falling.",
+     321.1,
+     67.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     5.7
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 56,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "DCA bot"
+   ],
+   "file": "057-guide-dca-bot-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "DCA bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average. It loses when the price keeps falling.",
+     321.1,
+     67.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a DCA bot works",
+     149.7,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     260.6,
+     14.1
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 57,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 3,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "DCA bot"
+   ],
+   "file": "058-guide-dca-bot-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "DCA bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average. It loses when the price keeps falling.",
+     321.1,
+     67.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a DCA bot works",
+     149.7,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     260.6,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 58,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Signal bot"
+   ],
+   "file": "059-guide-signal-bot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Signal bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Trades when your TradingView alert says so. It loses when the alert is poor, or changes its mind again and again in a market without direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "The most it can lose",
+     137.9,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "for the amount you choose, before your yes",
+     256.0,
+     16.8
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "the amount there begins at the smallest one that works now",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 25%",
+     88.4,
+     19.8
+    ],
+    [
+     "1,328 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "the rest is not for it",
+     112.8,
+     16.8
+    ],
+    [
+     "You give each bot its own amount in its form. A higher number here counts from tomorrow, a lower one at once.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     1.1
+    ],
+    [
+     "New signal bot",
+     105.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 59,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Signal bot"
+   ],
+   "file": "060-guide-signal-bot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Signal bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Trades when your TradingView alert says so. It loses when the alert is poor, or changes its mind again and again in a market without direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "New signal bot",
+     105.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 60,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Signal bot"
+   ],
+   "file": "061-guide-signal-bot-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Signal bot",
+     321.1,
+     36.6
+    ],
+    [
+     "Trades when your TradingView alert says so. It loses when the alert is poor, or changes its mind again and again in a market without direction.",
+     321.1,
+     91.8
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "How a Signal bot works",
+     162.7,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     259.8,
+     16.8
+    ],
+    [
+     "New signal bot",
+     105.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 61,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "SmartTrade"
+   ],
+   "file": "062-guide-smarttrade.png",
+   "problems": [],
+   "texts": [
+    [
+     "SmartTrade",
+     321.1,
+     36.6
+    ],
+    [
+     "One trade that guards itself. It loses when the idea is wrong: then the stop ends it with the loss you allowed.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "The most it can lose",
+     137.9,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "for the amount you choose, before your yes",
+     256.0,
+     16.8
+    ],
+    [
+     "Least money",
+     88.8,
+     19.8
+    ],
+    [
+     "its form shows it",
+     114.3,
+     19.8
+    ],
+    [
+     "the amount there begins at the smallest one that works now",
+     280.8,
+     35.0
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Its part: 25%",
+     88.4,
+     19.8
+    ],
+    [
+     "1,328 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "the rest is not for it",
+     112.8,
+     16.8
+    ],
+    [
+     "You give each bot its own amount in its form. A higher number here counts from tomorrow, a lower one at once.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 62,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "SmartTrade"
+   ],
+   "file": "063-guide-smarttrade-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "SmartTrade",
+     321.1,
+     36.6
+    ],
+    [
+     "One trade that guards itself. It loses when the idea is wrong: then the stop ends it with the loss you allowed.",
+     321.1,
+     67.8
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your coins on spot",
+     127.2,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "they stay as they are: it works with USDT",
+     243.4,
+     16.8
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Move this first, if it shall have it",
+     280.8,
+     22.1
+    ],
+    [
+     "USDT on spot",
+     94.1,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "to futures with Transfer in the app of your exchange, or step by step with /graduate",
+     280.8,
+     35.0
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 63,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "SmartTrade"
+   ],
+   "file": "064-guide-smarttrade-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "SmartTrade",
+     321.1,
+     36.6
+    ],
+    [
+     "One trade that guards itself. It loses when the idea is wrong: then the stop ends it with the loss you allowed.",
+     321.1,
+     67.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a SmartTrade works",
+     173.0,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     10.7
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 64,
+   "title": "Step 1 of 4: What do you want?",
+   "part": 3,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "SmartTrade"
+   ],
+   "file": "065-guide-smarttrade-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "SmartTrade",
+     321.1,
+     36.6
+    ],
+    [
+     "One trade that guards itself. It loses when the idea is wrong: then the stop ends it with the loss you allowed.",
+     321.1,
+     67.8
+    ],
+    [
+     "take it out of Earn, then to futures with Transfer in the app of your exchange",
+     280.8,
+     35.0
+    ],
+    [
+     "How much it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "Your bots together may use",
+     190.1,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "Everything stops after a loss of",
+     216.0,
+     19.8
+    ],
+    [
+     "5%",
+     21.3,
+     19.8
+    ],
+    [
+     "of the futures balance, in one day",
+     198.9,
+     16.8
+    ],
+    [
+     "And in total after",
+     117.0,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "of the futures balance",
+     132.2,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How a SmartTrade works",
+     173.0,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "Go on",
+     41.1,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 65,
+   "title": "Step 2 of 4: And one that thinks",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Next"
+   ],
+   "file": "066-guide-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "An example",
+     289.9,
+     16.8
+    ],
+    [
+     "Why did you not buy today?",
+     187.8,
+     19.8
+    ],
+    [
+     "Ether fell on rising volume. My plan says: wait for two calm days. I look again tonight.",
+     217.9,
+     60.2
+    ],
+    [
+     "And one that thinks",
+     321.1,
+     36.6
+    ],
+    [
+     "The agent is an AI that watches, plans and explains itself in words, inside limits it cannot move.",
+     321.1,
+     67.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "What can it lose?",
+     118.5,
+     19.8
+    ],
+    [
+     "up to its limits",
+     98.7,
+     19.8
+    ],
+    [
+     "in a fast market it can be more; you choose how bold it is, and it begins without money",
+     280.8,
+     35.0
+    ],
+    [
+     "What does it cost?",
+     129.1,
+     19.8
+    ],
+    [
+     "its thinking, by use",
+     127.6,
+     19.8
+    ],
+    [
+     "What it can use",
+     280.8,
+     22.1
+    ],
+    [
+     "In practice",
+     73.1,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "it trades a copy of your account, without money",
+     280.8,
+     35.0
+    ],
+    [
+     "With a budget",
+     97.1,
+     19.8
+    ],
+    [
+     "only the budget",
+     109.0,
+     19.8
+    ],
+    [
+     "the amount you give it, from 20 USDT, and what it buys with that",
+     280.8,
+     35.0
+    ],
+    [
+     "On the whole account",
+     151.2,
+     19.8
+    ],
+    [
+     "what follows",
+     88.4,
+     19.8
+    ],
+    [
+     "inside its limits, after your yes to its plan",
+     238.1,
+     16.8
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 66,
+   "title": "Step 2 of 4: And one that thinks",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Next"
+   ],
+   "file": "067-guide-2-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "An example",
+     289.9,
+     16.8
+    ],
+    [
+     "Why did you not buy today?",
+     187.8,
+     19.8
+    ],
+    [
+     "Ether fell on rising volume. My plan says: wait for two calm days. I look again tonight.",
+     217.9,
+     60.2
+    ],
+    [
+     "And one that thinks",
+     321.1,
+     36.6
+    ],
+    [
+     "The agent is an AI that watches, plans and explains itself in words, inside limits it cannot move.",
+     321.1,
+     67.8
+    ],
+    [
+     "In futures",
+     67.4,
+     19.8
+    ],
+    [
+     "5,312 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT on spot, free",
+     128.4,
+     19.8
+    ],
+    [
+     "1,216 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "USDT in Earn",
+     89.5,
+     19.8
+    ],
+    [
+     "1,909 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "comes back by itself when it is needed; what is locked, only at its end",
+     280.8,
+     35.0
+    ],
+    [
+     "Your free coins on spot",
+     158.1,
+     19.8
+    ],
+    [
+     "2,902 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "it may sell them, all but those under “Coins it never trades”",
+     280.8,
+     35.0
+    ],
+    [
+     "Positions you opened yourself",
+     202.3,
+     43.8
+    ],
+    [
+     "those too",
+     66.3,
+     19.8
+    ],
+    [
+     "it may set their stop, take them over or close them",
+     280.8,
+     35.0
+    ],
+    [
+     "Its own questions ask where it begins, how much it may move and which coins it never trades; the first place works without money.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Coins it never trades",
+     142.9,
+     19.8
+    ],
+    [
+     "none chosen",
+     88.0,
+     19.8
+    ],
+    [
+     "it neither buys nor sells what this setting names",
+     280.8,
+     8.0
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 67,
+   "title": "Step 2 of 4: And one that thinks",
+   "part": 2,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Next"
+   ],
+   "file": "068-guide-2-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "An example",
+     289.9,
+     16.8
+    ],
+    [
+     "Why did you not buy today?",
+     187.8,
+     19.8
+    ],
+    [
+     "Ether fell on rising volume. My plan says: wait for two calm days. I look again tonight.",
+     217.9,
+     60.2
+    ],
+    [
+     "And one that thinks",
+     321.1,
+     36.6
+    ],
+    [
+     "The agent is an AI that watches, plans and explains itself in words, inside limits it cannot move.",
+     321.1,
+     67.8
+    ],
+    [
+     "Its own questions ask where it begins, how much it may move and which coins it never trades; the first place works without money.",
+     280.8,
+     53.3
+    ],
+    [
+     "What it cannot use",
+     280.8,
+     22.1
+    ],
+    [
+     "Coins it never trades",
+     142.9,
+     19.8
+    ],
+    [
+     "none chosen",
+     88.0,
+     19.8
+    ],
+    [
+     "it neither buys nor sells what this setting names",
+     280.8,
+     35.0
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "1,051 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Axiom only counts it there",
+     154.3,
+     16.8
+    ],
+    [
+     "To its page",
+     75.0,
+     19.8
+    ],
+    [
+     "what it does now, and how to change or stop it",
+     260.6,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     260.6,
+     35.0
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 68,
+   "title": "Step 3 of 4: What reaches you",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Next",
+    "Next"
+   ],
+   "file": "069-guide-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "20:11",
+     281.1,
+     52.2
+    ],
+    [
+     "Axiom",
+     38.9,
+     16.8
+    ],
+    [
+     "Today’s limit is reached. I wait for you.",
+     198.9,
+     35.0
+    ],
+    [
+     "What reaches you",
+     321.1,
+     36.6
+    ],
+    [
+     "What may make your phone sound, and the way back when a phone or a server is lost.",
+     321.1,
+     43.8
+    ],
+    [
+     "Whether messages come to Telegram, to the app or to both is chosen in the app, under Settings, This phone.",
+     280.8,
+     60.2
+    ],
+    [
+     "Your phone sounds for",
+     155.0,
+     19.8
+    ],
+    [
+     "All buzz",
+     56.0,
+     19.8
+    ],
+    [
+     "the other messages arrive silently",
+     200.0,
+     16.8
+    ],
+    [
+     "A summary each day",
+     144.8,
+     19.8
+    ],
+    [
+     "05:00",
+     41.1,
+     19.8
+    ],
+    [
+     "on your own clock",
+     108.6,
+     16.8
+    ],
+    [
+     "Recovery code",
+     102.9,
+     19.8
+    ],
+    [
+     "There",
+     38.5,
+     19.8
+    ],
+    [
+     "the way back when you lose Telegram",
+     226.7,
+     16.8
+    ],
+    [
+     "Outside alive check",
+     136.0,
+     19.8
+    ],
+    [
+     "Not yet",
+     51.0,
+     19.8
+    ],
+    [
+     "a mail when this server is silent",
+     186.7,
+     16.8
+    ],
+    [
+     "Next",
+     33.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 69,
+   "title": "Step 4 of 4: How things stand",
+   "part": 0,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Next",
+    "Next",
+    "Next"
+   ],
+   "file": "070-guide-4.png",
+   "problems": [],
+   "texts": [
+    [
+     "How things stand",
+     321.1,
+     36.6
+    ],
+    [
+     "Whatever is on goes on by itself. You can come back here on any day.",
+     321.1,
+     43.8
+    ],
+    [
+     "On now",
+     280.8,
+     22.1
+    ],
+    [
+     "Autopilot",
+     64.4,
+     19.8
+    ],
+    [
+     "On: BTC, SOL, XRP",
+     128.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     260.6,
+     53.3
+    ],
+    [
+     "Tested strategies",
+     119.2,
+     19.8
+    ],
+    [
+     "2 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Eight sets of rules that were tested on the past, each with a part of your money",
+     260.6,
+     35.0
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     260.6,
+     35.0
+    ],
+    [
+     "Pot",
+     24.0,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     260.6,
+     35.0
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     260.6,
+     34.3
+    ],
+    [
+     "Done",
+     37.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 70,
+   "title": "Step 4 of 4: How things stand",
+   "part": 1,
+   "path": [
+    "See the first setup",
+    "Can I lose money?",
+    "Can I lose money?",
+    "Begin",
+    "Enter the key",
+    "That’s me",
+    "Another place",
+    "Berlin",
+    "Yes",
+    "Autopilot",
+    "Autopilot",
+    "Next",
+    "Bold",
+    "Careful",
+    "Fine adjustment",
+    "Less",
+    "Accept",
+    "Next",
+    "Finish",
+    "Guided start",
+    "Next",
+    "Next",
+    "Next"
+   ],
+   "file": "071-guide-4-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "How things stand",
+     321.1,
+     36.6
+    ],
+    [
+     "Whatever is on goes on by itself. You can come back here on any day.",
+     321.1,
+     43.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     260.6,
+     35.0
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "Grid bot",
+     55.6,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     260.6,
+     35.0
+    ],
+    [
+     "DCA bot",
+     57.9,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     260.6,
+     35.0
+    ],
+    [
+     "SmartTrade",
+     81.1,
+     19.8
+    ],
+    [
+     "1 on",
+     30.1,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     260.6,
+     35.0
+    ],
+    [
+     "How everything works",
+     153.9,
+     19.8
+    ],
+    [
+     "every bot, pot and helper in plain words",
+     233.5,
+     16.8
+    ],
+    [
+     "Done",
+     37.3,
+     19.8
+    ]
+   ]
+  }
+ ],
+ "not reached": [],
+ "from the start again": 0,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [
+  {
+   "package": "android",
+   "words": [
+    "System UI isn't responding",
+    "Close app",
+    "Wait"
+   ],
+   "buttons": [
+    "Close app",
+    "Wait"
+   ],
+   "did": "touched “Wait”",
+   "file": "001-system-window.png"
+  }
+ ],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "first",
+ "name": "first-open-light",
+ "android": "16",
+ "screen": "1812x2176 at 420",
+ "minutes": 10,
+ "red": [
+  "setup 3, the time: “It costs extra” does not stand there",
+  "setup 7, watching: “The guided start opens at any time: in the app's menu, or with /setup in Telegram.” does not stand there",
+  "guide, Tested strategies: “A to D work inside Autopilot's part, E to H on spot with an amount of their own. A higher number here counts from tomorrow, a lower one at once.” does not stand there"
+ ]
+}

@@ -1,0 +1,7682 @@
+{
+ "broke": "",
+ "short": [],
+ "pages": [
+  {
+   "n": 1,
+   "title": "welcome",
+   "part": 0,
+   "path": [],
+   "file": "001-welcome.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     312.4,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     272.0,
+     60.2
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     272.0,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "menu",
+   "part": 0,
+   "path": [
+    "Menu"
+   ],
+   "file": "002-menu.png",
+   "problems": [],
+   "texts": [
+    [
+     "Everyday",
+     56.0,
+     16.8
+    ],
+    [
+     "Home",
+     40.8,
+     19.8
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Trades",
+     46.5,
+     19.8
+    ],
+    [
+     "Chat",
+     33.1,
+     19.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "Money",
+     46.9,
+     19.8
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "Tools",
+     32.0,
+     16.8
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Research",
+     65.1,
+     19.8
+    ],
+    [
+     "TradingView",
+     85.3,
+     19.8
+    ],
+    [
+     "Autopilot’s tools",
+     114.3,
+     19.8
+    ],
+    [
+     "Money and papers",
+     127.6,
+     19.8
+    ],
+    [
+     "Axiom",
+     38.1,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Money",
+   "part": 0,
+   "path": [
+    "Money"
+   ],
+   "file": "003-money.png",
+   "problems": [],
+   "texts": [
+    [
+     "Overview",
+     59.8,
+     17.5
+    ],
+    [
+     "Results",
+     47.2,
+     17.5
+    ],
+    [
+     "Risk",
+     27.8,
+     17.5
+    ],
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "12,480.60",
+     185.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Loans outstanding",
+     129.5,
+     19.8
+    ],
+    [
+     "404 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "After loans",
+     76.6,
+     19.8
+    ],
+    [
+     "12,077 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Where the money is",
+     239.2,
+     22.1
+    ],
+    [
+     "12,481 USDT in 5 places",
+     165.7,
+     19.8
+    ],
+    [
+     "Futures",
+     179.8,
+     19.8
+    ],
+    [
+     "5,312 · 43%",
+     80.0,
+     19.8
+    ],
+    [
+     "Spot",
+     179.8,
+     19.8
+    ],
+    [
+     "4,118 · 33%",
+     80.0,
+     19.8
+    ],
+    [
+     "Earn",
+     179.8,
+     19.8
+    ],
+    [
+     "1,909 · 15%",
+     80.0,
+     19.8
+    ],
+    [
+     "Cross margin",
+     189.0,
+     19.8
+    ],
+    [
+     "1,051 · 8%",
+     70.9,
+     19.8
+    ],
+    [
+     "Options",
+     210.3,
+     19.8
+    ],
+    [
+     "90 · 1%",
+     49.5,
+     19.8
+    ],
+    [
+     "43% is in futures: Autopilot and the bots trade with this.",
+     272.0,
+     35.0
+    ],
+    [
+     "Opened by you",
+     239.2,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Money",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results"
+   ],
+   "file": "004-results.png",
+   "problems": [],
+   "texts": [
+    [
+     "Overview",
+     58.7,
+     17.5
+    ],
+    [
+     "Results",
+     48.0,
+     17.5
+    ],
+    [
+     "Risk",
+     27.8,
+     17.5
+    ],
+    [
+     "Closed trades since 2 Oct 2026, after fees",
+     251.0,
+     16.8
+    ],
+    [
+     "+288.82",
+     150.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Your whole account, month by month",
+     241.9,
+     46.1
+    ],
+    [
+     "+4.0% since 5 Feb 2026",
+     161.5,
+     19.8
+    ],
+    [
+     "In percent. The deepest fall on the way was 3.1%. Dec was the best month.",
+     272.0,
+     35.0
+    ],
+    [
+     "How it came together",
+     239.2,
+     22.1
+    ],
+    [
+     "39 results from 285 closed trades",
+     227.4,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Money",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Risk"
+   ],
+   "file": "005-risk.png",
+   "problems": [],
+   "texts": [
+    [
+     "Overview",
+     58.7,
+     17.5
+    ],
+    [
+     "Results",
+     47.2,
+     17.5
+    ],
+    [
+     "Risk",
+     28.2,
+     17.5
+    ],
+    [
+     "Room left before today’s loss limit",
+     200.8,
+     16.8
+    ],
+    [
+     "288.32",
+     129.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Trading is on",
+     76.6,
+     16.8
+    ],
+    [
+     "Your limits",
+     239.2,
+     22.1
+    ],
+    [
+     "Loss today",
+     76.2,
+     19.8
+    ],
+    [
+     "5% of the futures money in one day",
+     209.9,
+     16.8
+    ],
+    [
+     "0 used",
+     40.0,
+     16.8
+    ],
+    [
+     "288 left",
+     46.1,
+     16.8
+    ],
+    [
+     "Loss in total",
+     85.0,
+     19.8
+    ],
+    [
+     "20% of the futures money since the start",
+     242.7,
+     16.8
+    ],
+    [
+     "88 used",
+     47.6,
+     16.8
+    ],
+    [
+     "992 left",
+     46.1,
+     16.8
+    ],
+    [
+     "In the market",
+     92.2,
+     19.8
+    ],
+    [
+     "at most 1 times the futures balance",
+     212.6,
+     16.8
+    ],
+    [
+     "3,846 in use",
+     72.4,
+     16.8
+    ],
+    [
+     "1,466 free",
+     60.2,
+     16.8
+    ],
+    [
+     "Filled is used. When a loss limit is full, Axiom closes its own futures and pauses. What you opened yourself stays.",
+     272.0,
+     53.3
+    ],
+    [
+     "If every coin fell together",
+     239.2,
+     22.1
+    ],
+    [
+     "8,071 USDT move with the coins",
+     220.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Money",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "What this shows"
+   ],
+   "file": "006-risk-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Overview",
+     58.7,
+     17.5
+    ],
+    [
+     "Results",
+     47.2,
+     17.5
+    ],
+    [
+     "Risk",
+     28.2,
+     17.5
+    ],
+    [
+     "Room left before today’s loss limit",
+     200.8,
+     16.8
+    ],
+    [
+     "288.32",
+     129.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Trading is on",
+     76.6,
+     16.8
+    ],
+    [
+     "Your limits",
+     239.2,
+     22.1
+    ],
+    [
+     "Loss today",
+     76.2,
+     19.8
+    ],
+    [
+     "5% of the futures money in one day",
+     209.9,
+     16.8
+    ],
+    [
+     "0 used",
+     40.0,
+     16.8
+    ],
+    [
+     "288 left",
+     46.1,
+     16.8
+    ],
+    [
+     "Loss in total",
+     85.0,
+     19.8
+    ],
+    [
+     "20% of the futures money since the start",
+     242.7,
+     16.8
+    ],
+    [
+     "88 used",
+     47.6,
+     16.8
+    ],
+    [
+     "992 left",
+     46.1,
+     16.8
+    ],
+    [
+     "In the market",
+     92.2,
+     19.8
+    ],
+    [
+     "at most 1 times the futures balance",
+     212.6,
+     16.8
+    ],
+    [
+     "3,846 in use",
+     72.4,
+     16.8
+    ],
+    [
+     "1,466 free",
+     60.2,
+     16.8
+    ],
+    [
+     "These limits are for the futures money. Pots buy when prices fall, so they stand outside of them.",
+     247.6,
+     60.2
+    ],
+    [
+     "Filled is used. When a loss limit is full, Axiom closes its own futures and pauses. What you opened yourself stays.",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Money",
+   "part": 1,
+   "path": [
+    "Money",
+    "Results",
+    "Risk"
+   ],
+   "file": "007-risk-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "All coins −30%",
+     212.2,
+     19.8
+    ],
+    [
+     "−2,411",
+     47.6,
+     19.8
+    ],
+    [
+     "A fall of 10% would cost about 807 USDT, 6.5% of everything. 1,323 USDT of it is opened by you, outside of Axiom.",
+     272.0,
+     53.3
+    ],
+    [
+     "What guards each position",
+     239.2,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "guarded",
+     57.9,
+     19.8
+    ],
+    [
+     "a stop waits at the exchange",
+     170.7,
+     16.8
+    ],
+    [
+     "SOL",
+     29.7,
+     19.8
+    ],
+    [
+     "guarded",
+     57.9,
+     19.8
+    ],
+    [
+     "a stop waits at the exchange",
+     170.7,
+     16.8
+    ],
+    [
+     "LINK",
+     33.1,
+     19.8
+    ],
+    [
+     "guarded",
+     57.9,
+     19.8
+    ],
+    [
+     "a stop waits at the exchange",
+     170.7,
+     16.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "no stop",
+     52.2,
+     19.8
+    ],
+    [
+     "nothing ends it by itself",
+     138.7,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "no stop",
+     52.2,
+     19.8
+    ],
+    [
+     "nothing ends it by itself",
+     138.7,
+     16.8
+    ],
+    [
+     "2 of 5 positions have no stop. That can be meant: some bots end a trade by their own rule, while Axiom runs.",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Money",
+   "part": 2,
+   "path": [
+    "Money",
+    "Results",
+    "Risk"
+   ],
+   "file": "008-risk-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "SOL long",
+     189.7,
+     19.8
+    ],
+    [
+     "58% away",
+     70.1,
+     19.8
+    ],
+    [
+     "ETH long",
+     189.7,
+     19.8
+    ],
+    [
+     "61% away",
+     70.1,
+     19.8
+    ],
+    [
+     "BTC long",
+     189.7,
+     19.8
+    ],
+    [
+     "66% away",
+     70.1,
+     19.8
+    ],
+    [
+     "LINK long",
+     189.7,
+     19.8
+    ],
+    [
+     "69% away",
+     70.1,
+     19.8
+    ],
+    [
+     "BNB long",
+     189.7,
+     19.8
+    ],
+    [
+     "72% away",
+     70.1,
+     19.8
+    ],
+    [
+     "The shorter the bar, the nearer. At its liquidation price the exchange closes a position by force; a stop should always come first. Axiom warns you within 30%.",
+     272.0,
+     71.6
+    ],
+    [
+     "Opened by you",
+     272.0,
+     22.1
+    ],
+    [
+     "2 places",
+     58.7,
+     19.8
+    ],
+    [
+     "how near to a limit, what is borrowed, what ends",
+     251.8,
+     35.0
+    ],
+    [
+     "Axiom’s limits and stops do not reach there. It watches and warns.",
+     272.0,
+     35.0
+    ],
+    [
+     "Who watches",
+     272.0,
+     22.1
+    ],
+    [
+     "Restart guard",
+     95.6,
+     19.8
+    ],
+    [
+     "1 Jan, 13:20",
+     86.5,
+     19.8
+    ],
+    [
+     "looks every 5 minutes whether Axiom runs, and starts it again",
+     272.0,
+     35.0
+    ],
+    [
+     "Last backup",
+     86.9,
+     19.8
+    ],
+    [
+     "1 Jan, 05:22",
+     86.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Opened by you",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends"
+   ],
+   "file": "009-2-places.png",
+   "problems": [],
+   "texts": [
+    [
+     "What is there",
+     239.2,
+     22.1
+    ],
+    [
+     "737 USDT in 2 places",
+     145.1,
+     19.8
+    ],
+    [
+     "Cross margin",
+     232.4,
+     19.8
+    ],
+    [
+     "647",
+     27.4,
+     19.8
+    ],
+    [
+     "Options",
+     241.5,
+     19.8
+    ],
+    [
+     "90",
+     18.3,
+     19.8
+    ],
+    [
+     "404 USDT are borrowed and taken off here; the whole account counts before loans and names the loan under it. All of it is in your whole account.",
+     272.0,
+     71.6
+    ],
+    [
+     "Warn me earlier or later",
+     161.1,
+     19.8
+    ],
+    [
+     "Count these places or not",
+     178.3,
+     19.8
+    ],
+    [
+     "How much the borrowed places can bear",
+     241.9,
+     46.1
+    ],
+    [
+     "Cross margin: level 2.60",
+     162.7,
+     19.8
+    ],
+    [
+     "Cross margin",
+     193.1,
+     19.8
+    ],
+    [
+     "level 2.60",
+     66.7,
+     19.8
+    ],
+    [
+     "About 56% of what is there can be lost before Binance sells it to pay the loan back.",
+     272.0,
+     35.0
+    ],
+    [
+     "Options that end",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin call 48,000, bought 0.1, ends 13 Jan 13:22",
+     229.0,
+     43.8
+    ],
+    [
+     "12 d",
+     30.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Opened by you",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends",
+    "What this shows"
+   ],
+   "file": "010-2-places-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "What is there",
+     239.2,
+     22.1
+    ],
+    [
+     "737 USDT in 2 places",
+     145.1,
+     19.8
+    ],
+    [
+     "Cross margin",
+     232.4,
+     19.8
+    ],
+    [
+     "647",
+     27.4,
+     19.8
+    ],
+    [
+     "Options",
+     241.5,
+     19.8
+    ],
+    [
+     "90",
+     18.3,
+     19.8
+    ],
+    [
+     "What it is worth after what you owe there.",
+     247.6,
+     40.0
+    ],
+    [
+     "404 USDT are borrowed and taken off here; the whole account counts before loans and names the loan under it. All of it is in your whole account.",
+     272.0,
+     71.6
+    ],
+    [
+     "Warn me earlier or later",
+     161.1,
+     19.8
+    ],
+    [
+     "Count these places or not",
+     178.3,
+     19.8
+    ],
+    [
+     "How much the borrowed places can bear",
+     241.9,
+     46.1
+    ],
+    [
+     "Cross margin: level 2.60",
+     162.7,
+     19.8
+    ],
+    [
+     "Cross margin",
+     193.1,
+     19.8
+    ],
+    [
+     "level 2.60",
+     66.7,
+     19.8
+    ],
+    [
+     "About 56% of what is there can be lost before Binance sells it to pay the loan back.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "No answer",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends",
+    "Warn me earlier or later"
+   ],
+   "file": "011-warn-me-earlier-or-later.png",
+   "problems": [],
+   "texts": [
+    [
+     "Nothing to show",
+     272.0,
+     22.1
+    ],
+    [
+     "Connect your own Axiom first: its server works these numbers out.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Opened by you",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends",
+    "What this shows"
+   ],
+   "file": "012-2-places-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "What is there",
+     239.2,
+     22.1
+    ],
+    [
+     "737 USDT in 2 places",
+     145.1,
+     19.8
+    ],
+    [
+     "Cross margin",
+     232.4,
+     19.8
+    ],
+    [
+     "647",
+     27.4,
+     19.8
+    ],
+    [
+     "Options",
+     241.5,
+     19.8
+    ],
+    [
+     "90",
+     18.3,
+     19.8
+    ],
+    [
+     "What it is worth after what you owe there.",
+     247.6,
+     40.0
+    ],
+    [
+     "404 USDT are borrowed and taken off here; the whole account counts before loans and names the loan under it. All of it is in your whole account.",
+     272.0,
+     71.6
+    ],
+    [
+     "Warn me earlier or later",
+     161.1,
+     19.8
+    ],
+    [
+     "Count these places or not",
+     178.3,
+     19.8
+    ],
+    [
+     "How much the borrowed places can bear",
+     241.9,
+     46.1
+    ],
+    [
+     "Cross margin: level 2.60",
+     162.7,
+     19.8
+    ],
+    [
+     "Cross margin",
+     193.1,
+     19.8
+    ],
+    [
+     "level 2.60",
+     66.7,
+     19.8
+    ],
+    [
+     "The level is what is there divided by what is owed. The higher, the safer.",
+     247.6,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Opened by you",
+   "part": 1,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends"
+   ],
+   "file": "013-2-places-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Options that end",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin call 48,000, bought 0.1, ends 13 Jan 13:22",
+     229.0,
+     43.8
+    ],
+    [
+     "12 d",
+     30.9,
+     19.8
+    ],
+    [
+     "it ends by itself; what it is worth then is paid out",
+     272.0,
+     35.0
+    ],
+    [
+     "Axiom tells you 7, 3 and 1 days before.",
+     226.7,
+     16.8
+    ],
+    [
+     "Cross margin",
+     272.0,
+     22.1
+    ],
+    [
+     "647 USDT, 404 owed",
+     140.6,
+     19.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "1,051",
+     39.6,
+     19.8
+    ],
+    [
+     "0.35",
+     25.5,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "−404",
+     35.4,
+     19.8
+    ],
+    [
+     "owed 404",
+     58.3,
+     16.8
+    ],
+    [
+     "Options",
+     272.0,
+     22.1
+    ],
+    [
+     "90 USDT",
+     59.4,
+     19.8
+    ],
+    [
+     "Bitcoin call 48,000, bought 0.1, ends 13 Jan 13:22",
+     241.5,
+     43.8
+    ],
+    [
+     "71",
+     18.3,
+     19.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "90",
+     18.3,
+     19.8
+    ],
+    [
+     "90",
+     15.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Opened by you",
+   "part": 2,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends"
+   ],
+   "file": "014-2-places-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "90",
+     15.2,
+     16.8
+    ],
+    [
+     "First the positions with their size, then the money behind them; only that money counts.",
+     272.0,
+     35.0
+    ],
+    [
+     "What it means for Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "What Axiom does",
+     121.1,
+     19.8
+    ],
+    [
+     "It reads these places every five minutes, counts them in your whole account, and warns you when one comes near the exchange’s own limit.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it never does",
+     128.8,
+     19.8
+    ],
+    [
+     "It does not trade, move or close anything there, and its stops and loss limits do not reach there. “Close everything” leaves it open.",
+     272.0,
+     80.4
+    ],
+    [
+     "What you do",
+     86.5,
+     19.8
+    ],
+    [
+     "Everything there is opened, protected and closed in the app of the exchange.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it cannot promise",
+     160.4,
+     19.8
+    ],
+    [
+     "A fall faster than five minutes: then the exchange’s own notice comes first.",
+     272.0,
+     40.0
+    ],
+    [
+     "The places",
+     272.0,
+     22.1
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Opened by you",
+   "part": 3,
+   "path": [
+    "Money",
+    "Results",
+    "Risk",
+    "2 places | how near to a limit, what is borrowed, what ends"
+   ],
+   "file": "015-2-places-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it never does",
+     128.8,
+     19.8
+    ],
+    [
+     "It does not trade, move or close anything there, and its stops and loss limits do not reach there. “Close everything” leaves it open.",
+     272.0,
+     80.4
+    ],
+    [
+     "What you do",
+     86.5,
+     19.8
+    ],
+    [
+     "Everything there is opened, protected and closed in the app of the exchange.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it cannot promise",
+     160.4,
+     19.8
+    ],
+    [
+     "A fall faster than five minutes: then the exchange’s own notice comes first.",
+     272.0,
+     40.0
+    ],
+    [
+     "The places",
+     272.0,
+     22.1
+    ],
+    [
+     "Cross margin",
+     91.8,
+     19.8
+    ],
+    [
+     "Coins bought with money borrowed from Binance; all your coins there stand good for the loan. When they are worth too little beside the loan, Binance sells them.",
+     272.0,
+     100.6
+    ],
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "The right to buy (call) or sell (put) at a fixed price until a day. Bought: you can lose what it is worth, no more. Sold: you can lose far more. On its day it ends by itself.",
+     272.0,
+     100.6
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Money",
+   "part": 3,
+   "path": [
+    "Money",
+    "Results",
+    "Risk"
+   ],
+   "file": "016-risk-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "BNB long",
+     189.7,
+     19.8
+    ],
+    [
+     "72% away",
+     70.1,
+     19.8
+    ],
+    [
+     "The shorter the bar, the nearer. At its liquidation price the exchange closes a position by force; a stop should always come first. Axiom warns you within 30%.",
+     272.0,
+     71.6
+    ],
+    [
+     "Opened by you",
+     272.0,
+     22.1
+    ],
+    [
+     "2 places",
+     58.7,
+     19.8
+    ],
+    [
+     "how near to a limit, what is borrowed, what ends",
+     251.8,
+     35.0
+    ],
+    [
+     "Axiom’s limits and stops do not reach there. It watches and warns.",
+     272.0,
+     35.0
+    ],
+    [
+     "Who watches",
+     272.0,
+     22.1
+    ],
+    [
+     "Restart guard",
+     95.6,
+     19.8
+    ],
+    [
+     "1 Jan, 13:20",
+     86.5,
+     19.8
+    ],
+    [
+     "looks every 5 minutes whether Axiom runs, and starts it again",
+     272.0,
+     35.0
+    ],
+    [
+     "Last backup",
+     86.9,
+     19.8
+    ],
+    [
+     "1 Jan, 05:22",
+     86.5,
+     19.8
+    ],
+    [
+     "every day, kept here and in your chat",
+     217.1,
+     16.8
+    ],
+    [
+     "Risk score",
+     72.8,
+     19.8
+    ],
+    [
+     "1 Jan, 10:22",
+     86.5,
+     19.8
+    ],
+    [
+     "AlphaSquared; older than 30 hours it may only make positions smaller",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Money",
+   "part": 1,
+   "path": [
+    "Money",
+    "Results"
+   ],
+   "file": "017-results-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The line goes up with every trade that earned and down with every one that lost.",
+     272.0,
+     35.0
+    ],
+    [
+     "Who brought it",
+     239.2,
+     22.1
+    ],
+    [
+     "Together +288.82 USDT",
+     161.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     202.7,
+     19.8
+    ],
+    [
+     "+161.37",
+     57.1,
+     19.8
+    ],
+    [
+     "Grid bot",
+     211.8,
+     19.8
+    ],
+    [
+     "+58.30",
+     48.0,
+     19.8
+    ],
+    [
+     "SmartTrade",
+     211.8,
+     19.8
+    ],
+    [
+     "+53.40",
+     48.0,
+     19.8
+    ],
+    [
+     "DCA bot",
+     211.8,
+     19.8
+    ],
+    [
+     "+31.30",
+     48.0,
+     19.8
+    ],
+    [
+     "By hand",
+     212.2,
+     19.8
+    ],
+    [
+     "−15.55",
+     47.6,
+     19.8
+    ],
+    [
+     "Autopilot brought the most, your own trades cost the most.",
+     272.0,
+     35.0
+    ],
+    [
+     "Won and lost",
+     239.2,
+     22.1
+    ],
+    [
+     "35 of 39 results earned",
+     156.6,
+     19.8
+    ],
+    [
+     "An average win",
+     211.8,
+     19.8
+    ],
+    [
+     "+10.38",
+     48.0,
+     19.8
+    ],
+    [
+     "An average loss",
+     212.2,
+     19.8
+    ],
+    [
+     "−18.65",
+     47.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Money",
+   "part": 2,
+   "path": [
+    "Money",
+    "Results"
+   ],
+   "file": "018-results-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "The last closed trades",
+     272.0,
+     22.1
+    ],
+    [
+     "AVAX long",
+     71.2,
+     19.8
+    ],
+    [
+     "−6.25",
+     38.5,
+     19.8
+    ],
+    [
+     "you, by hand · 1 Jan, 08:34",
+     158.1,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+2.64",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 31 Dec, 13:22 · 8 rounds",
+     231.2,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+3.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 29 Dec, 13:22 · 11 rounds",
+     238.9,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+4.29",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 26 Dec, 13:22 · 13 rounds",
+     238.9,
+     16.8
+    ],
+    [
+     "ETH long",
+     61.7,
+     19.8
+    ],
+    [
+     "+6.40",
+     38.9,
+     19.8
+    ],
+    [
+     "DCA bot Evening · 24 Dec, 13:22",
+     192.4,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+3.30",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 23 Dec, 13:22 · 10 rounds",
+     238.9,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+3.96",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 19 Dec, 13:22 · 12 rounds",
+     238.9,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+2.97",
+     38.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Money",
+   "part": 3,
+   "path": [
+    "Money",
+    "Results"
+   ],
+   "file": "019-results-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "ETH long",
+     61.7,
+     19.8
+    ],
+    [
+     "+5.90",
+     38.9,
+     19.8
+    ],
+    [
+     "DCA bot Evening · 13 Dec, 13:22",
+     192.4,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+3.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 12 Dec, 13:22 · 11 rounds",
+     238.9,
+     16.8
+    ],
+    [
+     "AVAX",
+     37.3,
+     19.8
+    ],
+    [
+     "−28.10",
+     47.6,
+     19.8
+    ],
+    [
+     "Grid bot AVAX · 11 Dec, 13:22 · 9 rounds",
+     235.8,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+4.29",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 8 Dec, 13:22 · 13 rounds",
+     231.2,
+     16.8
+    ],
+    [
+     "ETH long",
+     61.7,
+     19.8
+    ],
+    [
+     "+4.10",
+     38.9,
+     19.8
+    ],
+    [
+     "DCA bot Evening · 5 Dec, 13:22",
+     184.8,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+3.30",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 4 Dec, 13:22 · 10 rounds",
+     231.2,
+     16.8
+    ],
+    [
+     "BTC long",
+     62.1,
+     19.8
+    ],
+    [
+     "+72.07",
+     48.0,
+     19.8
+    ],
+    [
+     "Autopilot BTC · 3 Dec, 13:22",
+     165.3,
+     16.8
+    ],
+    [
+     "More about it",
+     272.0,
+     22.1
+    ],
+    [
+     "All finished trades",
+     125.7,
+     19.8
+    ],
+    [
+     "by coin, by bot, by time",
+     136.0,
+     16.8
+    ],
+    [
+     "Worth over the years",
+     143.6,
+     19.8
+    ],
+    [
+     "the whole account since the first day",
+     220.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Finished trades",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "All finished trades | by coin, by bot, by time"
+   ],
+   "file": "020-all-finished-trades.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every closed trade: the coin, who traded, from which price to which, and the result after fees.",
+     272.0,
+     60.2
+    ],
+    [
+     "Choose what to see",
+     136.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Worth over the years",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Worth over the years | the whole account since the first day"
+   ],
+   "file": "021-worth-over-the-years.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account now",
+     117.3,
+     16.8
+    ],
+    [
+     "12,480.60",
+     185.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "What it was worth",
+     239.2,
+     22.1
+    ],
+    [
+     "12,481 USDT now, 11,200 on 5 Feb 2026",
+     272.0,
+     40.0
+    ],
+    [
+     "The most was 12,481, on 1 Jan 2027. Money you put in or took out is in this line, borrowed money too. Loans outstanding now 404, after loans 12,077.",
+     272.0,
+     71.6
+    ],
+    [
+     "Every trade of a year, as a file",
+     201.9,
+     19.8
+    ],
+    [
+     "A list of all trades",
+     121.1,
+     19.8
+    ],
+    [
+     "What was earned",
+     239.2,
+     22.1
+    ],
+    [
+     "+4.0% since then",
+     115.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Worth over the years",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Worth over the years | the whole account since the first day",
+    "What this shows"
+   ],
+   "file": "022-worth-over-the-years-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whole account now",
+     117.3,
+     16.8
+    ],
+    [
+     "12,480.60",
+     185.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "What it was worth",
+     239.2,
+     22.1
+    ],
+    [
+     "12,481 USDT now, 11,200 on 5 Feb 2026",
+     272.0,
+     40.0
+    ],
+    [
+     "Every wallet together, once a day.",
+     247.6,
+     19.8
+    ],
+    [
+     "The most was 12,481, on 1 Jan 2027. Money you put in or took out is in this line, borrowed money too. Loans outstanding now 404, after loans 12,077.",
+     272.0,
+     71.6
+    ],
+    [
+     "Every trade of a year, as a file",
+     201.9,
+     19.8
+    ],
+    [
+     "A list of all trades",
+     121.1,
+     19.8
+    ],
+    [
+     "What was earned",
+     239.2,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Money",
+   "part": 4,
+   "path": [
+    "Money",
+    "Results"
+   ],
+   "file": "023-results-4.png",
+   "problems": [],
+   "texts": [
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+4.29",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 8 Dec, 13:22 · 13 rounds",
+     231.2,
+     16.8
+    ],
+    [
+     "ETH long",
+     61.7,
+     19.8
+    ],
+    [
+     "+4.10",
+     38.9,
+     19.8
+    ],
+    [
+     "DCA bot Evening · 5 Dec, 13:22",
+     184.8,
+     16.8
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "+3.30",
+     38.9,
+     19.8
+    ],
+    [
+     "Grid bot BNB · 4 Dec, 13:22 · 10 rounds",
+     231.2,
+     16.8
+    ],
+    [
+     "BTC long",
+     62.1,
+     19.8
+    ],
+    [
+     "+72.07",
+     48.0,
+     19.8
+    ],
+    [
+     "Autopilot BTC · 3 Dec, 13:22",
+     165.3,
+     16.8
+    ],
+    [
+     "More about it",
+     272.0,
+     22.1
+    ],
+    [
+     "All finished trades",
+     125.7,
+     19.8
+    ],
+    [
+     "by coin, by bot, by time",
+     136.0,
+     16.8
+    ],
+    [
+     "Worth over the years",
+     143.6,
+     19.8
+    ],
+    [
+     "the whole account since the first day",
+     220.2,
+     16.8
+    ],
+    [
+     "The last 30 days",
+     112.8,
+     19.8
+    ],
+    [
+     "what happened while you did not look",
+     224.4,
+     16.8
+    ],
+    [
+     "Week by week",
+     101.0,
+     19.8
+    ],
+    [
+     "each week, and what brought it",
+     186.3,
+     16.8
+    ],
+    [
+     "What trading costs",
+     131.8,
+     19.8
+    ],
+    [
+     "fees, and paying more than planned",
+     212.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "The last 30 days",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "The last 30 days | what happened while you did not look"
+   ],
+   "file": "024-the-last-30-days.png",
+   "problems": [],
+   "texts": [
+    [
+     "Your futures money",
+     272.0,
+     22.1
+    ],
+    [
+     "5,312 USDT now, 5,090 then",
+     191.6,
+     19.8
+    ],
+    [
+     "Another time, in words",
+     155.4,
+     19.8
+    ],
+    [
+     "What brought it",
+     239.2,
+     22.1
+    ],
+    [
+     "+222.67 USDT on futures",
+     170.7,
+     19.8
+    ],
+    [
+     "Autopilot",
+     202.7,
+     19.8
+    ],
+    [
+     "+196.21",
+     57.1,
+     19.8
+    ],
+    [
+     "BNB grid",
+     211.8,
+     19.8
+    ],
+    [
+     "+32.01",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     211.8,
+     19.8
+    ],
+    [
+     "+16.40",
+     48.0,
+     19.8
+    ],
+    [
+     "sol try",
+     211.8,
+     19.8
+    ],
+    [
+     "+12.40",
+     48.0,
+     19.8
+    ],
+    [
+     "You, by hand",
+     221.3,
+     19.8
+    ],
+    [
+     "−6.25",
+     38.5,
+     19.8
+    ],
+    [
+     "AVAX grid",
+     212.2,
+     19.8
+    ],
+    [
+     "−28.10",
+     47.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "The last 30 days",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "The last 30 days | what happened while you did not look",
+    "What this shows"
+   ],
+   "file": "025-the-last-30-days-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Your futures money",
+     272.0,
+     22.1
+    ],
+    [
+     "5,312 USDT now, 5,090 then",
+     191.6,
+     19.8
+    ],
+    [
+     "Another time, in words",
+     155.4,
+     19.8
+    ],
+    [
+     "What brought it",
+     239.2,
+     22.1
+    ],
+    [
+     "+222.67 USDT on futures",
+     170.7,
+     19.8
+    ],
+    [
+     "Autopilot",
+     202.7,
+     19.8
+    ],
+    [
+     "+196.21",
+     57.1,
+     19.8
+    ],
+    [
+     "BNB grid",
+     211.8,
+     19.8
+    ],
+    [
+     "+32.01",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     211.8,
+     19.8
+    ],
+    [
+     "+16.40",
+     48.0,
+     19.8
+    ],
+    [
+     "sol try",
+     211.8,
+     19.8
+    ],
+    [
+     "+12.40",
+     48.0,
+     19.8
+    ],
+    [
+     "You, by hand",
+     221.3,
+     19.8
+    ],
+    [
+     "−6.25",
+     38.5,
+     19.8
+    ],
+    [
+     "AVAX grid",
+     212.2,
+     19.8
+    ],
+    [
+     "−28.10",
+     47.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "The last 30 days",
+   "part": 1,
+   "path": [
+    "Money",
+    "Results",
+    "The last 30 days | what happened while you did not look"
+   ],
+   "file": "026-the-last-30-days-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Another time, in words",
+     155.4,
+     19.8
+    ],
+    [
+     "What brought it",
+     239.2,
+     22.1
+    ],
+    [
+     "+222.67 USDT on futures",
+     170.7,
+     19.8
+    ],
+    [
+     "Autopilot",
+     202.7,
+     19.8
+    ],
+    [
+     "+196.21",
+     57.1,
+     19.8
+    ],
+    [
+     "BNB grid",
+     211.8,
+     19.8
+    ],
+    [
+     "+32.01",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     211.8,
+     19.8
+    ],
+    [
+     "+16.40",
+     48.0,
+     19.8
+    ],
+    [
+     "sol try",
+     211.8,
+     19.8
+    ],
+    [
+     "+12.40",
+     48.0,
+     19.8
+    ],
+    [
+     "You, by hand",
+     221.3,
+     19.8
+    ],
+    [
+     "−6.25",
+     38.5,
+     19.8
+    ],
+    [
+     "AVAX grid",
+     212.2,
+     19.8
+    ],
+    [
+     "−28.10",
+     47.6,
+     19.8
+    ],
+    [
+     "After fees. Coins on spot and savings are not in it.",
+     247.6,
+     40.0
+    ],
+    [
+     "208 orders, 5.15 USDT of fees, 112 finished rounds of the bots.",
+     272.0,
+     35.0
+    ],
+    [
+     "What happened to Axiom itself",
+     272.0,
+     22.1
+    ],
+    [
+     "Updated",
+     59.4,
+     19.8
+    ],
+    [
+     "a new version",
+     81.9,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Week by week",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Week by week | each week, and what brought it"
+   ],
+   "file": "027-week-by-week.png",
+   "problems": [],
+   "texts": [
+    [
+     "Each week’s result",
+     239.2,
+     22.1
+    ],
+    [
+     "9 of 12 weeks earned",
+     146.3,
+     19.8
+    ],
+    [
+     "In USDT, after fees. Filled is a week that earned, outlined one that lost.",
+     272.0,
+     35.0
+    ],
+    [
+     "This week, in words",
+     134.1,
+     19.8
+    ],
+    [
+     "Last week",
+     71.6,
+     19.8
+    ],
+    [
+     "The last months",
+     110.5,
+     19.8
+    ],
+    [
+     "A statement",
+     85.0,
+     19.8
+    ],
+    [
+     "What brought the last one",
+     272.0,
+     22.1
+    ],
+    [
+     "Until 29 Dec: +91.82 USDT",
+     180.2,
+     19.8
+    ],
+    [
+     "Autopilot",
+     211.8,
+     19.8
+    ],
+    [
+     "+74.20",
+     48.0,
+     19.8
+    ],
+    [
+     "BNB grid",
+     211.8,
+     19.8
+    ],
+    [
+     "+11.22",
+     48.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Week by week",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Week by week | each week, and what brought it",
+    "What this shows"
+   ],
+   "file": "028-week-by-week-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Each week’s result",
+     239.2,
+     22.1
+    ],
+    [
+     "9 of 12 weeks earned",
+     146.3,
+     19.8
+    ],
+    [
+     "Futures: Autopilot, the bots and your own trades. A week goes from Monday, 13:22 to the next.",
+     247.6,
+     60.2
+    ],
+    [
+     "In USDT, after fees. Filled is a week that earned, outlined one that lost.",
+     272.0,
+     35.0
+    ],
+    [
+     "This week, in words",
+     134.1,
+     19.8
+    ],
+    [
+     "Last week",
+     71.6,
+     19.8
+    ],
+    [
+     "The last months",
+     110.5,
+     19.8
+    ],
+    [
+     "A statement",
+     85.0,
+     19.8
+    ],
+    [
+     "What brought the last one",
+     272.0,
+     22.1
+    ],
+    [
+     "Until 29 Dec: +91.82 USDT",
+     180.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "title": "the sheet",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "Week by week | each week, and what brought it",
+    "This week, in words"
+   ],
+   "file": "029-the-sheet.png",
+   "problems": [],
+   "texts": [
+    [
+     "Made-up numbers",
+     143.6,
+     22.1
+    ],
+    [
+     "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.",
+     304.0,
+     60.2
+    ],
+    [
+     "Close",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "title": "What trading costs",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "What trading costs | fees, and paying more than planned"
+   ],
+   "file": "030-what-trading-costs.png",
+   "problems": [],
+   "texts": [
+    [
+     "For each 1,000 USDT traded",
+     239.2,
+     22.1
+    ],
+    [
+     "0.56 USDT really, 1.00 planned",
+     205.3,
+     19.8
+    ],
+    [
+     "Really",
+     229.3,
+     19.8
+    ],
+    [
+     "0.56",
+     30.5,
+     19.8
+    ],
+    [
+     "Planned",
+     229.3,
+     19.8
+    ],
+    [
+     "1.00",
+     30.5,
+     19.8
+    ],
+    [
+     "It is cheaper than Axiom counts with in its tests.",
+     272.0,
+     35.0
+    ],
+    [
+     "What it is made of",
+     272.0,
+     22.1
+    ],
+    [
+     "The last 20 trades, 1,204 USDT together",
+     270.9,
+     19.8
+    ],
+    [
+     "Fees of the exchange",
+     229.3,
+     19.8
+    ],
+    [
+     "0.54",
+     30.5,
+     19.8
+    ],
+    [
+     "Paid more than planned",
+     221.0,
+     19.8
+    ],
+    [
+     "+0.13",
+     38.9,
+     19.8
+    ],
+    [
+     "The price part can also be a gain: then it bought cheaper than planned.",
+     272.0,
+     35.0
+    ],
+    [
+     "Fees week by week",
+     272.0,
+     22.1
+    ],
+    [
+     "13.67 USDT in 16 weeks",
+     165.7,
+     19.8
+    ],
+    [
+     "More trades, more fees.",
+     139.4,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "title": "What trading costs",
+   "part": 0,
+   "path": [
+    "Money",
+    "Results",
+    "What trading costs | fees, and paying more than planned",
+    "What this shows"
+   ],
+   "file": "031-what-trading-costs-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "For each 1,000 USDT traded",
+     239.2,
+     22.1
+    ],
+    [
+     "0.56 USDT really, 1.00 planned",
+     205.3,
+     19.8
+    ],
+    [
+     "Really",
+     229.3,
+     19.8
+    ],
+    [
+     "0.56",
+     30.5,
+     19.8
+    ],
+    [
+     "Planned",
+     229.3,
+     19.8
+    ],
+    [
+     "1.00",
+     30.5,
+     19.8
+    ],
+    [
+     "Planned is what the tests on the past take for every order. Only if the real cost stays near it, the tests say something about real money.",
+     247.6,
+     80.4
+    ],
+    [
+     "It is cheaper than Axiom counts with in its tests.",
+     272.0,
+     35.0
+    ],
+    [
+     "What it is made of",
+     272.0,
+     22.1
+    ],
+    [
+     "The last 20 trades, 1,204 USDT together",
+     270.9,
+     19.8
+    ],
+    [
+     "Fees of the exchange",
+     229.3,
+     19.8
+    ],
+    [
+     "0.54",
+     30.5,
+     19.8
+    ],
+    [
+     "Paid more than planned",
+     221.0,
+     19.8
+    ],
+    [
+     "+0.13",
+     38.9,
+     19.8
+    ],
+    [
+     "The price part can also be a gain: then it bought cheaper than planned.",
+     272.0,
+     35.0
+    ],
+    [
+     "Fees week by week",
+     272.0,
+     22.1
+    ],
+    [
+     "13.67 USDT in 16 weeks",
+     165.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "What trading costs",
+   "part": 1,
+   "path": [
+    "Money",
+    "Results",
+    "What trading costs | fees, and paying more than planned"
+   ],
+   "file": "032-what-trading-costs-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "More trades, more fees.",
+     139.4,
+     16.8
+    ],
+    [
+     "The last trades",
+     272.0,
+     22.1
+    ],
+    [
+     "Bought ETH",
+     82.3,
+     19.8
+    ],
+    [
+     "0.11",
+     30.5,
+     19.8
+    ],
+    [
+     "1 Jan, 03:46 · planned 3,004, paid 3,004",
+     235.8,
+     16.8
+    ],
+    [
+     "Bought ETH",
+     82.3,
+     19.8
+    ],
+    [
+     "0.08",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 20:34 · planned 3,020, paid 3,020",
+     244.6,
+     16.8
+    ],
+    [
+     "Bought ETH",
+     82.3,
+     19.8
+    ],
+    [
+     "0.07",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 13:22 · planned 3,020, paid 3,021",
+     244.6,
+     16.8
+    ],
+    [
+     "Bought BNB",
+     85.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 12:10 · planned 600.00, paid 600.00",
+     259.8,
+     16.8
+    ],
+    [
+     "Sold BNB",
+     66.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 09:17 · planned 610.00, paid 609.88",
+     259.8,
+     16.8
+    ],
+    [
+     "Bought BNB",
+     85.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 06:25 · planned 620.00, paid 619.94",
+     259.8,
+     16.8
+    ],
+    [
+     "Sold BNB",
+     66.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 03:32 · planned 600.00, paid 599.94",
+     259.8,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "title": "What trading costs",
+   "part": 2,
+   "path": [
+    "Money",
+    "Results",
+    "What trading costs | fees, and paying more than planned"
+   ],
+   "file": "033-what-trading-costs-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "31 Dec, 03:32 · planned 600.00, paid 599.94",
+     259.8,
+     16.8
+    ],
+    [
+     "Bought BNB",
+     85.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "31 Dec, 00:39 · planned 610.00, paid 610.18",
+     259.8,
+     16.8
+    ],
+    [
+     "Sold BNB",
+     66.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 21:46 · planned 620.00, paid 620.00",
+     259.8,
+     16.8
+    ],
+    [
+     "Bought BNB",
+     85.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 18:53 · planned 600.00, paid 600.12",
+     259.8,
+     16.8
+    ],
+    [
+     "Sold BNB",
+     66.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 16:01 · planned 610.00, paid 610.06",
+     259.8,
+     16.8
+    ],
+    [
+     "Bought BNB",
+     85.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 13:08 · planned 620.00, paid 620.06",
+     259.8,
+     16.8
+    ],
+    [
+     "Sold BNB",
+     66.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 10:15 · planned 600.00, paid 599.82",
+     259.8,
+     16.8
+    ],
+    [
+     "Bought BNB",
+     85.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 07:22 · planned 610.00, paid 610.00",
+     259.8,
+     16.8
+    ],
+    [
+     "Sold BNB",
+     66.7,
+     19.8
+    ],
+    [
+     "0.01",
+     30.5,
+     19.8
+    ],
+    [
+     "30 Dec, 04:29 · planned 620.00, paid 619.88",
+     259.8,
+     16.8
+    ],
+    [
+     "The number is the fee.",
+     132.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Money",
+   "part": 1,
+   "path": [
+    "Money"
+   ],
+   "file": "034-money-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Options",
+     54.9,
+     19.8
+    ],
+    [
+     "90.00 USDT",
+     81.5,
+     19.8
+    ],
+    [
+     "Bitcoin call 48,000, bought 0.1, ends 13 Jan 13:22",
+     251.8,
+     35.0
+    ],
+    [
+     "Counted in the whole account and watched. Axiom never trades there.",
+     272.0,
+     35.0
+    ],
+    [
+     "What moves with the market",
+     239.2,
+     22.1
+    ],
+    [
+     "65% moves, 35% is cash",
+     165.0,
+     19.8
+    ],
+    [
+     "Crypto",
+     220.2,
+     19.8
+    ],
+    [
+     "8,071",
+     39.6,
+     19.8
+    ],
+    [
+     "Cash",
+     220.2,
+     19.8
+    ],
+    [
+     "2,501",
+     39.6,
+     19.8
+    ],
+    [
+     "Savings",
+     220.2,
+     19.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "An open futures position counts as its coin here, although the money for it lies as cash.",
+     272.0,
+     35.0
+    ],
+    [
+     "In and out",
+     239.2,
+     22.1
+    ],
+    [
+     "Put in 13,000, taken out 1,000 USDT",
+     245.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Money",
+   "part": 2,
+   "path": [
+    "Money"
+   ],
+   "file": "035-money-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "You put in 12,000 USDT more than you took out. This is your own money moving, not a result.",
+     272.0,
+     53.3
+    ],
+    [
+     "Every balance",
+     272.0,
+     22.1
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "5,312.40",
+     61.0,
+     19.8
+    ],
+    [
+     "futures",
+     43.4,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,908.57",
+     61.0,
+     19.8
+    ],
+    [
+     "Earn, flexible",
+     76.2,
+     16.8
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "1,996.96",
+     61.0,
+     19.8
+    ],
+    [
+     "spot · 0.0442",
+     76.6,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,216.38",
+     61.0,
+     19.8
+    ],
+    [
+     "spot",
+     26.3,
+     16.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "480.66",
+     48.8,
+     19.8
+    ],
+    [
+     "spot · 0.16",
+     61.3,
+     16.8
+    ],
+    [
+     "SOL",
+     29.7,
+     19.8
+    ],
+    [
+     "299.70",
+     48.8,
+     19.8
+    ],
+    [
+     "spot · 3",
+     43.4,
+     16.8
+    ],
+    [
+     "LINK",
+     33.1,
+     19.8
+    ],
+    [
+     "124.50",
+     48.8,
+     19.8
+    ],
+    [
+     "spot · 8.7",
+     53.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Money",
+   "part": 3,
+   "path": [
+    "Money"
+   ],
+   "file": "036-money-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every balance",
+     272.0,
+     22.1
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "5,312.40",
+     61.0,
+     19.8
+    ],
+    [
+     "futures",
+     43.4,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,908.57",
+     61.0,
+     19.8
+    ],
+    [
+     "Earn, flexible",
+     76.2,
+     16.8
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "1,996.96",
+     61.0,
+     19.8
+    ],
+    [
+     "spot · 0.0442",
+     76.6,
+     16.8
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "1,216.38",
+     61.0,
+     19.8
+    ],
+    [
+     "spot",
+     26.3,
+     16.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "480.66",
+     48.8,
+     19.8
+    ],
+    [
+     "spot · 0.16",
+     61.3,
+     16.8
+    ],
+    [
+     "SOL",
+     29.7,
+     19.8
+    ],
+    [
+     "299.70",
+     48.8,
+     19.8
+    ],
+    [
+     "spot · 3",
+     43.4,
+     16.8
+    ],
+    [
+     "LINK",
+     33.1,
+     19.8
+    ],
+    [
+     "124.50",
+     48.8,
+     19.8
+    ],
+    [
+     "spot · 8.7",
+     53.7,
+     16.8
+    ],
+    [
+     "The mix",
+     54.1,
+     19.8
+    ],
+    [
+     "how your money is divided, and how you want it",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 37,
+   "title": "The mix",
+   "part": 0,
+   "path": [
+    "Money",
+    "The mix | how your money is divided, and how you want it"
+   ],
+   "file": "037-the-mix.png",
+   "problems": [],
+   "texts": [
+    [
+     "As it is now",
+     272.0,
+     22.1
+    ],
+    [
+     "11,339 USDT",
+     88.8,
+     19.8
+    ],
+    [
+     "Coins",
+     179.8,
+     19.8
+    ],
+    [
+     "60% · 6,748",
+     80.0,
+     19.8
+    ],
+    [
+     "Cash",
+     179.8,
+     19.8
+    ],
+    [
+     "24% · 2,682",
+     80.0,
+     19.8
+    ],
+    [
+     "Savings",
+     179.8,
+     19.8
+    ],
+    [
+     "17% · 1,909",
+     80.0,
+     19.8
+    ],
+    [
+     "An open futures position counts as its coin. What you opened yourself outside of Axiom is not in this mix.",
+     272.0,
+     53.3
+    ],
+    [
+     "Move it back",
+     89.1,
+     19.8
+    ],
+    [
+     "Change my wish",
+     114.3,
+     19.8
+    ],
+    [
+     "How far is too far",
+     119.2,
+     19.8
+    ],
+    [
+     "As you want it",
+     272.0,
+     22.1
+    ],
+    [
+     "Coins",
+     229.3,
+     19.8
+    ],
+    [
+     "60%",
+     30.5,
+     19.8
+    ],
+    [
+     "Cash",
+     229.3,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "Savings",
+     229.3,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 38,
+   "title": "The mix",
+   "part": 1,
+   "path": [
+    "Money",
+    "The mix | how your money is divided, and how you want it"
+   ],
+   "file": "038-the-mix-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Move it back",
+     89.1,
+     19.8
+    ],
+    [
+     "Change my wish",
+     114.3,
+     19.8
+    ],
+    [
+     "How far is too far",
+     119.2,
+     19.8
+    ],
+    [
+     "As you want it",
+     272.0,
+     22.1
+    ],
+    [
+     "Coins",
+     229.3,
+     19.8
+    ],
+    [
+     "60%",
+     30.5,
+     19.8
+    ],
+    [
+     "Cash",
+     229.3,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "Savings",
+     229.3,
+     19.8
+    ],
+    [
+     "20%",
+     30.5,
+     19.8
+    ],
+    [
+     "How far apart",
+     239.2,
+     22.1
+    ],
+    [
+     "Cash: 4 points too much",
+     165.0,
+     19.8
+    ],
+    [
+     "Coins",
+     250.7,
+     19.8
+    ],
+    [
+     "0",
+     9.1,
+     19.8
+    ],
+    [
+     "Cash",
+     242.3,
+     19.8
+    ],
+    [
+     "+4",
+     17.5,
+     19.8
+    ],
+    [
+     "Savings",
+     242.7,
+     19.8
+    ],
+    [
+     "−3",
+     17.1,
+     19.8
+    ],
+    [
+     "In points of a hundred.",
+     247.6,
+     19.8
+    ],
+    [
+     "Axiom proposes to move money back when it is more than 5 points.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Menu",
+    "The agent"
+   ],
+   "file": "039-the-agent.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     239.2,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     232.4,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     232.4,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     232.4,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     272.0,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "after 24 days",
+     78.5,
+     16.8
+    ],
+    [
+     "If nothing had been done",
+     157.0,
+     43.8
+    ],
+    [
+     "1,000.00 USDT",
+     102.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Menu",
+    "The agent",
+    "Chat"
+   ],
+   "file": "040-chat.png",
+   "problems": [],
+   "texts": [
+    [
+     "You, 31 Dec, 10:16",
+     110.5,
+     16.8
+    ],
+    [
+     "It is, but only a little: 126 USDT, and it leaves the plan if it falls under 12.90.",
+     280.4,
+     40.0
+    ],
+    [
+     "The agent, 31 Dec, 10:22",
+     148.2,
+     16.8
+    ],
+    [
+     "What did fees cost me this month?",
+     235.4,
+     19.8
+    ],
+    [
+     "You, 1 Jan, 04:16",
+     101.7,
+     16.8
+    ],
+    [
+     "5.15 USDT, nearly half of it from four orders of Autopilot in Bitcoin and Solana. They were the largest.",
+     280.4,
+     60.2
+    ],
+    [
+     "Axiom, 1 Jan, 04:22",
+     117.0,
+     16.8
+    ],
+    [
+     "Do you buy more Solana now?",
+     205.0,
+     19.8
+    ],
+    [
+     "You, 1 Jan, 10:16",
+     101.7,
+     16.8
+    ],
+    [
+     "Not yet. I bought the first half because it held its low while others fell. For the second half I want a new high of the month; it is about two percent away.",
+     280.4,
+     80.4
+    ],
+    [
+     "The agent, 1 Jan, 10:22",
+     139.4,
+     16.8
+    ],
+    [
+     "Ask about the whole account instead",
+     257.5,
+     19.8
+    ],
+    [
+     "Chat",
+     30.1,
+     17.5
+    ],
+    [
+     "The agent",
+     62.1,
+     17.5
+    ],
+    [
+     "The agent answers, about its test money: running.",
+     185.5,
+     35.0
+    ],
+    [
+     "Its money and plan",
+     114.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Agent",
+   "part": 1,
+   "path": [
+    "Menu",
+    "The agent"
+   ],
+   "file": "041-the-agent-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The agent against that",
+     155.4,
+     19.8
+    ],
+    [
+     "+9.91 USDT",
+     80.8,
+     19.8
+    ],
+    [
+     "+0.99%",
+     43.0,
+     16.8
+    ],
+    [
+     "Largest fall so far",
+     121.9,
+     19.8
+    ],
+    [
+     "1.4%",
+     33.5,
+     19.8
+    ],
+    [
+     "Fees of its orders",
+     118.9,
+     19.8
+    ],
+    [
+     "0.41 USDT",
+     72.4,
+     19.8
+    ],
+    [
+     "The fair question is: would doing nothing have been better? A few weeks say little.",
+     272.0,
+     35.0
+    ],
+    [
+     "Its plan",
+     239.2,
+     22.1
+    ],
+    [
+     "Written 9 Dec, 13:22, approved by you",
+     256.8,
+     19.8
+    ],
+    [
+     "Solana has held above its low of the autumn for five weeks while the rest of the market moved sideways. I want to own some of it, not a lot.",
+     272.0,
+     80.4
+    ],
+    [
+     "I buy in two halves. The second half needs a new high of the month; without one there is no second half.",
+     272.0,
+     60.2
+    ],
+    [
+     "If the reason is gone I sell all of it, also with a loss.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it waits for",
+     272.0,
+     22.1
+    ],
+    [
+     "Solana in two halves · SOL",
+     182.1,
+     19.8
+    ],
+    [
+     "The first half is in. The second comes only after the highest price of the month. · Wrong if: two days in a row end under 84",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Agent",
+   "part": 2,
+   "path": [
+    "Menu",
+    "The agent"
+   ],
+   "file": "042-the-agent-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chainlink while it is calm · LINK",
+     214.5,
+     19.8
+    ],
+    [
+     "Bought near the lower end of its range, to be sold near the upper end. · Wrong if: it leaves the range at 12.90",
+     272.0,
+     53.3
+    ],
+    [
+     "126 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 150",
+     71.2,
+     16.8
+    ],
+    [
+     "Each plan has a limit that code checks before every purchase.",
+     272.0,
+     35.0
+    ],
+    [
+     "Pause its thinking",
+     123.8,
+     19.8
+    ],
+    [
+     "Its memory",
+     78.1,
+     19.8
+    ],
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ],
+    [
+     "Its level",
+     53.7,
+     19.8
+    ],
+    [
+     "Its choices and steps",
+     146.3,
+     19.8
+    ],
+    [
+     "What it costs, and what it may use",
+     272.0,
+     22.1
+    ],
+    [
+     "What the AI costs this month",
+     200.0,
+     19.8
+    ],
+    [
+     "about 0.93 a day",
+     98.3,
+     16.8
+    ],
+    [
+     "21.40 USD",
+     63.2,
+     16.8
+    ],
+    [
+     "at most 30",
+     63.6,
+     16.8
+    ],
+    [
+     "What it did, and why",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Agent",
+   "part": 3,
+   "path": [
+    "Menu",
+    "The agent"
+   ],
+   "file": "043-the-agent-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Thought · 1 Jan, 06:22",
+     131.8,
+     16.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     251.8,
+     43.8
+    ],
+    [
+     "Did · 21 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     251.8,
+     43.8
+    ],
+    [
+     "Did · 10 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "You approved the plan.",
+     157.0,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     272.0,
+     35.0
+    ],
+    [
+     "The limits it cannot move",
+     272.0,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     272.0,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Bought Chainlink",
+   "part": 0,
+   "path": [
+    "Menu",
+    "The agent",
+    "Bought Chainlink for 126 USDT, near the lower end of its range. | Did · 21 Dec, 13:22"
+   ],
+   "file": "044-bought-chainlink-for-126-usdt-near-the-lower-end.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it did",
+     272.0,
+     22.1
+    ],
+    [
+     "21 Dec, 13:22",
+     94.9,
+     19.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     272.0,
+     40.0
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "It has turned at the same price four times since the summer.",
+     272.0,
+     40.0
+    ],
+    [
+     "Facts that were checked",
+     169.9,
+     19.8
+    ],
+    [
+     "The spread, the smallest order, the free cash, the limit of this plan.",
+     272.0,
+     40.0
+    ],
+    [
+     "I am wrong if",
+     88.8,
+     19.8
+    ],
+    [
+     "It leaves the range at 12.90.",
+     187.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Bought Solana",
+   "part": 0,
+   "path": [
+    "Menu",
+    "The agent",
+    "Bought Solana for 288 USDT, the first of two halves. | Did · 10 Dec, 13:22"
+   ],
+   "file": "045-bought-solana-for-288-usdt-the-first-of-two-halv.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it did",
+     272.0,
+     22.1
+    ],
+    [
+     "10 Dec, 13:22",
+     94.9,
+     19.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     272.0,
+     40.0
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "It holds its low while others make new ones.",
+     272.0,
+     40.0
+    ],
+    [
+     "I am wrong if",
+     88.8,
+     19.8
+    ],
+    [
+     "Two days in a row end under 84.",
+     217.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 46,
+   "title": "Agent",
+   "part": 4,
+   "path": [
+    "Menu",
+    "The agent"
+   ],
+   "file": "046-the-agent-4.png",
+   "problems": [],
+   "texts": [
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     272.0,
+     35.0
+    ],
+    [
+     "The limits it cannot move",
+     272.0,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     272.0,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     272.0,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     251.8,
+     35.0
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Menu",
+    "The agent",
+    "How the agent works | An AI that looks after money inside limits it cannot move"
+   ],
+   "file": "047-how-the-agent-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "An AI that looks after money inside limits it cannot move.",
+     272.0,
+     40.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It reads the market and the account, writes a plan, asks for your yes, and then acts on it. Every step comes with its reason.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Nobody knows yet whether it is good. Its scoreboard compares it with doing nothing at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It misreads the market. Then its limits stop it: a day’s loss, a total loss, a cap on every plan.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "The AI is paid by use, with a cap for each month, and its orders cost the usual fees.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "The limits are checked by code, never by the AI. It can never withdraw.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You want to decide every step yourself.",
+     263.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Strategy lab",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab"
+   ],
+   "file": "048-strategy-lab.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where the ideas ended",
+     239.2,
+     22.1
+    ],
+    [
+     "1 of 2 ideas passed all tests",
+     188.6,
+     19.8
+    ],
+    [
+     "Passed all",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Failed: real costs",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Each bar is a test, and how many ideas failed there. That is the lab doing its job: it costs nothing.",
+     272.0,
+     53.3
+    ],
+    [
+     "Give it an idea",
+     97.1,
+     19.8
+    ],
+    [
+     "Ask the research room",
+     156.2,
+     19.8
+    ],
+    [
+     "How it works",
+     272.0,
+     22.1
+    ],
+    [
+     "An idea for a strategy goes in (your words, an article, Pine code, a screenshot), clear rules come out, and eleven tests try to break it on years of prices with real costs. What survives runs in practice with real prices, for at least 60 days (up to a year when it trades rarely). It gets real money only after your yes on a card of its own: that comes when it has passed its practice time, or earlier when you open it. Most ideas fail; that costs nothing.",
+     272.0,
+     120.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Your ideas",
+     272.0,
+     22.1
+    ],
+    [
+     "Asks you",
+     56.0,
+     16.8
+    ],
+    [
+     "Bitcoin breaks out of its 40 days",
+     222.5,
+     19.8
+    ],
+    [
+     "waits for your Go",
+     101.3,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 49,
+   "title": "Strategy lab",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "What this shows"
+   ],
+   "file": "049-strategy-lab-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where the ideas ended",
+     239.2,
+     22.1
+    ],
+    [
+     "1 of 2 ideas passed all tests",
+     188.6,
+     19.8
+    ],
+    [
+     "Passed all",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Failed: real costs",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "9 were tested so far. The more are tried, the more a good past must show.",
+     247.6,
+     60.2
+    ],
+    [
+     "Each bar is a test, and how many ideas failed there. That is the lab doing its job: it costs nothing.",
+     272.0,
+     53.3
+    ],
+    [
+     "Give it an idea",
+     97.1,
+     19.8
+    ],
+    [
+     "Ask the research room",
+     156.2,
+     19.8
+    ],
+    [
+     "How it works",
+     272.0,
+     22.1
+    ],
+    [
+     "An idea for a strategy goes in (your words, an article, Pine code, a screenshot), clear rules come out, and eleven tests try to break it on years of prices with real costs. What survives runs in practice with real prices, for at least 60 days (up to a year when it trades rarely). It gets real money only after your yes on a card of its own: that comes when it has passed its practice time, or earlier when you open it. Most ideas fail; that costs nothing.",
+     272.0,
+     120.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 50,
+   "title": "Strategy lab",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Read all"
+   ],
+   "file": "050-strategy-lab-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where the ideas ended",
+     239.2,
+     22.1
+    ],
+    [
+     "1 of 2 ideas passed all tests",
+     188.6,
+     19.8
+    ],
+    [
+     "Passed all",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Failed: real costs",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "9 were tested so far. The more are tried, the more a good past must show.",
+     247.6,
+     60.2
+    ],
+    [
+     "Each bar is a test, and how many ideas failed there. That is the lab doing its job: it costs nothing.",
+     272.0,
+     53.3
+    ],
+    [
+     "Give it an idea",
+     97.1,
+     19.8
+    ],
+    [
+     "Ask the research room",
+     156.2,
+     19.8
+    ],
+    [
+     "How it works",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "title": "An idea",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Asks you | Bitcoin breaks out of its 40 days | waits for your Go"
+   ],
+   "file": "051-asks-you.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bitcoin breaks out of its 40 days",
+     272.0,
+     22.1
+    ],
+    [
+     "Waits for your Go.",
+     120.0,
+     19.8
+    ],
+    [
+     "Go: freeze and test",
+     131.8,
+     19.8
+    ],
+    [
+     "Change something",
+     131.0,
+     19.8
+    ],
+    [
+     "Forget it",
+     58.3,
+     19.8
+    ],
+    [
+     "What will be tested",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin, one bar a day",
+     145.9,
+     19.8
+    ],
+    [
+     "Buy when the close is above the highest close of 40 days",
+     272.0,
+     40.0
+    ],
+    [
+     "Sell when it is below the lowest close of 20 days",
+     272.0,
+     40.0
+    ],
+    [
+     "The lab chose",
+     272.0,
+     22.1
+    ],
+    [
+     "All of its money at once.",
+     160.8,
+     19.8
+    ],
+    [
+     "Who loses here?",
+     272.0,
+     22.1
+    ],
+    [
+     "People who sell a new high because it looks expensive. Every gain is paid by somebody. This is a guess, no test.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 52,
+   "title": "Strategy lab",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Strategy lab"
+   ],
+   "file": "052-strategy-lab-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Asks you",
+     56.0,
+     16.8
+    ],
+    [
+     "Bitcoin breaks out of its 40 days",
+     222.5,
+     19.8
+    ],
+    [
+     "waits for your Go",
+     101.3,
+     16.8
+    ],
+    [
+     "“Asks you”: it waits for your word.",
+     198.9,
+     16.8
+    ],
+    [
+     "At work and in practice",
+     272.0,
+     22.1
+    ],
+    [
+     "40-day breakout",
+     115.4,
+     19.8
+    ],
+    [
+     "understood, not tested yet",
+     155.8,
+     16.8
+    ],
+    [
+     "Calm Ether",
+     77.0,
+     19.8
+    ],
+    [
+     "+2.1%",
+     41.9,
+     19.8
+    ],
+    [
+     "Strategy J · in practice, day 34 of 60",
+     213.0,
+     16.8
+    ],
+    [
+     "What the tests refused, and what ended",
+     272.0,
+     46.1
+    ],
+    [
+     "Monday dip",
+     81.1,
+     19.8
+    ],
+    [
+     "did not pass",
+     72.8,
+     16.8
+    ],
+    [
+     "Research room",
+     104.4,
+     19.8
+    ],
+    [
+     "0.41 of 3 USD this month",
+     148.6,
+     16.8
+    ],
+    [
+     "Ideas from outside",
+     129.1,
+     19.8
+    ],
+    [
+     "a text for your own AI app, so that it answers with one rule",
+     251.8,
+     35.0
+    ],
+    [
+     "After 30, 60 and 90 days",
+     169.1,
+     19.8
+    ],
+    [
+     "what was to be expected, and what happened",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 53,
+   "title": "40-day breakout",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "40-day breakout | understood, not tested yet"
+   ],
+   "file": "053-40-day-breakout.png",
+   "problems": [],
+   "texts": [
+    [
+     "Its rules",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin, one bar a day",
+     145.9,
+     19.8
+    ],
+    [
+     "Buy when the close is above the highest close of 40 days",
+     272.0,
+     40.0
+    ],
+    [
+     "Sell when it is below the lowest close of 20 days",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 54,
+   "title": "Calm Ether",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "054-calm-ether.png",
+   "problems": [],
+   "texts": [
+    [
+     "In practice",
+     272.0,
+     22.1
+    ],
+    [
+     "+2.1%, day 34 of 60",
+     132.2,
+     19.8
+    ],
+    [
+     "Real prices, no money. The straight line is where it began.",
+     272.0,
+     35.0
+    ],
+    [
+     "Give it real money",
+     123.0,
+     19.8
+    ],
+    [
+     "What the tests say",
+     272.0,
+     22.1
+    ],
+    [
+     "It held up in all eleven tests; expect about half of what the past shows.",
+     272.0,
+     40.0
+    ],
+    [
+     "Its practice time",
+     272.0,
+     22.1
+    ],
+    [
+     "Days",
+     34.7,
+     19.8
+    ],
+    [
+     "until it is judged",
+     94.1,
+     16.8
+    ],
+    [
+     "34",
+     15.2,
+     16.8
+    ],
+    [
+     "of 60",
+     30.5,
+     16.8
+    ],
+    [
+     "Closed trades",
+     96.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 55,
+   "title": "Calm Ether",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "055-calm-ether-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "34",
+     15.2,
+     16.8
+    ],
+    [
+     "of 60",
+     30.5,
+     16.8
+    ],
+    [
+     "Closed trades",
+     96.8,
+     19.8
+    ],
+    [
+     "largest fall 3.4%",
+     94.9,
+     16.8
+    ],
+    [
+     "7",
+     7.6,
+     16.8
+    ],
+    [
+     "of 20",
+     30.5,
+     16.8
+    ],
+    [
+     "Day 34 of at least 60.",
+     126.1,
+     16.8
+    ],
+    [
+     "Its rules",
+     272.0,
+     22.1
+    ],
+    [
+     "Ether, one bar a day",
+     134.1,
+     19.8
+    ],
+    [
+     "Buy when its week was quiet and it stands above its 100-day average",
+     272.0,
+     40.0
+    ],
+    [
+     "Sell when it is below that average",
+     227.8,
+     19.8
+    ],
+    [
+     "Stop 9% under the entry",
+     165.0,
+     19.8
+    ],
+    [
+     "The eleven tests",
+     272.0,
+     22.1
+    ],
+    [
+     "1. Enough history",
+     120.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Eight years of prices.",
+     123.4,
+     16.8
+    ],
+    [
+     "2. Real costs",
+     88.4,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Fees and a worse price than wanted are in.",
+     254.1,
+     16.8
+    ],
+    [
+     "3. Enough trades",
+     116.6,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "140 trades.",
+     67.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 56,
+   "title": "Calm Ether",
+   "part": 2,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "056-calm-ether-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "3. Enough trades",
+     116.6,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "140 trades.",
+     67.0,
+     16.8
+    ],
+    [
+     "4. Better than holding",
+     149.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Half of the falls of simply holding.",
+     198.1,
+     16.8
+    ],
+    [
+     "5. Other numbers",
+     119.2,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "It holds up with slightly other numbers too.",
+     252.6,
+     16.8
+    ],
+    [
+     "6. Bad years",
+     84.6,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "7. The hidden last fifth",
+     153.5,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "8. Luck",
+     49.9,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "9. Its fall",
+     59.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "10. Small money",
+     114.7,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "11. Next to what runs",
+     148.2,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "11 passed.",
+     64.4,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 57,
+   "title": "Calm Ether",
+   "part": 3,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "057-calm-ether-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "11. Next to what runs",
+     148.2,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "11 passed.",
+     64.4,
+     16.8
+    ],
+    [
+     "When it earned",
+     104.0,
+     19.8
+    ],
+    [
+     "by year, by phase, by weekday",
+     179.0,
+     16.8
+    ],
+    [
+     "Its numbers moved",
+     132.2,
+     19.8
+    ],
+    [
+     "how it did with each a little lower or higher",
+     251.0,
+     16.8
+    ],
+    [
+     "Who loses here?",
+     272.0,
+     22.1
+    ],
+    [
+     "People who sell a quiet coin because nothing happens. Every gain is paid by somebody. This is a guess, no test.",
+     272.0,
+     60.2
+    ],
+    [
+     "Its last practice trades",
+     272.0,
+     22.1
+    ],
+    [
+     "ETH long",
+     61.7,
+     19.8
+    ],
+    [
+     "+0.8%",
+     41.9,
+     19.8
+    ],
+    [
+     "since 26 Dec",
+     77.7,
+     16.8
+    ],
+    [
+     "ETH long",
+     61.7,
+     19.8
+    ],
+    [
+     "+3.1%",
+     41.9,
+     19.8
+    ],
+    [
+     "12 Dec to 19 Dec, exit rule",
+     157.3,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 58,
+   "title": "When it earned",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60",
+    "When it earned | by year, by phase, by weekday"
+   ],
+   "file": "058-when-it-earned.png",
+   "problems": [],
+   "texts": [
+    [
+     "Calm Ether",
+     272.0,
+     22.1
+    ],
+    [
+     "71% of all one-year stretches in the tested time ended with a gain (one begins on each day, so they overlap). This only shows where its past gain came from.",
+     272.0,
+     100.6
+    ],
+    [
+     "By year",
+     272.0,
+     22.1
+    ],
+    [
+     "2019",
+     229.3,
+     19.8
+    ],
+    [
+     "22%",
+     30.5,
+     19.8
+    ],
+    [
+     "2020",
+     229.3,
+     19.8
+    ],
+    [
+     "48%",
+     30.5,
+     19.8
+    ],
+    [
+     "2021",
+     229.3,
+     19.8
+    ],
+    [
+     "31%",
+     30.5,
+     19.8
+    ],
+    [
+     "2022",
+     230.5,
+     19.8
+    ],
+    [
+     "−6%",
+     29.3,
+     19.8
+    ],
+    [
+     "2023",
+     229.3,
+     19.8
+    ],
+    [
+     "14%",
+     30.5,
+     19.8
+    ],
+    [
+     "2024",
+     229.3,
+     19.8
+    ],
+    [
+     "19%",
+     30.5,
+     19.8
+    ],
+    [
+     "2025",
+     230.5,
+     19.8
+    ],
+    [
+     "−2%",
+     29.3,
+     19.8
+    ],
+    [
+     "5 of 7 years earned; the best was 2020.",
+     235.0,
+     16.8
+    ],
+    [
+     "By market phase",
+     272.0,
+     22.1
+    ],
+    [
+     "rising",
+     229.3,
+     19.8
+    ],
+    [
+     "88%",
+     30.5,
+     19.8
+    ],
+    [
+     "falling",
+     238.5,
+     19.8
+    ],
+    [
+     "9%",
+     21.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 59,
+   "title": "When it earned",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60",
+    "When it earned | by year, by phase, by weekday"
+   ],
+   "file": "059-when-it-earned-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "By year",
+     272.0,
+     22.1
+    ],
+    [
+     "2019",
+     229.3,
+     19.8
+    ],
+    [
+     "22%",
+     30.5,
+     19.8
+    ],
+    [
+     "2020",
+     229.3,
+     19.8
+    ],
+    [
+     "48%",
+     30.5,
+     19.8
+    ],
+    [
+     "2021",
+     229.3,
+     19.8
+    ],
+    [
+     "31%",
+     30.5,
+     19.8
+    ],
+    [
+     "2022",
+     230.5,
+     19.8
+    ],
+    [
+     "−6%",
+     29.3,
+     19.8
+    ],
+    [
+     "2023",
+     229.3,
+     19.8
+    ],
+    [
+     "14%",
+     30.5,
+     19.8
+    ],
+    [
+     "2024",
+     229.3,
+     19.8
+    ],
+    [
+     "19%",
+     30.5,
+     19.8
+    ],
+    [
+     "2025",
+     230.5,
+     19.8
+    ],
+    [
+     "−2%",
+     29.3,
+     19.8
+    ],
+    [
+     "5 of 7 years earned; the best was 2020.",
+     235.0,
+     16.8
+    ],
+    [
+     "By market phase",
+     272.0,
+     22.1
+    ],
+    [
+     "rising",
+     229.3,
+     19.8
+    ],
+    [
+     "88%",
+     30.5,
+     19.8
+    ],
+    [
+     "falling",
+     238.5,
+     19.8
+    ],
+    [
+     "9%",
+     21.3,
+     19.8
+    ],
+    [
+     "sideways",
+     229.3,
+     19.8
+    ],
+    [
+     "29%",
+     30.5,
+     19.8
+    ],
+    [
+     "It earned most while what it trades was rising.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 60,
+   "title": "Its numbers moved",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Calm Ether | +2.1% | Strategy J · in practice, day 34 of 60",
+    "Its numbers moved | how it did with each a little lower or higher"
+   ],
+   "file": "060-its-numbers-moved.png",
+   "problems": [],
+   "texts": [
+    [
+     "Sharpe with each number moved a fifth",
+     272.0,
+     46.1
+    ],
+    [
+     "As it is",
+     229.3,
+     19.8
+    ],
+    [
+     "1.02",
+     30.5,
+     19.8
+    ],
+    [
+     "average: 100 → 80",
+     229.3,
+     19.8
+    ],
+    [
+     "0.94",
+     30.5,
+     19.8
+    ],
+    [
+     "average: 100 → 120",
+     229.3,
+     19.8
+    ],
+    [
+     "0.98",
+     30.5,
+     19.8
+    ],
+    [
+     "quiet: 7 → 6",
+     229.3,
+     19.8
+    ],
+    [
+     "0.90",
+     30.5,
+     19.8
+    ],
+    [
+     "quiet: 7 → 8",
+     229.3,
+     19.8
+    ],
+    [
+     "1.05",
+     30.5,
+     19.8
+    ],
+    [
+     "stop: 9 → 7.2",
+     229.3,
+     19.8
+    ],
+    [
+     "0.88",
+     30.5,
+     19.8
+    ],
+    [
+     "stop: 9 → 10.8",
+     229.3,
+     19.8
+    ],
+    [
+     "1.00",
+     30.5,
+     19.8
+    ],
+    [
+     "A flat row of bars means it does not hang on one lucky number; a single tall bar means luck.",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 61,
+   "title": "Monday dip",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Monday dip | did not pass"
+   ],
+   "file": "061-monday-dip.png",
+   "problems": [],
+   "texts": [
+    [
+     "It did not pass",
+     272.0,
+     22.1
+    ],
+    [
+     "Its gain was smaller than its costs.",
+     232.4,
+     19.8
+    ],
+    [
+     "A rule was missing or misread",
+     206.5,
+     19.8
+    ],
+    [
+     "Its rules",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin",
+     47.6,
+     19.8
+    ],
+    [
+     "Buy each Monday after a red Sunday",
+     249.1,
+     19.8
+    ],
+    [
+     "Sell on Wednesday",
+     129.5,
+     19.8
+    ],
+    [
+     "The eleven tests",
+     272.0,
+     22.1
+    ],
+    [
+     "1. Enough history",
+     120.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Eight years of prices.",
+     123.4,
+     16.8
+    ],
+    [
+     "2. Real costs",
+     88.4,
+     19.8
+    ],
+    [
+     "failed",
+     39.2,
+     19.8
+    ],
+    [
+     "After fees nothing was left.",
+     160.8,
+     16.8
+    ],
+    [
+     "1 passed. 9 did not run: it had failed already.",
+     261.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 62,
+   "title": "Research room",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Research room | 0.41 of 3 USD this month"
+   ],
+   "file": "062-research-room.png",
+   "problems": [],
+   "texts": [
+    [
+     "This is a talk of its own: your words go to another AI, which knows the market’s past and nothing about your account. The chat is under Agent.",
+     272.0,
+     80.4
+    ],
+    [
+     "Ask",
+     27.0,
+     19.8
+    ],
+    [
+     "What it may cost",
+     116.2,
+     19.8
+    ],
+    [
+     "Connect TradingView",
+     147.0,
+     19.8
+    ],
+    [
+     "Ask in your own words",
+     272.0,
+     22.1
+    ],
+    [
+     "Ask in your own words: “which coins move least with Bitcoin?”, “find me a rule that buys after sharp falls”, “does buying before a Fed decision pay?”. An AI looks it up in Binance’s prices and answers in plain words. It can propose ONE rule; with your tap it goes to the lab, where it is tested like every idea. The room only reads: it cannot trade, change a setting or see your account, and the agent does not read it. There is no news in it. Your questions, the conversation and the list of what the lab has tested go to DeepSeek, which writes the answers; never your money, positions or keys.",
+     272.0,
+     120.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "What it costs",
+     272.0,
+     22.1
+    ],
+    [
+     "This month",
+     76.6,
+     19.8
+    ],
+    [
+     "from your DeepSeek balance, apart from the agent",
+     272.0,
+     35.0
+    ],
+    [
+     "0.41 USD used",
+     88.0,
+     16.8
+    ],
+    [
+     "2.59 left",
+     48.8,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 63,
+   "title": "Research room",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Research room | 0.41 of 3 USD this month",
+    "Read all"
+   ],
+   "file": "063-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "This is a talk of its own: your words go to another AI, which knows the market’s past and nothing about your account. The chat is under Agent.",
+     272.0,
+     80.4
+    ],
+    [
+     "Ask",
+     27.0,
+     19.8
+    ],
+    [
+     "What it may cost",
+     116.2,
+     19.8
+    ],
+    [
+     "Connect TradingView",
+     147.0,
+     19.8
+    ],
+    [
+     "Ask in your own words",
+     272.0,
+     22.1
+    ],
+    [
+     "Ask in your own words: “which coins move least with Bitcoin?”, “find me a rule that buys after sharp falls”, “does buying before a Fed decision pay?”. An AI looks it up in Binance’s prices and answers in plain words. It can propose ONE rule; with your tap it goes to the lab, where it is tested like every idea. The room only reads: it cannot trade, change a setting or see your account, and the agent does not read it. There is no news in it. Your questions, the conversation and the list of what the lab has tested go to DeepSeek, which writes the answers; never your money, positions or keys.",
+     272.0,
+     322.7
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 64,
+   "title": "Ideas from outside",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule"
+   ],
+   "file": "064-ideas-from-outside.png",
+   "problems": [],
+   "texts": [
+    [
+     "Four steps",
+     272.0,
+     22.1
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Look for ideas in your own AI app, for example with TradingView’s official connector.",
+     272.0,
+     60.2
+    ],
+    [
+     "2",
+     9.1,
+     19.8
+    ],
+    [
+     "Copy the text below into that app. It makes it answer with ONE rule in plain words.",
+     272.0,
+     60.2
+    ],
+    [
+     "3",
+     9.1,
+     19.8
+    ],
+    [
+     "Read the rule. If you like it, send it here: Give it an idea. Axiom says what it understood; after your Go the eleven tests run on Binance’s own prices, and what survives goes in practice.",
+     272.0,
+     100.6
+    ],
+    [
+     "4",
+     9.1,
+     19.8
+    ],
+    [
+     "It trades only if you approve it: one card shows what it did in practice so far, how much money, and the most it can lose. It comes by itself after the practice time, and you can open it earlier. Nothing happens without your yes. (Only if you switch on “agent may use tested lab strategies”, the agent decides instead, without a card.)",
+     272.0,
+     181.3
+    ],
+    [
+     "Send the text to my chat",
+     170.7,
+     19.8
+    ],
+    [
+     "Give the lab an idea",
+     135.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 65,
+   "title": "Ideas from outside",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule"
+   ],
+   "file": "065-ideas-from-outside-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Send the text to my chat",
+     170.7,
+     19.8
+    ],
+    [
+     "Give the lab an idea",
+     135.6,
+     19.8
+    ],
+    [
+     "The text for your AI app",
+     272.0,
+     22.1
+    ],
+    [
+     "Give me exactly ONE trading rule in plain words that a program can test. Write it as six short lines:\nCoins: (names like BTC and ETH, or \"the 20 largest\")\nMarket: spot, or futures if it also sells short\nBar: 15m, 1h, 4h, 12h or 1d (for \"the largest\" coins 4h or longer)\nBuy when: (only prices, volume, averages, RSI, MACD, Bollinger, ATR, highs and lows of closed bars, with the numbers)\nSell when: (the same way)\nStop: (percent or ATR from the entry, or \"none\")\nUse at most 4 numbers you chose yourself. No news, no order book, no grid, no doubling after a loss. Do not write any price data, any performance numbers, any backtest result or any advice. After the six lines add one line: \"Where the numbers come from:\" my own idea, an article, or an optimisation.",
+     272.0,
+     121.1
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Why this way",
+     272.0,
+     22.1
+    ],
+    [
+     "The lab takes no data from TradingView: its terms forbid automated trading and algorithmic decisions with that data. What you send here is only a rule in your words. The research room can read there for you, if you connect your own account: Research room → TradingView.",
+     272.0,
+     141.0
+    ]
+   ]
+  },
+  {
+   "n": 66,
+   "title": "Ideas from outside",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule",
+    "Read all"
+   ],
+   "file": "066-ideas-from-outside-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "Send the text to my chat",
+     170.7,
+     19.8
+    ],
+    [
+     "Give the lab an idea",
+     135.6,
+     19.8
+    ],
+    [
+     "The text for your AI app",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 67,
+   "title": "Ideas from outside",
+   "part": 2,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule"
+   ],
+   "file": "067-ideas-from-outside-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Why this way",
+     272.0,
+     22.1
+    ],
+    [
+     "The lab takes no data from TradingView: its terms forbid automated trading and algorithmic decisions with that data. What you send here is only a rule in your words. The research room can read there for you, if you connect your own account: Research room → TradingView.",
+     272.0,
+     141.0
+    ]
+   ]
+  },
+  {
+   "n": 68,
+   "title": "Ideas from outside",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule",
+    "Show less"
+   ],
+   "file": "068-show-less.png",
+   "problems": [],
+   "texts": [
+    [
+     "Send the text to my chat",
+     170.7,
+     19.8
+    ],
+    [
+     "Give the lab an idea",
+     135.6,
+     19.8
+    ],
+    [
+     "The text for your AI app",
+     272.0,
+     22.1
+    ],
+    [
+     "Give me exactly ONE trading rule in plain words that a program can test. Write it as six short lines:\nCoins: (names like BTC and ETH, or \"the 20 largest\")\nMarket: spot, or futures if it also sells short\nBar: 15m, 1h, 4h, 12h or 1d (for \"the largest\" coins 4h or longer)\nBuy when: (only prices, volume, averages, RSI, MACD, Bollinger, ATR, highs and lows of closed bars, with the numbers)\nSell when: (the same way)\nStop: (percent or ATR from the entry, or \"none\")\nUse at most 4 numbers you chose yourself. No news, no order book, no grid, no doubling after a loss. Do not write any price data, any performance numbers, any backtest result or any advice. After the six lines add one line: \"Where the numbers come from:\" my own idea, an article, or an optimisation.",
+     272.0,
+     121.1
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Why this way",
+     272.0,
+     22.1
+    ],
+    [
+     "The lab takes no data from TradingView: its terms forbid automated trading and algorithmic decisions with that data. What you send here is only a rule in your words. The research room can read there for you, if you connect your own account: Research room → TradingView.",
+     272.0,
+     141.0
+    ]
+   ]
+  },
+  {
+   "n": 69,
+   "title": "After 30, 60 and 90 days",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "After 30, 60 and 90 days | what was to be expected, and what happened"
+   ],
+   "file": "069-after-30-60-and-90-days.png",
+   "problems": [],
+   "texts": [
+    [
+     "Double Seven",
+     239.2,
+     22.1
+    ],
+    [
+     "+1.4% after 47 days",
+     133.7,
+     19.8
+    ],
+    [
+     "A bad stretch",
+     218.3,
+     19.8
+    ],
+    [
+     "−1.2%",
+     41.5,
+     19.8
+    ],
+    [
+     "The middle",
+     217.9,
+     19.8
+    ],
+    [
+     "+1.3%",
+     41.9,
+     19.8
+    ],
+    [
+     "A good stretch",
+     217.9,
+     19.8
+    ],
+    [
+     "+4.2%",
+     41.9,
+     19.8
+    ],
+    [
+     "What happened",
+     217.9,
+     19.8
+    ],
+    [
+     "+1.4%",
+     41.9,
+     19.8
+    ],
+    [
+     "That is inside what was to be expected. Axiom writes to you after 60 days.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 70,
+   "title": "After 30, 60 and 90 days",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Strategy lab",
+    "After 30, 60 and 90 days | what was to be expected, and what happened",
+    "What this shows"
+   ],
+   "file": "070-after-30-60-and-90-days-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Double Seven",
+     239.2,
+     22.1
+    ],
+    [
+     "+1.4% after 47 days",
+     133.7,
+     19.8
+    ],
+    [
+     "A bad stretch",
+     218.3,
+     19.8
+    ],
+    [
+     "−1.2%",
+     41.5,
+     19.8
+    ],
+    [
+     "The middle",
+     217.9,
+     19.8
+    ],
+    [
+     "+1.3%",
+     41.9,
+     19.8
+    ],
+    [
+     "A good stretch",
+     217.9,
+     19.8
+    ],
+    [
+     "+4.2%",
+     41.9,
+     19.8
+    ],
+    [
+     "What happened",
+     217.9,
+     19.8
+    ],
+    [
+     "+1.4%",
+     41.9,
+     19.8
+    ],
+    [
+     "What was to be expected comes from its own tested past: nine of ten stretches as long as this one ended between the two outer numbers. The past flatters.",
+     247.6,
+     100.6
+    ],
+    [
+     "That is inside what was to be expected. Axiom writes to you after 60 days.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 71,
+   "title": "Strategy lab",
+   "part": 2,
+   "path": [
+    "Menu",
+    "Strategy lab"
+   ],
+   "file": "071-strategy-lab-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bitcoin breaks out of its 40 days",
+     222.5,
+     19.8
+    ],
+    [
+     "waits for your Go",
+     101.3,
+     16.8
+    ],
+    [
+     "“Asks you”: it waits for your word.",
+     198.9,
+     16.8
+    ],
+    [
+     "At work and in practice",
+     272.0,
+     22.1
+    ],
+    [
+     "40-day breakout",
+     115.4,
+     19.8
+    ],
+    [
+     "understood, not tested yet",
+     155.8,
+     16.8
+    ],
+    [
+     "Calm Ether",
+     77.0,
+     19.8
+    ],
+    [
+     "+2.1%",
+     41.9,
+     19.8
+    ],
+    [
+     "Strategy J · in practice, day 34 of 60",
+     213.0,
+     16.8
+    ],
+    [
+     "What the tests refused, and what ended",
+     272.0,
+     46.1
+    ],
+    [
+     "Monday dip",
+     81.1,
+     19.8
+    ],
+    [
+     "did not pass",
+     72.8,
+     16.8
+    ],
+    [
+     "Research room",
+     104.4,
+     19.8
+    ],
+    [
+     "0.41 of 3 USD this month",
+     148.6,
+     16.8
+    ],
+    [
+     "Ideas from outside",
+     129.1,
+     19.8
+    ],
+    [
+     "a text for your own AI app, so that it answers with one rule",
+     251.8,
+     35.0
+    ],
+    [
+     "After 30, 60 and 90 days",
+     169.1,
+     19.8
+    ],
+    [
+     "what was to be expected, and what happened",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 72,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools"
+   ],
+   "file": "072-autopilot-s-tools.png",
+   "problems": [],
+   "texts": [
+    [
+     "How it stands",
+     94.9,
+     19.8
+    ],
+    [
+     "How Autopilot splits the money, what it holds on each coin, and what to expect of it.",
+     251.8,
+     53.3
+    ],
+    [
+     "The carry",
+     64.4,
+     19.8
+    ],
+    [
+     "The carry owns a coin and has sold the same amount on futures, for the fee that is paid there.",
+     251.8,
+     53.3
+    ],
+    [
+     "The team: Core and the tested strategies",
+     251.8,
+     43.8
+    ],
+    [
+     "Core and the strategies A to D share Autopilot’s money.",
+     251.8,
+     35.0
+    ],
+    [
+     "Coins you trade yourself",
+     169.1,
+     19.8
+    ],
+    [
+     "Your own futures trades.",
+     145.5,
+     16.8
+    ],
+    [
+     "Give Autopilot another coin",
+     188.2,
+     19.8
+    ],
+    [
+     "Autopilot trades one coin more, with its own risk reading.",
+     251.8,
+     35.0
+    ],
+    [
+     "Take a coin away from Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "A coin leaves Autopilot.",
+     138.3,
+     16.8
+    ],
+    [
+     "The plan: which coins, how much of each",
+     251.8,
+     43.8
+    ],
+    [
+     "Which coins Autopilot should trade, and how much of each: it ranks them by how much was traded in 30 days.",
+     251.8,
+     53.3
+    ],
+    [
+     "Look for better coins now",
+     176.4,
+     19.8
+    ],
+    [
+     "Ranks the coins anew by how much was traded in 30 days.",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 73,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "How it stands | How Autopilot splits the money, what it holds on each coin, and what to expect of it."
+   ],
+   "file": "073-how-it-stands.png",
+   "problems": [],
+   "texts": [
+    [
+     "100% of the futures money · open now +124.14",
+     279.6,
+     16.8
+    ],
+    [
+     "5,312.40",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working",
+     50.7,
+     16.8
+    ],
+    [
+     "What it wants now",
+     239.2,
+     22.1
+    ],
+    [
+     "2 of 3 coins wanted",
+     133.3,
+     19.8
+    ],
+    [
+     "BTC",
+     167.6,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ],
+    [
+     "SOL",
+     171.4,
+     19.8
+    ],
+    [
+     "full size long",
+     88.4,
+     19.8
+    ],
+    [
+     "XRP",
+     206.5,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "Right of the line it wants to own the coin, left of it to bet on a fall. Without a bar it stays out.",
+     272.0,
+     35.0
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ],
+    [
+     "Change its share",
+     115.8,
+     19.8
+    ],
+    [
+     "Look for better coins",
+     144.0,
+     19.8
+    ],
+    [
+     "Check-up",
+     68.2,
+     19.8
+    ],
+    [
+     "Its coins, and why",
+     239.2,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 74,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "How it stands | How Autopilot splits the money, what it holds on each coin, and what to expect of it.",
+    "What this shows"
+   ],
+   "file": "074-how-it-stands-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "100% of the futures money · open now +124.14",
+     279.6,
+     16.8
+    ],
+    [
+     "5,312.40",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working",
+     50.7,
+     16.8
+    ],
+    [
+     "What it wants now",
+     239.2,
+     22.1
+    ],
+    [
+     "2 of 3 coins wanted",
+     133.3,
+     19.8
+    ],
+    [
+     "BTC",
+     167.6,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ],
+    [
+     "SOL",
+     171.4,
+     19.8
+    ],
+    [
+     "full size long",
+     88.4,
+     19.8
+    ],
+    [
+     "XRP",
+     206.5,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "100% is the full size this coin may have in Autopilot, not your whole account.",
+     247.6,
+     60.2
+    ],
+    [
+     "Right of the line it wants to own the coin, left of it to bet on a fall. Without a bar it stays out.",
+     272.0,
+     35.0
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ],
+    [
+     "Change its share",
+     115.8,
+     19.8
+    ],
+    [
+     "Look for better coins",
+     144.0,
+     19.8
+    ],
+    [
+     "Check-up",
+     68.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 75,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "How it stands | How Autopilot splits the money, what it holds on each coin, and what to expect of it.",
+    "What this shows"
+   ],
+   "file": "075-how-it-stands-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "100% of the futures money · open now +124.14",
+     279.6,
+     16.8
+    ],
+    [
+     "5,312.40",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working",
+     50.7,
+     16.8
+    ],
+    [
+     "What it wants now",
+     239.2,
+     22.1
+    ],
+    [
+     "2 of 3 coins wanted",
+     133.3,
+     19.8
+    ],
+    [
+     "BTC",
+     167.6,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ],
+    [
+     "SOL",
+     171.4,
+     19.8
+    ],
+    [
+     "full size long",
+     88.4,
+     19.8
+    ],
+    [
+     "XRP",
+     206.5,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "Right of the line it wants to own the coin, left of it to bet on a fall. Without a bar it stays out.",
+     272.0,
+     35.0
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ],
+    [
+     "Change its share",
+     115.8,
+     19.8
+    ],
+    [
+     "Look for better coins",
+     144.0,
+     19.8
+    ],
+    [
+     "Check-up",
+     68.2,
+     19.8
+    ],
+    [
+     "Its coins, and why",
+     239.2,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 76,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "The carry | The carry owns a coin and has sold the same amount on futures, for the fee that is paid there."
+   ],
+   "file": "076-the-carry.png",
+   "problems": [],
+   "texts": [
+    [
+     "What ETH pays in a year, from its last 7 days",
+     262.5,
+     16.8
+    ],
+    [
+     "−0.05",
+     101.7,
+     52.2
+    ],
+    [
+     "%",
+     12.2,
+     19.8
+    ],
+    [
+     "Waiting",
+     46.5,
+     16.8
+    ],
+    [
+     "It waits",
+     272.0,
+     22.1
+    ],
+    [
+     "It owns nothing now. It goes in when the fee of the last 7 days was positive together, and looks every hour.",
+     272.0,
+     60.2
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Another coin",
+     88.4,
+     19.8
+    ],
+    [
+     "How much",
+     73.5,
+     19.8
+    ],
+    [
+     "The fee for ETH, day by day",
+     239.2,
+     22.1
+    ],
+    [
+     "−0.001% in 7 days, about −0.05% a year",
+     265.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 77,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "The carry | The carry owns a coin and has sold the same amount on futures, for the fee that is paid there.",
+    "What this shows"
+   ],
+   "file": "077-the-carry-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "What ETH pays in a year, from its last 7 days",
+     262.5,
+     16.8
+    ],
+    [
+     "−0.05",
+     101.7,
+     52.2
+    ],
+    [
+     "%",
+     12.2,
+     19.8
+    ],
+    [
+     "Waiting",
+     46.5,
+     16.8
+    ],
+    [
+     "It waits",
+     272.0,
+     22.1
+    ],
+    [
+     "It owns nothing now. It goes in when the fee of the last 7 days was positive together, and looks every hour.",
+     272.0,
+     60.2
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Another coin",
+     88.4,
+     19.8
+    ],
+    [
+     "How much",
+     73.5,
+     19.8
+    ],
+    [
+     "The fee for ETH, day by day",
+     239.2,
+     22.1
+    ],
+    [
+     "−0.001% in 7 days, about −0.05% a year",
+     265.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 78,
+   "title": "Team",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "The team: Core and the tested strategies | Core and the strategies A to D share Autopilot’s money."
+   ],
+   "file": "078-the-team-core-and-the-tested-strategies.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot works alone",
+     272.0,
+     22.1
+    ],
+    [
+     "Strategies that were tested can join it with a share of its money. Each keeps its own books, and Axiom sends one order for all of them together.",
+     272.0,
+     80.4
+    ],
+    [
+     "How Autopilot works",
+     144.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     251.8,
+     53.3
+    ],
+    [
+     "Change the team",
+     119.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 79,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "The team: Core and the tested strategies | Core and the strategies A to D share Autopilot’s money.",
+    "How Autopilot works | Follows the trend, but buys only while cheap and bets on a fall only while expensive"
+   ],
+   "file": "079-how-autopilot-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive.",
+     272.0,
+     60.2
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Large moves go on longer than most people expect. Autopilot pays for many small wrong starts to be there in the few long moves. A risk score holds it back on the wrong side.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long trends, up or down. It loses little in a crash, because it is usually out before the worst.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Months without direction: every wrong start costs. A crash that begins from a low price earns it nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order and funding on what it holds. With little money it misses some of its own signals, because the exchange has a smallest order.",
+     272.0,
+     80.4
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well over many years of the past, but most of that came in a few long moves, and the last years brought little.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 80,
+   "title": "Your own trades",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Autopilot’s tools",
+    "Coins you trade yourself | Your own futures trades."
+   ],
+   "file": "080-coins-you-trade-yourself.png",
+   "problems": [],
+   "texts": [
+    [
+     "Nothing is left to you now",
+     272.0,
+     22.1
+    ],
+    [
+     "Axiom sees your own futures trades and does not pause over them. After your trade on a coin of Autopilot it stands still on that one coin until you give it back; while a strategy runs there, your part is kept apart instead.",
+     272.0,
+     120.8
+    ],
+    [
+     "Leave a coin to me",
+     128.8,
+     19.8
+    ],
+    [
+     "Your last trades that it saw",
+     272.0,
+     22.1
+    ],
+    [
+     "AVAX",
+     37.3,
+     19.8
+    ],
+    [
+     "sold 12.5 AVAX",
+     104.4,
+     19.8
+    ],
+    [
+     "1 Jan, 08:22",
+     73.9,
+     16.8
+    ],
+    [
+     "AVAX",
+     37.3,
+     19.8
+    ],
+    [
+     "bought 12.5 AVAX",
+     124.2,
+     19.8
+    ],
+    [
+     "31 Dec, 11:22",
+     83.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 81,
+   "title": "Autopilot",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Autopilot’s tools"
+   ],
+   "file": "081-autopilot-s-tools-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The plan: which coins, how much of each",
+     251.8,
+     43.8
+    ],
+    [
+     "Which coins Autopilot should trade, and how much of each: it ranks them by how much was traded in 30 days.",
+     251.8,
+     53.3
+    ],
+    [
+     "Look for better coins now",
+     176.4,
+     19.8
+    ],
+    [
+     "Ranks the coins anew by how much was traded in 30 days.",
+     251.8,
+     35.0
+    ],
+    [
+     "Check-up: does it still do what it did?",
+     251.8,
+     43.8
+    ],
+    [
+     "Plays the last months through once more and compares them with what really happened.",
+     251.8,
+     53.3
+    ],
+    [
+     "What to expect in good and bad years",
+     251.8,
+     43.8
+    ],
+    [
+     "What to expect: good, normal and bad weeks and years for your settings, worked out from the past (a few minutes; the result arrives as a message).",
+     251.8,
+     71.6
+    ],
+    [
+     "Is each strategy still within its past?",
+     248.8,
+     19.8
+    ],
+    [
+     "Compares each strategy, and each practice record, with its own past: is its fall deeper, or its result weaker, than it ever was in the tests?",
+     251.8,
+     71.6
+    ],
+    [
+     "The practice records",
+     141.0,
+     19.8
+    ],
+    [
+     "The strategies A to H followed on live prices with fixed rules and without money: what came of each, against simply holding.",
+     251.8,
+     71.6
+    ]
+   ]
+  },
+  {
+   "n": 82,
+   "title": "Axiom and its server",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Server and backups"
+   ],
+   "file": "082-server-and-backups.png",
+   "problems": [],
+   "texts": [
+    [
+     "Status",
+     46.1,
+     19.8
+    ],
+    [
+     "Whether Axiom trades, its balance, and what Autopilot holds and wants on each coin.",
+     251.8,
+     53.3
+    ],
+    [
+     "The day in short",
+     109.7,
+     19.8
+    ],
+    [
+     "The day in one message: result, trades, bots, safety.",
+     251.8,
+     35.0
+    ],
+    [
+     "Today’s small messages",
+     168.0,
+     19.8
+    ],
+    [
+     "The small messages collected so far today.",
+     251.8,
+     35.0
+    ],
+    [
+     "Which version runs",
+     131.4,
+     19.8
+    ],
+    [
+     "Which version runs, which one ran before, and whether there is a newer one.",
+     251.8,
+     35.0
+    ],
+    [
+     "Look for an update",
+     130.7,
+     19.8
+    ],
+    [
+     "Looks for a newer version of Axiom.",
+     209.9,
+     16.8
+    ],
+    [
+     "Go back to an earlier version",
+     197.3,
+     19.8
+    ],
+    [
+     "Back to an older version of Axiom.",
+     201.9,
+     16.8
+    ],
+    [
+     "Make a backup now",
+     138.7,
+     19.8
+    ],
+    [
+     "Makes a copy of Axiom’s records and settings now, on the server and in your Telegram chat.",
+     251.8,
+     53.3
+    ],
+    [
+     "Put a backup back",
+     129.9,
+     19.8
+    ],
+    [
+     "Puts one of the daily copies back, for records that are lost or broken.",
+     251.8,
+     35.0
+    ],
+    [
+     "Restart Axiom",
+     98.7,
+     19.8
+    ],
+    [
+     "Axiom starts anew and is back in about a minute.",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 83,
+   "title": "Go back to an earlier version",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Server and backups",
+    "Go back to an earlier version | Back to an older version of Axiom."
+   ],
+   "file": "083-go-back-to-an-earlier-version.png",
+   "problems": [],
+   "texts": [
+    [
+     "Back to an older version of Axiom. Settings, records and keys stay.",
+     272.0,
+     40.0
+    ],
+    [
+     "Choose a version",
+     118.5,
+     19.8
+    ],
+    [
+     "Which ones are there?",
+     153.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 84,
+   "title": "Axiom and its server",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Server and backups"
+   ],
+   "file": "084-server-and-backups-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The whole server starts anew; Axiom is back in about 2 minutes.",
+     251.8,
+     35.0
+    ],
+    [
+     "How the server is",
+     119.2,
+     19.8
+    ],
+    [
+     "The server in one card: its clock, disk, memory, the link and the last security updates.",
+     251.8,
+     53.3
+    ],
+    [
+     "Room on the disk",
+     120.8,
+     19.8
+    ],
+    [
+     "How full the disk is, what uses it, and what Axiom does not need any more.",
+     251.8,
+     35.0
+    ],
+    [
+     "The last lines of the log",
+     160.4,
+     19.8
+    ],
+    [
+     "What Axiom wrote down last.",
+     172.6,
+     16.8
+    ],
+    [
+     "What was changed in the settings",
+     233.5,
+     19.8
+    ],
+    [
+     "What was changed in the settings: when, by whom, and from what to what.",
+     251.8,
+     35.0
+    ],
+    [
+     "Your keys: which there are and how old",
+     251.8,
+     43.8
+    ],
+    [
+     "Every key: whether it is there, how old it is and when it ends.",
+     251.8,
+     35.0
+    ],
+    [
+     "Papers for a paid helper",
+     164.6,
+     19.8
+    ],
+    [
+     "Papers for somebody you pay to look after Axiom.",
+     251.8,
+     35.0
+    ],
+    [
+     "The phones with this app",
+     172.6,
+     19.8
+    ],
+    [
+     "The phones that have this app.",
+     181.3,
+     16.8
+    ],
+    [
+     "Count the loss limits anew from now",
+     251.8,
+     19.8
+    ],
+    [
+     "The loss limits count from today’s balance on.",
+     251.8,
+     35.0
+    ],
+    [
+     "The whole guide, in the chat",
+     192.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 85,
+   "title": "Your keys: which there are and how old",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Server and backups",
+    "Your keys: which there are and how old | Every key: whether it is there, how old it is and when it ends."
+   ],
+   "file": "085-your-keys-which-there-are-and-how-old.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every key: whether it is there, how old it is and when it ends. Never the key itself. New ones are typed on the locked page.",
+     272.0,
+     80.4
+    ],
+    [
+     "Open the locked page",
+     151.6,
+     19.8
+    ],
+    [
+     "Send me the list",
+     112.4,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 86,
+   "title": "Axiom and its server",
+   "part": 2,
+   "path": [
+    "Menu",
+    "Server and backups"
+   ],
+   "file": "086-server-and-backups-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "What Axiom wrote down last.",
+     172.6,
+     16.8
+    ],
+    [
+     "What was changed in the settings",
+     233.5,
+     19.8
+    ],
+    [
+     "What was changed in the settings: when, by whom, and from what to what.",
+     251.8,
+     35.0
+    ],
+    [
+     "Your keys: which there are and how old",
+     251.8,
+     43.8
+    ],
+    [
+     "Every key: whether it is there, how old it is and when it ends.",
+     251.8,
+     35.0
+    ],
+    [
+     "Papers for a paid helper",
+     164.6,
+     19.8
+    ],
+    [
+     "Papers for somebody you pay to look after Axiom.",
+     251.8,
+     35.0
+    ],
+    [
+     "The phones with this app",
+     172.6,
+     19.8
+    ],
+    [
+     "The phones that have this app.",
+     181.3,
+     16.8
+    ],
+    [
+     "Count the loss limits anew from now",
+     251.8,
+     19.8
+    ],
+    [
+     "The loss limits count from today’s balance on.",
+     251.8,
+     35.0
+    ],
+    [
+     "The whole guide, in the chat",
+     192.0,
+     19.8
+    ],
+    [
+     "The whole guide, sent in parts to your Telegram chat.",
+     251.8,
+     35.0
+    ],
+    [
+     "Help in short",
+     88.0,
+     19.8
+    ],
+    [
+     "The short help of the chat: what there is and where.",
+     251.8,
+     35.0
+    ],
+    [
+     "Tests with real orders",
+     147.4,
+     19.8
+    ],
+    [
+     "A tool for whoever repairs Axiom: it tests with real orders and is started on the server by hand.",
+     251.8,
+     53.3
+    ]
+   ]
+  }
+ ],
+ "not reached": [
+  [
+   "Menu",
+   "Strategy lab",
+   "Research room | 0.41 of 3 USD this month",
+   "Read all",
+   "(the rest of this page)"
+  ]
+ ],
+ "from the start again": 9,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 3,
+ "Android fell": "",
+ "mode": "walk",
+ "name": "closed-17-3",
+ "android": "17",
+ "screen": "904x2316 at 420",
+ "minutes": 23,
+ "red": []
+}

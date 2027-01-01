@@ -1,0 +1,239 @@
+== 20:31:59 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:32:00 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:31 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:32:36 Android 16
+== 20:33:32 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 108 ms
+== 20:33:32 no network
+device
+== 20:33:36 drive.py walk closed-dark-3 --size closed --look dark --minutes 60 --part 3/6 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Settings 
+   4     This phone 
+   5       Connect your own Axiom 
+   6         Connect your own Axiom Paste the code 
+   7         Look around with made-up numbers 
+   8           Working on 6 markets. Pause, resume or close   ! 1
+   9             the sheet 
+  10           What are these lines? 
+  11             What are these lines? 13 USDT behind just holding Bitcoin. The line of Bitcoin is on 
+  12             Fill the screen 
+  13           What are these lines? 1
+WENT BACK OUT OF THE APP, from “” 
+  14             See the first setup 
+  15           Look around with made-up numbers Week   ! 1
+  16           Look around with made-up numbers Month   ! 1
+  17           Look around with made-up numbers All time   ! 1
+  18           BTC 
+  19             Fill the screen 
+  20           SOL 
+  21             Fill the screen 
+  22         Look around with made-up numbers 1
+WENT BACK OUT OF THE APP, from “” 
+  23     Check this phone 
+  24     Safety 
+  25       Daily loss stop 
+  26         Daily loss stop Read all 
+  27         Change it 
+  28       Total loss stop 
+  29         Total loss stop Read all 
+  30       Most in the market 
+  31         Most in the market Read all 
+  32       All bots together 
+  33         All bots together Read all 
+  34       Most in one coin 
+  35         Most in one coin Read all 
+  36       Liquidation alert 
+  37         Liquidation alert Read all 
+  38       Raises wait a day 
+  39         Raises wait a day Read all 
+  40       Coins move together 
+  41         Coins move together Read all 
+  42       Old AlphaSquared reading 
+  43         Old AlphaSquared reading Read all 
+  44       My goal 
+  45         My goal Read all 
+  46       Goal: a year 
+  47         Goal: a year Read all 
+  48       Goal: most it may fall 
+  49         Goal: most it may fall Read all 
+  50     Autopilot 
+  51       Autopilot’s share 
+  52         Autopilot’s share Read all 
+  53       Money split 
+  54         Money split Read all 
+  55       Rotation coins 
+  56         Rotation coins Read all 
+  57       Carry 
+  58         Carry Read all 
+  59       Carry coin 
+  60         Carry coin Read all 
+  61       Carry size 
+  62         Carry size Read all 
+  63       Carry at most 
+  64         Carry at most Read all 
+  65       Health check every 
+  66         Health check every Read all 
+  67       Autopilot cost gate 
+  68         Autopilot cost gate Read all 
+  69       First week routine 
+  70         First week routine Read all 
+  71     Pots and spot 
+  72       Smart DCA 
+  73         Smart DCA Read all 
+  74       Smart DCA coin 
+  75         Smart DCA coin Read all 
+  76       Smart DCA amount 
+  77         Smart DCA amount Read all 
+  78       Smart DCA every 
+  79         Smart DCA every Read all 
+  80       Smart DCA sells 
+  81         Smart DCA sells Read all 
+  82       Spot Shield 
+  83         Spot Shield Read all 
+  84       Shield coins 
+  85         Shield coins Read all 
+  86       Shield part of spot 
+  87         Shield part of spot Read all 
+  88       Shield on above risk 
+  89         Shield on above risk Read all 
+  90       Idle USDT into Earn 
+  91         Idle USDT into Earn Read all 
+  92       Kept in spot 
+  93         Kept in spot Read all 
+  94       Rebalance by itself 
+  95         Rebalance by itself Read all 
+  96       Rebalance coin 
+  97         Rebalance coin Read all 
+  98       Target mix 
+  99         Target mix Read all 
+ 100     Messages and alerts 
+ 101       The phone buzzes for 
+ 102         The phone buzzes for Read all 
+ 103       Daily digest 
+ 104         Daily digest Read all 
+ 105       Daily summary 
+ 106         Read all 
+ 107       Alert below the peak 
+ 108         Alert below the peak Read all 
+ 109       Alert on idle USDT 
+ 110         Alert on idle USDT Read all 
+ 111       Watch my loans 
+ 112         Watch my loans Read all 
+ 113       Watch all my coins 
+ 114         Watch all my coins Read all 
+ 115       Money in and out 
+ 116         Money in and out Read all 
+ 117       Count what I opened 
+ 118         Count what I opened Read all 
+ 119       Risk & funding alerts 
+ 120         Risk & funding alerts Read all 
+ 121       Alert coins 
+ 122         Alert coins Read all 
+ 123       Risk alert below 
+ 124         Risk alert below Read all 
+ 125       Risk alert above 
+ 126         Risk alert above Read all 
+ 127       Funding, these coins 
+ 128         Funding, these coins Read all 
+ 129     Axiom itself 
+ 130       Time zone 
+ 131         Time zone Read all 
+ 132       Menus 
+ 133         Menus Read all 
+ 134       Terminal + TradingView 
+ 135         Terminal + TradingView Read all 
+ 136       Keep history 
+ 137         Keep history Read all 
+ 138       Ask Axiom 
+ 139         Ask Axiom Read all 
+ 140       AI service 
+ 141         AI service Read all 
+ 142       Questions a day 
+ 143         Questions a day Read all 
+ 144     Agent 
+ 145       Level 
+ 146         Level Read all 
+ 147       New loans 
+ 148         New loans Read all 
+ 149       Coins it never trades 
+ 150         Coins it never trades Read all 
+ 151       AI cost a month 
+ 152         AI cost a month Read all 
+ 153       Morning session 
+ 154         Read all 
+ 155       Looks every 
+ 156         Looks every Read all 
+ 157       Everyday AI 
+ 158         Everyday AI Read all 
+ 159       AI for plans 
+ 160         AI for plans Read all 
+ 161       Newer AI by itself 
+ 162         Newer AI by itself Read all 
+ 163       Lab strategies 
+ 164         Lab strategies Read all 
+ 165       Hyperliquid too 
+ 166         Hyperliquid too Read all 
+ 167   Settings 1
+ 168     Safety 
+ 169       This coin 
+ 170         This coin Read all 
+ 171       Emergency stop 
+ 172         Emergency stop Read all 
+ 173       Most of its share 
+ 174         Most of its share Read all 
+ 175       May buy (long) 
+ 176         May buy (long) Read all 
+ 177       May short 
+ 178         May short Read all 
+ 179     When it trades 
+ 180       3-hour signal 
+ 181         3-hour signal Read all 
+ 182       12-hour signal 
+ 183         12-hour signal Read all 
+ 184       45-minute signal 
+ 185         45-minute signal Read all 
+ 186       Risk coin 
+ 187         Risk coin Read all 
+ 188       Buy when risk below 
+ 189         Buy when risk below Read all 
+ 190       Short when risk above 
+ 191         Short when risk above Read all 
+ 192       Risk in the middle 
+ 193         Risk in the middle Read all 
+ 194       Share of the balance 
+ 195         Share of the balance Read all 
+ 196       Position size 
+ 197         Position size Read all 
+ 198     Fine tuning 
+ 199       Size by risk 
+ 200         Size by risk Read all 
+ 201       Smallest size 
+ 202         Smallest size Read all 
+ 203       Volatility target 
+ 204         Volatility target Read all 
+ 205       Resize from 
+ 206         Resize from Read all 
+ 207       Orders 
+ 208         Orders Read all 
+ 209       Wait for a better price 
+ 210         Wait for a better price Read all 
+ 211   Settings 2
+done: closed-dark-3, 211 pages, 0 crashes, 0 freezes, 51 minutes
+== 21:24:06 end

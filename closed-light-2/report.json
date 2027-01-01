@@ -1,0 +1,9459 @@
+{
+ "broke": "",
+ "short": [],
+ "pages": [
+  {
+   "n": 1,
+   "title": "welcome",
+   "part": 0,
+   "path": [],
+   "file": "002-welcome.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     312.4,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     272.0,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     272.0,
+     60.2
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     272.0,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "menu",
+   "part": 0,
+   "path": [
+    "Menu"
+   ],
+   "file": "003-menu.png",
+   "problems": [],
+   "texts": [
+    [
+     "Everyday",
+     56.0,
+     16.8
+    ],
+    [
+     "Home",
+     40.8,
+     19.8
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Trades",
+     46.5,
+     19.8
+    ],
+    [
+     "Chat",
+     33.1,
+     19.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "Money",
+     46.9,
+     19.8
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "Tools",
+     32.0,
+     16.8
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Research",
+     65.1,
+     19.8
+    ],
+    [
+     "TradingView",
+     85.3,
+     19.8
+    ],
+    [
+     "Autopilot’s tools",
+     114.3,
+     19.8
+    ],
+    [
+     "Money and papers",
+     127.6,
+     19.8
+    ],
+    [
+     "Settings",
+     52.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Trades",
+   "part": 0,
+   "path": [
+    "Trades"
+   ],
+   "file": "004-trades.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots",
+     26.7,
+     15.6
+    ],
+    [
+     "Pots",
+     25.1,
+     15.6
+    ],
+    [
+     "Autopilot",
+     51.0,
+     15.6
+    ],
+    [
+     "Strategies",
+     57.5,
+     15.6
+    ],
+    [
+     "Result of 3 bots, open and banked",
+     202.3,
+     16.8
+    ],
+    [
+     "+133.67",
+     150.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Result of each bot",
+     239.2,
+     22.1
+    ],
+    [
+     "Together +133.67 USDT",
+     161.1,
+     19.8
+    ],
+    [
+     "BNB grid",
+     62.1,
+     19.8
+    ],
+    [
+     "+85.93",
+     48.0,
+     19.8
+    ],
+    [
+     "Grid bot · BNB · working",
+     140.2,
+     16.8
+    ],
+    [
+     "Evening ETH",
+     86.9,
+     19.8
+    ],
+    [
+     "+39.93",
+     48.0,
+     19.8
+    ],
+    [
+     "DCA bot · ETH · working",
+     139.8,
+     16.8
+    ],
+    [
+     "Link idea",
+     62.9,
+     19.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "SmartTrade · LINK · working",
+     163.4,
+     16.8
+    ],
+    [
+     "3 bots work. Evening ETH has finished only a few rounds: too few to call it good or bad.",
+     272.0,
+     35.0
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Trades",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots"
+   ],
+   "file": "005-pots.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots",
+     25.9,
+     15.6
+    ],
+    [
+     "Pots",
+     25.9,
+     15.6
+    ],
+    [
+     "Autopilot",
+     51.0,
+     15.6
+    ],
+    [
+     "Strategies",
+     57.5,
+     15.6
+    ],
+    [
+     "Result of 1 pot, coins at today’s price",
+     219.0,
+     16.8
+    ],
+    [
+     "+33.03",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Your pots",
+     239.2,
+     22.1
+    ],
+    [
+     "Bitcoin pot",
+     75.8,
+     19.8
+    ],
+    [
+     "+33.03",
+     48.0,
+     19.8
+    ],
+    [
+     "working · regular buy Thursday 7 Jan",
+     219.0,
+     16.8
+    ],
+    [
+     "400 spent",
+     59.8,
+     16.8
+    ],
+    [
+     "800 still to spend",
+     102.5,
+     16.8
+    ],
+    [
+     "The bar is the budget: filled is spent, pale is still to spend.",
+     272.0,
+     35.0
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ],
+    [
+     "Helpers for your coins",
+     272.0,
+     22.1
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     251.8,
+     35.0
+    ],
+    [
+     "Spot Shield",
+     80.8,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Trades",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot"
+   ],
+   "file": "006-autopilot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots",
+     25.9,
+     15.6
+    ],
+    [
+     "Pots",
+     25.1,
+     15.6
+    ],
+    [
+     "Autopilot",
+     52.6,
+     15.6
+    ],
+    [
+     "Strategies",
+     57.5,
+     15.6
+    ],
+    [
+     "100% of the futures money · open now +124.14",
+     279.6,
+     16.8
+    ],
+    [
+     "5,312.40",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working",
+     50.7,
+     16.8
+    ],
+    [
+     "What it wants now",
+     239.2,
+     22.1
+    ],
+    [
+     "2 of 3 coins wanted",
+     133.3,
+     19.8
+    ],
+    [
+     "BTC",
+     167.6,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ],
+    [
+     "SOL",
+     171.4,
+     19.8
+    ],
+    [
+     "full size long",
+     88.4,
+     19.8
+    ],
+    [
+     "XRP",
+     206.5,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "Right of the line it wants to own the coin, left of it to bet on a fall. Without a bar it stays out.",
+     272.0,
+     35.0
+    ],
+    [
+     "Give it another coin",
+     133.7,
+     19.8
+    ],
+    [
+     "Change its share",
+     115.8,
+     19.8
+    ],
+    [
+     "Look for better coins",
+     144.0,
+     19.8
+    ],
+    [
+     "Check-up",
+     68.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Trades",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies"
+   ],
+   "file": "007-strategies.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bots",
+     25.9,
+     15.6
+    ],
+    [
+     "Pots",
+     25.1,
+     15.6
+    ],
+    [
+     "Autopilot",
+     51.0,
+     15.6
+    ],
+    [
+     "Strategies",
+     58.7,
+     15.6
+    ],
+    [
+     "Result of 2 strategies that are on",
+     193.9,
+     16.8
+    ],
+    [
+     "+1.50",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Result of each strategy that is on",
+     272.0,
+     22.1
+    ],
+    [
+     "Together +1.50 USDT",
+     143.6,
+     19.8
+    ],
+    [
+     "Double Seven",
+     221.0,
+     19.8
+    ],
+    [
+     "+2.10",
+     38.9,
+     19.8
+    ],
+    [
+     "Daily trend",
+     221.3,
+     19.8
+    ],
+    [
+     "−0.60",
+     38.5,
+     19.8
+    ],
+    [
+     "Weeks say little: each of them was built for months and years.",
+     272.0,
+     35.0
+    ],
+    [
+     "Largest fall of each",
+     239.2,
+     22.1
+    ],
+    [
+     "In its own backtest",
+     128.8,
+     19.8
+    ],
+    [
+     "BTC trend",
+     229.3,
+     19.8
+    ],
+    [
+     "18%",
+     30.5,
+     19.8
+    ],
+    [
+     "Alt shorts",
+     229.3,
+     19.8
+    ],
+    [
+     "26%",
+     30.5,
+     19.8
+    ],
+    [
+     "Macro trend",
+     229.3,
+     19.8
+    ],
+    [
+     "31%",
+     30.5,
+     19.8
+    ],
+    [
+     "4h trend",
+     229.3,
+     19.8
+    ],
+    [
+     "22%",
+     30.5,
+     19.8
+    ],
+    [
+     "Double Seven",
+     229.3,
+     19.8
+    ],
+    [
+     "14%",
+     30.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Trades",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies"
+   ],
+   "file": "008-strategies-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "4h trend",
+     229.3,
+     19.8
+    ],
+    [
+     "22%",
+     30.5,
+     19.8
+    ],
+    [
+     "Double Seven",
+     229.3,
+     19.8
+    ],
+    [
+     "14%",
+     30.5,
+     19.8
+    ],
+    [
+     "Turnaround Tuesday",
+     229.3,
+     19.8
+    ],
+    [
+     "12%",
+     30.5,
+     19.8
+    ],
+    [
+     "Daily trend",
+     229.3,
+     19.8
+    ],
+    [
+     "19%",
+     30.5,
+     19.8
+    ],
+    [
+     "Dips and highs",
+     229.3,
+     19.8
+    ],
+    [
+     "16%",
+     30.5,
+     19.8
+    ],
+    [
+     "A backtest is the past worked out again with the strategy’s rules. It is no promise.",
+     247.6,
+     60.2
+    ],
+    [
+     "This is how far it once fell from a top, in percent of its money. It can fall further than ever before.",
+     272.0,
+     53.3
+    ],
+    [
+     "With Autopilot’s futures money",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC trend",
+     69.0,
+     19.8
+    ],
+    [
+     "Strategy A · off",
+     87.6,
+     16.8
+    ],
+    [
+     "Alt shorts",
+     67.0,
+     19.8
+    ],
+    [
+     "Strategy B · off",
+     87.6,
+     16.8
+    ],
+    [
+     "Macro trend",
+     84.6,
+     19.8
+    ],
+    [
+     "Strategy C · off",
+     88.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "BTC trend",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "BTC trend | Strategy A · off"
+   ],
+   "file": "009-btc-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows BTC’s slow trend, long or short, for weeks and months.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     221.0,
+     19.8
+    ],
+    [
+     "+11%",
+     38.9,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−18%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "A",
+     10.3,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 20 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "No answer",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "BTC trend | Strategy A · off",
+    "Switch it on"
+   ],
+   "file": "010-switch-it-on.png",
+   "problems": [],
+   "texts": [
+    [
+     "Nothing to show",
+     272.0,
+     22.1
+    ],
+    [
+     "Connect your own Axiom first: its server works these numbers out.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "BTC trend",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "BTC trend | Strategy A · off"
+   ],
+   "file": "011-btc-trend-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Follows BTC’s slow trend, long or short, for weeks and months.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long moves in one direction, up or down",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Markets that turn every few weeks: many small losses in a row",
+     272.0,
+     40.0
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "About 30 to 60 orders a year",
+     192.8,
+     19.8
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 240 USDT of its own; under 90 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "What guards it",
+     272.0,
+     22.1
+    ],
+    [
+     "Its loss brake closes it when it falls deeper than its backtest ever did",
+     272.0,
+     40.0
+    ],
+    [
+     "Each position gets an emergency stop at the exchange",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Alt shorts",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Alt shorts | Strategy B · off"
+   ],
+   "file": "012-alt-shorts.png",
+   "problems": [],
+   "texts": [
+    [
+     "Many small shorts on the 20 most traded alts while they fall.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     221.0,
+     19.8
+    ],
+    [
+     "+14%",
+     38.9,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−26%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "B",
+     10.3,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 23 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Macro trend",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Macro trend | Strategy C · off"
+   ],
+   "file": "013-macro-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short.",
+     272.0,
+     60.2
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     221.0,
+     19.8
+    ],
+    [
+     "+17%",
+     38.9,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−31%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "C",
+     10.7,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 26 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Macro trend",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Macro trend | Strategy C · off"
+   ],
+   "file": "014-macro-trend-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Follows the one-year trend of 16 markets: stocks, metals, oil, gas, BTC and ETH, long or short.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Years with one big theme",
+     171.0,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Years of turning; it lost through most of 2023",
+     272.0,
+     40.0
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "Once a week, up to 16 small orders",
+     237.7,
+     19.8
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 650 USDT of its own; under 200 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "What guards it",
+     272.0,
+     22.1
+    ],
+    [
+     "Its loss brake closes it when it falls deeper than its backtest ever did",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "4h trend",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "4h trend | Strategy D · off"
+   ],
+   "file": "015-4h-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Three trend signals on 4-hour bars of BTC and ETH, long or nothing.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+9%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−22%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "D",
+     10.3,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 29 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "futures, inside Autopilot",
+     166.1,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "4h trend",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "4h trend | Strategy D · off"
+   ],
+   "file": "016-4h-trend-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Three trend signals on 4-hour bars of BTC and ETH, long or nothing.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Crypto bull markets",
+     132.6,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Falling and sideways years: little or nothing, with small losses",
+     272.0,
+     40.0
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "About 270 small orders a year",
+     201.9,
+     19.8
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 500 USDT of its own; under 160 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ],
+    [
+     "What guards it",
+     272.0,
+     22.1
+    ],
+    [
+     "Its loss brake closes it when it falls deeper than its backtest ever did",
+     272.0,
+     40.0
+    ],
+    [
+     "Each position gets an emergency stop at the exchange",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Trades",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies"
+   ],
+   "file": "017-strategies-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Strategy D · off",
+     88.0,
+     16.8
+    ],
+    [
+     "On spot, each in a pot of its own",
+     272.0,
+     22.1
+    ],
+    [
+     "Double Seven",
+     96.0,
+     19.8
+    ],
+    [
+     "Strategy E · on · 150 USDT",
+     155.0,
+     16.8
+    ],
+    [
+     "Turnaround Tuesday",
+     139.8,
+     19.8
+    ],
+    [
+     "Strategy F · off",
+     86.5,
+     16.8
+    ],
+    [
+     "Daily trend",
+     75.4,
+     19.8
+    ],
+    [
+     "Strategy G · on · 100 USDT",
+     156.2,
+     16.8
+    ],
+    [
+     "Dips and highs",
+     102.5,
+     19.8
+    ],
+    [
+     "Strategy H · off",
+     88.0,
+     16.8
+    ],
+    [
+     "From your lab",
+     272.0,
+     22.1
+    ],
+    [
+     "Calm Ether",
+     77.0,
+     19.8
+    ],
+    [
+     "Strategy J · in practice, day 34 of 60",
+     213.0,
+     16.8
+    ],
+    [
+     "The strategy lab",
+     111.6,
+     19.8
+    ],
+    [
+     "your ideas, eleven tests, then practice without money",
+     251.8,
+     35.0
+    ],
+    [
+     "After 30, 60 and 90 days",
+     169.1,
+     19.8
+    ],
+    [
+     "what was to be expected, and what happened",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Double Seven",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Double Seven | Strategy E · on · 150 USDT"
+   ],
+   "file": "018-double-seven.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it was switched on",
+     187.0,
+     16.8
+    ],
+    [
+     "+2.10",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "On",
+     17.5,
+     16.8
+    ],
+    [
+     "Buys the S&P, the Nasdaq and gold after a weak week inside a long rise, sells after a strong one.",
+     272.0,
+     60.2
+    ],
+    [
+     "Another amount of money",
+     180.2,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+6%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−14%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "the sheet",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Double Seven | Strategy E · on · 150 USDT",
+    "Pause it"
+   ],
+   "file": "019-the-sheet.png",
+   "problems": [],
+   "texts": [
+    [
+     "Made-up numbers",
+     143.6,
+     22.1
+    ],
+    [
+     "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.",
+     304.0,
+     60.2
+    ],
+    [
+     "Close",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Double Seven",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Double Seven | Strategy E · on · 150 USDT"
+   ],
+   "file": "020-double-seven-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "on · 150 USDT",
+     96.8,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 32 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Binance spot, its own pot",
+     174.5,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Buys the S&P, the Nasdaq and gold after a weak week inside a long rise, sells after a strong one.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Rising markets with short scares",
+     221.7,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A fall that does not come back: it has no stop and holds until prices recover",
+     272.0,
+     40.0
+    ],
+    [
+     "How often it trades",
+     132.6,
+     19.8
+    ],
+    [
+     "About 60 orders a year",
+     153.9,
+     19.8
+    ],
+    [
+     "How much money it needs",
+     272.0,
+     22.1
+    ],
+    [
+     "Sensible from about 50 USDT of its own; under 25 USDT it can send no order at all.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Turnaround Tuesday",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Turnaround Tuesday | Strategy F · off"
+   ],
+   "file": "021-turnaround-tuesday.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys the S&P after a weak Friday and Monday and sells within days.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+7%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−12%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "F",
+     8.8,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 35 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Binance spot, its own pot",
+     174.5,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Daily trend",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Daily trend | Strategy G · on · 100 USDT"
+   ],
+   "file": "022-daily-trend.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it was switched on",
+     187.0,
+     16.8
+    ],
+    [
+     "−0.60",
+     101.7,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "On",
+     17.5,
+     16.8
+    ],
+    [
+     "Holds the S&P, the Nasdaq and gold while they rise, in up to three steps each.",
+     272.0,
+     60.2
+    ],
+    [
+     "Another amount of money",
+     180.2,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+8%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−19%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Dips and highs",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Dips and highs | Strategy H · off"
+   ],
+   "file": "023-dips-and-highs.png",
+   "problems": [],
+   "texts": [
+    [
+     "Half buys deep dips, half buys new highs, in the S&P, the Nasdaq and gold.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "Its backtest",
+     272.0,
+     22.1
+    ],
+    [
+     "2018-2026",
+     76.2,
+     19.8
+    ],
+    [
+     "An average year",
+     230.1,
+     19.8
+    ],
+    [
+     "+5%",
+     29.7,
+     19.8
+    ],
+    [
+     "Its worst fall",
+     221.3,
+     19.8
+    ],
+    [
+     "−16%",
+     38.5,
+     19.8
+    ],
+    [
+     "An average year against its worst fall, both in percent of its money. The past is no promise.",
+     272.0,
+     35.0
+    ],
+    [
+     "Strategy",
+     60.2,
+     19.8
+    ],
+    [
+     "H",
+     10.7,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "off",
+     19.0,
+     19.8
+    ],
+    [
+     "Practice record",
+     105.5,
+     19.8
+    ],
+    [
+     "day 41 of 60",
+     86.9,
+     19.8
+    ],
+    [
+     "Where",
+     44.6,
+     19.8
+    ],
+    [
+     "Binance spot, its own pot",
+     174.5,
+     19.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Calm Ether",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Calm Ether | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "024-calm-ether.png",
+   "problems": [],
+   "texts": [
+    [
+     "In practice",
+     272.0,
+     22.1
+    ],
+    [
+     "+2.1%, day 34 of 60",
+     132.2,
+     19.8
+    ],
+    [
+     "Real prices, no money. The straight line is where it began.",
+     272.0,
+     35.0
+    ],
+    [
+     "Give it real money",
+     123.0,
+     19.8
+    ],
+    [
+     "What the tests say",
+     272.0,
+     22.1
+    ],
+    [
+     "It held up in all eleven tests; expect about half of what the past shows.",
+     272.0,
+     40.0
+    ],
+    [
+     "Its practice time",
+     272.0,
+     22.1
+    ],
+    [
+     "Days",
+     34.7,
+     19.8
+    ],
+    [
+     "until it is judged",
+     94.1,
+     16.8
+    ],
+    [
+     "34",
+     15.2,
+     16.8
+    ],
+    [
+     "of 60",
+     30.5,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Calm Ether",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Calm Ether | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "025-calm-ether-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "until it is judged",
+     94.1,
+     16.8
+    ],
+    [
+     "34",
+     15.2,
+     16.8
+    ],
+    [
+     "of 60",
+     30.5,
+     16.8
+    ],
+    [
+     "Closed trades",
+     96.8,
+     19.8
+    ],
+    [
+     "largest fall 3.4%",
+     94.9,
+     16.8
+    ],
+    [
+     "7",
+     7.6,
+     16.8
+    ],
+    [
+     "of 20",
+     30.5,
+     16.8
+    ],
+    [
+     "Day 34 of at least 60.",
+     126.1,
+     16.8
+    ],
+    [
+     "Its rules",
+     272.0,
+     22.1
+    ],
+    [
+     "Ether, one bar a day",
+     134.1,
+     19.8
+    ],
+    [
+     "Buy when its week was quiet and it stands above its 100-day average",
+     272.0,
+     40.0
+    ],
+    [
+     "Sell when it is below that average",
+     227.8,
+     19.8
+    ],
+    [
+     "Stop 9% under the entry",
+     165.0,
+     19.8
+    ],
+    [
+     "The eleven tests",
+     272.0,
+     22.1
+    ],
+    [
+     "1. Enough history",
+     120.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Eight years of prices.",
+     123.4,
+     16.8
+    ],
+    [
+     "2. Real costs",
+     88.4,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Fees and a worse price than wanted are in.",
+     254.1,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Calm Ether",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "Calm Ether | Strategy J · in practice, day 34 of 60"
+   ],
+   "file": "026-calm-ether-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "3. Enough trades",
+     116.6,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "140 trades.",
+     67.0,
+     16.8
+    ],
+    [
+     "4. Better than holding",
+     149.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Half of the falls of simply holding.",
+     198.1,
+     16.8
+    ],
+    [
+     "5. Other numbers",
+     119.2,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "It holds up with slightly other numbers too.",
+     252.6,
+     16.8
+    ],
+    [
+     "6. Bad years",
+     84.6,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "7. The hidden last fifth",
+     153.5,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "8. Luck",
+     49.9,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "9. Its fall",
+     59.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "10. Small money",
+     114.7,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Passed.",
+     46.5,
+     16.8
+    ],
+    [
+     "11. Next to what runs",
+     148.2,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "Strategy lab",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money"
+   ],
+   "file": "027-the-strategy-lab.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where the ideas ended",
+     239.2,
+     22.1
+    ],
+    [
+     "1 of 2 ideas passed all tests",
+     188.6,
+     19.8
+    ],
+    [
+     "Passed all",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Failed: real costs",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Each bar is a test, and how many ideas failed there. That is the lab doing its job: it costs nothing.",
+     272.0,
+     53.3
+    ],
+    [
+     "Give it an idea",
+     97.1,
+     19.8
+    ],
+    [
+     "Ask the research room",
+     156.2,
+     19.8
+    ],
+    [
+     "How it works",
+     272.0,
+     22.1
+    ],
+    [
+     "An idea for a strategy goes in (your words, an article, Pine code, a screenshot), clear rules come out, and eleven tests try to break it on years of prices with real costs. What survives runs in practice with real prices, for at least 60 days (up to a year when it trades rarely). It gets real money only after your yes on a card of its own: that comes when it has passed its practice time, or earlier when you open it. Most ideas fail; that costs nothing.",
+     272.0,
+     120.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Your ideas",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Strategy lab",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "What this shows"
+   ],
+   "file": "028-the-strategy-lab-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where the ideas ended",
+     239.2,
+     22.1
+    ],
+    [
+     "1 of 2 ideas passed all tests",
+     188.6,
+     19.8
+    ],
+    [
+     "Passed all",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Failed: real costs",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "9 were tested so far. The more are tried, the more a good past must show.",
+     247.6,
+     60.2
+    ],
+    [
+     "Each bar is a test, and how many ideas failed there. That is the lab doing its job: it costs nothing.",
+     272.0,
+     53.3
+    ],
+    [
+     "Give it an idea",
+     97.1,
+     19.8
+    ],
+    [
+     "Ask the research room",
+     156.2,
+     19.8
+    ],
+    [
+     "How it works",
+     272.0,
+     22.1
+    ],
+    [
+     "An idea for a strategy goes in (your words, an article, Pine code, a screenshot), clear rules come out, and eleven tests try to break it on years of prices with real costs. What survives runs in practice with real prices, for at least 60 days (up to a year when it trades rarely). It gets real money only after your yes on a card of its own: that comes when it has passed its practice time, or earlier when you open it. Most ideas fail; that costs nothing.",
+     272.0,
+     120.8
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Strategy lab",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "Read all"
+   ],
+   "file": "029-the-strategy-lab-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "Where the ideas ended",
+     239.2,
+     22.1
+    ],
+    [
+     "1 of 2 ideas passed all tests",
+     188.6,
+     19.8
+    ],
+    [
+     "Passed all",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Failed: real costs",
+     250.7,
+     19.8
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "9 were tested so far. The more are tried, the more a good past must show.",
+     247.6,
+     60.2
+    ],
+    [
+     "Each bar is a test, and how many ideas failed there. That is the lab doing its job: it costs nothing.",
+     272.0,
+     53.3
+    ],
+    [
+     "Give it an idea",
+     97.1,
+     19.8
+    ],
+    [
+     "Ask the research room",
+     156.2,
+     19.8
+    ],
+    [
+     "How it works",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "title": "An idea",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "Asks you"
+   ],
+   "file": "030-asks-you.png",
+   "problems": [],
+   "texts": [
+    [
+     "Bitcoin breaks out of its 40 days",
+     272.0,
+     22.1
+    ],
+    [
+     "Waits for your Go.",
+     120.0,
+     19.8
+    ],
+    [
+     "Go: freeze and test",
+     131.8,
+     19.8
+    ],
+    [
+     "Change something",
+     131.0,
+     19.8
+    ],
+    [
+     "Forget it",
+     58.3,
+     19.8
+    ],
+    [
+     "What will be tested",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin, one bar a day",
+     145.9,
+     19.8
+    ],
+    [
+     "Buy when the close is above the highest close of 40 days",
+     272.0,
+     40.0
+    ],
+    [
+     "Sell when it is below the lowest close of 20 days",
+     272.0,
+     40.0
+    ],
+    [
+     "The lab chose",
+     272.0,
+     22.1
+    ],
+    [
+     "All of its money at once.",
+     160.8,
+     19.8
+    ],
+    [
+     "Who loses here?",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Strategy lab",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money"
+   ],
+   "file": "031-the-strategy-lab-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Your ideas",
+     272.0,
+     22.1
+    ],
+    [
+     "Asks you",
+     56.0,
+     16.8
+    ],
+    [
+     "Bitcoin breaks out of its 40 days",
+     222.5,
+     19.8
+    ],
+    [
+     "waits for your Go",
+     101.3,
+     16.8
+    ],
+    [
+     "“Asks you”: it waits for your word.",
+     198.9,
+     16.8
+    ],
+    [
+     "At work and in practice",
+     272.0,
+     22.1
+    ],
+    [
+     "40-day breakout",
+     115.4,
+     19.8
+    ],
+    [
+     "understood, not tested yet",
+     155.8,
+     16.8
+    ],
+    [
+     "Calm Ether",
+     77.0,
+     19.8
+    ],
+    [
+     "+2.1%",
+     41.9,
+     19.8
+    ],
+    [
+     "Strategy J · in practice, day 34 of 60",
+     213.0,
+     16.8
+    ],
+    [
+     "What the tests refused, and what ended",
+     272.0,
+     46.1
+    ],
+    [
+     "Monday dip",
+     81.1,
+     19.8
+    ],
+    [
+     "did not pass",
+     72.8,
+     16.8
+    ],
+    [
+     "Research room",
+     104.4,
+     19.8
+    ],
+    [
+     "0.41 of 3 USD this month",
+     148.6,
+     16.8
+    ],
+    [
+     "Ideas from outside",
+     129.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "title": "40-day breakout",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "40-day breakout | understood, not tested yet"
+   ],
+   "file": "032-40-day-breakout.png",
+   "problems": [],
+   "texts": [
+    [
+     "Its rules",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin, one bar a day",
+     145.9,
+     19.8
+    ],
+    [
+     "Buy when the close is above the highest close of 40 days",
+     272.0,
+     40.0
+    ],
+    [
+     "Sell when it is below the lowest close of 20 days",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "Monday dip",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "Monday dip | did not pass"
+   ],
+   "file": "033-monday-dip.png",
+   "problems": [],
+   "texts": [
+    [
+     "It did not pass",
+     272.0,
+     22.1
+    ],
+    [
+     "Its gain was smaller than its costs.",
+     232.4,
+     19.8
+    ],
+    [
+     "A rule was missing or misread",
+     206.5,
+     19.8
+    ],
+    [
+     "Its rules",
+     272.0,
+     22.1
+    ],
+    [
+     "Bitcoin",
+     47.6,
+     19.8
+    ],
+    [
+     "Buy each Monday after a red Sunday",
+     249.1,
+     19.8
+    ],
+    [
+     "Sell on Wednesday",
+     129.5,
+     19.8
+    ],
+    [
+     "The eleven tests",
+     272.0,
+     22.1
+    ],
+    [
+     "1. Enough history",
+     120.0,
+     19.8
+    ],
+    [
+     "passed",
+     50.7,
+     19.8
+    ],
+    [
+     "Eight years of prices.",
+     123.4,
+     16.8
+    ],
+    [
+     "2. Real costs",
+     88.4,
+     19.8
+    ],
+    [
+     "failed",
+     39.2,
+     19.8
+    ],
+    [
+     "After fees nothing was left.",
+     160.8,
+     16.8
+    ],
+    [
+     "1 passed. 9 did not run: it had failed already.",
+     261.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "title": "Research room",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "Research room | 0.41 of 3 USD this month"
+   ],
+   "file": "034-research-room.png",
+   "problems": [],
+   "texts": [
+    [
+     "This is a talk of its own: your words go to another AI, which knows the market’s past and nothing about your account. The chat is under Agent.",
+     272.0,
+     80.4
+    ],
+    [
+     "Ask",
+     27.0,
+     19.8
+    ],
+    [
+     "What it may cost",
+     116.2,
+     19.8
+    ],
+    [
+     "Connect TradingView",
+     147.0,
+     19.8
+    ],
+    [
+     "Ask in your own words",
+     272.0,
+     22.1
+    ],
+    [
+     "Ask in your own words: “which coins move least with Bitcoin?”, “find me a rule that buys after sharp falls”, “does buying before a Fed decision pay?”. An AI looks it up in Binance’s prices and answers in plain words. It can propose ONE rule; with your tap it goes to the lab, where it is tested like every idea. The room only reads: it cannot trade, change a setting or see your account, and the agent does not read it. There is no news in it. Your questions, the conversation and the list of what the lab has tested go to DeepSeek, which writes the answers; never your money, positions or keys.",
+     272.0,
+     120.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "What it costs",
+     272.0,
+     22.1
+    ],
+    [
+     "This month",
+     76.6,
+     19.8
+    ],
+    [
+     "from your DeepSeek balance, apart from the agent",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 34,
+   "title": "Ideas from outside",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule"
+   ],
+   "file": "035-ideas-from-outside.png",
+   "problems": [],
+   "texts": [
+    [
+     "Four steps",
+     272.0,
+     22.1
+    ],
+    [
+     "1",
+     9.1,
+     19.8
+    ],
+    [
+     "Look for ideas in your own AI app, for example with TradingView’s official connector.",
+     272.0,
+     60.2
+    ],
+    [
+     "2",
+     9.1,
+     19.8
+    ],
+    [
+     "Copy the text below into that app. It makes it answer with ONE rule in plain words.",
+     272.0,
+     60.2
+    ],
+    [
+     "3",
+     9.1,
+     19.8
+    ],
+    [
+     "Read the rule. If you like it, send it here: Give it an idea. Axiom says what it understood; after your Go the eleven tests run on Binance’s own prices, and what survives goes in practice.",
+     272.0,
+     100.6
+    ],
+    [
+     "4",
+     9.1,
+     19.8
+    ],
+    [
+     "It trades only if you approve it: one card shows what it did in practice so far, how much money, and the most it can lose. It comes by itself after the practice time, and you can open it earlier. Nothing happens without your yes. (Only if you switch on “agent may use tested lab strategies”, the agent decides instead, without a card.)",
+     272.0,
+     181.3
+    ],
+    [
+     "Send the text to my chat",
+     170.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "Ideas from outside",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "Ideas from outside | a text for your own AI app, so that it answers with one rule"
+   ],
+   "file": "036-ideas-from-outside-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Send the text to my chat",
+     170.7,
+     19.8
+    ],
+    [
+     "Give the lab an idea",
+     135.6,
+     19.8
+    ],
+    [
+     "The text for your AI app",
+     272.0,
+     22.1
+    ],
+    [
+     "Give me exactly ONE trading rule in plain words that a program can test. Write it as six short lines:\nCoins: (names like BTC and ETH, or \"the 20 largest\")\nMarket: spot, or futures if it also sells short\nBar: 15m, 1h, 4h, 12h or 1d (for \"the largest\" coins 4h or longer)\nBuy when: (only prices, volume, averages, RSI, MACD, Bollinger, ATR, highs and lows of closed bars, with the numbers)\nSell when: (the same way)\nStop: (percent or ATR from the entry, or \"none\")\nUse at most 4 numbers you chose yourself. No news, no order book, no grid, no doubling after a loss. Do not write any price data, any performance numbers, any backtest result or any advice. After the six lines add one line: \"Where the numbers come from:\" my own idea, an article, or an optimisation.",
+     272.0,
+     121.1
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Why this way",
+     272.0,
+     22.1
+    ],
+    [
+     "The lab takes no data from TradingView: its terms forbid automated trading and algorithmic decisions with that data. What you send here is only a rule in your words. The research room can read there for you, if you connect your own account: Research room → TradingView.",
+     272.0,
+     141.0
+    ]
+   ]
+  },
+  {
+   "n": 36,
+   "title": "Strategy lab",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money"
+   ],
+   "file": "037-the-strategy-lab-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "“Asks you”: it waits for your word.",
+     198.9,
+     16.8
+    ],
+    [
+     "At work and in practice",
+     272.0,
+     22.1
+    ],
+    [
+     "40-day breakout",
+     115.4,
+     19.8
+    ],
+    [
+     "understood, not tested yet",
+     155.8,
+     16.8
+    ],
+    [
+     "Calm Ether",
+     77.0,
+     19.8
+    ],
+    [
+     "+2.1%",
+     41.9,
+     19.8
+    ],
+    [
+     "Strategy J · in practice, day 34 of 60",
+     213.0,
+     16.8
+    ],
+    [
+     "What the tests refused, and what ended",
+     272.0,
+     46.1
+    ],
+    [
+     "Monday dip",
+     81.1,
+     19.8
+    ],
+    [
+     "did not pass",
+     72.8,
+     16.8
+    ],
+    [
+     "Research room",
+     104.4,
+     19.8
+    ],
+    [
+     "0.41 of 3 USD this month",
+     148.6,
+     16.8
+    ],
+    [
+     "Ideas from outside",
+     129.1,
+     19.8
+    ],
+    [
+     "a text for your own AI app, so that it answers with one rule",
+     251.8,
+     35.0
+    ],
+    [
+     "After 30, 60 and 90 days",
+     169.1,
+     19.8
+    ],
+    [
+     "what was to be expected, and what happened",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 37,
+   "title": "After 30, 60 and 90 days",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Strategies",
+    "The strategy lab | your ideas, eleven tests, then practice without money",
+    "After 30, 60 and 90 days | what was to be expected, and what happened"
+   ],
+   "file": "038-after-30-60-and-90-days.png",
+   "problems": [],
+   "texts": [
+    [
+     "Double Seven",
+     239.2,
+     22.1
+    ],
+    [
+     "+1.4% after 47 days",
+     133.7,
+     19.8
+    ],
+    [
+     "A bad stretch",
+     218.3,
+     19.8
+    ],
+    [
+     "−1.2%",
+     41.5,
+     19.8
+    ],
+    [
+     "The middle",
+     217.9,
+     19.8
+    ],
+    [
+     "+1.3%",
+     41.9,
+     19.8
+    ],
+    [
+     "A good stretch",
+     217.9,
+     19.8
+    ],
+    [
+     "+4.2%",
+     41.9,
+     19.8
+    ],
+    [
+     "What happened",
+     217.9,
+     19.8
+    ],
+    [
+     "+1.4%",
+     41.9,
+     19.8
+    ],
+    [
+     "That is inside what was to be expected. Axiom writes to you after 60 days.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Trades",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot"
+   ],
+   "file": "039-autopilot-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Its coins, and why",
+     239.2,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "half size long",
+     92.2,
+     19.8
+    ],
+    [
+     "The trend is up in two of three looks, and the risk is low",
+     251.8,
+     35.0
+    ],
+    [
+     "risk 28",
+     40.8,
+     16.8
+    ],
+    [
+     "of 100",
+     38.1,
+     16.8
+    ],
+    [
+     "SOL",
+     29.7,
+     19.8
+    ],
+    [
+     "full size long",
+     88.4,
+     19.8
+    ],
+    [
+     "The trend is up in every look, and the risk is low",
+     251.8,
+     35.0
+    ],
+    [
+     "risk 33",
+     40.8,
+     16.8
+    ],
+    [
+     "of 100",
+     38.1,
+     16.8
+    ],
+    [
+     "XRP",
+     29.7,
+     19.8
+    ],
+    [
+     "nothing",
+     53.3,
+     19.8
+    ],
+    [
+     "Risk in the middle: it only makes positions smaller",
+     251.8,
+     35.0
+    ],
+    [
+     "risk 47",
+     40.8,
+     16.8
+    ],
+    [
+     "of 100",
+     38.1,
+     16.8
+    ],
+    [
+     "The bar is the risk score: short is cheap, full is expensive.",
+     272.0,
+     35.0
+    ],
+    [
+     "How its money is split",
+     239.2,
+     22.1
+    ],
+    [
+     "Your own shares",
+     111.2,
+     19.8
+    ],
+    [
+     "BTC",
+     229.3,
+     19.8
+    ],
+    [
+     "60%",
+     30.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 39,
+   "title": "BTC",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "BTC | half size long | The trend is up in two of three looks, and the risk is low | risk 28 | of 100"
+   ],
+   "file": "040-btc.png",
+   "problems": [],
+   "texts": [
+    [
+     "Price now",
+     58.7,
+     16.8
+    ],
+    [
+     "45,180",
+     129.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Wants half size long",
+     122.3,
+     16.8
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "The trend is up in two of three looks, and the risk is low. Decided 1 Jan, 00:00.",
+     272.0,
+     60.2
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Autopilot stops trading BTC. Only possible when it holds none.",
+     235.8,
+     35.0
+    ],
+    [
+     "Leave it to me",
+     97.1,
+     19.8
+    ],
+    [
+     "Autopilot neither buys nor sells BTC until you give it back.",
+     235.8,
+     35.0
+    ],
+    [
+     "Remove it and sell",
+     126.5,
+     19.8
+    ],
+    [
+     "BTC leaves Autopilot’s list, and what it holds of it is closed at the market price.",
+     235.8,
+     35.0
+    ],
+    [
+     "The price, and when it traded",
+     272.0,
+     22.1
+    ],
+    [
+     "+1.6% in 90 days",
+     113.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 40,
+   "title": "SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100"
+   ],
+   "file": "041-sol.png",
+   "problems": [],
+   "texts": [
+    [
+     "Price now",
+     58.7,
+     16.8
+    ],
+    [
+     "99.90",
+     105.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Wants full size long",
+     119.2,
+     16.8
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "The trend is up in every look, and the risk is low. Decided 1 Jan, 00:00.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Autopilot stops trading SOL. Only possible when it holds none.",
+     235.8,
+     35.0
+    ],
+    [
+     "Leave it to me",
+     97.1,
+     19.8
+    ],
+    [
+     "Autopilot neither buys nor sells SOL until you give it back.",
+     235.8,
+     35.0
+    ],
+    [
+     "Remove it and sell",
+     126.5,
+     19.8
+    ],
+    [
+     "SOL leaves Autopilot’s list, and what it holds of it is closed at the market price.",
+     235.8,
+     35.0
+    ],
+    [
+     "The price, and when it traded",
+     272.0,
+     22.1
+    ],
+    [
+     "+33.6% in 90 days",
+     122.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "title": "SOL",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100"
+   ],
+   "file": "042-sol-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "+33.6% in 90 days",
+     122.7,
+     19.8
+    ],
+    [
+     "The line is the price at the end of each day. The columns are what Autopilot bought and sold in each week.",
+     272.0,
+     53.3
+    ],
+    [
+     "What it wanted",
+     239.2,
+     22.1
+    ],
+    [
+     "Now full size long",
+     120.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "What this shows"
+   ],
+   "file": "043-sol-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "+33.6% in 90 days",
+     122.7,
+     19.8
+    ],
+    [
+     "The line is the price at the end of each day. The columns are what Autopilot bought and sold in each week.",
+     272.0,
+     53.3
+    ],
+    [
+     "What it wanted",
+     239.2,
+     22.1
+    ],
+    [
+     "Now full size long",
+     120.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 43,
+   "title": "SOL",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100"
+   ],
+   "file": "044-sol-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "In percent of the full size this coin may have, at the end of each day.",
+     247.6,
+     40.0
+    ],
+    [
+     "Above the line it wanted to own the coin, below it to bet on a fall, on the line nothing.",
+     272.0,
+     35.0
+    ],
+    [
+     "Cheap or expensive",
+     239.2,
+     22.1
+    ],
+    [
+     "Risk 33 now, low: it may buy",
+     191.6,
+     19.8
+    ],
+    [
+     "Below 40 it may buy, above 60 it may bet on a fall. In between it only makes positions smaller.",
+     272.0,
+     53.3
+    ],
+    [
+     "Holds now",
+     73.1,
+     19.8
+    ],
+    [
+     "13 SOL",
+     51.4,
+     19.8
+    ],
+    [
+     "worth 1,299 USDT",
+     107.4,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 44,
+   "title": "SOL",
+   "part": 3,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100"
+   ],
+   "file": "045-sol-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "the most this coin may use",
+     160.0,
+     16.8
+    ],
+    [
+     "Emergency stop",
+     112.8,
+     19.8
+    ],
+    [
+     "10% from the entry",
+     133.0,
+     19.8
+    ],
+    [
+     "it waits at the exchange, also while this server is off",
+     272.0,
+     35.0
+    ],
+    [
+     "Its last trades",
+     272.0,
+     22.1
+    ],
+    [
+     "Bought 13 SOL",
+     105.5,
+     19.8
+    ],
+    [
+     "at 93.17",
+     57.1,
+     19.8
+    ],
+    [
+     "18 Dec, 13:22",
+     83.0,
+     16.8
+    ],
+    [
+     "Sold 12 SOL",
+     86.9,
+     19.8
+    ],
+    [
+     "at 83.30",
+     57.1,
+     19.8
+    ],
+    [
+     "12 Nov, 13:22",
+     81.5,
+     16.8
+    ],
+    [
+     "Bought 12 SOL",
+     105.5,
+     19.8
+    ],
+    [
+     "at 85.88",
+     57.1,
+     19.8
+    ],
+    [
+     "4 Nov, 13:22",
+     73.9,
+     16.8
+    ],
+    [
+     "Sold 12 SOL",
+     86.9,
+     19.8
+    ],
+    [
+     "at 85.25",
+     57.1,
+     19.8
+    ],
+    [
+     "23 Oct, 13:22",
+     81.1,
+     16.8
+    ],
+    [
+     "Bought 12 SOL",
+     105.5,
+     19.8
+    ],
+    [
+     "at 75.84",
+     57.1,
+     19.8
+    ],
+    [
+     "11 Oct, 13:22",
+     81.1,
+     16.8
+    ],
+    [
+     "Its safety",
+     65.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Safety, SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "Its safety | the emergency stop, how large, up and down"
+   ],
+   "file": "046-its-safety.png",
+   "problems": [],
+   "texts": [
+    [
+     "This coin",
+     61.3,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Emergency stop",
+     112.8,
+     19.8
+    ],
+    [
+     "10%",
+     30.5,
+     19.8
+    ],
+    [
+     "Most of its share",
+     115.8,
+     19.8
+    ],
+    [
+     "0.97×",
+     38.1,
+     19.8
+    ],
+    [
+     "May buy (long)",
+     101.3,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "May short",
+     69.3,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 46,
+   "title": "This coin, SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "Its safety | the emergency stop, how large, up and down",
+    "This coin | On"
+   ],
+   "file": "047-this-coin.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whether Autopilot trades this coin.",
+     235.0,
+     19.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Emergency stop, SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "Its safety | the emergency stop, how large, up and down",
+    "Emergency stop | 10%"
+   ],
+   "file": "048-emergency-stop.png",
+   "problems": [],
+   "texts": [
+    [
+     "A stop this far from the entry waits at the exchange, also while Axiom is off.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "10%",
+     30.5,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Most of its share, SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "Its safety | the emergency stop, how large, up and down",
+    "Most of its share | 0.97×"
+   ],
+   "file": "049-most-of-its-share.png",
+   "problems": [],
+   "texts": [
+    [
+     "The largest position, compared with this coin’s share. 0.97 leaves a little room for fees.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "0.97×",
+     38.1,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 49,
+   "title": "May buy (long), SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "Its safety | the emergency stop, how large, up and down",
+    "May buy (long) | On"
+   ],
+   "file": "050-may-buy-long.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot may buy this coin.",
+     186.7,
+     19.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 50,
+   "title": "May short, SOL",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "SOL | full size long | The trend is up in every look, and the risk is low | risk 33 | of 100",
+    "Its safety | the emergency stop, how large, up and down",
+    "May short | On"
+   ],
+   "file": "051-may-short.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot may bet on a fall of this coin.",
+     258.7,
+     19.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 51,
+   "title": "XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100"
+   ],
+   "file": "052-xrp.png",
+   "problems": [],
+   "texts": [
+    [
+     "Price now",
+     58.7,
+     16.8
+    ],
+    [
+     "2.14",
+     81.5,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Wants nothing",
+     88.0,
+     16.8
+    ],
+    [
+     "Why",
+     272.0,
+     22.1
+    ],
+    [
+     "Risk in the middle: it only makes positions smaller. Decided 1 Jan, 00:00.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Autopilot stops trading XRP. It holds none now, so nothing is sold.",
+     235.8,
+     35.0
+    ],
+    [
+     "Leave it to me",
+     97.1,
+     19.8
+    ],
+    [
+     "Autopilot neither buys nor sells XRP until you give it back.",
+     235.8,
+     35.0
+    ],
+    [
+     "Remove it",
+     69.3,
+     19.8
+    ],
+    [
+     "XRP leaves Autopilot’s list. It holds none now, so nothing is sold.",
+     235.8,
+     35.0
+    ],
+    [
+     "The price, and when it traded",
+     272.0,
+     22.1
+    ],
+    [
+     "−10.1% in 90 days",
+     121.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 52,
+   "title": "XRP",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100"
+   ],
+   "file": "053-xrp-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "−10.1% in 90 days",
+     121.9,
+     19.8
+    ],
+    [
+     "The line is the price at the end of each day. Autopilot did not trade it in this time.",
+     272.0,
+     35.0
+    ],
+    [
+     "Cheap or expensive",
+     239.2,
+     22.1
+    ],
+    [
+     "Risk 47 now, in the middle: it only makes positions smaller",
+     272.0,
+     40.0
+    ],
+    [
+     "Below 40 it may buy, above 60 it may bet on a fall. In between it only makes positions smaller.",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 53,
+   "title": "XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "What this shows"
+   ],
+   "file": "054-xrp-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "−10.1% in 90 days",
+     121.9,
+     19.8
+    ],
+    [
+     "The line is the price at the end of each day. Autopilot did not trade it in this time.",
+     272.0,
+     35.0
+    ],
+    [
+     "Cheap or expensive",
+     239.2,
+     22.1
+    ],
+    [
+     "Risk 47 now, in the middle: it only makes positions smaller",
+     272.0,
+     40.0
+    ],
+    [
+     "The risk score of AlphaSquared: 0 is as cheap as the coin has ever been, 100 as expensive.",
+     247.6,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 54,
+   "title": "XRP",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100"
+   ],
+   "file": "055-xrp-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "The risk score of AlphaSquared: 0 is as cheap as the coin has ever been, 100 as expensive.",
+     247.6,
+     60.2
+    ],
+    [
+     "Below 40 it may buy, above 60 it may bet on a fall. In between it only makes positions smaller.",
+     272.0,
+     53.3
+    ],
+    [
+     "Its part",
+     49.9,
+     19.8
+    ],
+    [
+     "15% of Autopilot",
+     115.8,
+     19.8
+    ],
+    [
+     "the most this coin may use",
+     160.0,
+     16.8
+    ],
+    [
+     "Emergency stop",
+     112.8,
+     19.8
+    ],
+    [
+     "10% from the entry",
+     133.0,
+     19.8
+    ],
+    [
+     "it waits at the exchange, also while this server is off",
+     272.0,
+     35.0
+    ],
+    [
+     "Its safety",
+     65.1,
+     19.8
+    ],
+    [
+     "the emergency stop, how large, up and down",
+     251.8,
+     35.0
+    ],
+    [
+     "When it trades",
+     101.0,
+     19.8
+    ],
+    [
+     "at which risk it may buy or bet on a fall",
+     229.7,
+     16.8
+    ],
+    [
+     "Fine tuning",
+     78.1,
+     19.8
+    ],
+    [
+     "how it orders",
+     77.0,
+     16.8
+    ],
+    [
+     "How Autopilot works",
+     144.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     251.8,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 55,
+   "title": "When it trades, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall"
+   ],
+   "file": "056-when-it-trades.png",
+   "problems": [],
+   "texts": [
+    [
+     "3-hour signal",
+     92.2,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "12-hour signal",
+     101.3,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "45-minute signal",
+     118.1,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Risk coin",
+     64.0,
+     19.8
+    ],
+    [
+     "XRP (AlphaSquared)",
+     140.6,
+     19.8
+    ],
+    [
+     "Buy when risk below",
+     142.9,
+     19.8
+    ],
+    [
+     "40",
+     18.3,
+     19.8
+    ],
+    [
+     "Short when risk above",
+     154.3,
+     19.8
+    ],
+    [
+     "60",
+     18.3,
+     19.8
+    ],
+    [
+     "Risk in the middle",
+     124.2,
+     19.8
+    ],
+    [
+     "Only shrink",
+     78.9,
+     19.8
+    ],
+    [
+     "Share of the balance",
+     143.2,
+     19.8
+    ],
+    [
+     "15%",
+     30.5,
+     19.8
+    ],
+    [
+     "Position size",
+     87.6,
+     19.8
+    ],
+    [
+     "1×",
+     16.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 56,
+   "title": "3-hour signal, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "3-hour signal | On"
+   ],
+   "file": "057-3-hour-signal.png",
+   "problems": [],
+   "texts": [
+    [
+     "One of the three signals that decide together.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 57,
+   "title": "12-hour signal, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "12-hour signal | On"
+   ],
+   "file": "058-12-hour-signal.png",
+   "problems": [],
+   "texts": [
+    [
+     "The slow one of the three signals: the large trend.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 58,
+   "title": "45-minute signal, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "45-minute signal | On"
+   ],
+   "file": "059-45-minute-signal.png",
+   "problems": [],
+   "texts": [
+    [
+     "The fast one of the three signals.",
+     221.7,
+     19.8
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 59,
+   "title": "Risk coin, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "Risk coin | XRP (AlphaSquared)"
+   ],
+   "file": "060-risk-coin.png",
+   "problems": [],
+   "texts": [
+    [
+     "Whose risk score decides when buying or betting on a fall is allowed.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "XRP (AlphaSquared)",
+     140.6,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 60,
+   "title": "Buy when risk below, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "Buy when risk below | 40"
+   ],
+   "file": "061-buy-when-risk-below.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buying is allowed while the risk score is below this.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "40",
+     18.3,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 61,
+   "title": "Short when risk above, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "Short when risk above | 60"
+   ],
+   "file": "062-short-when-risk-above.png",
+   "problems": [],
+   "texts": [
+    [
+     "Betting on a fall is allowed while the risk score is above this.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "60",
+     18.3,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 62,
+   "title": "Risk in the middle, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "Risk in the middle | Only shrink"
+   ],
+   "file": "063-risk-in-the-middle.png",
+   "problems": [],
+   "texts": [
+    [
+     "Between the two levels a position may only shrink, or it is closed.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Only shrink",
+     78.9,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 63,
+   "title": "Share of the balance, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "Share of the balance | 15%"
+   ],
+   "file": "064-share-of-the-balance.png",
+   "problems": [],
+   "texts": [
+    [
+     "How much of the futures balance this coin may use.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "15%",
+     30.5,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 64,
+   "title": "Position size, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "When it trades | at which risk it may buy or bet on a fall",
+    "Position size | 1×"
+   ],
+   "file": "065-position-size.png",
+   "problems": [],
+   "texts": [
+    [
+     "Makes every position of this coin larger or smaller. 1 is as it was tested.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "1×",
+     16.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 65,
+   "title": "Fine tuning, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders"
+   ],
+   "file": "066-fine-tuning.png",
+   "problems": [],
+   "texts": [
+    [
+     "Size by risk",
+     80.0,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Smallest size",
+     93.0,
+     19.8
+    ],
+    [
+     "0.5",
+     21.3,
+     19.8
+    ],
+    [
+     "Volatility target",
+     107.4,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Resize from",
+     82.7,
+     19.8
+    ],
+    [
+     "10%",
+     30.5,
+     19.8
+    ],
+    [
+     "Orders",
+     46.9,
+     19.8
+    ],
+    [
+     "Cheaper fill first",
+     112.0,
+     19.8
+    ],
+    [
+     "Wait for a better price",
+     149.7,
+     19.8
+    ],
+    [
+     "60 seconds",
+     80.4,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 66,
+   "title": "Size by risk, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders",
+    "Size by risk | Off"
+   ],
+   "file": "067-size-by-risk.png",
+   "problems": [],
+   "texts": [
+    [
+     "Positions get smaller the nearer the risk score comes to its limit.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 67,
+   "title": "Smallest size, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders",
+    "Smallest size | 0.5"
+   ],
+   "file": "068-smallest-size.png",
+   "problems": [],
+   "texts": [
+    [
+     "How small a position gets at the limit. 0.5 is half the size.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "0.5",
+     21.3,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 68,
+   "title": "Volatility target, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders",
+    "Volatility target | Off"
+   ],
+   "file": "069-volatility-target.png",
+   "problems": [],
+   "texts": [
+    [
+     "Positions get smaller while the coin moves more wildly than this. 0.6 is 60% a year.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 69,
+   "title": "Resize from, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders",
+    "Resize from | 10%"
+   ],
+   "file": "070-resize-from.png",
+   "problems": [],
+   "texts": [
+    [
+     "Smaller changes of the size are left out, to save fees.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "10%",
+     30.5,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 70,
+   "title": "Orders, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders",
+    "Orders | Cheaper fill first"
+   ],
+   "file": "071-orders.png",
+   "problems": [],
+   "texts": [
+    [
+     "Wait a little for a lower fee, or buy at once.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Cheaper fill first",
+     112.0,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 71,
+   "title": "Wait for a better price, XRP",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "Fine tuning | how it orders",
+    "Wait for a better price | 60 seconds"
+   ],
+   "file": "072-wait-for-a-better-price.png",
+   "problems": [],
+   "texts": [
+    [
+     "How many seconds it waits for the lower fee before it buys at once.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "60 seconds",
+     80.4,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 72,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "How Autopilot works | Follows the trend, but buys only while cheap and bets on a fall only while expensive"
+   ],
+   "file": "073-how-autopilot-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive.",
+     272.0,
+     60.2
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Large moves go on longer than most people expect. Autopilot pays for many small wrong starts to be there in the few long moves. A risk score holds it back on the wrong side.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long trends, up or down. It loses little in a crash, because it is usually out before the worst.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Months without direction: every wrong start costs. A crash that begins from a low price earns it nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order and funding on what it holds. With little money it misses some of its own signals, because the exchange has a smallest order.",
+     272.0,
+     80.4
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well over many years of the past, but most of that came in a few long moves, and the last years brought little.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 73,
+   "title": "Autopilot",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "XRP | nothing | Risk in the middle: it only makes positions smaller | risk 47 | of 100",
+    "How Autopilot works | Follows the trend, but buys only while cheap and bets on a fall only while expensive"
+   ],
+   "file": "074-how-autopilot-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Large moves go on longer than most people expect. Autopilot pays for many small wrong starts to be there in the few long moves. A risk score holds it back on the wrong side.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long trends, up or down. It loses little in a crash, because it is usually out before the worst.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Months without direction: every wrong start costs. A crash that begins from a low price earns it nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order and funding on what it holds. With little money it misses some of its own signals, because the exchange has a smallest order.",
+     272.0,
+     80.4
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well over many years of the past, but most of that came in a few long moves, and the last years brought little.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "A year without a new high would make you switch it off.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 74,
+   "title": "Trades",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot"
+   ],
+   "file": "075-autopilot-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "BTC",
+     229.3,
+     19.8
+    ],
+    [
+     "60%",
+     30.5,
+     19.8
+    ],
+    [
+     "SOL",
+     229.3,
+     19.8
+    ],
+    [
+     "25%",
+     30.5,
+     19.8
+    ],
+    [
+     "XRP",
+     229.3,
+     19.8
+    ],
+    [
+     "15%",
+     30.5,
+     19.8
+    ],
+    [
+     "In percent of Autopilot’s money. It is the most a coin may use, not what it uses now.",
+     247.6,
+     60.2
+    ],
+    [
+     "Each coin may use its own part of the money.",
+     268.2,
+     16.8
+    ],
+    [
+     "Belongs to it",
+     272.0,
+     22.1
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "waits",
+     37.3,
+     19.8
+    ],
+    [
+     "waits for the fee to turn",
+     140.2,
+     16.8
+    ],
+    [
+     "Team",
+     37.3,
+     19.8
+    ],
+    [
+     "only Autopilot itself",
+     114.3,
+     16.8
+    ],
+    [
+     "Market mood",
+     92.2,
+     19.8
+    ],
+    [
+     "58% of the most traded coins are rising",
+     232.4,
+     16.8
+    ],
+    [
+     "Your own trades",
+     111.6,
+     19.8
+    ],
+    [
+     "coins it leaves to you",
+     124.2,
+     16.8
+    ],
+    [
+     "Its settings",
+     77.3,
+     19.8
+    ],
+    [
+     "how much money, the plan, the carry",
+     218.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 75,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Carry | waits | waits for the fee to turn"
+   ],
+   "file": "076-carry.png",
+   "problems": [],
+   "texts": [
+    [
+     "What ETH pays in a year, from its last 7 days",
+     262.5,
+     16.8
+    ],
+    [
+     "−0.05",
+     101.7,
+     52.2
+    ],
+    [
+     "%",
+     12.2,
+     19.8
+    ],
+    [
+     "Waiting",
+     46.5,
+     16.8
+    ],
+    [
+     "It waits",
+     272.0,
+     22.1
+    ],
+    [
+     "It owns nothing now. It goes in when the fee of the last 7 days was positive together, and looks every hour.",
+     272.0,
+     60.2
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "Another coin",
+     88.4,
+     19.8
+    ],
+    [
+     "How much",
+     73.5,
+     19.8
+    ],
+    [
+     "The fee for ETH, day by day",
+     239.2,
+     22.1
+    ],
+    [
+     "−0.001% in 7 days, about −0.05% a year",
+     265.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 76,
+   "title": "Carry",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Carry | waits | waits for the fee to turn"
+   ],
+   "file": "077-carry-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "In USDT for each 1,000 it holds. The exchange lets the two sides of the market pay each other every few hours; this fee is all the carry earns.",
+     247.6,
+     80.4
+    ],
+    [
+     "Filled days paid the carry, outlined days cost it.",
+     272.0,
+     35.0
+    ],
+    [
+     "Coin",
+     32.0,
+     19.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "At most",
+     54.5,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "and never more than 30% of the futures money",
+     272.0,
+     35.0
+    ],
+    [
+     "How the carry works",
+     142.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 77,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Carry | waits | waits for the fee to turn",
+    "How the carry works | Owns a coin and bets against it with the same amount: only a fee is left"
+   ],
+   "file": "078-how-the-carry-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left.",
+     272.0,
+     40.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "In good times many people bet on rising prices with borrowed money, and they pay a fee every 8 hours to the other side. Own the coin and short the same amount: the price cancels out and the fee stays.",
+     272.0,
+     120.8
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Rising, crowded markets. It needs no opinion about the price.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "Falling markets: the fee gets small or negative, and it waits. Going in and out again and again only costs.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "Four orders for going in and out, so it needs some weeks to pay for itself.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "Steady but small. Most of what it earned came in years when everybody was buying; compare it with what savings pay.",
+     272.0,
+     80.4
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "Savings pay more at the moment.",
+     226.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 78,
+   "title": "Team",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Team | only Autopilot itself"
+   ],
+   "file": "079-team.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot works alone",
+     272.0,
+     22.1
+    ],
+    [
+     "Strategies that were tested can join it with a share of its money. Each keeps its own books, and Axiom sends one order for all of them together.",
+     272.0,
+     80.4
+    ],
+    [
+     "How Autopilot works",
+     144.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     251.8,
+     53.3
+    ],
+    [
+     "Change the team",
+     119.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 79,
+   "title": "Market mood",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Market mood | 58% of the most traded coins are rising"
+   ],
+   "file": "080-market-mood.png",
+   "problems": [],
+   "texts": [
+    [
+     "Of the most traded coins are rising",
+     206.1,
+     16.8
+    ],
+    [
+     "58",
+     49.5,
+     52.2
+    ],
+    [
+     "%",
+     12.2,
+     19.8
+    ],
+    [
+     "Read 31 Dec",
+     77.7,
+     16.8
+    ],
+    [
+     "How many coins are rising",
+     239.2,
+     22.1
+    ],
+    [
+     "58% now, 72% a month ago",
+     185.1,
+     19.8
+    ],
+    [
+     "High: nearly everything rises. Low: nearly everything falls. It changes slowly.",
+     272.0,
+     35.0
+    ],
+    [
+     "Turned with the last day",
+     272.0,
+     22.1
+    ],
+    [
+     "ADA",
+     30.1,
+     19.8
+    ],
+    [
+     "falls now",
+     62.9,
+     19.8
+    ],
+    [
+     "Only to look at",
+     272.0,
+     22.1
+    ]
+   ]
+  },
+  {
+   "n": 80,
+   "title": "Market mood",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Market mood | 58% of the most traded coins are rising",
+    "What this shows"
+   ],
+   "file": "081-market-mood-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Of the most traded coins are rising",
+     206.1,
+     16.8
+    ],
+    [
+     "58",
+     49.5,
+     52.2
+    ],
+    [
+     "%",
+     12.2,
+     19.8
+    ],
+    [
+     "Read 31 Dec",
+     77.7,
+     16.8
+    ],
+    [
+     "How many coins are rising",
+     239.2,
+     22.1
+    ],
+    [
+     "58% now, 72% a month ago",
+     185.1,
+     19.8
+    ],
+    [
+     "Of the 50 most traded coins, those whose long trend points up.",
+     247.6,
+     40.0
+    ],
+    [
+     "High: nearly everything rises. Low: nearly everything falls. It changes slowly.",
+     272.0,
+     35.0
+    ],
+    [
+     "Turned with the last day",
+     272.0,
+     22.1
+    ],
+    [
+     "ADA",
+     30.1,
+     19.8
+    ],
+    [
+     "falls now",
+     62.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 81,
+   "title": "Market mood",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Market mood | 58% of the most traded coins are rising"
+   ],
+   "file": "082-market-mood-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "ADA",
+     30.1,
+     19.8
+    ],
+    [
+     "falls now",
+     62.9,
+     19.8
+    ],
+    [
+     "Only to look at",
+     272.0,
+     22.1
+    ],
+    [
+     "It gives no order. In our tests, trading by it did not help, and neither did stopping when few coins rise.",
+     272.0,
+     60.2
+    ],
+    [
+     "Every coin",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "+8%",
+     29.7,
+     19.8
+    ],
+    [
+     "rising since 1 Dec",
+     105.9,
+     16.8
+    ],
+    [
+     "SOL",
+     29.7,
+     19.8
+    ],
+    [
+     "+4%",
+     29.7,
+     19.8
+    ],
+    [
+     "rising since 8 Dec",
+     105.9,
+     16.8
+    ],
+    [
+     "LINK",
+     33.1,
+     19.8
+    ],
+    [
+     "+3%",
+     29.7,
+     19.8
+    ],
+    [
+     "rising since 28 Dec",
+     113.5,
+     16.8
+    ],
+    [
+     "ADA",
+     30.1,
+     19.8
+    ],
+    [
+     "−1%",
+     29.3,
+     19.8
+    ],
+    [
+     "falling since 31 Dec",
+     117.7,
+     16.8
+    ],
+    [
+     "XRP",
+     29.7,
+     19.8
+    ],
+    [
+     "−8%",
+     29.3,
+     19.8
+    ],
+    [
+     "falling since 14 Dec",
+     117.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 82,
+   "title": "Market mood",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Market mood | 58% of the most traded coins are rising"
+   ],
+   "file": "083-market-mood-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every coin",
+     272.0,
+     22.1
+    ],
+    [
+     "BTC",
+     28.2,
+     19.8
+    ],
+    [
+     "+8%",
+     29.7,
+     19.8
+    ],
+    [
+     "rising since 1 Dec",
+     105.9,
+     16.8
+    ],
+    [
+     "SOL",
+     29.7,
+     19.8
+    ],
+    [
+     "+4%",
+     29.7,
+     19.8
+    ],
+    [
+     "rising since 8 Dec",
+     105.9,
+     16.8
+    ],
+    [
+     "LINK",
+     33.1,
+     19.8
+    ],
+    [
+     "+3%",
+     29.7,
+     19.8
+    ],
+    [
+     "rising since 28 Dec",
+     113.5,
+     16.8
+    ],
+    [
+     "ADA",
+     30.1,
+     19.8
+    ],
+    [
+     "−1%",
+     29.3,
+     19.8
+    ],
+    [
+     "falling since 31 Dec",
+     117.7,
+     16.8
+    ],
+    [
+     "XRP",
+     29.7,
+     19.8
+    ],
+    [
+     "−8%",
+     29.3,
+     19.8
+    ],
+    [
+     "falling since 14 Dec",
+     117.7,
+     16.8
+    ],
+    [
+     "AVAX",
+     37.3,
+     19.8
+    ],
+    [
+     "−11%",
+     38.5,
+     19.8
+    ],
+    [
+     "falling since 22 Nov",
+     117.0,
+     16.8
+    ],
+    [
+     "The percent is how far it has gone since its trend turned.",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 83,
+   "title": "Your own trades",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Your own trades | coins it leaves to you"
+   ],
+   "file": "084-your-own-trades.png",
+   "problems": [],
+   "texts": [
+    [
+     "Nothing is left to you now",
+     272.0,
+     22.1
+    ],
+    [
+     "Axiom sees your own futures trades and does not pause over them. After your trade on a coin of Autopilot it stands still on that one coin until you give it back; while a strategy runs there, your part is kept apart instead.",
+     272.0,
+     120.8
+    ],
+    [
+     "Leave a coin to me",
+     128.8,
+     19.8
+    ],
+    [
+     "Your last trades that it saw",
+     272.0,
+     22.1
+    ],
+    [
+     "AVAX",
+     37.3,
+     19.8
+    ],
+    [
+     "sold 12.5 AVAX",
+     104.4,
+     19.8
+    ],
+    [
+     "1 Jan, 08:22",
+     73.9,
+     16.8
+    ],
+    [
+     "AVAX",
+     37.3,
+     19.8
+    ],
+    [
+     "bought 12.5 AVAX",
+     124.2,
+     19.8
+    ],
+    [
+     "31 Dec, 11:22",
+     83.0,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 84,
+   "title": "Autopilot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry"
+   ],
+   "file": "085-its-settings.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot’s share",
+     117.3,
+     19.8
+    ],
+    [
+     "100%",
+     39.6,
+     19.8
+    ],
+    [
+     "Money split",
+     80.8,
+     19.8
+    ],
+    [
+     "Fixed shares",
+     86.9,
+     19.8
+    ],
+    [
+     "Rotation coins",
+     99.8,
+     19.8
+    ],
+    [
+     "6",
+     9.1,
+     19.8
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Carry coin",
+     70.9,
+     19.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "Carry size",
+     69.3,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Carry at most",
+     94.1,
+     19.8
+    ],
+    [
+     "30%",
+     30.5,
+     19.8
+    ],
+    [
+     "Health check every",
+     132.6,
+     19.8
+    ],
+    [
+     "90 days",
+     54.9,
+     19.8
+    ],
+    [
+     "Autopilot cost gate",
+     132.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "First week routine",
+     124.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 85,
+   "title": "Autopilot’s share",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Autopilot’s share | 100%"
+   ],
+   "file": "086-autopilot-s-share.png",
+   "problems": [],
+   "texts": [
+    [
+     "This part of the futures balance is for Autopilot. The rest is free for bots and for you.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "100%",
+     39.6,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 86,
+   "title": "Autopilot’s share",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Autopilot’s share | 100%",
+    "Read all"
+   ],
+   "file": "087-autopilot-s-share-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "This part of the futures balance is for Autopilot. The rest is free for bots and for you.",
+     272.0,
+     60.2
+    ],
+    [
+     "The Autopilot pot’s share of the futures balance: Core, Rotation and the carry size every position from this share instead of the whole balance. The rest is free for the bots, AlphaSquared pots and Hold. Lower = every Autopilot position smaller by the same factor; a raise waits for the next UTC day start.",
+     272.0,
+     161.1
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "100%",
+     39.6,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 87,
+   "title": "Money split",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Money split | Fixed shares"
+   ],
+   "file": "088-money-split.png",
+   "problems": [],
+   "texts": [
+    [
+     "How Autopilot divides its money between its coins.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Fixed shares",
+     86.9,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 88,
+   "title": "Money split",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Money split | Fixed shares",
+    "Read all"
+   ],
+   "file": "089-money-split-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "How Autopilot divides its money between its coins.",
+     272.0,
+     40.0
+    ],
+    [
+     "How the markets share the money: fixed shares, by volatility (calmer coins get more), or the Axiom Portfolio plan. Changes how much each market trades with.",
+     272.0,
+     100.6
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Fixed shares",
+     86.9,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 89,
+   "title": "Rotation coins",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Rotation coins | 6"
+   ],
+   "file": "090-rotation-coins.png",
+   "problems": [],
+   "texts": [
+    [
+     "How many of the most traded coins the plan takes beside Bitcoin.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "6",
+     9.1,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 90,
+   "title": "Rotation coins",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Rotation coins | 6",
+    "Read all"
+   ],
+   "file": "091-rotation-coins-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "How many of the most traded coins the plan takes beside Bitcoin.",
+     272.0,
+     40.0
+    ],
+    [
+     "How many rotation coins the Axiom Portfolio plan picks (the most traded ones). More coins = smaller share each.",
+     272.0,
+     60.2
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "6",
+     9.1,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 91,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry | On"
+   ],
+   "file": "092-carry.png",
+   "problems": [],
+   "texts": [
+    [
+     "Owns a coin and bets against it with the same amount, to earn the fee that is paid there.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 92,
+   "title": "Carry",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry | On",
+    "Read all"
+   ],
+   "file": "093-carry-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "Owns a coin and bets against it with the same amount, to earn the fee that is paid there.",
+     272.0,
+     60.2
+    ],
+    [
+     "Carry: earns the funding rate with a hedged pair (buy spot + short futures on the same coin). The price moves cancel out. On: part of the balance is used for the hedged pair.",
+     272.0,
+     100.6
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 93,
+   "title": "Carry coin",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry coin | ETH"
+   ],
+   "file": "094-carry-coin.png",
+   "problems": [],
+   "texts": [
+    [
+     "The coin the carry uses. It cannot be one that Autopilot trades.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 94,
+   "title": "Carry coin",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry coin | ETH",
+    "Read all"
+   ],
+   "file": "095-carry-coin-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "The coin the carry uses. It cannot be one that Autopilot trades.",
+     272.0,
+     40.0
+    ],
+    [
+     "The coin the carry uses (BTC or ETH; it must not be a strategy market). The carry closes and reopens on the new coin.",
+     272.0,
+     80.4
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "ETH",
+     27.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 95,
+   "title": "Carry size",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry size | 400 USDT"
+   ],
+   "file": "096-carry-size.png",
+   "problems": [],
+   "texts": [
+    [
+     "How much money the carry puts to work.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 96,
+   "title": "Carry size",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry size | 400 USDT",
+    "Read all"
+   ],
+   "file": "097-carry-size-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "How much money the carry puts to work.",
+     272.0,
+     40.0
+    ],
+    [
+     "Size of the carry in USDT. Bigger = more funding earned, more money tied up.",
+     272.0,
+     40.0
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "400 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 97,
+   "title": "Carry at most",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry at most | 30%"
+   ],
+   "file": "098-carry-at-most.png",
+   "problems": [],
+   "texts": [
+    [
+     "The carry may use this part of Autopilot’s money in futures and never more.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "30%",
+     30.5,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 98,
+   "title": "Carry at most",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Carry at most | 30%",
+    "Read all"
+   ],
+   "file": "099-carry-at-most-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "The carry may use this part of Autopilot’s money in futures and never more.",
+     272.0,
+     60.2
+    ],
+    [
+     "The carry uses at most this % of the futures balance. Higher allows a bigger carry.",
+     272.0,
+     60.2
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "30%",
+     30.5,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 99,
+   "title": "Health check every",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Health check every | 90 days"
+   ],
+   "file": "100-health-check-every.png",
+   "problems": [],
+   "texts": [
+    [
+     "How often Axiom compares Autopilot with what it did in its tests.",
+     272.0,
+     40.0
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "90 days",
+     54.9,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 100,
+   "title": "Health check every",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Health check every | 90 days",
+    "Read all"
+   ],
+   "file": "101-health-check-every-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "How often Axiom compares Autopilot with what it did in its tests.",
+     272.0,
+     40.0
+    ],
+    [
+     "How often the strategy health check runs by itself, in days. 0 = never. 0 = only when you ask for it.",
+     272.0,
+     60.2
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "90 days",
+     54.9,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 101,
+   "title": "Autopilot cost gate",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Autopilot cost gate | Off"
+   ],
+   "file": "102-autopilot-cost-gate.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot adds nothing when the trade would cost more than it can expect to bring. It was tested without this.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 102,
+   "title": "Autopilot cost gate",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "Autopilot cost gate | Off",
+    "Read all"
+   ],
+   "file": "103-autopilot-cost-gate-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "Autopilot adds nothing when the trade would cost more than it can expect to bring. It was tested without this.",
+     272.0,
+     60.2
+    ],
+    [
+     "CHANGES AUTOPILOT’S TRADES (off by default; Autopilot was proven without it). Before Autopilot adds to a position it holds, it compares what the extra size should earn (the backtest’s average day × how long this market’s position usually stays) with the cost now (fee + half the spread). Earns less: skipped, one message a day. Opening, closing and shrinking are never held back. On = some Autopilot resizes are not traded, so live results differ from the backtest.",
+     272.0,
+     262.1
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 103,
+   "title": "First week routine",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "First week routine | On"
+   ],
+   "file": "104-first-week-routine.png",
+   "problems": [],
+   "texts": [
+    [
+     "In your first week with real money: a short list for each day, and one step after the other.",
+     272.0,
+     60.2
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 104,
+   "title": "First week routine",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot",
+    "Its settings | how much money, the plan, the carry",
+    "First week routine | On",
+    "Read all"
+   ],
+   "file": "105-first-week-routine-read-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "In your first week with real money: a short list for each day, and one step after the other.",
+     272.0,
+     60.2
+    ],
+    [
+     "Suggestions only: each one is a button you confirm. Off = no first-week card.",
+     272.0,
+     40.0
+    ],
+    [
+     "Show less",
+     70.9,
+     19.8
+    ],
+    [
+     "Now",
+     31.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 105,
+   "title": "Trades",
+   "part": 3,
+   "path": [
+    "Trades",
+    "Pots",
+    "Autopilot"
+   ],
+   "file": "106-autopilot-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "Each coin may use its own part of the money.",
+     268.2,
+     16.8
+    ],
+    [
+     "Belongs to it",
+     272.0,
+     22.1
+    ],
+    [
+     "Carry",
+     38.1,
+     19.8
+    ],
+    [
+     "waits",
+     37.3,
+     19.8
+    ],
+    [
+     "waits for the fee to turn",
+     140.2,
+     16.8
+    ],
+    [
+     "Team",
+     37.3,
+     19.8
+    ],
+    [
+     "only Autopilot itself",
+     114.3,
+     16.8
+    ],
+    [
+     "Market mood",
+     92.2,
+     19.8
+    ],
+    [
+     "58% of the most traded coins are rising",
+     232.4,
+     16.8
+    ],
+    [
+     "Your own trades",
+     111.6,
+     19.8
+    ],
+    [
+     "coins it leaves to you",
+     124.2,
+     16.8
+    ],
+    [
+     "Its settings",
+     77.3,
+     19.8
+    ],
+    [
+     "how much money, the plan, the carry",
+     218.7,
+     16.8
+    ],
+    [
+     "How Autopilot works",
+     144.0,
+     19.8
+    ],
+    [
+     "Follows the trend, but buys only while cheap and bets on a fall only while expensive",
+     251.8,
+     53.3
+    ],
+    [
+     "How the carry works",
+     142.1,
+     19.8
+    ],
+    [
+     "Owns a coin and bets against it with the same amount: only a fee is left",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 106,
+   "title": "Bitcoin pot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Bitcoin pot | +33.03 | working · regular buy Thursday 7 Jan | 400 spent | 800 still to spend"
+   ],
+   "file": "107-bitcoin-pot.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result, with its coins at today’s price",
+     216.4,
+     16.8
+    ],
+    [
+     "+33.03",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working",
+     50.7,
+     16.8
+    ],
+    [
+     "What it does at which risk",
+     239.2,
+     22.1
+    ],
+    [
+     "Risk 28 now",
+     83.8,
+     19.8
+    ],
+    [
+     "At 28 it would buy 32 USDT. Filled bars buy, hollow ones sell; without a bar it waits.",
+     272.0,
+     35.0
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ],
+    [
+     "Rename it",
+     69.7,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "End it, keep the coins",
+     147.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 107,
+   "title": "Bitcoin pot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Bitcoin pot | +33.03 | working · regular buy Thursday 7 Jan | 400 spent | 800 still to spend",
+    "What this shows"
+   ],
+   "file": "108-bitcoin-pot-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result, with its coins at today’s price",
+     216.4,
+     16.8
+    ],
+    [
+     "+33.03",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working",
+     50.7,
+     16.8
+    ],
+    [
+     "What it does at which risk",
+     239.2,
+     22.1
+    ],
+    [
+     "Risk 28 now",
+     83.8,
+     19.8
+    ],
+    [
+     "The risk score comes from AlphaSquared: 0 is as cheap as the coin has ever been, 100 as expensive. Buys are in USDT, sales in percent of what the pot holds.",
+     247.6,
+     100.6
+    ],
+    [
+     "At 28 it would buy 32 USDT. Filled bars buy, hollow ones sell; without a bar it waits.",
+     272.0,
+     35.0
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 108,
+   "title": "Smart DCA",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Smart DCA | Off | Buys a little of one coin every few days, more while it is cheap"
+   ],
+   "file": "109-smart-dca.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys a little of one coin every few days, more while it is cheap.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Nobody hits the lowest price. Many small buys spread the luck, and the risk score makes them larger while the coin is cheap.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long falls and slow markets, if you want to own the coin for years.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A coin that never comes back. It uses your own money without borrowing, so nothing can be forced, but the value can fall far.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every buy.",
+     129.9,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It follows your own AlphaSquared plan. A pot does the same with a budget and a brake of its own.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 109,
+   "title": "Smart DCA",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Smart DCA | Off | Buys a little of one coin every few days, more while it is cheap"
+   ],
+   "file": "110-smart-dca-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Nobody hits the lowest price. Many small buys spread the luck, and the risk score makes them larger while the coin is cheap.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long falls and slow markets, if you want to own the coin for years.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A coin that never comes back. It uses your own money without borrowing, so nothing can be forced, but the value can fall far.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every buy.",
+     129.9,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It follows your own AlphaSquared plan. A pot does the same with a budget and a brake of its own.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You need this money soon.",
+     179.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 110,
+   "title": "Spot Shield",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Spot Shield | Off | Protects a part of your coins while they are expensive"
+   ],
+   "file": "111-spot-shield.png",
+   "problems": [],
+   "texts": [
+    [
+     "Protects a part of your coins while they are expensive.",
+     272.0,
+     40.0
+    ],
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "When a coin is expensive, keep it but take away a part of the pain: a bet against the same coin earns what the coin loses.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "A long slide that begins at a high price.",
+     261.7,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A rise that goes on: the bet costs. A crash that begins while the coin is cheap: it is off then, on purpose.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every change, and some money on futures to hold the bet.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It made the worst fall of the past a little smaller, not more.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 111,
+   "title": "Spot Shield",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Spot Shield | Off | Protects a part of your coins while they are expensive"
+   ],
+   "file": "112-spot-shield-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Switch it on",
+     81.5,
+     19.8
+    ],
+    [
+     "It is off now. You see first what changes.",
+     235.8,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "When a coin is expensive, keep it but take away a part of the pain: a bet against the same coin earns what the coin loses.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "A long slide that begins at a high price.",
+     261.7,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "A rise that goes on: the bet costs. A crash that begins while the coin is cheap: it is off then, on purpose.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every change, and some money on futures to hold the bet.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It made the worst fall of the past a little smaller, not more.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You hold only a few coins, or mean to sell them soon anyway.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 112,
+   "title": "Trades",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots"
+   ],
+   "file": "113-pots-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "working · regular buy Thursday 7 Jan",
+     219.0,
+     16.8
+    ],
+    [
+     "400 spent",
+     59.8,
+     16.8
+    ],
+    [
+     "800 still to spend",
+     102.5,
+     16.8
+    ],
+    [
+     "The bar is the budget: filled is spent, pale is still to spend.",
+     272.0,
+     35.0
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ],
+    [
+     "Helpers for your coins",
+     272.0,
+     22.1
+    ],
+    [
+     "Smart DCA",
+     77.0,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Buys a little of one coin every few days, more while it is cheap",
+     251.8,
+     35.0
+    ],
+    [
+     "Spot Shield",
+     80.8,
+     19.8
+    ],
+    [
+     "Off",
+     21.7,
+     19.8
+    ],
+    [
+     "Protects a part of your coins while they are expensive",
+     251.8,
+     35.0
+    ],
+    [
+     "Savings",
+     56.0,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "Lends out money that lies idle",
+     177.1,
+     16.8
+    ],
+    [
+     "How a Pot works",
+     115.8,
+     19.8
+    ],
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 113,
+   "title": "Savings",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "Savings | On | Lends out money that lies idle"
+   ],
+   "file": "114-savings.png",
+   "problems": [],
+   "texts": [
+    [
+     "Lends out money that lies idle.",
+     205.7,
+     19.8
+    ],
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "It is on now. You see first what changes.",
+     235.8,
+     16.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Others borrow your USDT for a day and you get the rent. Binance calls it Simple Earn. Axiom puts spare money there and takes it back when something needs it.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Any time the money only waits, and more when many want to borrow.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It never makes up for a loss elsewhere. The exchange itself is the risk.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "Nothing.",
+     57.5,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "A paid rate that changes from day to day. Small and nearly certain.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 114,
+   "title": "Savings",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "Savings | On | Lends out money that lies idle"
+   ],
+   "file": "115-savings-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Switch it off",
+     83.0,
+     19.8
+    ],
+    [
+     "It is on now. You see first what changes.",
+     235.8,
+     16.8
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Others borrow your USDT for a day and you get the rent. Binance calls it Simple Earn. Axiom puts spare money there and takes it back when something needs it.",
+     272.0,
+     100.6
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Any time the money only waits, and more when many want to borrow.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It never makes up for a loss elsewhere. The exchange itself is the risk.",
+     272.0,
+     40.0
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "Nothing.",
+     57.5,
+     19.8
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "A paid rate that changes from day to day. Small and nearly certain.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You do not want to leave money at the exchange. It works only with real money on Binance.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 115,
+   "title": "Pot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Pots",
+    "How a Pot works | Buys a coin in slices while it is cheap, sells slices when it is expensive"
+   ],
+   "file": "116-how-a-pot-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys a coin in slices while it is cheap, sells slices when it is expensive.",
+     272.0,
+     40.0
+    ],
+    [
+     "New pot",
+     58.3,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "Cheap: it buys. Expensive: it sells",
+     225.5,
+     19.8
+    ],
+    [
+     "The number below is the risk score: 0 is as cheap as the coin has ever been, 100 as expensive. Filled bars buy, hollow ones sell.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 116,
+   "title": "Pot",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Pots",
+    "How a Pot works | Buys a coin in slices while it is cheap, sells slices when it is expensive"
+   ],
+   "file": "117-how-a-pot-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Coins move in cycles of years, in which fear and greed go too far. A risk score from 0 to 100 says where in the cycle the price stands. The pot buys small parts while others give up, and sells parts while they are greedy.",
+     272.0,
+     120.8
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Long falls and whole cycles: its average comes down while others stop buying.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It can stand below what it paid for months or years. If the coin never gets cheap it buys nothing.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order, and the smallest order of the exchange must be reached.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It did well in the past, but the past holds only one or two whole cycles. That proves little.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You need this money within the next years.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 117,
+   "title": "BNB grid",
+   "part": 0,
+   "path": [
+    "Trades",
+    "BNB grid | +85.93 | Grid bot · BNB · working"
+   ],
+   "file": "118-bnb-grid.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it began · 262 sold steps",
+     221.3,
+     16.8
+    ],
+    [
+     "+85.93",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working · BNB",
+     86.1,
+     16.8
+    ],
+    [
+     "Its ladder",
+     239.2,
+     22.1
+    ],
+    [
+     "5 levels to sell at, 5 to buy at",
+     192.4,
+     19.8
+    ],
+    [
+     "Filled: a sell order waits there. Outlined: a buy order waits there. Each of its 262 sold steps brought about 0.33 USDT.",
+     272.0,
+     53.3
+    ],
+    [
+     "Banked",
+     53.0,
+     19.8
+    ],
+    [
+     "+86.40 USDT",
+     89.9,
+     19.8
+    ],
+    [
+     "what its finished rounds brought, fees taken off",
+     272.0,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 118,
+   "title": "BNB grid",
+   "part": 0,
+   "path": [
+    "Trades",
+    "BNB grid | +85.93 | Grid bot · BNB · working",
+    "What this shows"
+   ],
+   "file": "119-bnb-grid-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it began · 262 sold steps",
+     221.3,
+     16.8
+    ],
+    [
+     "+85.93",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working · BNB",
+     86.1,
+     16.8
+    ],
+    [
+     "Its ladder",
+     239.2,
+     22.1
+    ],
+    [
+     "5 levels to sell at, 5 to buy at",
+     192.4,
+     19.8
+    ],
+    [
+     "Every line is a price at which one step is bought or sold. The step nearest to the price is empty.",
+     247.6,
+     60.2
+    ],
+    [
+     "Filled: a sell order waits there. Outlined: a buy order waits there. Each of its 262 sold steps brought about 0.33 USDT.",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 119,
+   "title": "Evening ETH",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Evening ETH | +39.93 | DCA bot · ETH · working"
+   ],
+   "file": "120-evening-eth.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it began · 6 finished deals",
+     227.4,
+     16.8
+    ],
+    [
+     "+39.93",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working · ETH",
+     83.4,
+     16.8
+    ],
+    [
+     "Its steps",
+     239.2,
+     22.1
+    ],
+    [
+     "3 of 5 steps done, average 2,959",
+     219.8,
+     19.8
+    ],
+    [
+     "Filled steps are done, outlined ones wait below. At 3,048 it closes everything with a gain. If all steps fill, 699.66 USDT more go in.",
+     272.0,
+     53.3
+    ],
+    [
+     "Banked",
+     53.0,
+     19.8
+    ],
+    [
+     "+31.30 USDT",
+     89.9,
+     19.8
+    ],
+    [
+     "what its finished rounds brought, fees taken off",
+     272.0,
+     35.0
+    ],
+    [
+     "Open now",
+     69.7,
+     19.8
+    ],
+    [
+     "+8.63 USDT",
+     80.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 120,
+   "title": "Evening ETH",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Evening ETH | +39.93 | DCA bot · ETH · working",
+    "What this shows"
+   ],
+   "file": "121-evening-eth-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it began · 6 finished deals",
+     227.4,
+     16.8
+    ],
+    [
+     "+39.93",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working · ETH",
+     83.4,
+     16.8
+    ],
+    [
+     "Its steps",
+     239.2,
+     22.1
+    ],
+    [
+     "3 of 5 steps done, average 2,959",
+     219.8,
+     19.8
+    ],
+    [
+     "Each step buys at a lower price (for a short: sells at a higher one) and pulls the average along, so the target comes nearer. The larger the square, the more money.",
+     247.6,
+     100.6
+    ],
+    [
+     "Filled steps are done, outlined ones wait below. At 3,048 it closes everything with a gain. If all steps fill, 699.66 USDT more go in.",
+     272.0,
+     53.3
+    ]
+   ]
+  },
+  {
+   "n": 121,
+   "title": "Link idea",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Link idea | +7.80 | SmartTrade · LINK · working"
+   ],
+   "file": "122-link-idea.png",
+   "problems": [],
+   "texts": [
+    [
+     "Result since it began",
+     124.6,
+     16.8
+    ],
+    [
+     "+7.80",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Working · LINK",
+     88.0,
+     16.8
+    ],
+    [
+     "From stop to target",
+     272.0,
+     22.1
+    ],
+    [
+     "Now 14.31, opened at 13.92",
+     189.3,
+     19.8
+    ],
+    [
+     "It earns when the price rises. At 13.20 the stop ends it.",
+     272.0,
+     35.0
+    ],
+    [
+     "Banked",
+     53.0,
+     19.8
+    ],
+    [
+     "0.00 USDT",
+     72.4,
+     19.8
+    ],
+    [
+     "what its finished rounds brought, fees taken off",
+     272.0,
+     35.0
+    ],
+    [
+     "Open now",
+     69.7,
+     19.8
+    ],
+    [
+     "+7.80 USDT",
+     80.8,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 122,
+   "title": "Link idea",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Link idea | +7.80 | SmartTrade · LINK · working"
+   ],
+   "file": "123-link-idea-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Open now",
+     69.7,
+     19.8
+    ],
+    [
+     "+7.80 USDT",
+     80.8,
+     19.8
+    ],
+    [
+     "what its position is worth more or less than it paid",
+     272.0,
+     35.0
+    ],
+    [
+     "In the market now",
+     124.6,
+     19.8
+    ],
+    [
+     "286.20 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "At most",
+     54.5,
+     19.8
+    ],
+    [
+     "278.40 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "the most it can have in the market when everything it plans has been bought",
+     272.0,
+     35.0
+    ],
+    [
+     "Next",
+     33.1,
+     19.8
+    ],
+    [
+     "take-profit 1 of 2",
+     117.7,
+     19.8
+    ],
+    [
+     "Began",
+     45.0,
+     19.8
+    ],
+    [
+     "29 Dec 2026",
+     89.1,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ],
+    [
+     "Copy it",
+     49.1,
+     19.8
+    ],
+    [
+     "Rename it",
+     69.7,
+     19.8
+    ],
+    [
+     "Keep its settings",
+     115.0,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Stop, keep the position",
+     159.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 123,
+   "title": "Link idea",
+   "part": 2,
+   "path": [
+    "Trades",
+    "Link idea | +7.80 | SmartTrade · LINK · working"
+   ],
+   "file": "124-link-idea-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "the most it can have in the market when everything it plans has been bought",
+     272.0,
+     35.0
+    ],
+    [
+     "Next",
+     33.1,
+     19.8
+    ],
+    [
+     "take-profit 1 of 2",
+     117.7,
+     19.8
+    ],
+    [
+     "Began",
+     45.0,
+     19.8
+    ],
+    [
+     "29 Dec 2026",
+     89.1,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ],
+    [
+     "Copy it",
+     49.1,
+     19.8
+    ],
+    [
+     "Rename it",
+     69.7,
+     19.8
+    ],
+    [
+     "Keep its settings",
+     115.0,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Stop, keep the position",
+     159.2,
+     19.8
+    ],
+    [
+     "Stop and close",
+     103.6,
+     19.8
+    ],
+    [
+     "How a SmartTrade works",
+     173.0,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 124,
+   "title": "SmartTrade",
+   "part": 0,
+   "path": [
+    "Trades",
+    "Link idea | +7.80 | SmartTrade · LINK · working",
+    "How a SmartTrade works | One trade that guards itself"
+   ],
+   "file": "125-how-a-smarttrade-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "One trade that guards itself.",
+     188.6,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "Two targets and a stop",
+     154.3,
+     19.8
+    ],
+    [
+     "Half is sold at the first target, the rest at the second. The stop limits what a wrong idea can cost.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "You choose the coin and the direction. It opens the trade, sells parts at your targets, moves the stop and ends the trade while you sleep.",
+     272.0,
+     80.4
+    ]
+   ]
+  },
+  {
+   "n": 125,
+   "title": "SmartTrade",
+   "part": 1,
+   "path": [
+    "Trades",
+    "Link idea | +7.80 | SmartTrade · LINK · working",
+    "How a SmartTrade works | One trade that guards itself"
+   ],
+   "file": "126-how-a-smarttrade-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Half is sold at the first target, the rest at the second. The stop limits what a wrong idea can cost.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "You choose the coin and the direction. It opens the trade, sells parts at your targets, moves the stop and ends the trade while you sleep.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Your idea is right, and a plan keeps you from selling too early or too late.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The idea is wrong: then the stop ends it with the loss you allowed. Without a stop the loss can grow.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for opening and for every part that is sold, and a funding fee while it is open.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "It carries out your idea exactly. A vague idea stays vague.",
+     272.0,
+     40.0
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You have no price in mind at which you are wrong.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 126,
+   "title": "Trades",
+   "part": 1,
+   "path": [
+    "Trades"
+   ],
+   "file": "127-trades-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ],
+    [
+     "New signal bot",
+     103.2,
+     19.8
+    ],
+    [
+     "New SmartTrade",
+     115.8,
+     19.8
+    ],
+    [
+     "Trade by hand",
+     97.1,
+     19.8
+    ],
+    [
+     "Listening to TradingView",
+     239.2,
+     22.1
+    ],
+    [
+     "TV breakout",
+     84.2,
+     19.8
+    ],
+    [
+     "waits for alerts",
+     88.8,
+     16.8
+    ],
+    [
+     "The last that ended",
+     272.0,
+     22.1
+    ],
+    [
+     "All 3 together +25.30 USDT",
+     184.0,
+     19.8
+    ],
+    [
+     "AVAX grid",
+     212.2,
+     19.8
+    ],
+    [
+     "−28.10",
+     47.6,
+     19.8
+    ],
+    [
+     "sol try",
+     211.8,
+     19.8
+    ],
+    [
+     "+12.40",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH swing",
+     211.8,
+     19.8
+    ],
+    [
+     "+41.00",
+     48.0,
+     19.8
+    ],
+    [
+     "Each with its final result.",
+     145.5,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 127,
+   "title": "TV breakout",
+   "part": 0,
+   "path": [
+    "Trades",
+    "TV breakout | waits for alerts"
+   ],
+   "file": "128-tv-breakout.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it does with an alert",
+     272.0,
+     22.1
+    ],
+    [
+     "Each trade",
+     74.7,
+     19.8
+    ],
+    [
+     "100 USDT",
+     69.3,
+     19.8
+    ],
+    [
+     "Stop",
+     33.5,
+     19.8
+    ],
+    [
+     "No stop",
+     54.5,
+     19.8
+    ],
+    [
+     "Target",
+     44.2,
+     19.8
+    ],
+    [
+     "No target",
+     65.9,
+     19.8
+    ],
+    [
+     "An alert the other way",
+     152.0,
+     19.8
+    ],
+    [
+     "Only ends the trade",
+     134.1,
+     19.8
+    ],
+    [
+     "Finished trades",
+     107.0,
+     19.8
+    ],
+    [
+     "0",
+     9.1,
+     19.8
+    ],
+    [
+     "Change it",
+     66.7,
+     19.8
+    ],
+    [
+     "Copy it",
+     49.1,
+     19.8
+    ],
+    [
+     "Rename it",
+     69.7,
+     19.8
+    ],
+    [
+     "Keep its settings",
+     115.0,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Its link and messages",
+     150.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 128,
+   "title": "TV breakout",
+   "part": 1,
+   "path": [
+    "Trades",
+    "TV breakout | waits for alerts"
+   ],
+   "file": "129-tv-breakout-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Change it",
+     66.7,
+     19.8
+    ],
+    [
+     "Copy it",
+     49.1,
+     19.8
+    ],
+    [
+     "Rename it",
+     69.7,
+     19.8
+    ],
+    [
+     "Keep its settings",
+     115.0,
+     19.8
+    ],
+    [
+     "Pause it",
+     55.6,
+     19.8
+    ],
+    [
+     "Its link and messages",
+     150.5,
+     19.8
+    ],
+    [
+     "Remove it",
+     69.3,
+     19.8
+    ],
+    [
+     "Its alerts",
+     272.0,
+     22.1
+    ],
+    [
+     "The link and the messages for TradingView hold a passphrase: whoever has them can make this bot trade. They are shown only after your finger, and not kept.",
+     272.0,
+     100.6
+    ],
+    [
+     "How a Signal bot works",
+     162.7,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     251.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 129,
+   "title": "Signal bot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "TV breakout | waits for alerts",
+    "How a Signal bot works | Trades when your TradingView alert says so"
+   ],
+   "file": "130-how-a-signal-bot-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Trades when your TradingView alert says so.",
+     272.0,
+     40.0
+    ],
+    [
+     "New signal bot",
+     103.2,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "Opened by an alert",
+     128.8,
+     19.8
+    ],
+    [
+     "The alert opened the trade at Entry. The stop or the target ends it, or the next alert does.",
+     272.0,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It has no opinion of its own. Your alert in TradingView says buy or sell; the bot does it in seconds and guards the trade with a stop and a target.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 130,
+   "title": "Signal bot",
+   "part": 1,
+   "path": [
+    "Trades",
+    "TV breakout | waits for alerts",
+    "How a Signal bot works | Trades when your TradingView alert says so"
+   ],
+   "file": "131-how-a-signal-bot-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The alert opened the trade at Entry. The stop or the target ends it, or the next alert does.",
+     272.0,
+     35.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It has no opinion of its own. Your alert in TradingView says buy or sell; the bot does it in seconds and guards the trade with a stop and a target.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Your alert is good and you cannot watch the screen all day.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The alert is poor, or changes its mind again and again in a market without direction. The bot does exactly what it says.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order. TradingView needs a paid plan for this.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "The way from alert to order was tested with real orders. That says nothing about your alert.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You have not tried your alert for a while. Start it without money first.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 131,
+   "title": "Trades",
+   "part": 2,
+   "path": [
+    "Trades"
+   ],
+   "file": "132-trades-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "The last that ended",
+     272.0,
+     22.1
+    ],
+    [
+     "All 3 together +25.30 USDT",
+     184.0,
+     19.8
+    ],
+    [
+     "AVAX grid",
+     212.2,
+     19.8
+    ],
+    [
+     "−28.10",
+     47.6,
+     19.8
+    ],
+    [
+     "sol try",
+     211.8,
+     19.8
+    ],
+    [
+     "+12.40",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH swing",
+     211.8,
+     19.8
+    ],
+    [
+     "+41.00",
+     48.0,
+     19.8
+    ],
+    [
+     "Each with its final result.",
+     145.5,
+     16.8
+    ],
+    [
+     "How they work",
+     272.0,
+     22.1
+    ],
+    [
+     "How a Grid bot works",
+     147.4,
+     19.8
+    ],
+    [
+     "Buys low and sells high between two prices, again and again",
+     251.8,
+     35.0
+    ],
+    [
+     "How a DCA bot works",
+     149.7,
+     19.8
+    ],
+    [
+     "Buys more as the price drops, sells a little above the average",
+     251.8,
+     35.0
+    ],
+    [
+     "How a Signal bot works",
+     162.7,
+     19.8
+    ],
+    [
+     "Trades when your TradingView alert says so",
+     251.8,
+     35.0
+    ],
+    [
+     "How a SmartTrade works",
+     173.0,
+     19.8
+    ],
+    [
+     "One trade that guards itself",
+     163.8,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 132,
+   "title": "Grid bot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "How a Grid bot works | Buys low and sells high between two prices, again and again"
+   ],
+   "file": "133-how-a-grid-bot-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys low and sells high between two prices, again and again.",
+     272.0,
+     40.0
+    ],
+    [
+     "New grid bot",
+     88.8,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "5 levels sell, 5 levels buy",
+     166.1,
+     19.8
+    ],
+    [
+     "Above the price a sell waits at every level, below it a buy. Each time a buy and the sell above it are done, one step is earned.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 133,
+   "title": "Grid bot",
+   "part": 1,
+   "path": [
+    "Trades",
+    "How a Grid bot works | Buys low and sells high between two prices, again and again"
+   ],
+   "file": "134-how-a-grid-bot-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Between two prices the market often goes up and down without getting anywhere. The grid buys a step on the way down and sells it one step higher.",
+     272.0,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "The price stays in the range and swings a lot inside it.",
+     272.0,
+     40.0
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The price leaves the range. Falling through it, the bot holds coins from every step. Rising out of it, it has sold everything early.",
+     272.0,
+     80.4
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every buy and every sell, and a funding fee on what it holds. A step must be clearly larger than that.",
+     272.0,
+     60.2
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "Never proven to earn. Using it means you expect the coin to go sideways for a while.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You think the coin is about to move strongly, up or down.",
+     272.0,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 134,
+   "title": "DCA bot",
+   "part": 0,
+   "path": [
+    "Trades",
+    "How a DCA bot works | Buys more as the price drops, sells a little above the average"
+   ],
+   "file": "135-how-a-dca-bot-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Buys more as the price drops, sells a little above the average.",
+     272.0,
+     40.0
+    ],
+    [
+     "New DCA bot",
+     92.6,
+     19.8
+    ],
+    [
+     "An example",
+     272.0,
+     22.1
+    ],
+    [
+     "3 of 5 steps bought",
+     131.0,
+     19.8
+    ],
+    [
+     "Every step pulls the average down, so the target comes nearer. A large fall fills all steps and then only waits.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Prices swing back. Buying more at lower prices pulls the average down, so a small swing up is enough for a gain.",
+     272.0,
+     60.2
+    ]
+   ]
+  },
+  {
+   "n": 135,
+   "title": "DCA bot",
+   "part": 1,
+   "path": [
+    "Trades",
+    "How a DCA bot works | Buys more as the price drops, sells a little above the average"
+   ],
+   "file": "136-how-a-dca-bot-works-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Every step pulls the average down, so the target comes nearer. A large fall fills all steps and then only waits.",
+     272.0,
+     53.3
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "Prices swing back. Buying more at lower prices pulls the average down, so a small swing up is enough for a gain.",
+     272.0,
+     60.2
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Calm markets that go sideways.",
+     214.9,
+     19.8
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "The price keeps falling. All steps are bought exactly when it is wrong, and one large loss eats many small gains.",
+     272.0,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "A fee for every order, and a funding fee every 8 hours.",
+     272.0,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "Never tested as a strategy of its own here. Its nearest relative, buying short dips, lost money in Axiom’s tests.",
+     272.0,
+     60.2
+    ],
+    [
+     "Not for you if",
+     90.3,
+     19.8
+    ],
+    [
+     "You want to hold the coin for years. A pot fits that better.",
+     272.0,
+     40.0
+    ]
+   ]
+  }
+ ],
+ "not reached": [],
+ "from the start again": 5,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [
+  {
+   "package": "android",
+   "words": [
+    "System UI isn't responding",
+    "Close app",
+    "Wait"
+   ],
+   "buttons": [
+    "Close app",
+    "Wait"
+   ],
+   "did": "touched “Wait”",
+   "file": "001-system-window.png"
+  }
+ ],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 134,
+ "Android fell": "",
+ "mode": "walk",
+ "name": "closed-light-2",
+ "android": "16",
+ "screen": "904x2316 at 420",
+ "minutes": 32,
+ "red": []
+}

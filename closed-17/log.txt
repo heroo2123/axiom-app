@@ -1,0 +1,75 @@
+== 19:59:31 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:31 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-37.2/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:00:10 Android 17, way 1: system-images;android-37.2;default;x86_64
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-37.2/default/x86_64/package.xml
+INFO         | Feature 'GLDirectMem' (53) is overridden to 'enabled'
+== 20:01:19 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 112 ms
+== 20:01:19 no network
+device
+== 20:01:22 drive.py walk closed-17 --size closed --look dark --minutes 60 --part 1/4 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Home 
+   4     Working on 6 markets. Pause, resume or close   ! 1
+   5       the sheet 
+   6     What are these lines? 
+   7       What are these lines? 13 USDT behind just holding Bitcoin. The line of Bitcoin is on 
+   8       Fill the screen 
+   9         Fill the screen 1W 
+  10         Fill the screen 1M 
+  11         Fill the screen 3M 
+  12         Fill the screen 1Y 
+  13         Fill the screen All 
+  14     What are these lines? 1
+  15       Connect your own Axiom 
+  16         Connect your own Axiom Paste the code 
+  17         Look around with made-up numbers   ! 1
+  18           Look around with made-up numbers Compare with just holding Bitcoin. The line of Bitcoin is off 
+  19           Look around with made-up numbers Week 
+  20           Look around with made-up numbers Month 
+  21           All time 
+  22             All time Held all the time: 1,065 USDT ahead of just holding Bitcoin. The line of Bitcoin is on 
+  23             All time Percent scale, off 
+  24             All time Read all 
+  25             BTC 
+  26           SOL 
+  27             Fill the screen 
+  28           ETH 
+  29             Fill the screen 
+WENT BACK OUT OF THE APP, from “” 
+  30       See the first setup 
+  31         See the first setup How long does this take? 
+  32         See the first setup Does it start anything? 
+  33         See the first setup Can I lose money? 
+  34         See the first setup Can Axiom take money out? 
+  35         Begin 
+  36           Begin Allow this address 
+  37           Enter the key 
+  38             That’s me 
+  39           Enter the key 1
+  40           Enter the key 2
+  41   search  
+  42   search stop 
+  43   search zebra 
+done: closed-17, 43 pages, 0 crashes, 0 freezes, 10 minutes
+== 20:11:13 end

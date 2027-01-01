@@ -1,0 +1,85 @@
+== 20:11:38 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:11:38 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:11 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:12:14 Android 16
+== 20:13:06 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 106 ms
+== 20:13:07 no network
+device
+== 20:13:10 drive.py walk closed-light-4 --size closed --look light --minutes 60 --part 4/6 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Agent 
+   4     The agent 
+   5       The agent What this shows 
+   6     The agent 1
+   7     The agent 2
+   8       the sheet 
+   9     The agent 3
+  10       Nothing to do. No new high of the month yet, so the second half of Solana waits. 
+  11       Bought Chainlink for 126 USDT, near the lower end of its range. 
+  12       Bought Solana for 288 USDT, the first of two halves. 
+  13     The agent 4
+  14       How the agent works 
+  15     The agent 5
+  16     Alarms and dates 
+  17       Alarms and dates What this shows 
+  18       New price alarm 
+  19     TradingView 
+  20       Terminal and alert links 
+  21     Accounts 
+  22       Main 
+  23       Second exchange 
+  24     How it works 
+  25       Grid bot 
+  26       Grid bot 1
+  27       DCA bot 
+  28       DCA bot 1
+  29       Signal bot 
+  30       Signal bot 1
+  31       SmartTrade 
+  32       SmartTrade 1
+  33       Autopilot 
+  34       Autopilot 1
+  35       Carry 
+  36       Agent 
+  37     How it works 1
+  38       Pot 
+  39       Pot 1
+  40       Smart DCA 
+  41       Smart DCA 1
+  42       Spot Shield 
+  43       Spot Shield 1
+  44       Savings 
+  45       Savings 1
+  46       BTC trend 
+  47       Alt shorts 
+  48       Alt shorts 1
+  49     How it works 2
+  50       Macro trend 
+  51       4h trend 
+  52       4h trend 1
+  53       Double Seven 
+  54       Double Seven 1
+  55       Turnaround Tuesday 
+  56       Turnaround Tuesday 1
+  57       Daily trend 
+  58       Daily trend 1
+  59       Dips and highs 
+done: closed-light-4, 59 pages, 0 crashes, 0 freezes, 16 minutes
+== 20:29:06 end

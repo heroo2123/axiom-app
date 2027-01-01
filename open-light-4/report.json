@@ -1,0 +1,5945 @@
+{
+ "broke": "",
+ "short": [],
+ "pages": [
+  {
+   "n": 1,
+   "title": "welcome",
+   "part": 0,
+   "path": [],
+   "file": "001-welcome.png",
+   "problems": [],
+   "texts": [
+    [
+     "Axiom",
+     81.9,
+     36.6
+    ],
+    [
+     "Your account on your phone. Every action shows you a card first and needs your yes.",
+     420.2,
+     40.0
+    ],
+    [
+     "Connect it to your Axiom",
+     379.8,
+     22.1
+    ],
+    [
+     "In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.",
+     379.8,
+     40.0
+    ],
+    [
+     "It does not open the app? Tap “Copy the code” there, then:",
+     379.8,
+     40.0
+    ],
+    [
+     "Paste the code",
+     107.0,
+     19.8
+    ],
+    [
+     "Look around with made-up numbers",
+     255.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 2,
+   "title": "menu",
+   "part": 0,
+   "path": [
+    "Menu"
+   ],
+   "file": "002-menu.png",
+   "problems": [],
+   "texts": [
+    [
+     "Everyday",
+     56.0,
+     16.8
+    ],
+    [
+     "Home",
+     40.8,
+     19.8
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Trades",
+     46.5,
+     19.8
+    ],
+    [
+     "Chat",
+     33.1,
+     19.8
+    ],
+    [
+     "The agent",
+     68.2,
+     19.8
+    ],
+    [
+     "Money",
+     46.9,
+     19.8
+    ],
+    [
+     "Messages",
+     70.9,
+     19.8
+    ],
+    [
+     "Alarms and dates",
+     120.8,
+     19.8
+    ],
+    [
+     "Tools",
+     32.0,
+     16.8
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Research",
+     65.1,
+     19.8
+    ],
+    [
+     "TradingView",
+     85.3,
+     19.8
+    ],
+    [
+     "Autopilot’s tools",
+     114.3,
+     11.0
+    ],
+    [
+     "Settings",
+     52.2,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent"
+   ],
+   "file": "003-agent.png",
+   "problems": [
+    "left edge 81.1 beside 77.3: 5.15 USDT, nearly half of it from four o",
+    "left edge 81.1 beside 77.3: Not yet. I bought the first half because"
+   ],
+   "texts": [
+    [
+     "The agent, 31 Dec, 10:22",
+     148.2,
+     10.7
+    ],
+    [
+     "What did fees cost me this month?",
+     136.8,
+     19.8
+    ],
+    [
+     "You, 1 Jan, 04:16",
+     101.7,
+     16.8
+    ],
+    [
+     "5.15 USDT, nearly half of it from four orders of Autopilot in Bitcoin and Solana. They were the largest.",
+     288.0,
+     60.2
+    ],
+    [
+     "Axiom, 1 Jan, 04:22",
+     117.0,
+     16.8
+    ],
+    [
+     "Do you buy more Solana now?",
+     205.0,
+     19.8
+    ],
+    [
+     "You, 1 Jan, 10:16",
+     101.7,
+     16.8
+    ],
+    [
+     "Not yet. I bought the first half because it held its low while others fell. For the second half I want a new high of the month; it is about two percent away.",
+     288.0,
+     80.4
+    ],
+    [
+     "The agent, 1 Jan, 10:22",
+     139.4,
+     16.8
+    ],
+    [
+     "Ask about the whole account instead",
+     257.5,
+     19.8
+    ],
+    [
+     "Chat",
+     30.1,
+     17.5
+    ],
+    [
+     "The agent",
+     62.1,
+     17.5
+    ],
+    [
+     "The agent answers, about its test money: running.",
+     433.1,
+     16.8
+    ],
+    [
+     "Its money and plan",
+     114.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 4,
+   "title": "the sheet",
+   "part": 0,
+   "path": [
+    "Agent",
+    "Ask about the whole account instead"
+   ],
+   "file": "004-the-sheet.png",
+   "problems": [],
+   "texts": [
+    [
+     "Made-up numbers",
+     143.6,
+     22.1
+    ],
+    [
+     "These numbers are made up, so nothing can be done with them. Connect your own Axiom, and its card appears here.",
+     439.6,
+     40.0
+    ],
+    [
+     "Close",
+     41.1,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "005-the-agent.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "What it costs, and what it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "What the AI costs this month",
+     200.0,
+     19.8
+    ],
+    [
+     "about 0.93 a day",
+     98.3,
+     16.8
+    ],
+    [
+     "21.40 USD",
+     63.2,
+     16.8
+    ],
+    [
+     "at most 30",
+     63.6,
+     16.8
+    ],
+    [
+     "What it did, and why",
+     280.8,
+     22.1
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     260.6,
+     67.8
+    ],
+    [
+     "Thought · 1 Jan, 06:22",
+     131.8,
+     16.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 21 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 10 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "You approved the plan.",
+     157.0,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "What this shows"
+   ],
+   "file": "006-the-agent-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Only what is the agent’s to use. Your other money is not in it.",
+     256.4,
+     40.0
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "What it costs, and what it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "What the AI costs this month",
+     200.0,
+     19.8
+    ],
+    [
+     "about 0.93 a day",
+     98.3,
+     16.8
+    ],
+    [
+     "21.40 USD",
+     63.2,
+     16.8
+    ],
+    [
+     "at most 30",
+     63.6,
+     16.8
+    ],
+    [
+     "What it did, and why",
+     280.8,
+     22.1
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     260.6,
+     67.8
+    ],
+    [
+     "Thought · 1 Jan, 06:22",
+     131.8,
+     16.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 21 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 10 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "You approved the plan.",
+     157.0,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "007-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "Nothing to do",
+     107.4,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     280.8,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     279.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22",
+    "Back"
+   ],
+   "file": "008-back.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "What it costs, and what it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "What the AI costs this month",
+     200.0,
+     19.8
+    ],
+    [
+     "about 0.93 a day",
+     98.3,
+     16.8
+    ],
+    [
+     "21.40 USD",
+     63.2,
+     16.8
+    ],
+    [
+     "at most 30",
+     63.6,
+     16.8
+    ],
+    [
+     "What it did, and why",
+     280.8,
+     22.1
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     260.6,
+     67.8
+    ],
+    [
+     "Thought · 1 Jan, 06:22",
+     131.8,
+     16.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 21 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 10 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "You approved the plan.",
+     157.0,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22",
+    "Back",
+    "Bought Chainlink for 126 USDT, near the lower end of its range. | Did · 21 Dec, 13:22"
+   ],
+   "file": "009-bought-chainlink-for-126-usdt-near-the-lower-end.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "Bought Chainlink",
+     136.0,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "21 Dec, 13:22",
+     94.9,
+     19.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "It has turned at the same price four times since the summer.",
+     280.8,
+     40.0
+    ],
+    [
+     "Facts that were checked",
+     169.9,
+     19.8
+    ],
+    [
+     "The spread, the smallest order, the free cash, the limit of this plan.",
+     280.8,
+     40.0
+    ],
+    [
+     "I am wrong if",
+     88.8,
+     19.8
+    ],
+    [
+     "It leaves the range at 12.90.",
+     187.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22",
+    "Back",
+    "Bought Solana for 288 USDT, the first of two halves. | Did · 10 Dec, 13:22"
+   ],
+   "file": "010-bought-solana-for-288-usdt-the-first-of-two-halv.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "Bought Solana",
+     116.6,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "10 Dec, 13:22",
+     94.9,
+     19.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "It holds its low while others make new ones.",
+     280.8,
+     40.0
+    ],
+    [
+     "I am wrong if",
+     88.8,
+     19.8
+    ],
+    [
+     "Two days in a row end under 84.",
+     217.9,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Agent",
+   "part": 1,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22",
+    "Back"
+   ],
+   "file": "011-back-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "You approved the plan.",
+     157.0,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     280.8,
+     35.0
+    ],
+    [
+     "The limits it cannot move",
+     280.8,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     280.8,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Agent",
+   "part": 0,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22",
+    "Back",
+    "How the agent works | An AI that looks after money inside limits it cannot move"
+   ],
+   "file": "012-how-the-agent-works.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "Agent",
+     47.6,
+     22.1
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move.",
+     280.8,
+     40.0
+    ],
+    [
+     "The idea",
+     57.9,
+     19.8
+    ],
+    [
+     "It reads the market and the account, writes a plan, asks for your yes, and then acts on it. Every step comes with its reason.",
+     280.8,
+     80.4
+    ],
+    [
+     "When it earns",
+     94.5,
+     19.8
+    ],
+    [
+     "Nobody knows yet whether it is good. Its scoreboard compares it with doing nothing at all.",
+     280.8,
+     60.2
+    ],
+    [
+     "When it loses",
+     93.0,
+     19.8
+    ],
+    [
+     "It misreads the market. Then its limits stop it: a day’s loss, a total loss, a cap on every plan.",
+     280.8,
+     60.2
+    ],
+    [
+     "What it costs",
+     91.0,
+     19.8
+    ],
+    [
+     "The AI is paid by use, with a cap for each month, and its orders cost the usual fees.",
+     280.8,
+     40.0
+    ],
+    [
+     "What we know",
+     101.3,
+     19.8
+    ],
+    [
+     "The limits are checked by code, never by the AI. It can never withdraw.",
+     280.8,
+     40.0
+    ]
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Agent",
+   "part": 2,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22",
+    "Back"
+   ],
+   "file": "013-back-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Chat",
+     29.7,
+     17.5
+    ],
+    [
+     "The agent",
+     63.2,
+     17.5
+    ],
+    [
+     "Its budget, worth now",
+     128.8,
+     16.8
+    ],
+    [
+     "1,009.91",
+     161.1,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Running",
+     50.3,
+     16.8
+    ],
+    [
+     "Write to it",
+     70.5,
+     19.8
+    ],
+    [
+     "What it holds",
+     248.0,
+     22.1
+    ],
+    [
+     "1,009.91 USDT",
+     100.6,
+     19.8
+    ],
+    [
+     "SOL",
+     241.1,
+     19.8
+    ],
+    [
+     "300",
+     27.4,
+     19.8
+    ],
+    [
+     "LINK",
+     241.1,
+     19.8
+    ],
+    [
+     "124",
+     27.4,
+     19.8
+    ],
+    [
+     "Cash",
+     241.1,
+     19.8
+    ],
+    [
+     "586",
+     27.4,
+     19.8
+    ],
+    [
+     "Nothing could be liquidated in a fall.",
+     212.2,
+     16.8
+    ],
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     280.8,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     260.6,
+     35.0
+    ],
+    [
+     "Pause its thinking",
+     123.8,
+     19.8
+    ],
+    [
+     "Its memory",
+     78.1,
+     19.8
+    ],
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ],
+    [
+     "Its level",
+     53.7,
+     19.8
+    ],
+    [
+     "Its choices and steps",
+     146.3,
+     19.8
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Agent",
+   "part": 1,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "014-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "after 24 days",
+     78.5,
+     16.8
+    ],
+    [
+     "If nothing had been done",
+     165.7,
+     43.8
+    ],
+    [
+     "1,000.00 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "your coins and loans left as they were on day one",
+     280.8,
+     35.0
+    ],
+    [
+     "The agent against that",
+     155.4,
+     19.8
+    ],
+    [
+     "+9.91 USDT",
+     80.8,
+     19.8
+    ],
+    [
+     "+0.99%",
+     43.0,
+     16.8
+    ],
+    [
+     "Largest fall so far",
+     121.9,
+     19.8
+    ],
+    [
+     "1.4%",
+     33.5,
+     19.8
+    ],
+    [
+     "Fees of its orders",
+     118.9,
+     19.8
+    ],
+    [
+     "0.41 USDT",
+     72.4,
+     19.8
+    ],
+    [
+     "The fair question is: would doing nothing have been better? A few weeks say little.",
+     280.8,
+     35.0
+    ],
+    [
+     "Its plan",
+     248.0,
+     22.1
+    ],
+    [
+     "Written 9 Dec, 13:22, approved by you",
+     256.8,
+     19.8
+    ],
+    [
+     "Nothing to do",
+     107.4,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     280.8,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     279.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Agent",
+   "part": 2,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "015-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "Solana has held above its low of the autumn for five weeks while the rest of the market moved sideways. I want to own some of it, not a lot.",
+     280.8,
+     80.4
+    ],
+    [
+     "I buy in two halves. The second half needs a new high of the month; without one there is no second half.",
+     280.8,
+     60.2
+    ],
+    [
+     "If the reason is gone I sell all of it, also with a loss.",
+     280.8,
+     40.0
+    ],
+    [
+     "What it waits for",
+     280.8,
+     22.1
+    ],
+    [
+     "Solana in two halves · SOL",
+     182.1,
+     19.8
+    ],
+    [
+     "The first half is in. The second comes only after the highest price of the month. · Wrong if: two days in a row end under 84",
+     280.8,
+     53.3
+    ],
+    [
+     "288 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 600",
+     71.2,
+     16.8
+    ],
+    [
+     "Chainlink while it is calm · LINK",
+     214.5,
+     19.8
+    ],
+    [
+     "Bought near the lower end of its range, to be sold near the upper end. · Wrong if: it leaves the range at 12.90",
+     280.8,
+     53.3
+    ],
+    [
+     "126 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 150",
+     71.2,
+     16.8
+    ],
+    [
+     "Nothing to do",
+     107.4,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     280.8,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     279.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Agent",
+   "part": 3,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "016-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "126 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 150",
+     71.2,
+     16.8
+    ],
+    [
+     "Each plan has a limit that code checks before every purchase.",
+     280.8,
+     35.0
+    ],
+    [
+     "Pause its thinking",
+     123.8,
+     19.8
+    ],
+    [
+     "Its memory",
+     78.1,
+     19.8
+    ],
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ],
+    [
+     "Its level",
+     53.7,
+     19.8
+    ],
+    [
+     "Its choices and steps",
+     146.3,
+     19.8
+    ],
+    [
+     "What it costs, and what it may use",
+     280.8,
+     22.1
+    ],
+    [
+     "What the AI costs this month",
+     200.0,
+     19.8
+    ],
+    [
+     "about 0.93 a day",
+     98.3,
+     16.8
+    ],
+    [
+     "21.40 USD",
+     63.2,
+     16.8
+    ],
+    [
+     "at most 30",
+     63.6,
+     16.8
+    ],
+    [
+     "What it did, and why",
+     280.8,
+     22.1
+    ],
+    [
+     "Nothing to do",
+     107.4,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     280.8,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     279.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Agent",
+   "part": 4,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "017-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "What it did, and why",
+     280.8,
+     22.1
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     260.6,
+     67.8
+    ],
+    [
+     "Thought · 1 Jan, 06:22",
+     131.8,
+     16.8
+    ],
+    [
+     "Bought Chainlink for 126 USDT, near the lower end of its range.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 21 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "Bought Solana for 288 USDT, the first of two halves.",
+     260.6,
+     43.8
+    ],
+    [
+     "Did · 10 Dec, 13:22",
+     112.4,
+     16.8
+    ],
+    [
+     "You approved the plan.",
+     157.0,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     280.8,
+     35.0
+    ],
+    [
+     "The limits it cannot move",
+     280.8,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "Nothing to do",
+     107.4,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     280.8,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     279.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Agent",
+   "part": 5,
+   "path": [
+    "Agent",
+    "The agent",
+    "Nothing to do. No new high of the month yet, so the second half of Solana waits. | Thought · 1 Jan, 06:22"
+   ],
+   "file": "018-nothing-to-do-no-new-high-of-the-month-yet-so-th.png",
+   "problems": [],
+   "texts": [
+    [
+     "The limits it cannot move",
+     280.8,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     280.8,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     280.8,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     260.6,
+     35.0
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ],
+    [
+     "Nothing to do",
+     107.4,
+     22.1
+    ],
+    [
+     "What it did",
+     280.8,
+     22.1
+    ],
+    [
+     "1 Jan, 06:22",
+     84.6,
+     19.8
+    ],
+    [
+     "Nothing to do. No new high of the month yet, so the second half of Solana waits.",
+     280.8,
+     40.0
+    ],
+    [
+     "Why",
+     280.8,
+     22.1
+    ],
+    [
+     "How I saw it",
+     83.4,
+     19.8
+    ],
+    [
+     "The price has moved inside three percent since Sunday.",
+     280.8,
+     40.0
+    ],
+    [
+     "What I expect",
+     95.2,
+     19.8
+    ],
+    [
+     "A decision within two weeks, up or down.",
+     279.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Agent",
+   "part": 1,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "019-the-agent-1.png",
+   "problems": [],
+   "texts": [
+    [
+     "How is it doing?",
+     280.8,
+     22.1
+    ],
+    [
+     "Net worth",
+     68.6,
+     19.8
+    ],
+    [
+     "1,009.91 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "after 24 days",
+     78.5,
+     16.8
+    ],
+    [
+     "If nothing had been done",
+     165.7,
+     43.8
+    ],
+    [
+     "1,000.00 USDT",
+     102.9,
+     19.8
+    ],
+    [
+     "your coins and loans left as they were on day one",
+     280.8,
+     35.0
+    ],
+    [
+     "The agent against that",
+     155.4,
+     19.8
+    ],
+    [
+     "+9.91 USDT",
+     80.8,
+     19.8
+    ],
+    [
+     "+0.99%",
+     43.0,
+     16.8
+    ],
+    [
+     "Largest fall so far",
+     121.9,
+     19.8
+    ],
+    [
+     "1.4%",
+     33.5,
+     19.8
+    ],
+    [
+     "Fees of its orders",
+     118.9,
+     19.8
+    ],
+    [
+     "0.41 USDT",
+     72.4,
+     19.8
+    ],
+    [
+     "The fair question is: would doing nothing have been better? A few weeks say little.",
+     280.8,
+     35.0
+    ],
+    [
+     "Its plan",
+     248.0,
+     22.1
+    ],
+    [
+     "Written 9 Dec, 13:22, approved by you",
+     256.8,
+     19.8
+    ],
+    [
+     "9 Dec, 13:22",
+     75.4,
+     16.8
+    ],
+    [
+     "Tap one to read its reasons. All of it, with search, is in the terminal.",
+     280.8,
+     35.0
+    ],
+    [
+     "The limits it cannot move",
+     280.8,
+     22.1
+    ],
+    [
+     "It can never withdraw",
+     148.6,
+     19.8
+    ],
+    [
+     "always",
+     46.1,
+     19.8
+    ],
+    [
+     "the key has no such permission",
+     187.0,
+     16.8
+    ],
+    [
+     "The account survives a crash",
+     200.0,
+     19.8
+    ],
+    [
+     "nothing can be liquidated",
+     171.4,
+     19.8
+    ],
+    [
+     "a fall of 30% must liquidate nothing",
+     208.8,
+     16.8
+    ],
+    [
+     "Its own losses stop it",
+     145.5,
+     19.8
+    ],
+    [
+     "no loss today, none in total",
+     180.6,
+     19.8
+    ],
+    [
+     "5% in a day: only reductions; 20% in total: stopped",
+     280.8,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     280.8,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 20,
+   "title": "Agent",
+   "part": 2,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "020-the-agent-2.png",
+   "problems": [],
+   "texts": [
+    [
+     "Written 9 Dec, 13:22, approved by you",
+     256.8,
+     19.8
+    ],
+    [
+     "Solana has held above its low of the autumn for five weeks while the rest of the market moved sideways. I want to own some of it, not a lot.",
+     280.8,
+     80.4
+    ],
+    [
+     "I buy in two halves. The second half needs a new high of the month; without one there is no second half.",
+     280.8,
+     60.2
+    ],
+    [
+     "If the reason is gone I sell all of it, also with a loss.",
+     280.8,
+     40.0
+    ],
+    [
+     "What it waits for",
+     280.8,
+     22.1
+    ],
+    [
+     "Solana in two halves · SOL",
+     182.1,
+     19.8
+    ],
+    [
+     "The first half is in. The second comes only after the highest price of the month. · Wrong if: two days in a row end under 84",
+     280.8,
+     53.3
+    ],
+    [
+     "288 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 600",
+     71.2,
+     16.8
+    ],
+    [
+     "Chainlink while it is calm · LINK",
+     214.5,
+     19.8
+    ],
+    [
+     "Bought near the lower end of its range, to be sold near the upper end. · Wrong if: it leaves the range at 12.90",
+     280.8,
+     53.3
+    ],
+    [
+     "126 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 150",
+     71.2,
+     16.8
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     280.8,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     260.6,
+     35.0
+    ],
+    [
+     "Pause its thinking",
+     123.8,
+     19.8
+    ],
+    [
+     "Its memory",
+     78.1,
+     19.8
+    ],
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ],
+    [
+     "Its level",
+     53.7,
+     19.8
+    ],
+    [
+     "Its choices and steps",
+     146.3,
+     19.8
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 21,
+   "title": "Agent",
+   "part": 3,
+   "path": [
+    "Agent",
+    "The agent"
+   ],
+   "file": "021-the-agent-3.png",
+   "problems": [],
+   "texts": [
+    [
+     "I buy in two halves. The second half needs a new high of the month; without one there is no second half.",
+     280.8,
+     60.2
+    ],
+    [
+     "If the reason is gone I sell all of it, also with a loss.",
+     280.8,
+     40.0
+    ],
+    [
+     "What it waits for",
+     280.8,
+     22.1
+    ],
+    [
+     "Solana in two halves · SOL",
+     182.1,
+     19.8
+    ],
+    [
+     "The first half is in. The second comes only after the highest price of the month. · Wrong if: two days in a row end under 84",
+     280.8,
+     53.3
+    ],
+    [
+     "288 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 600",
+     71.2,
+     16.8
+    ],
+    [
+     "Chainlink while it is calm · LINK",
+     214.5,
+     19.8
+    ],
+    [
+     "Bought near the lower end of its range, to be sold near the upper end. · Wrong if: it leaves the range at 12.90",
+     280.8,
+     53.3
+    ],
+    [
+     "126 in now",
+     65.5,
+     16.8
+    ],
+    [
+     "at most 150",
+     71.2,
+     16.8
+    ],
+    [
+     "Each plan has a limit that code checks before every purchase.",
+     280.8,
+     35.0
+    ],
+    [
+     "The AI bill has a cap",
+     136.4,
+     19.8
+    ],
+    [
+     "this month 21.40 USD",
+     149.0,
+     19.8
+    ],
+    [
+     "at most 30 USD a month",
+     145.5,
+     16.8
+    ],
+    [
+     "Code checks them before every order, whatever the AI thinks.",
+     280.8,
+     35.0
+    ],
+    [
+     "How the agent works",
+     146.3,
+     19.8
+    ],
+    [
+     "An AI that looks after money inside limits it cannot move",
+     260.6,
+     35.0
+    ],
+    [
+     "Pause its thinking",
+     123.8,
+     19.8
+    ],
+    [
+     "Its memory",
+     78.1,
+     19.8
+    ],
+    [
+     "Earlier talks",
+     82.7,
+     19.8
+    ],
+    [
+     "Its level",
+     53.7,
+     19.8
+    ],
+    [
+     "Its choices and steps",
+     146.3,
+     19.8
+    ],
+    [
+     "End it",
+     40.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Alarms and dates",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Alarms and dates"
+   ],
+   "file": "022-alarms-and-dates.png",
+   "problems": [],
+   "texts": [
+    [
+     "US dates that move prices",
+     248.0,
+     22.1
+    ],
+    [
+     "Next: US inflation (CPI), Wed 6 Jan 13:30",
+     277.7,
+     19.8
+    ],
+    [
+     "US inflation (CPI)",
+     116.6,
+     19.8
+    ],
+    [
+     "in 5 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Wed 6 Jan 13:30",
+     101.3,
+     16.8
+    ],
+    [
+     "US jobs report",
+     99.0,
+     19.8
+    ],
+    [
+     "in 9 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Sun 10 Jan 13:30",
+     105.9,
+     16.8
+    ],
+    [
+     "Fed decision",
+     87.2,
+     19.8
+    ],
+    [
+     "in 16 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Sun 17 Jan 19:00",
+     105.9,
+     16.8
+    ],
+    [
+     "US growth (GDP)",
+     115.4,
+     19.8
+    ],
+    [
+     "in 21 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Fri 22 Jan 13:30",
+     97.1,
+     16.8
+    ],
+    [
+     "Prices can jump both ways in the minutes after such a time, and the order books are thin just before it. The date says nothing about the direction and is no reason to trade.",
+     280.8,
+     71.6
+    ],
+    [
+     "Your bills and end dates",
+     280.8,
+     22.1
+    ],
+    [
+     "Server balance",
+     104.4,
+     19.8
+    ],
+    [
+     "in 58 days",
+     70.9,
+     19.8
+    ],
+    [
+     "28 Feb, every year",
+     108.2,
+     16.8
+    ],
+    [
+     "Price alarms",
+     280.8,
+     22.1
+    ],
+    [
+     "SOL above 120",
+     105.9,
+     19.8
+    ],
+    [
+     "rings once",
+     62.1,
+     16.8
+    ],
+    [
+     "Quiet hours",
+     80.0,
+     19.8
+    ],
+    [
+     "23:00 to 07:00",
+     104.0,
+     19.8
+    ],
+    [
+     "good-to-know messages come without a sound then",
+     280.8,
+     35.0
+    ],
+    [
+     "A message before big US dates",
+     215.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "one day before",
+     87.6,
+     16.8
+    ],
+    [
+     "New price alarm",
+     112.0,
+     19.8
+    ],
+    [
+     "New date",
+     65.5,
+     19.8
+    ],
+    [
+     "Quiet hours",
+     80.0,
+     19.8
+    ],
+    [
+     "No message before US dates",
+     200.0,
+     19.8
+    ],
+    [
+     "Forget Server balance",
+     152.8,
+     19.8
+    ],
+    [
+     "Forget the alarm SOL above 120",
+     223.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 23,
+   "title": "Alarms and dates",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Alarms and dates",
+    "What this shows"
+   ],
+   "file": "023-alarms-and-dates-what-this-shows.png",
+   "problems": [],
+   "texts": [
+    [
+     "US dates that move prices",
+     248.0,
+     22.1
+    ],
+    [
+     "Next: US inflation (CPI), Wed 6 Jan 13:30",
+     277.7,
+     19.8
+    ],
+    [
+     "US inflation (CPI)",
+     116.6,
+     19.8
+    ],
+    [
+     "in 5 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Wed 6 Jan 13:30",
+     101.3,
+     16.8
+    ],
+    [
+     "US jobs report",
+     99.0,
+     19.8
+    ],
+    [
+     "in 9 days",
+     61.7,
+     19.8
+    ],
+    [
+     "Sun 10 Jan 13:30",
+     105.9,
+     16.8
+    ],
+    [
+     "Fed decision",
+     87.2,
+     19.8
+    ],
+    [
+     "in 16 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Sun 17 Jan 19:00",
+     105.9,
+     16.8
+    ],
+    [
+     "US growth (GDP)",
+     115.4,
+     19.8
+    ],
+    [
+     "in 21 days",
+     70.9,
+     19.8
+    ],
+    [
+     "Fri 22 Jan 13:30",
+     97.1,
+     16.8
+    ],
+    [
+     "In your time. Axiom does not trade by them.",
+     256.4,
+     40.0
+    ],
+    [
+     "Prices can jump both ways in the minutes after such a time, and the order books are thin just before it. The date says nothing about the direction and is no reason to trade.",
+     280.8,
+     71.6
+    ],
+    [
+     "Price alarms",
+     280.8,
+     22.1
+    ],
+    [
+     "SOL above 120",
+     105.9,
+     19.8
+    ],
+    [
+     "rings once",
+     62.1,
+     16.8
+    ],
+    [
+     "Quiet hours",
+     80.0,
+     19.8
+    ],
+    [
+     "23:00 to 07:00",
+     104.0,
+     19.8
+    ],
+    [
+     "good-to-know messages come without a sound then",
+     280.8,
+     35.0
+    ],
+    [
+     "A message before big US dates",
+     215.6,
+     19.8
+    ],
+    [
+     "On",
+     19.8,
+     19.8
+    ],
+    [
+     "one day before",
+     87.6,
+     16.8
+    ],
+    [
+     "New price alarm",
+     112.0,
+     19.8
+    ],
+    [
+     "New date",
+     65.5,
+     19.8
+    ],
+    [
+     "Quiet hours",
+     80.0,
+     19.8
+    ],
+    [
+     "No message before US dates",
+     200.0,
+     19.8
+    ],
+    [
+     "Forget Server balance",
+     152.8,
+     19.8
+    ],
+    [
+     "Forget the alarm SOL above 120",
+     223.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 24,
+   "title": "No answer",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Alarms and dates",
+    "New price alarm"
+   ],
+   "file": "024-new-price-alarm.png",
+   "problems": [],
+   "texts": [
+    [
+     "Nothing to show",
+     519.6,
+     22.1
+    ],
+    [
+     "Connect your own Axiom first: its server works these numbers out.",
+     450.3,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 25,
+   "title": "TradingView",
+   "part": 0,
+   "path": [
+    "Menu",
+    "TradingView"
+   ],
+   "file": "025-tradingview.png",
+   "problems": [],
+   "texts": [
+    [
+     "Is the way from TradingView open?",
+     240.8,
+     19.8
+    ],
+    [
+     "Whether alerts from TradingView can reach Axiom, which bots listen, and what has come.",
+     260.6,
+     53.3
+    ],
+    [
+     "The last alerts",
+     97.5,
+     19.8
+    ],
+    [
+     "The last 10 TradingView alerts received (and tests), with what happened to each.",
+     260.6,
+     35.0
+    ],
+    [
+     "Try an alert",
+     77.3,
+     19.8
+    ],
+    [
+     "Sends a try-out alert to a signal bot and shows exactly what it would do: side, size, price, stop and target.",
+     260.6,
+     53.3
+    ],
+    [
+     "Terminal and alert links",
+     160.0,
+     19.8
+    ],
+    [
+     "One opens the terminal, one receives the alerts from TradingView.",
+     260.6,
+     35.0
+    ],
+    [
+     "Is the way from TradingView open?",
+     248.4,
+     20.2
+    ],
+    [
+     "Whether alerts from TradingView can reach Axiom, which bots listen, and what has come.",
+     280.8,
+     60.2
+    ],
+    [
+     "Show it",
+     52.2,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 26,
+   "title": "TradingView",
+   "part": 0,
+   "path": [
+    "Menu",
+    "TradingView",
+    "Terminal and alert links | One opens the terminal, one receives the alerts from TradingView."
+   ],
+   "file": "026-terminal-and-alert-links.png",
+   "problems": [],
+   "texts": [
+    [
+     "Is the way from TradingView open?",
+     240.8,
+     19.8
+    ],
+    [
+     "Whether alerts from TradingView can reach Axiom, which bots listen, and what has come.",
+     260.6,
+     53.3
+    ],
+    [
+     "The last alerts",
+     97.5,
+     19.8
+    ],
+    [
+     "The last 10 TradingView alerts received (and tests), with what happened to each.",
+     260.6,
+     35.0
+    ],
+    [
+     "Try an alert",
+     77.3,
+     19.8
+    ],
+    [
+     "Sends a try-out alert to a signal bot and shows exactly what it would do: side, size, price, stop and target.",
+     260.6,
+     53.3
+    ],
+    [
+     "Terminal and alert links",
+     160.0,
+     19.8
+    ],
+    [
+     "One opens the terminal, one receives the alerts from TradingView.",
+     260.6,
+     35.0
+    ],
+    [
+     "Terminal and alert links",
+     182.1,
+     22.1
+    ],
+    [
+     "One opens the terminal, one receives the alerts from TradingView. They are private, so they come only into your Telegram chat.",
+     280.8,
+     80.4
+    ],
+    [
+     "Send them to my chat",
+     152.4,
+     19.8
+    ],
+    [
+     "Make a new link",
+     111.6,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today"
+   ],
+   "file": "027-today.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Where the money is",
+     248.0,
+     22.1
+    ],
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     74.7,
+     16.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "LINK",
+     24.0,
+     14.5
+    ],
+    [
+     "Chainlink",
+     65.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     53.7,
+     16.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB",
+     22.5,
+     14.5
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "BNB grid",
+     53.0,
+     16.8
+    ],
+    [
+     "−0.47",
+     38.5,
+     19.8
+    ],
+    [
+     "Tools",
+     280.8,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Write an idea, test it on years of prices",
+     182.5,
+     35.0
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ]
+   ]
+  },
+  {
+   "n": 28,
+   "title": "Working on 6 markets. Pause, resume or close",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Working on 6 markets. Pause, resume or close | Working on 6 markets"
+   ],
+   "file": "028-working-on-6-markets-pause-resume-or-close.png",
+   "problems": [
+    "nothing says here that the numbers are made up"
+   ],
+   "texts": [
+    [
+     "Axiom is working",
+     134.5,
+     22.1
+    ],
+    [
+     "It watches 6 markets. 5 positions are open.",
+     288.0,
+     19.8
+    ],
+    [
+     "Pause trading",
+     96.4,
+     19.8
+    ],
+    [
+     "Nothing new is opened, stops stay",
+     203.0,
+     16.8
+    ],
+    [
+     "Close everything",
+     117.0,
+     19.8
+    ],
+    [
+     "Shows a card first, then asks for your yes",
+     245.7,
+     16.8
+    ]
+   ]
+  },
+  {
+   "n": 29,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "What are these lines?"
+   ],
+   "file": "029-today-what-are-these-lines.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "13 USDT behind just holding Bitcoin",
+     212.6,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     74.7,
+     16.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "LINK",
+     24.0,
+     14.5
+    ],
+    [
+     "Chainlink",
+     65.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     53.7,
+     16.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB",
+     22.5,
+     14.5
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "BNB grid",
+     53.0,
+     16.8
+    ],
+    [
+     "−0.47",
+     38.5,
+     19.8
+    ],
+    [
+     "Tools",
+     280.8,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Write an idea, test it on years of prices",
+     182.5,
+     35.0
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ]
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "13 USDT behind just holding Bitcoin. The line of Bitcoin is on | 13 USDT behind just holding Bitcoin"
+   ],
+   "file": "030-today-13-usdt-behind-just-holding-bitcoin-the-li.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+26.35 USDT today",
+     131.8,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Open positions",
+     280.8,
+     22.1
+    ],
+    [
+     "BTC",
+     20.2,
+     14.5
+    ],
+    [
+     "Bitcoin",
+     49.1,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     48.0,
+     19.8
+    ],
+    [
+     "SOL",
+     21.3,
+     14.5
+    ],
+    [
+     "Solana",
+     48.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     53.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     48.0,
+     19.8
+    ],
+    [
+     "ETH",
+     20.2,
+     14.5
+    ],
+    [
+     "Ether",
+     37.3,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     74.7,
+     16.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "LINK",
+     24.0,
+     14.5
+    ],
+    [
+     "Chainlink",
+     65.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     53.7,
+     16.8
+    ],
+    [
+     "+7.80",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB",
+     22.5,
+     14.5
+    ],
+    [
+     "BNB",
+     31.2,
+     19.8
+    ],
+    [
+     "BNB grid",
+     53.0,
+     16.8
+    ],
+    [
+     "−0.47",
+     38.5,
+     19.8
+    ],
+    [
+     "Tools",
+     280.8,
+     22.1
+    ],
+    [
+     "Strategy lab",
+     85.0,
+     19.8
+    ],
+    [
+     "Write an idea, test it on years of prices",
+     182.5,
+     35.0
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ]
+   ]
+  },
+  {
+   "n": 31,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Fill the screen"
+   ],
+   "file": "031-fill-the-screen.png",
+   "problems": [],
+   "texts": [
+    [
+     "+351 (+3.0%) since 2 Dec",
+     152.4,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     20.6,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 32,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Fill the screen",
+    "1W"
+   ],
+   "file": "032-fill-the-screen-1w.png",
+   "problems": [],
+   "texts": [
+    [
+     "+110.6 (+0.9%) since 25 Dec",
+     171.0,
+     16.8
+    ],
+    [
+     "1W",
+     21.7,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 33,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Fill the screen",
+    "1M"
+   ],
+   "file": "033-fill-the-screen-1m.png",
+   "problems": [],
+   "texts": [
+    [
+     "+351 (+3.0%) since 2 Dec",
+     152.4,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     20.6,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 34,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Fill the screen",
+    "3M"
+   ],
+   "file": "034-fill-the-screen-3m.png",
+   "problems": [],
+   "texts": [
+    [
+     "+221 (+1.8%) since 2 Oct 2026",
+     185.5,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     20.6,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 35,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Fill the screen",
+    "1Y"
+   ],
+   "file": "035-fill-the-screen-1y.png",
+   "problems": [],
+   "texts": [
+    [
+     "−2,319 (−15.3%) since 1 Jan 2026",
+     204.2,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.4,
+     17.5
+    ],
+    [
+     "All",
+     16.4,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 36,
+   "title": "The full chart",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Fill the screen",
+    "All"
+   ],
+   "file": "036-fill-the-screen-all.png",
+   "problems": [],
+   "texts": [
+    [
+     "+12,101 (+1,572%) since Aug 2017",
+     211.0,
+     16.8
+    ],
+    [
+     "1W",
+     21.0,
+     17.5
+    ],
+    [
+     "1M",
+     19.8,
+     17.5
+    ],
+    [
+     "3M",
+     19.8,
+     17.5
+    ],
+    [
+     "1Y",
+     16.0,
+     17.5
+    ],
+    [
+     "All",
+     16.8,
+     17.5
+    ]
+   ]
+  },
+  {
+   "n": 37,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Week"
+   ],
+   "file": "037-today-week.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either.\n\nIn this time you are 143 USDT (1.1%) behind just holding Bitcoin.",
+     296.8,
+     241.9
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Where the money is",
+     248.0,
+     22.1
+    ],
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "5,312",
+     39.6,
+     19.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "4,118",
+     39.6,
+     19.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "1,141",
+     39.6,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 38,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Month"
+   ],
+   "file": "038-today-month.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either.\n\nIn this time you are 483 USDT (3.7%) behind just holding Bitcoin.",
+     296.8,
+     241.9
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Where the money is",
+     248.0,
+     22.1
+    ],
+    [
+     "Futures",
+     45.7,
+     16.8
+    ],
+    [
+     "5,312",
+     39.6,
+     19.8
+    ],
+    [
+     "Spot",
+     27.8,
+     16.8
+    ],
+    [
+     "4,118",
+     39.6,
+     19.8
+    ],
+    [
+     "Earn",
+     27.4,
+     16.8
+    ],
+    [
+     "1,909",
+     39.6,
+     19.8
+    ],
+    [
+     "Other",
+     33.5,
+     16.8
+    ],
+    [
+     "1,141",
+     39.6,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 39,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "All time"
+   ],
+   "file": "039-today-all-time.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either. Percent scale: the same height is the same percent.\n\nHeld all the time, this would be 1,065 USDT (9.3%) ahead of just holding Bitcoin.",
+     296.8,
+     262.1
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     321.1,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 40,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "Show all of it"
+   ],
+   "file": "040-today-show-all-of-it.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Blue is your whole account, orange the same money put into Bitcoin on the first day and left alone. A deposit or a withdrawal is no result: both lines take it in. Slide a finger along the line to read any day. A touch on the sentence about Bitcoin hides that line. What you owe is not taken off the line; what you borrow or repay is no result either. Percent scale: the same height is the same percent.\n\nHeld all the time, this would be 1,065 USDT (9.3%) ahead of just holding Bitcoin.",
+     296.8,
+     262.1
+    ],
+    [
+     "Today",
+     35.8,
+     16.8
+    ],
+    [
+     "Week",
+     35.0,
+     16.8
+    ],
+    [
+     "Month",
+     38.9,
+     16.8
+    ],
+    [
+     "All time",
+     46.9,
+     16.8
+    ],
+    [
+     "Percent scale",
+     82.7,
+     16.8
+    ],
+    [
+     "The dashed part is not what you had or would have earned: it is what you own today at the prices of each past day. Measured since 5 Feb 2026.\nSolana came in on 11 Aug 2020, its first day. Highest: 25,209 in Jul 2025. Deepest fall: 79%, from Feb 2018 to Jan 2019.",
+     321.1,
+     53.7
+    ],
+    [
+     "Read all",
+     56.0,
+     19.8
+    ],
+    [
+     "Research",
+     53.7,
+     16.4
+    ],
+    [
+     "TradingView",
+     69.7,
+     16.4
+    ],
+    [
+     "Autopilot",
+     52.2,
+     16.4
+    ],
+    [
+     "Papers",
+     39.6,
+     16.4
+    ],
+    [
+     "Alarms",
+     40.0,
+     16.4
+    ],
+    [
+     "Backups",
+     49.9,
+     16.4
+    ],
+    [
+     "Guided start",
+     86.1,
+     19.8
+    ],
+    [
+     "Everything in the menu",
+     159.2,
+     19.8
+    ],
+    [
+     "What made today",
+     280.8,
+     22.1
+    ],
+    [
+     "Together +26.35 USDT",
+     152.4,
+     19.8
+    ],
+    [
+     "Autopilot",
+     220.6,
+     19.8
+    ],
+    [
+     "+17.26",
+     48.0,
+     19.8
+    ],
+    [
+     "Evening ETH",
+     229.7,
+     19.8
+    ],
+    [
+     "+8.63",
+     38.9,
+     19.8
+    ],
+    [
+     "Link idea",
+     229.7,
+     19.8
+    ],
+    [
+     "+3.00",
+     38.9,
+     19.8
+    ],
+    [
+     "BNB grid",
+     229.7,
+     19.8
+    ],
+    [
+     "+1.65",
+     38.9,
+     19.8
+    ],
+    [
+     "Fees",
+     230.1,
+     19.8
+    ],
+    [
+     "−0.40",
+     38.5,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 41,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64"
+   ],
+   "file": "041-btc.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Bitcoin",
+     56.8,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+36.64",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 42,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL"
+   ],
+   "file": "042-sol.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Solana",
+     55.6,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     27.0,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+87.49",
+     126.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 43,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH"
+   ],
+   "file": "043-eth.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Ether",
+     43.0,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.5,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+8.63",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 44,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "LINK"
+   ],
+   "file": "044-link.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Chainlink",
+     75.0,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     30.5,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "+7.80",
+     102.9,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price, and where it closes",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 45,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "LINK"
+   ],
+   "file": "045-link-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "286.20 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "20 LINK",
+     54.9,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "13.92",
+     39.6,
+     19.8
+    ],
+    [
+     "Stop",
+     33.5,
+     19.8
+    ],
+    [
+     "13.20",
+     39.6,
+     19.8
+    ],
+    [
+     "Target",
+     44.2,
+     19.8
+    ],
+    [
+     "14.48",
+     39.6,
+     19.8
+    ],
+    [
+     "A trade that guards itself: half is sold at the first target, the rest at the second.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 46,
+   "title": "Home",
+   "part": 0,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "BNB"
+   ],
+   "file": "046-bnb.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "BNB",
+     36.2,
+     22.1
+    ],
+    [
+     "BTC",
+     25.5,
+     17.5
+    ],
+    [
+     "SOL",
+     26.3,
+     17.5
+    ],
+    [
+     "ETH",
+     25.1,
+     17.5
+    ],
+    [
+     "LINK",
+     29.3,
+     17.5
+    ],
+    [
+     "BNB",
+     28.2,
+     17.5
+    ],
+    [
+     "Result now",
+     66.3,
+     16.8
+    ],
+    [
+     "−0.47",
+     101.7,
+     52.2
+    ],
+    [
+     "USDT",
+     38.5,
+     19.8
+    ],
+    [
+     "Long: it earns when the price rises",
+     234.3,
+     19.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ]
+   ]
+  },
+  {
+   "n": 47,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL",
+    "ETH",
+    "BNB"
+   ],
+   "file": "047-bnb-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "107.71 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.18 BNB",
+     65.1,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "601.00",
+     48.8,
+     19.8
+    ],
+    [
+     "A grid bot. It holds what it bought on the way down and sells it step by step.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 48,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64",
+    "SOL"
+   ],
+   "file": "048-sol-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "107.71 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.18 BNB",
+     65.1,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "601.00",
+     48.8,
+     19.8
+    ],
+    [
+     "A grid bot. It holds what it bought on the way down and sells it step by step.",
+     280.8,
+     35.0
+    ]
+   ]
+  },
+  {
+   "n": 49,
+   "title": "Home",
+   "part": 1,
+   "path": [
+    "Menu",
+    "Today",
+    "BTC | Bitcoin | Autopilot | +36.64"
+   ],
+   "file": "049-btc-1.png",
+   "problems": [
+    "touch under 48: 41.1x48.0 Fill the screen"
+   ],
+   "texts": [
+    [
+     "Whole account",
+     88.8,
+     16.8
+    ],
+    [
+     "Loans outstanding 404 USDT\nAfter loans 12,077 USDT",
+     173.0,
+     35.0
+    ],
+    [
+     "+12,100.60 USDT more than in Aug 2017",
+     279.2,
+     19.8
+    ],
+    [
+     "Working on 6 markets",
+     132.6,
+     16.8
+    ],
+    [
+     "Compare with just holding Bitcoin",
+     199.6,
+     16.8
+    ],
+    [
+     "Price",
+     248.0,
+     22.1
+    ],
+    [
+     "4-hour candles: hollow rose, filled fell",
+     253.0,
+     19.8
+    ],
+    [
+     "Worth now",
+     75.0,
+     19.8
+    ],
+    [
+     "107.71 USDT",
+     90.7,
+     19.8
+    ],
+    [
+     "Amount",
+     54.9,
+     19.8
+    ],
+    [
+     "0.18 BNB",
+     65.1,
+     19.8
+    ],
+    [
+     "Bought at",
+     68.2,
+     19.8
+    ],
+    [
+     "601.00",
+     48.8,
+     19.8
+    ],
+    [
+     "A grid bot. It holds what it bought on the way down and sells it step by step.",
+     280.8,
+     35.0
+    ]
+   ]
+  }
+ ],
+ "not reached": [
+  [
+   "Menu",
+   "Today",
+   "Strategy lab | Write an idea, test it on years of prices"
+  ],
+  [
+   "Menu",
+   "Today",
+   "Research"
+  ],
+  [
+   "Menu",
+   "Today",
+   "TradingView"
+  ],
+  [
+   "Menu",
+   "Today",
+   "Autopilot"
+  ]
+ ],
+ "from the start again": 8,
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "walk",
+ "name": "open-light-4",
+ "android": "16",
+ "screen": "1812x2176 at 420",
+ "minutes": 21,
+ "red": []
+}

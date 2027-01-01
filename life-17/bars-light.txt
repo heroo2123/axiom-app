@@ -1,0 +1,22 @@
+      1       apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS
+    mLastAppearance=LIGHT_STATUS_BARS
+         mAppearance=
+         mNavigationLight=false
+         mHasLightNavigationBar=false
+         mStatusBarMode=0 mNavigationBarMode=0
+           onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798833633672
+         mAppearance=
+         mNavigationLight=false
+         mHasLightNavigationBar=false
+         mStatusBarMode=0 mNavigationBarMode=0
+           onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798833633672
+     mAppearance=
+     mNavigationLight=false
+     mHasLightNavigationBar=false
+     mStatusBarMode=0 mNavigationBarMode=0
+       onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798833633672
+     mAppearance=
+     mNavigationLight=false
+     mHasLightNavigationBar=false
+     mStatusBarMode=0 mNavigationBarMode=0
+       onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798833633672

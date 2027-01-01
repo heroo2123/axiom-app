@@ -1,0 +1,24 @@
+      1       apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS
+    mLastAppearance=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS
+    mNavBarColorWindowCandidate=Window{d73a611 u0 axiom.lite.app/axiom.lite.app.MainActivity}
+    mNavBarBackgroundWindowCandidate=Window{d73a611 u0 axiom.lite.app/axiom.lite.app.MainActivity}
+         mAppearance=
+         mNavigationLight=false
+         mHasLightNavigationBar=false
+         mStatusBarMode=0 mNavigationBarMode=0
+           setScrimState() scrimState=UNLOCKED scrimBehindAlpha=0.0 scrimInFrontColor=GradientColors(ffdbd9e0, ff525a92) forceForScrim=false scrimColorIsLight=true mHasLightNavigationBar=false mBouncerVisible=false mForceDarkForScrim=false mForceLightForScrim=false timestamp=1798836064253
+           onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798835573311
+         mAppearance=
+         mNavigationLight=false
+         mHasLightNavigationBar=false
+         mStatusBarMode=0 mNavigationBarMode=0
+           setScrimState() scrimState=UNLOCKED scrimBehindAlpha=0.0 scrimInFrontColor=GradientColors(ffdbd9e0, ff525a92) forceForScrim=false scrimColorIsLight=true mHasLightNavigationBar=false mBouncerVisible=false mForceDarkForScrim=false mForceLightForScrim=false timestamp=1798836064253
+           onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798835573311
+     mAppearance=
+     mNavigationLight=false
+     mHasLightNavigationBar=false
+     mStatusBarMode=0 mNavigationBarMode=0
+       setScrimState() scrimState=UNLOCKED scrimBehindAlpha=0.0 scrimInFrontColor=GradientColors(ffdbd9e0, ff525a92) forceForScrim=false scrimColorIsLight=true mHasLightNavigationBar=false mBouncerVisible=false mForceDarkForScrim=false mForceLightForScrim=false timestamp=1798836064253
+       onNavigationBarAppearanceChanged() appearance=0 nbModeChanged=true navigationBarMode=0 navbarColorManagedByIme=false mHasLightNavigationBar=false ignoreScrimForce=false darkForScrim=false lightForScrim=false darkForQs=false darkForTop=false mNavigationLight=false last=false timestamp=1798835573311
+     mAppearance=
+     mNavigationLight=false

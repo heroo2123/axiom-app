@@ -1,0 +1,19 @@
+{
+ "said": [
+  "first screen: ['Axiom', 'Connect it to your Axiom', 'In Telegram send /app to your Axiom and tap “Connect this phone”. There is nothing to type.', 'It does not open the app? Tap “Copy the code” there, then:'] ",
+  "Trades: 22 words, 10 touches, 0 findings",
+  "Money: 25 words, 5 touches, 0 findings",
+  "Settings: 16 words, 8 touches, 0 findings"
+ ],
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "trial",
+ "name": "trial",
+ "android": "16",
+ "screen": "904x2316 at 420",
+ "minutes": 1,
+ "red": []
+}

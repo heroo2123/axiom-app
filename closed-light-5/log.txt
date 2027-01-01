@@ -1,0 +1,132 @@
+== 19:59:30 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:30 Google's emulator; free:   88G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:00:03 Android 16
+== 20:00:51 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 80 ms
+== 20:00:52 no network
+device
+== 20:00:55 drive.py walk closed-light-5 --size closed --look light --minutes 60 --part 5/6 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Money 
+   4     Results 
+   5       Risk 
+   6         Risk What this shows 
+   7       Risk 1
+   8       Risk 2
+   9         2 places 
+  10           2 places What this shows 
+  11           Warn me earlier or later 
+  12           2 places What this shows 
+  13         2 places 1
+  14       Risk 3
+  15     Results 1
+  16     Results 2
+  17     Results 3
+  18     Results 4
+  19       All finished trades 
+  20       Worth over the years 
+  21         Worth over the years What this shows 
+  22         What this shows 
+  23           What this shows What this shows 
+  24       The last 30 days 
+  25       The last 30 days 1
+  26       Week by week 
+  27         Week by week What this shows 
+  28         the sheet 
+  29       What trading costs 
+  30         What trading costs What this shows 
+  31       What trading costs 1
+  32       What trading costs 2
+  33       What trading costs 3
+  34   Money 1
+  35   Money 2
+  36   Money 3
+  37     The mix 
+  38     The mix 1
+  39       The mix What this shows 
+  40     The agent 
+  41       Chat 
+  42     The agent 1
+  43     The agent 2
+  44     The agent 3
+  45       Nothing to do. No new high of the month yet, so the second half of Solana waits. 
+  46       Bought Chainlink for 126 USDT, near the lower end of its range. 
+  47       Bought Solana for 288 USDT, the first of two halves. 
+  48     The agent 4
+  49       How the agent works 
+  50     Strategy lab 
+  51       Strategy lab What this shows 
+  52       Strategy lab Read all 
+  53       Asks you 
+  54     Strategy lab 1
+  55       40-day breakout 
+  56       Calm Ether 
+  57       Calm Ether 1
+  58       Calm Ether 2
+  59       Monday dip 
+  60       Research room 
+  61         Read all 
+  62       Ideas from outside 
+  63       Ideas from outside 1
+  64         Ideas from outside Read all 
+  65       Ideas from outside 2
+  66         Show less 
+  67     Strategy lab 2
+  68       After 30, 60 and 90 days 
+  69         After 30, 60 and 90 days What this shows 
+  70     Autopilot’s tools 
+  71       How it stands 
+  72         How it stands What this shows 
+  73         What this shows 
+  74           What this shows What this shows 
+  75           BTC 
+  76           BTC 1
+  77             BTC What this shows 
+  78           BTC 2
+  79           BTC 3
+  80             Its safety 
+  81             When it trades 
+  82             Fine tuning 
+  83           BTC 4
+  84             How Autopilot works 
+  85             How Autopilot works 1
+  86           SOL 
+  87           SOL 1
+  88             SOL What this shows 
+  89             SOL What this shows 
+  90           SOL 2
+  91           SOL 3
+  92           XRP 
+  93           XRP 1
+  94             XRP What this shows 
+  95           XRP 2
+  96       The carry 
+  97       The carry 1
+  98         How the carry works 
+  99       The team: Core and the tested strategies 
+ 100       Coins you trade yourself 
+ 101     Autopilot’s tools 1
+ 102     Server and backups 
+ 103       Go back to an earlier version 
+ 104     Server and backups 1
+ 105       Your keys: which there are and how old 
+ 106     Server and backups 2
+done: closed-light-5, 106 pages, 0 crashes, 0 freezes, 31 minutes
+== 20:31:42 end

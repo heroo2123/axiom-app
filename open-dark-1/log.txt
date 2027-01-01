@@ -1,0 +1,55 @@
+== 20:22:52 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:22:53 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:22 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:23:35 Android 16
+== 20:24:46 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 554 ms
+== 20:24:47 no network
+device
+== 20:24:50 drive.py walk open-dark-1 --size open --look dark --minutes 60 --part 1/6 /home/runner/work/axiom-app/axiom-app/out
+SYSTEM WINDOW: {"package": "android", "words": ["System UI isn't responding", "Close app", "Wait"], "buttons": ["Close app", "Wait"], "did": "touched “Wait”", "file": "001-system-window.png"}
+   1 welcome 
+   2   menu 
+   3   Home   ! 1
+   4     Working on 6 markets. Pause, resume or close   ! 1
+   5       the sheet 
+   6     Home What are these lines?   ! 1
+   7     Home 13 USDT behind just holding Bitcoin. The line of Bitcoin is on   ! 1
+   8     Fill the screen 
+   9       Fill the screen 1W 
+  10       Fill the screen 1M 
+  11       Fill the screen 3M 
+  12       Fill the screen 1Y 
+  13       Fill the screen All 
+  14     Home Week   ! 1
+  15     Home Month   ! 1
+  16     Home All time   ! 1
+  17     Home Show all of it   ! 1
+  18     BTC   ! 1
+  19       SOL   ! 1
+  20         ETH   ! 1
+  21           LINK   ! 1
+  22             BNB   ! 1
+  23             BNB 1  ! 1
+  24       SOL 1  ! 1
+  25     BTC 1  ! 1
+  26   search  
+  27   search stop 
+  28   search zebra 
+done: open-dark-1, 28 pages, 0 crashes, 0 freezes, 13 minutes
+== 20:37:53 end

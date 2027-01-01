@@ -1,0 +1,20 @@
+{
+ "seed": 33,
+ "events": 10000,
+ "stopped": [],
+ "crash": [],
+ "freeze": [],
+ "of Android": [],
+ "end": "p/.MainActivity } in package axiom.lite.app\n:Switch: #Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;launchFlags=0x10200000;component=axiom.lite.app/.MainActivity;end\n    // Allowing start of Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=axiom.lite.app/.MainActivity } in package axiom.lite.app\nEvents injected: 10000\n:Sending rotation degree=0, persist=false\n:Dropped: keys=0 pointers=0 trackballs=0 flips=0 rotations=0\n## Network stats: elapsed time=238519ms (0ms mobile, 0ms wifi, 238519ms not connected)\n// Monkey finished\n",
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "monkey",
+ "name": "monkey-3",
+ "android": "16",
+ "screen": "1812x2176 at 420",
+ "minutes": 4,
+ "red": []
+}

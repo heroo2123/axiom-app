@@ -1,0 +1,189 @@
+== 19:59:27 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 19:59:27 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 19:59 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 19:59:54 Android 16
+== 20:00:59 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 142 ms
+== 20:00:59 no network
+device
+== 20:01:02 drive.py walk closed-light-6 --size closed --look light --minutes 60 --part 6/6 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3     Guided start 
+   4       Autopilot 
+   5         Give it another coin 
+   6       Autopilot 1
+   7       Autopilot 2
+   8         To its page 
+   9           To its page What this shows 
+  10           the sheet 
+ANDROID STANDS ELSEWHERE: {"in front": "com.android.launcher3", "words": ["Axiom", "Home", "Screenshot"], "Android itself began anew": false, "crash of the app": false}
+  11           What this shows 
+  12             Working on 6 markets. Pause, resume or close   ! 1
+  13             What are these lines? 
+  14             What are these lines? 1
+  15             What are these lines? 2
+  16             What are these lines? 3
+  17             What are these lines? 4
+  18             What this shows 13 USDT behind just holding Bitcoin. The line of Bitcoin is on 
+  19             Fill the screen 
+  20             What this shows Week 
+  21             What this shows Month 
+  22             What this shows All time 
+  23             BTC 
+  24             SOL 
+  25           What this shows 1
+  26             Connect your own Axiom 
+WENT BACK OUT OF THE APP, from “” 
+  27             See the first setup 
+  28           BTC 
+  29           BTC 1
+  30             BTC What this shows 
+ANDROID STANDS ELSEWHERE: {"in front": "com.android.launcher3", "words": ["Axiom", "Home", "Screenshot"], "Android itself began anew": false, "crash of the app": false}
+  31             What this shows   ! 1
+  32             What this shows 1
+  33             What this shows 2
+  34             What this shows 3
+  35           BTC 2
+  36           BTC 3
+  37             Its safety 
+  38             When it trades 
+  39             Fine tuning 
+  40             How Autopilot works 
+  41             How Autopilot works 1
+  42       Autopilot 3
+  43       Tested strategies 
+  44         BTC trend 
+  45         Alt shorts 
+  46         Macro trend 
+  47       Tested strategies 1
+  48         4h trend 
+  49         Double Seven 
+  50         Double Seven 1
+  51         Turnaround Tuesday 
+  52         Daily trend 
+  53         Daily trend 1
+  54         Dips and highs 
+  55       Tested strategies 2
+  56       Tested strategies 3
+  57       Carry 
+  58       Carry 1
+  59       Carry 2
+  60         How the carry works 
+  61       Pot 
+  62       Pot 1
+  63       Pot 2
+  64         How a Pot works 
+  65         How a Pot works 1
+  66       Next 
+  67         Next 
+  68           Next 
+  69             Tested strategies 
+  70           Next 1
+  71             Carry 
+  72             Pot 
+  73             Savings 
+  74             Grid bot 
+  75             The agent 
+  76           Next 2
+  77             How everything works 
+  78             How everything works 1
+  79             How everything works 2
+  80         Next 1
+  81       Next 1
+  82       Next 2
+  83         How the agent works 
+  84       Next 3
+  85     Guided start 1
+  86       Smart DCA 
+  87       Smart DCA 1
+  88       Smart DCA 2
+  89         How Smart DCA works 
+  90         How Smart DCA works 1
+  91       Spot Shield 
+  92       Spot Shield 1
+  93       Spot Shield 2
+  94         How Spot Shield works 
+  95         How Spot Shield works 1
+  96       Savings 
+  97       Savings 1
+  98       Savings 2
+  99         How Savings work 
+ 100         How Savings work 1
+ 101       Grid bot 
+ 102       Grid bot 1
+ 103       Grid bot 2
+ 104       Grid bot 3
+ 105         How a Grid bot works 
+ 106         How a Grid bot works 1
+ 107       DCA bot 
+ 108       DCA bot 1
+ 109       DCA bot 2
+ 110       DCA bot 3
+ 111         How a DCA bot works 
+ 112         How a DCA bot works 1
+ 113       Signal bot 
+ 114       Signal bot 1
+ 115       Signal bot 2
+ 116         How a Signal bot works 
+ 117         How a Signal bot works 1
+ 118     Guided start 2
+ 119       SmartTrade 
+ 120       SmartTrade 1
+ 121       SmartTrade 2
+ 122       SmartTrade 3
+ 123         How a SmartTrade works 
+ 124         How a SmartTrade works 1
+ 125     Guided start 3
+ 126     Messages 
+ 127       The day in short 
+ 128       After 30, 60 and 90 days 
+ 129         After 30, 60 and 90 days What this shows 
+ 130     Messages 1
+ 131     Research 
+ 132       Which coins are in a trend 
+ 133         Which coins are in a trend What this shows 
+ 134       Which coins are in a trend 1
+ 135       Which coins are in a trend 2
+ 136     Money and papers 
+ 137       Every wallet, coin by coin 
+ 138         Every wallet, coin by coin What this shows 
+ 139         Every wallet, coin by coin What this shows 
+ 140       Every wallet, coin by coin 1
+ 141         Cross margin 
+ 142           Cross margin What this shows 
+ 143           Cross margin What this shows 
+ 144         Cross margin 1
+ 145       What it was worth over time 
+ 146         What it was worth over time What this shows 
+ 147         What it was worth over time What this shows 
+ 148       What trading costs 
+ 149         What trading costs What this shows 
+ 150       What trading costs 1
+ 151       What trading costs 2
+ 152       What trading costs 3
+ 153       The week 
+ 154         The week What this shows 
+ 155     Money and papers 1
+ 156       What happened since then? 
+ 157       What happened since then? 1
+ 158     Money and papers 2
+ 159     If something happens 
+ 160       When you do not answer for weeks 
+done: closed-light-6, 160 pages, 0 crashes, 0 freezes, 38 minutes
+== 20:39:29 end

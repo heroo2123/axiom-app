@@ -1,0 +1,195 @@
+{
+ "rows": [
+  {
+   "name": "start time",
+   "ok": true,
+   "note": "cold start on the emulator, ms: [1168, 1321, 1325, 1332, 1337, 1371]",
+   "file": "001-start-time.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "fold on an open page",
+   "ok": true,
+   "note": "BNB grid; open: the same page; closed: the same page; open: the same page; closed: the same page",
+   "file": "006-fold-on-an-open-page.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "fold on Home, scrolled",
+   "ok": true,
+   "note": "Home after opening and closing: 100% of its words where they were",
+   "file": "008-fold-on-home-scrolled.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "fold with the menu open",
+   "ok": true,
+   "note": "the menu stays: open True, closed again True",
+   "file": "009-fold-with-the-menu-open.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "pause and close from the sign and the search",
+   "ok": true,
+   "note": "by the sign True, on the open phone True, back closes it True, from the search True",
+   "file": "011-pause-and-close-from-the-sign-and-the-search.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "the tools",
+   "ok": true,
+   "note": "Strategy lab: Strategy lab; Research: Research; TradingView: TradingView; Autopilot: Autopilot; Papers: Money and papers; Alarms: Alarms and dates; Backups: Axiom and its server; the menu True",
+   "file": "012-the-tools.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "the guided start",
+   "ok": true,
+   "note": "first step True, second True, one thing and folding True, Later True, in again where he was True, last True, Done leads home True",
+   "file": "019-the-guided-start.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "the first setup, skipped",
+   "ok": true,
+   "note": "the last step says that nothing is on True",
+   "file": "021-the-first-setup-skipped.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "the chat",
+   "ok": true,
+   "note": "opens at the chat True, the line leads to the agent True, Write to it leads back True, sending asks True",
+   "file": "024-the-chat.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "on its side",
+   "ok": true,
+   "note": "Money on its side and upright again",
+   "file": "026-on-its-side.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "back gesture",
+   "ok": true,
+   "note": "NOT PROVEN: Android's gesture took none of 4 swipes on this emulator. The key for back leads from “BNB grid” to ('', 'Trades')",
+   "file": "027-back-gesture.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "back twice by accident",
+   "ok": true,
+   "note": "twice back, quickly, from a page of Trades: ('', 'Home')",
+   "file": "028-back-twice-by-accident.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "back from Home",
+   "ok": true,
+   "note": "back from Trades and from Home: it leaves the app; in again: ('', 'Home')",
+   "file": "029-back-from-home.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "away and back",
+   "ok": true,
+   "note": "after Home and back: ('', 'Agent'), 100% the same",
+   "file": "030-away-and-back.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "process killed",
+   "ok": true,
+   "note": "the process was gone: True; from Money, then: ('', 'Money')",
+   "file": "031-process-killed.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "nothing kept in the background",
+   "ok": true,
+   "note": "with “don't keep activities”, from Money: ('', 'Money')",
+   "file": "032-nothing-kept-in-the-background.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "movement switched off",
+   "ok": true,
+   "note": "the menu and a page come at once, without a movement",
+   "file": "034-movement-switched-off.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "letters twice as large",
+   "ok": true,
+   "note": "letters twice as large, the five signs: 1 findings: left edge 28.2 beside 32.0: The agent, 1 Jan, 10:22",
+   "file": "040-letters-twice-as-large.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "dark and light",
+   "ok": true,
+   "note": "dark, light and like the phone, without a new start. The app asks for dark buttons on a light page: yes. Android's buttons, darkest to lightest point: light, changed while open: 244 to 255; Home 244 to 255; Trades 244 to 255; Agent 244 to 255; Money 244 to 255; menu 146 to 255; full screen 244 to 255; like the phone, by day 244 to 255; by night 13 to 255",
+   "file": "044-dark-and-light.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  },
+  {
+   "name": "late pictures while scrolling",
+   "ok": true,
+   "note": "{\"closed Home\": {\"pictures\": \"76\", \"late\": \"76 (100.00%)\", \"half under ms\": \"129\", \"nine of ten under ms\": \"150\", \"99 of 100 under ms\": \"200\"}, \"closed Trades\": {\"pictures\": \"176\", \"late\": \"140 (79.55%)\", \"half under ms\": \"65\", \"nine of ten under ms\": \"101\", \"99 of 100 under ms\": \"150\"}, \"closed Money\": {\"pictures\": \"163\", \"late\": \"128 (78.53%)\", \"half under ms\": \"57\", \"nine of ten under ms\": \"81\", \"99 of 100 under ms\": \"133\"}, \"open Home\": {\"pictures\": \"64\", \"late\": \"64 (100.00%)\", \"half under ms\": \"200\", \"nine of ten under ms\": \"250\", \"99 of 100 under ms\": \"350\"}, \"open Trades\": {\"pictures\": \"60\", \"late\": \"57 (95.00%)\", \"half under ms\": \"85\", \"nine of ten under ms\": \"150\", \"99 of 100 under ms\": \"150\"}, \"open Money\": {\"pictures\": \"49\", \"late\": \"48 (97.96%)\", \"half under ms\": \"69\", \"nine of ten under ms\": \"121\", \"99 of 100 under ms\": \"150\"}}",
+   "file": "045-late-pictures-while-scrolling.png",
+   "crash": [],
+   "freeze": [],
+   "system": []
+  }
+ ],
+ "system": [],
+ "restarts": [],
+ "went back out": [],
+ "buttons not seen on": 0,
+ "Android fell": "",
+ "mode": "life",
+ "name": "life",
+ "android": "16",
+ "screen": "904x2316 at 420",
+ "minutes": 14,
+ "red": []
+}

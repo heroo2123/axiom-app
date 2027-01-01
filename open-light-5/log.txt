@@ -1,0 +1,101 @@
+== 20:11:21 the app
+axiom-30-unsigned.apk: OK
+e670a12bbcc95322eb5e42b189ae06a97233fa48 axiom-30-unsigned.apk 12f888eb50f20e572c4cb091fb21cc8bc0887b2fabedbb6b41369c4bf75f5978
+== 20:11:21 Google's emulator; free:   85G, 4 cores, 15 GB
+yes: standard output: Broken pipe
+
+Loading local repository...                                                     
+Loading package information...                                                  
+/usr/local/lib/android/sdk/system-images/android-36/default/x86_64/package.xml
+crw-rw-rw- 1 root kvm 10, 232 Jan  1 20:11 /dev/kvm
+accel:
+0
+KVM (version 12) is installed and usable.
+accel
+== 20:11:58 Android 16
+== 20:13:06 installing
+Serving...
+All files should be loaded. Notifying the device.
+Performing Incremental Install
+Success
+Install command complete in 148 ms
+== 20:13:06 no network
+device
+== 20:13:10 drive.py walk open-light-5 --size open --look light --minutes 60 --part 5/6 /home/runner/work/axiom-app/axiom-app/out
+   1 welcome 
+   2   menu 
+   3   Money 
+   4     Results 
+   5       Risk 
+   6         Risk What this shows 
+   7         Risk What this shows 
+   8         Risk What this shows 
+   9       Risk 1
+  10         2 places 
+  11           2 places What this shows 
+  12           Warn me earlier or later 
+  13           2 places What this shows 
+  14         2 places 1
+  15         2 places 2
+  16         2 places 3
+  17         2 places 4
+  18       Risk 2
+  19     Results 1
+  20     Results 2
+  21       All finished trades 
+  22       Worth over the years 
+  23         Worth over the years What this shows 
+  24       Worth over the years 1
+  25       Worth over the years 2
+  26       The last 30 days 
+  27       The last 30 days 1
+  28       Week by week 
+  29         Week by week What this shows 
+  30         the sheet 
+  31       Week by week 1
+  32       Week by week 2
+  33       What trading costs 
+  34       What trading costs 1
+  35       What trading costs 2
+  36       What trading costs 3
+  37   Money 1
+  38     The mix 
+  39     The mix 1
+  40       The mix What this shows 
+  41   Money 2
+  42     The agent 
+  43       Chat   ! 2
+  44       Nothing to do. No new high of the month yet, so the second half of Solana waits. 
+  45       Bought Chainlink for 126 USDT, near the lower end of its range. 
+  46       Bought Solana for 288 USDT, the first of two halves. 
+  47     The agent 1
+  48       How the agent works 
+  49     The agent 2
+  50     The agent 3
+  51     Strategy lab 
+  52       Strategy lab What this shows 
+  53       Read all 
+  54         Read all Show less 
+  55         Asks you 
+  56         Asks you 1
+  57         40-day breakout 
+done: open-light-5, 57 pages, 0 crashes, 0 freezes, 16 minutes
+RED: never begun: Autopilot’s tools
+--- stopped with 1; the emulator said last
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 51838 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+ERROR        | Failed to find ColorBuffer: 90
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 273
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 303
+ERROR        | Failed to bind to texture: invalid color buffer.
+ERROR        | Failed to find ColorBuffer: 331
+ERROR        | Failed to bind to texture: invalid color buffer.
+List of devices attached
+emulator-5554	device
+
+               total        used        free      shared  buff/cache   available
+Mem:           15982        5885        5815          48        4665       10097
