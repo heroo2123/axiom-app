@@ -76,6 +76,7 @@ import axiom.lite.app.core.Acts
 import axiom.lite.app.core.Field
 import axiom.lite.app.core.Form
 import axiom.lite.app.core.Forms
+import axiom.lite.app.core.Option
 import java.io.ByteArrayOutputStream
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -257,11 +258,26 @@ private fun small(c: Context, uri: Uri): ByteArray {
     return ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 88, it) }.toByteArray()
 }
 
+/** Answers in rows of four; one with more words gets half of the width or all of it, so that none is cut. With each row: how many would fit into it. */
+private fun inRows(all: List<Option>, scale: Float): List<Pair<Int, List<Option>>> {
+    val out = ArrayList<Pair<Int, MutableList<Option>>>()
+    for (o in all) {
+        val name = o.name.length * scale
+        val under = o.under.length * scale
+        val most = if (name > 20 || under > 24) 1 else if (name > 8 || under > 10) 2 else 4
+        val last = out.lastOrNull()
+        if (last != null && last.first == most && last.second.size < most) last.second += o else out += most to mutableListOf(o)
+    }
+    return out
+}
+
 /** Something to type, with a few answers offered first. */
 @Composable
 private fun Write(p: Palette, q: Field) {
     var taps by remember { mutableIntStateOf(0) }      // one of the offered answers is newer than what was begun in the field
-    q.options.chunked(4).forEach { four ->
+    val scale = LocalDensity.current.fontScale
+    val rows = remember(q.options, scale) { inRows(q.options, scale) }
+    rows.forEach { (most, four) ->
         Row(Modifier.fillMaxWidth().padding(bottom = 8.dp).height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             four.forEach { o ->
                 val on = o.value == q.value
@@ -279,7 +295,7 @@ private fun Write(p: Palette, q: Field) {
                     if (o.under.isNotEmpty()) Tx(Ty.TAB, o.under, p.mut, lines = 1, weight = FontWeight.Normal)
                 }
             }
-            repeat(if (q.options.size > 4) 4 - four.size else 0) { Spacer(Modifier.weight(1f)) }
+            repeat(if (most == 4 && q.options.size > 4) 4 - four.size else 0) { Spacer(Modifier.weight(1f)) }
         }
     }
     Typed(p, if (q.options.isEmpty()) q.value else if (q.options.any { it.value == q.value }) "" else q.value, if (q.options.isEmpty()) "" else if (q.key == "symbol") "Another one: type its name" else "Another value: type it", false, Forms.behind || Forms.trouble.isNotEmpty(), taps) { Forms.set(q.key, it) }

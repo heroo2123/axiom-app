@@ -58,7 +58,9 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.FirstBaseline
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -129,7 +131,12 @@ fun Rolling(text: String, p: Palette, ty: Ty, size: Float, modifier: Modifier = 
     val wide = text.sumOf { if (it in '0'..'9') digits[0].size.width else signs[it]?.size?.width ?: 0 }
     val high = digits[0].size.height
     val point = text.lastIndexOf('.').let { if (it < 0) text.length else it }
-    Canvas(modifier.size(with(density) { wide.toDp() }, with(density) { high.toDp() }).semantics { contentDescription = said }) {
+    val line = digits[0].firstBaseline.roundToInt()      // so that a word beside the figures can stand on their line
+    val stands = Modifier.layout { m, c ->
+        val it = m.measure(c)
+        layout(it.width, it.height, mapOf(FirstBaseline to line)) { it.place(0, 0) }
+    }
+    Canvas(modifier.then(stands).size(with(density) { wide.toDp() }, with(density) { high.toDp() }).semantics { contentDescription = said }) {
         var x = 0f
         clipRect {
             text.forEachIndexed { i, ch ->
@@ -552,7 +559,7 @@ fun Choice(p: Palette, names: List<String>, at: Int, onPick: (Int) -> Unit) {
     BoxWithConstraints(Modifier.fillMaxWidth().height(Std.TOUCH).pill(p.soft, 14.dp).padding(4.dp)) {
         val all = constraints.maxWidth.toFloat()
         val density = LocalDensity.current
-        val (letters, wide) = remember(names, all, density) { roomFor(names, all, with(density) { 10.dp.toPx() }) { t, s -> m.measure(t, style(p.ink, s, FontWeight.SemiBold), softWrap = false, maxLines = 1).size.width.toFloat() } }
+        val (letters, wide) = remember(names, all, density) { roomFor(names, all, with(density) { 16.dp.toPx() }) { t, s -> m.measure(t, style(p.ink, s, FontWeight.SemiBold), softWrap = false, maxLines = 1).size.width.toFloat() } }
         if (at >= 0) Canvas(Modifier.matchParentSize()) {
             val i = x.value.toInt().coerceIn(0, (names.size - 2).coerceAtLeast(0))
             val q = (x.value - i).coerceIn(0f, 1f)

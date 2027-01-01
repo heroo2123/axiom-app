@@ -106,7 +106,7 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
                         d.rows.forEach { (q, a) ->
                             Column {
                                 if (q.isNotEmpty()) Tx(Ty.ROW, q, p.ink)
-                                Tx(Ty.TEXT, a, p.mut)
+                                Listed(p, a, p.mut)
                             }
                         }
                     }
@@ -117,7 +117,7 @@ fun BlockCard(p: Palette, b: Block, whole: Boolean = false, lit: String = "", go
         if (about) About(p, b.about)      // (under the picture that it explains, so the picture stays where it is)
         if (b.say.isNotEmpty()) {
             val top = Modifier.padding(top = if (d != null) Std.TITLE else if (titled) 4.dp else 0.dp)
-            if (d != null) Tx(Ty.NOTE, b.say, p.mut, top) else if (whole) Tx(Ty.TEXT, b.say, p.ink, top) else LongText(p, b.say, p.ink, top, more = b.more)
+            if (d != null) Tx(Ty.NOTE, b.say, p.mut, top) else if (whole) Listed(p, b.say, p.ink, top) else LongText(p, b.say, p.ink, top, more = b.more)
         }
     }
 }
@@ -188,15 +188,16 @@ private fun BarsView(p: Palette, d: Bars, grow: Animatable<Float, *>) {
     val far = if (d.zero && d.calm) d.rows.maxOfOrNull { abs(it.value) } ?: 1.0 else 0.0      // no gain and no loss: the line stands in the middle
     val lo = if (d.zero && d.calm) -far else if (d.zero) min(0.0, d.rows.minOfOrNull { it.value } ?: 0.0) else 0.0
     val hi = if (d.zero && d.calm) far else if (d.zero) max(0.0, d.rows.maxOfOrNull { it.value } ?: 0.0) else if (d.whole > 0) d.whole else d.rows.maxOfOrNull { it.value } ?: 0.0
+    val alone = d.rows.size == 1 && d.whole <= 0      // one bar with nothing beside it compares nothing: its number says all
     Column(verticalArrangement = Arrangement.spacedBy(Std.GAP)) {
         d.rows.forEach { r ->
             val none = r.words.any { it.isDigit() } && r.words.none { it in '1'..'9' }      // it says 0: then no bar says anything else
             Column {
-                Row(Modifier.fillMaxWidth().padding(bottom = 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(Modifier.fillMaxWidth().padding(bottom = if (alone) 0.dp else 4.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Tx(Ty.BODY, r.name, p.ink, Modifier.weight(1f))
                     Tx(Ty.ROW, r.words, hue(p, r.tone, p.ink), align = TextAlign.End)
                 }
-                OneBar(p, if (none) 0.0 else r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f), if (!d.zero || d.calm) p.acc else if (r.value < 0) p.down else p.up, track = d.whole > 0)
+                if (!alone) OneBar(p, if (none) 0.0 else r.value, lo, hi, d.zero, grow.value.coerceIn(0f, 1f), if (!d.zero || d.calm) p.acc else if (r.value < 0) p.down else p.up, track = d.whole > 0)
             }
         }
     }
@@ -335,16 +336,18 @@ private fun StepsView(p: Palette, d: Steps, grow: Animatable<Float, *>) {
         val cell = w / n
         val most = d.steps.maxOf { it.amount }.coerceAtLeast(1e-9)
         val big = min(cell * 0.8f, 34.dp.toPx())
+        fun side(i: Int) = (big * sqrt((d.steps[i].amount / most).toFloat().coerceIn(0.08f, 1f))).coerceAtLeast(6.dp.toPx()) * grow.value.coerceIn(0.2f, 1f)
         d.steps.forEachIndexed { i, s ->
             val x = cell * (i + 0.5f)
-            val a = (big * sqrt((s.amount / most).toFloat().coerceIn(0.08f, 1f))).coerceAtLeast(6.dp.toPx()) * grow.value.coerceIn(0.2f, 1f)
+            val a = side(i)
             if (i > 0) {
-                val from = Offset(cell * (i - 0.5f), y(d.steps[i - 1].price))
+                val from = Offset(cell * (i - 0.5f) + side(i - 1) / 2, y(d.steps[i - 1].price))      // from edge to edge: no line goes into a square
+                val to = x - a / 2
                 val path = Path().apply {
                     moveTo(from.x, from.y)
-                    lineTo((from.x + x) / 2, from.y)
-                    lineTo((from.x + x) / 2, y(s.price))
-                    lineTo(x, y(s.price))
+                    lineTo((from.x + to) / 2, from.y)
+                    lineTo((from.x + to) / 2, y(s.price))
+                    lineTo(to, y(s.price))
                 }
                 drawPath(path, p.line, style = Stroke(1.5.dp.toPx(), join = StrokeJoin.Round))
             }

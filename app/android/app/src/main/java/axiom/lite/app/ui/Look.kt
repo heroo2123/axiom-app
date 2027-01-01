@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -86,7 +87,7 @@ fun style(
     c: Color, size: Float, weight: FontWeight = FontWeight.Normal, align: TextAlign = TextAlign.Start, tight: Float = 0f, height: Float = 1.4f,
 ) = TextStyle(
     color = c, fontSize = size.sp, fontWeight = weight, fontFamily = Geist, textAlign = align, lineHeight = (size * height).sp,
-    letterSpacing = (size * tight).sp, fontFeatureSettings = "tnum",
+    letterSpacing = (size * tight).sp, fontFeatureSettings = "tnum", lineBreak = if (align == TextAlign.Center) LineBreak.Heading else LineBreak.Unspecified,      // in the middle all lines are about equally long: no word stands alone under the others
 )
 
 /** Text in the app's one typeface, digits of equal width. */

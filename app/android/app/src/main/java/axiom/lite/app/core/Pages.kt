@@ -77,6 +77,9 @@ object Pages {
     /** Why a page is not here, by its key. */
     val trouble = mutableStateMapOf<String, String>()
 
+    /** Was here, and is not there any more: a bot he has stopped. Who stands on it is led back. */
+    val ended = mutableStateMapOf<String, Boolean>()
+
     const val FIND = "find"
     private var marks: Map<String, String> = emptyMap()
     private var indexMark: String? = null
@@ -102,6 +105,7 @@ object Pages {
         find = emptyList()
         pages.clear()
         trouble.clear()
+        ended.clear()
         marks = emptyMap()
         indexMark = null
         have.clear()
@@ -172,6 +176,7 @@ object Pages {
     private fun set(k: String, p: Page) {
         if (k == Chat.KEY) Chat.turned(pages[k], p)
         pages[k] = p
+        ended.remove(k)
     }
 
     /** This one page as it is now, without waiting for the next round; silent when nothing comes. */
@@ -202,7 +207,7 @@ object Pages {
             }
             if (m.isNotEmpty() && k !in m) {      // a bot that has ended meanwhile
                 withContext(Dispatchers.Main) {
-                    pages.remove(k)
+                    if (pages.remove(k) != null) ended[k] = true
                     trouble[k] = "This is not there any more."
                 }
                 continue

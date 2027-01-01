@@ -236,12 +236,13 @@ private fun Frame(
     val bottom = inset.calculateBottomPadding() + Std.PAGE
     if (wide && !middle) {
         Row(Modifier.fillMaxSize().padding(top = top, bottom = bottom)) {
-            Tall(Modifier.weight(1f).fillMaxHeight(), Std.PAGE, Std.PAGE / 2, Arrangement.Center) {
+            Tall(p, Modifier.weight(1f).fillMaxHeight(), Std.PAGE, Std.PAGE / 2, Arrangement.Center) {
                 Box(Modifier.fillMaxWidth().padding(bottom = 24.dp), contentAlignment = Alignment.Center) { if (art != null) art() else Plumb(p, 64) }
                 Words(p, title, say)
             }
             Column(Modifier.weight(1f).fillMaxHeight().padding(start = Std.PAGE / 2, end = Std.PAGE), verticalArrangement = Arrangement.Center) {
-                Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState())) { acts() }
+                val roll = rememberScrollState()
+                Column(Modifier.weight(1f, fill = false).fades(roll, p.bg).verticalScroll(roll)) { acts() }
                 Column(Modifier.fillMaxWidth().padding(top = Std.GAP)) { foot() }
             }
         }
@@ -249,7 +250,7 @@ private fun Frame(
     }
     val most = if (wide) 420.dp else Dp.Infinity
     Column(Modifier.fillMaxSize().padding(top = top, bottom = bottom), horizontalAlignment = Alignment.CenterHorizontally) {
-        Tall(Modifier.weight(1f).widthIn(max = most).fillMaxWidth(), Std.PAGE, Std.PAGE, Arrangement.Top) {
+        Tall(p, Modifier.weight(1f).widthIn(max = most).fillMaxWidth(), Std.PAGE, Std.PAGE, Arrangement.Top) {
             if (art != null) {      // the picture stands in the middle of what is left over
                 Spacer(Modifier.weight(1f))
                 Box(Modifier.fillMaxWidth().padding(vertical = Std.GAP), contentAlignment = Alignment.Center) { art() }
@@ -264,10 +265,11 @@ private fun Frame(
 
 /** A column as high as its room, and longer when it must be: then it scrolls. */
 @Composable
-private fun Tall(modifier: Modifier, start: Dp, end: Dp, how: Arrangement.Vertical, content: @Composable ColumnScope.() -> Unit) {
+private fun Tall(p: Palette, modifier: Modifier, start: Dp, end: Dp, how: Arrangement.Vertical, content: @Composable ColumnScope.() -> Unit) {
     BoxWithConstraints(modifier) {
         val least = maxHeight
-        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).heightIn(min = least).padding(start = start, end = end), verticalArrangement = how, content = content)
+        val roll = rememberScrollState()
+        Column(Modifier.fillMaxWidth().fades(roll, p.bg).verticalScroll(roll).heightIn(min = least).padding(start = start, end = end), verticalArrangement = how, content = content)
     }
 }
 

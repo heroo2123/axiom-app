@@ -42,6 +42,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -62,12 +63,13 @@ import axiom.lite.app.core.Block
 import axiom.lite.app.core.Can
 import axiom.lite.app.core.Chat
 import axiom.lite.app.core.Facts
-import axiom.lite.app.core.Writes
 import axiom.lite.app.core.Lines
 import axiom.lite.app.core.Page
 import axiom.lite.app.core.Pages
 import axiom.lite.app.core.Section
 import axiom.lite.app.core.Talk
+import axiom.lite.app.core.Writes
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.isActive
 
 /** Where a page begins under the header, and where it ends over the five signs or, without them, over the edge of the screen. */
@@ -245,6 +247,11 @@ fun SectionScreen(p: Palette, s: Section, start: String, turn: Int, again: Int, 
         if (path.isEmpty()) scroll(key).animateScrollTo(0) else path = ""
     }
     val beside = if (wide) open.ifEmpty { firstOf(Pages.pages[key]) } else open
+    LaunchedEffect(open) {      // what he looks at ends, and the sheet that said so is closed: back to where it stood. What was gone before he came says so and stays
+        Pages.ended.remove(open)
+        snapshotFlow { Pages.ended[open] == true && Acts.step == Acts.Step.REST }.first { it }
+        path = path.substringBeforeLast('|', "")
+    }
     LaunchedEffect(key, beside, seen) { if (seen) Pages.look(setOf(key, beside)) }
     BackHandler(enabled = path.isNotEmpty() && (!wide || '|' in path || firstOf(Pages.pages[key]).isEmpty())) { path = path.substringBeforeLast('|', "") }
 
@@ -331,7 +338,7 @@ internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.AL
         page.head?.let { h ->
             val v = h.value
             val c = if (h.tone == "up") p.up else if (h.tone == "down") p.down else p.ink
-            Figure(p, h.caption, if (v == null) "No price now" else if (h.signed) signed(v) else num(v, if (v >= 100_000 || h.unit == "%") 0 else 2), if (v == null) "" else h.unit, c) {
+            Figure(p, h.caption, if (v == null) "No price now" else if (h.signed) signed(v) else num(v, if (v >= 100_000 || h.unit == "%" || v >= 1000 && v == Math.rint(v)) 0 else 2), if (v == null) "" else h.unit, c) {
                 if (h.chip.isNotEmpty()) Chip(p, h.chip)
             }
         }
@@ -349,7 +356,7 @@ internal fun PageBody(p: Palette, key: String, page: Page?, part: Part = Part.AL
     }
     if (rest.isEmpty()) return Blocks(p, page, page.blocks.indices, lit, go)
     if (page.key == AGENT) {      // what it has, its plan and what it waits for come before the doors, and ending it stands alone at the end
-        val upTo = page.blocks.indexOfLast { it.title == "What it waits for" || it.title == "Its plan" || it.title == "What it holds" }
+        val upTo = page.blocks.indexOfLast { it.title == "What it waits for" || it.title == "Its plan" || it.title == "What it holds" }.coerceAtLeast(0)      // (without an agent: first what it is, then how it begins)
         val (end, doors) = rest.partition { it.words.startsWith("End it") }
         Blocks(p, page, 0..upTo, lit, go)
         Doing(p, doors, late = Pages.late(key))

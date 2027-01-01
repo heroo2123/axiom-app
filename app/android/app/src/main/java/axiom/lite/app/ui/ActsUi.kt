@@ -17,6 +17,7 @@ import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -201,7 +202,8 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
             roll.animateScrollTo(roll.maxValue)
         }
     }
-    Below(p, inset, roll, stays = step == Acts.Step.SENT, onGone = { Acts.close() }) {
+    val low = step == Acts.Step.END && Acts.page?.let { it.can.size <= FEW } == true      // a few answers stay in sight under the text; many buttons are a list and go with it
+    Below(p, inset, roll, stays = step == Acts.Step.SENT, onGone = { Acts.close() }, foot = if (low) ({ Ways(p) }) else null) {
         when (step) {
             Acts.Step.REST -> Unit
             Acts.Step.MAKING -> Said(p, "One moment", "Axiom looks at how things stand now.")
@@ -225,7 +227,7 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
                 Said(p, "Your yes in Telegram", "The card is in your chat with Axiom, for five minutes. What came of it stands here then.")
                 Press(p, "Open Telegram") { openTelegram(a) }
             }
-            Acts.Step.END -> if (Acts.page != null) Private(p) else {
+            Acts.Step.END -> if (Acts.page != null) Private(p, !low) else {
                 val (title, sign) = when (Acts.ending) {
                     "done" -> "Done" to "ok"
                     "part" -> "Only partly done" to "info"
@@ -246,9 +248,17 @@ fun ActSheet(a: MainActivity, p: Palette, inset: PaddingValues) {
     }
 }
 
-/** A sheet from below. It goes away with a pull down at its top, a touch beside it, and Android's back; the content gets the same way out. [stays]: not now, only with back. */
+/** So many buttons of a page stand under its text, always in sight. */
+private const val FEW = 6
+
+/**
+ * A sheet from below. It goes away with a pull down at its top, a touch beside it, and Android's back; the content gets the same way out. [stays]: not now, only with back.
+ * Its words end above Android's own buttons, and softly where they go on. [foot]: what stays in sight under them.
+ */
 @Composable
-private fun Below(p: Palette, inset: PaddingValues, roll: ScrollState, stays: Boolean = false, onGone: () -> Unit, content: @Composable ColumnScope.(() -> Unit) -> Unit) {
+private fun Below(
+    p: Palette, inset: PaddingValues, roll: ScrollState, stays: Boolean = false, onGone: () -> Unit, foot: (@Composable ColumnScope.() -> Unit)? = null, content: @Composable ColumnScope.(() -> Unit) -> Unit,
+) {
     val scope = rememberCoroutineScope()
     val up = remember { Animatable(if (moves) 0f else 1f) }
     val pull = remember { Animatable(0f) }
@@ -263,10 +273,11 @@ private fun Below(p: Palette, inset: PaddingValues, roll: ScrollState, stays: Bo
     val drag = rememberDraggableState { dy -> scope.launch { pull.snapTo((pull.value + dy).coerceAtLeast(0f)) } }
     val far = with(LocalDensity.current) { 90.dp.toPx() }
     val fixed by rememberUpdatedState(stays)
-    Box(
+    BoxWithConstraints(
         Modifier.fillMaxSize().graphicsLayer { alpha = up.value.coerceIn(0f, 1f) }.background(Color.Black.copy(alpha = if (p.dark) 0.6f else 0.4f)).ground { if (!fixed) leave() },
         contentAlignment = Alignment.BottomCenter,
     ) {
+        val most = maxHeight * 0.45f
         Column(
             Modifier.widthIn(max = 480.dp).fillMaxWidth().padding(top = inset.calculateTopPadding() + 24.dp).graphicsLayer { translationY = (1f - up.value) * 120.dp.toPx() + pull.value }
                 .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp)).background(p.card).ground(),
@@ -275,7 +286,12 @@ private fun Below(p: Palette, inset: PaddingValues, roll: ScrollState, stays: Bo
                 Modifier.fillMaxWidth().height(28.dp).draggable(drag, Orientation.Vertical, enabled = !stays, onDragStopped = { v -> if (pull.value > far || v > 1500f) leave() else scope.launch { pull.animateTo(0f, Springs.page()) } }),
                 contentAlignment = Alignment.Center,
             ) { Box(Modifier.size(36.dp, 4.dp).pill(p.line, 2.dp)) }
-            Column(Modifier.weight(1f, fill = false).verticalScroll(roll).padding(start = Std.INNER, end = Std.INNER, top = 4.dp, bottom = inset.calculateBottomPadding() + Std.INNER)) { content(::leave) }
+            Column(Modifier.weight(1f, fill = false).fades(roll, p.card).verticalScroll(roll).padding(start = Std.INNER, end = Std.INNER, top = 4.dp, bottom = if (foot == null) Std.INNER else 0.dp)) { content(::leave) }
+            if (foot != null) {
+                val own = rememberScrollState()      // (with very large letters even a few buttons may need more than their part)
+                Column(Modifier.fillMaxWidth().heightIn(max = most).fades(own, p.card).verticalScroll(own).padding(start = Std.INNER, end = Std.INNER, top = Std.GAP, bottom = Std.INNER), content = foot)
+            }
+            Spacer(Modifier.height(inset.calculateBottomPadding()))
         }
     }
 }
@@ -301,6 +317,7 @@ internal fun WorkSheet(p: Palette, inset: PaddingValues, onGone: () -> Unit) {
         !made && h == null -> "Nothing has come from your server yet"
         h != null && !h.known -> "Axiom does not trade yet"
         h != null && h.paused.isNotEmpty() -> "Axiom is paused"
+        markets == 0 -> "Axiom watches your account"      // (as the sign on Home says it)
         else -> "Axiom is working"
     }
     val words = when {
@@ -343,16 +360,25 @@ internal fun WorkSheet(p: Palette, inset: PaddingValues, onGone: () -> Unit) {
     }
 }
 
-/** What only his finger opened: the page itself, in the place of an answer in words. */
+/** What only his finger opened: the page itself, in the place of an answer in words. [ways]: its buttons belong to the end of it, and do not stand under it. */
 @Composable
-private fun Private(p: Palette) {
+private fun Private(p: Palette, ways: Boolean) {
     val page = Acts.page ?: return
     Tx(Ty.TITLE, page.title, p.ink, Modifier.fillMaxWidth().padding(bottom = 4.dp), TextAlign.Center)
     page.blocks.forEachIndexed { i, it ->      // (a card on a card would only be a second edge: here a line parts them)
         if (i > 0) Rule(p)
         Column(Modifier.beyond(Std.INNER, Std.INNER)) { BlockCard(p, it, whole = true) { } }
     }
-    Spacer(Modifier.height(Std.GAP))
+    if (ways) {
+        Spacer(Modifier.height(Std.GAP))
+        Ways(p)
+    }
+}
+
+/** What can be done on such a page, and the way out of it. */
+@Composable
+private fun Ways(p: Palette) {
+    val page = Acts.page ?: return
     val out = page.can.any { it.words == "Cancel" }      // a way out is there already: then no second one, and what goes on is the blue button
     Doing(p, page.can, his = true, first = out)
     if (!out) Press(p, "Close", quiet = true) { Acts.close() }
@@ -361,15 +387,16 @@ private fun Private(p: Palette) {
 /** A title in the middle, its sentence under it, and over it the sign of how it went. [busy]: Axiom's own sign swings. */
 @Composable
 private fun Said(p: Palette, title: String, words: String, sign: String = "", busy: Boolean = false) {
-    Column(Modifier.fillMaxWidth().padding(bottom = Std.INNER), horizontalAlignment = Alignment.CenterHorizontally) {
+    val long = words.length > 160      // a long answer is read from the left, and its title stands over it there
+    Column(Modifier.fillMaxWidth().padding(bottom = Std.INNER), horizontalAlignment = if (long) Alignment.Start else Alignment.CenterHorizontally) {
         if (busy) Plumb(p, 40, busy = true)
         if (sign.isNotEmpty()) {
             val c = if (sign == "ok") p.up else if (sign == "close") p.down else p.acc
             Box(Modifier.size(48.dp).pill(c.copy(alpha = 0.16f), 24.dp), contentAlignment = Alignment.Center) { SignOf(sign, c) }
         }
         if (busy || sign.isNotEmpty()) Spacer(Modifier.height(Std.GAP))
-        Tx(Ty.TITLE, title, p.ink, align = TextAlign.Center)
-        Tx(Ty.TEXT, words, p.mut, Modifier.padding(top = 4.dp), if (words.length > 160) TextAlign.Start else TextAlign.Center)
+        Tx(Ty.TITLE, title, p.ink, align = if (long) TextAlign.Start else TextAlign.Center)
+        if (long) Listed(p, words, p.mut, Modifier.padding(top = 4.dp)) else Tx(Ty.TEXT, words, p.mut, Modifier.padding(top = 4.dp), TextAlign.Center)
     }
 }
 

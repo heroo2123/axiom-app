@@ -718,7 +718,7 @@ private fun nowOf(p: Palette, connected: Boolean): Pair<String, Color> {
         h == null -> "Reading" to p.mut
         h.paused.isNotEmpty() -> "Paused" to p.btc
         n > 0 -> (if (n == 1) "1 thing waits for you" else "$n things wait for you") to p.acc
-        else -> (if (h.markets == 0) "Working" else if (h.markets == 1) "Working on 1 market" else "Working on ${h.markets} markets") to p.up
+        else -> (if (h.markets == 0) "Watching your account" else if (h.markets == 1) "Working on 1 market" else "Working on ${h.markets} markets") to p.up
     }
 }
 
@@ -753,28 +753,32 @@ private fun Hero(p: Palette, data: Shown, period: Int, scroll: ScrollState?) {
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Tx(Ty.NOTE, if (i < 0) data.note.ifEmpty { data.caption } else c.labels(i), p.mut, align = TextAlign.Center, lines = 2)
         BoxWithConstraints(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            val size = fitted(text, Ty.HERO, constraints.maxWidth.toFloat())
-            Rolling(
-                text, p, Ty.HERO, size,
-                Modifier.graphicsLayer { alpha = if (scroll != null && scroll.value > 2) 0f else 1f }.onGloballyPositioned {
-                    if (scroll != null && scroll.value == 0) {
-                        heroAt = Rect(it.positionInRoot(), it.size.toSize())
-                        heroSize = size
-                    }
-                },
-                said = "$text ${data.quote}", still = i >= 0,
-            )
+            val beside = 6.dp
+            val unit = with(LocalDensity.current) { beside.toPx() + data.quote.length * 11.5f * density * fontScale }
+            val size = fitted(text, Ty.HERO, constraints.maxWidth - unit)
+            val seen = Modifier.graphicsLayer { alpha = if (scroll != null && scroll.value > 2) 0f else 1f }
+            Row(horizontalArrangement = Arrangement.spacedBy(beside)) {
+                Rolling(
+                    text, p, Ty.HERO, size,
+                    seen.onGloballyPositioned {
+                        if (scroll != null && scroll.value == 0) {
+                            heroAt = Rect(it.positionInRoot(), it.size.toSize())
+                            heroSize = size
+                        }
+                    }.alignByBaseline(),
+                    said = "$text ${data.quote}", still = i >= 0,
+                )
+                Tx(Ty.ROW, data.quote, p.mut, seen.alignByBaseline().clearAndSetSemantics { }, lines = 1)      // (it is said with the number)
+            }
         }
         // directly under it what is owed: a number of now, so it steps back while the finger is on another day, and keeps its place; two short lines, so that no unit stands alone on a folded phone
         if (data.under.isNotEmpty()) Tx(Ty.NOTE, data.under.replace(" \u00b7 after loans ", "\nAfter loans "), p.mut, Modifier.graphicsLayer { alpha = if (i < 0) 1f else 0f }.padding(bottom = 4.dp), TextAlign.Center)
-        BasicText(
+        if (c.empty.isEmpty()) BasicText(
             buildAnnotatedString {
-                if (c.empty.isEmpty()) {
-                    withStyle(SpanStyle(if (c.real > 0) p.ink else if (d < 0) p.down else p.up, fontWeight = FontWeight.Medium)) { append(signed(d)) }      // (all time is "what if": nobody earned it, so it is not green)
-                    append(" ${data.quote} ${if (i < 0) c.words else "since ${c.labels(0)}"}")
-                } else append(data.quote)
+                withStyle(SpanStyle(if (c.real > 0) p.ink else if (d < 0) p.down else p.up, fontWeight = FontWeight.Medium)) { append(signed(d)) }      // (all time is "what if": nobody earned it, so it is not green)
+                append(" ${data.quote} ${if (i < 0) c.words else "since ${c.labels(0)}"}")
             }, style = style(p.mut, 15f, align = TextAlign.Center, height = 1.6f),
-        )
+        ) else Spacer(Modifier.height(24.dp))      // nothing to say about this period yet: the picture says why, and keeps its place
     }
 }
 

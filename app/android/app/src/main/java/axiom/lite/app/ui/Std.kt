@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -40,9 +41,11 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
@@ -132,6 +135,37 @@ fun Modifier.beyond(left: Dp, right: Dp): Modifier = this.layout { m, c ->
     val w = c.maxWidth + l + right.roundToPx()
     val b = m.measure(c.copy(minWidth = w, maxWidth = w))
     layout(c.maxWidth, b.height) { b.place(-l, 0) }
+}
+
+/** What goes on below the lower edge ends softly there, so that he sees that there is more; at its end nothing lies over it. It stands before the scrolling. [c]: the ground it lies on. */
+fun Modifier.fades(roll: ScrollState, c: Color): Modifier = this.drawWithContent {
+    drawContent()
+    val rest = if (roll.maxValue == Int.MAX_VALUE) 0 else roll.maxValue - roll.value
+    val high = 28.dp.toPx().coerceAtMost(size.height)
+    if (rest > 0 && high > 0f) {
+        val from = size.height - high
+        drawRect(Brush.verticalGradient(listOf(c.copy(alpha = 0f), c), startY = from, endY = size.height), Offset(0f, from), Size(size.width, high), alpha = (rest / high).coerceAtMost(1f))
+    }
+}
+
+/** Words of the server with points in them: a point hangs on its dot, and a short line over more lines is the name of what follows. */
+@Composable
+internal fun Listed(p: Palette, text: String, c: Color, modifier: Modifier = Modifier) {
+    val rows = text.split('\n')
+    if (rows.none { it.startsWith("\u2022 ") }) return Tx(Ty.TEXT, text, c, modifier)
+    Column(modifier) {
+        rows.forEachIndexed { i, r ->
+            val first = i == 0 || rows[i - 1].isBlank()
+            val more = i + 1 < rows.size && rows[i + 1].isNotBlank()
+            if (r.isBlank()) Spacer(Modifier.height(Std.GAP))
+            else if (r.startsWith("\u2022 ")) Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+                Tx(Ty.TEXT, "\u2022", p.mut, Modifier.width(16.dp))
+                Tx(Ty.TEXT, r.drop(2), c, Modifier.weight(1f))
+            }
+            else if (first && more && r.length <= 24 && r.last().isLetterOrDigit()) Tx(Ty.ROW, r, p.ink)
+            else Tx(Ty.TEXT, r, c, Modifier.padding(top = if (first) 0.dp else 4.dp))
+        }
+    }
 }
 
 /** What can be touched: a knock, and as long as the finger lies on it, it is a little brighter (or darker in the light look). [out]: how far that light goes over its left and right edge. */
@@ -254,7 +288,7 @@ object LineSigns {
             what == "cmd:statement" || what == "cmd:year" || what == "cmd:ledger" -> "papers"
             c.words.startsWith("Show") || c.words.startsWith("Read") || c.words == "Look" -> "look"
             c.words == "Count these places or not" -> "accounts"
-            "choices" in c.words || c.words.startsWith("Choose") || c.words == "How far is too far" -> "list"
+            "choices" in c.words || "screens" in c.words || c.words.startsWith("Choose") || c.words == "How far is too far" -> "list"
             c.words == "What it may cost" -> "money"
             "back" in c.words || c.words.startsWith("Restart") || c.words == "Count anew" -> "past"
             else -> ""
