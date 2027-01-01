@@ -69,6 +69,7 @@ import axiom.lite.app.core.Block
 import axiom.lite.app.core.Fact
 import axiom.lite.app.core.Facts
 import axiom.lite.app.core.Field
+import axiom.lite.app.core.Forms
 import axiom.lite.app.core.Guide
 import axiom.lite.app.core.Home
 import axiom.lite.app.core.Line
@@ -417,7 +418,7 @@ private fun Foot(p: Palette, s: SetupStep, door: Way?, see: (String) -> Unit) {
         return
     }
     val nothing = s.groups.isNotEmpty() && s.groups.none { it.on }
-    Big(p, if (nothing) Word.WATCH else s.f.yes, busy = Setup.keeping) { Setup.next() }
+    Big(p, if (nothing) Word.WATCH else s.f.yes, busy = Setup.keeping) { if (!Forms.take()) Setup.next() }      // (typed and not ended with Done: first the page shows what it means)
     if (door != null && s.step == "key") Big(p, door.words, quiet = true) { walk(door, see) }
     Skip(p, s)
 }
@@ -451,6 +452,7 @@ private fun walk(w: Way, see: (String) -> Unit) {
 private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
     val q = s.f.fields.firstOrNull() ?: return
     var open by rememberSaveable { mutableStateOf(false) }
+    var taps by remember { mutableIntStateOf(0) }      // a place touched is newer than what was begun in the field
     val z = zone(q.value)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         if (z != null) Tx(Ty.FIGURE, LocalTime.now(z).format(CLOCK), p.ink)
@@ -463,7 +465,10 @@ private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
                 Row(Modifier.fillMaxWidth().padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     two.forEach { o ->
                         Box(
-                            Modifier.weight(1f).heightIn(min = Std.TOUCH).pill(if (o.value == q.value) p.accSoft else p.card, Std.SMALL).touch(p) { put(q.key, o.value) }.semantics {
+                            Modifier.weight(1f).heightIn(min = Std.TOUCH).pill(if (o.value == q.value) p.accSoft else p.card, Std.SMALL).touch(p) {
+                                taps++
+                                put(q.key, o.value)
+                            }.semantics {
                                 role = Role.RadioButton
                                 selected = o.value == q.value
                             },
@@ -473,7 +478,7 @@ private fun Where(p: Palette, s: SetupStep, put: (String, String) -> Unit) {
                     if (two.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
-            Typed(p, if (q.options.any { it.value == q.value }) "" else q.value, q.say, false) { put(q.key, it) }
+            Typed(p, if (q.options.any { it.value == q.value }) "" else q.value, q.say, false, Setup.behind || Setup.trouble.isNotEmpty(), taps) { put(q.key, it) }
         }
     }
 }
@@ -506,7 +511,7 @@ private fun One(p: Palette, q: Field, s: SetupStep, put: (String, String) -> Uni
         if (q.kind == "slide") {
             Slide(p, q, big = true, behind = Setup.behind, put = put)
         } else if (q.kind == "text") {
-            Typed(p, q.value, q.say, false) { put(q.key, it) }
+            Typed(p, q.value, q.say, false, Setup.behind || Setup.trouble.isNotEmpty()) { put(q.key, it) }
             under = ""
         } else {
             val i = q.options.indexOfFirst { it.value == q.value }

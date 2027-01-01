@@ -70,7 +70,21 @@ object Forms {
         chosen = emptyMap()
     }
 
+    private var loose: Pair<Any, () -> Boolean>? = null      // a field with something typed in it that has not gone to the server yet
+
+    fun hold(field: Any, take: () -> Boolean) {
+        loose = field to take
+    }
+
+    fun drop(field: Any) {
+        if (loose?.first === field) loose = null
+    }
+
+    /** What stands typed in a field goes to the server now. True: there was something, and the numbers on the page are not its numbers yet. */
+    fun take(): Boolean = loose?.second?.invoke() == true
+
     fun set(key: String, value: String) {
+        if (!open) return      // (a field that ends with its page says its last word too late)
         chosen = chosen + (key to value)
         ask()
     }

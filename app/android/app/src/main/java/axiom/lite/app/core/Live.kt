@@ -1,5 +1,6 @@
 package axiom.lite.app.core
 
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
@@ -18,6 +19,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -64,6 +66,15 @@ object Live {
     /** "" while all is well; otherwise why the numbers are old. */
     var trouble by mutableStateOf("")
         private set
+
+    /** No answer came at all. Otherwise [trouble] is something the server itself said. */
+    var away by mutableStateOf(false)
+        private set
+
+    /** The server is there and is putting the first numbers together for this phone: right after connecting, and after its own start. */
+    var reading by mutableStateOf(false)
+        private set
+    private var readingSince = 0L
     val candles = mutableStateMapOf<String, List<Candle>>()
 
     /** Something was done a moment ago, and what stands here is from before it. Until Home has come again, no button of it can be touched. */
@@ -91,6 +102,7 @@ object Live {
     private const val HOME_MS = 15_000L
     private const val LINE_EVERY = 4
     private const val SOON_MS = 3_000L
+    private const val READING_MS = 180_000L      // longer than that is no reading any more, and he is told
 
     /** After every act, and when its sheet closes: everything is read again now, not in the next round. [only]: nothing has happened since the last look, so the buttons stay. */
     fun again(only: Boolean = false) {
@@ -140,16 +152,26 @@ object Live {
                     Pages.round(base, secret)
                     withContext(Dispatchers.Main) {
                         trouble = ""
+                        away = false
+                        reading = false
+                        readingSince = 0L
                         behind = false
                         if (home != null && Store.proof("real").first != true) Store.prove("real", true, "read from ${Store.text("axiom") ?: "your Axiom"}")
                     }
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    withContext(Dispatchers.Main) { trouble = e.message ?: "no answer" }
+                    val first = (e as? Api.Refused)?.code == 503 && (home == null || lines == null)
+                    withContext(Dispatchers.Main) {
+                        val now = SystemClock.elapsedRealtime()
+                        if (first && readingSince == 0L) readingSince = now
+                        reading = first && now - readingSince < READING_MS
+                        away = e is IOException
+                        trouble = if (reading) "" else if (away) "your server does not answer" else e.message ?: "no answer"
+                    }
                 }
                 round++
-                delay(if (behind || soon-- > 0) SOON_MS else HOME_MS)
+                delay(if (behind || reading || soon-- > 0) SOON_MS else HOME_MS)
             }
         }
     }
@@ -167,6 +189,9 @@ object Live {
         homeMark = null
         lineMark = null
         trouble = ""
+        away = false
+        reading = false
+        readingSince = 0L
         behind = false
         soon = 0
         candles.clear()

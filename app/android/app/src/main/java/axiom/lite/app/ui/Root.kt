@@ -489,10 +489,19 @@ private fun Inside(a: MainActivity, p: Palette) {
                 }
             } else if (tab == HOME && data == null) {
                 OnePage(inset, rememberScrollState(), true) {
-                    if (Live.trouble.isEmpty()) Skeleton(p) else Sheet(p) {
+                    if (Live.trouble.isEmpty()) {
+                        if (Live.reading) {
+                            Sheet(p) {
+                                CardTitle(p, "Reading your account")
+                                Tx(Ty.TEXT, "Your server is putting the numbers together for this phone. They appear here by themselves, usually within a minute.", p.mut, Modifier.padding(top = 2.dp))
+                            }
+                            Spacer(Modifier.height(Std.GAP))
+                        }
+                        Skeleton(p)
+                    } else Sheet(p) {
                         CardTitle(p, "No numbers yet")
-                        Tx(Ty.TEXT, plain(Live.trouble), p.mut, Modifier.padding(top = 2.dp))
-                        Tx(Ty.TEXT, "Is this phone on the internet? Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = Std.TITLE))
+                        Tx(Ty.TEXT, plain(Live.trouble).replaceFirstChar { it.uppercase() }.trimEnd('.') + ".", p.mut, Modifier.padding(top = 2.dp))
+                        Tx(Ty.TEXT, (if (Live.away) "Is this phone on the internet? " else "") + "Your server goes on without the app, and Telegram shows the same numbers.", p.mut, Modifier.padding(top = 8.dp, bottom = Std.TITLE))
                         Press(p, "Try again") { Live.again(only = true) }
                     }
                 }
