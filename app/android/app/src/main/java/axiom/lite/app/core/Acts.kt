@@ -407,8 +407,10 @@ object Acts {
                     }
                 }
             } catch (e: Api.Refused) {
-                end("not", e.words)
-                return@go
+                if (e.code < 500 || e.code == 503) {
+                    end("not", e.words)
+                    return@go
+                }      // 502 and the like: the door lost the server while it had his yes, so it may have arrived
             } catch (_: java.io.IOException) {
                 // no answer: it may have arrived. It is not sent again; the server is asked how the card stands
             }
@@ -419,7 +421,7 @@ object Acts {
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     if (away && (e is Api.Refused || silent >= 2)) return@go end("told", AWAY)
-                    if (e is Api.Refused && e.code != 503 && e.code != 429) return@go end("unknown", "${e.words.trimEnd('.')}. I do not know whether it was done.")
+                    if (e is Api.Refused && e.code < 500 && e.code != 429) return@go end("unknown", "${e.words.trimEnd('.')}. I do not know whether it was done.")
                     if (++silent > 30) return@go end("unknown", UNSURE)
                     delay(LATER)
                     continue
