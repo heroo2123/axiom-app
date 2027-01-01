@@ -102,7 +102,7 @@ object Updater {
                 s.commit(back.intentSender)
             }
         } catch (e: Exception) {
-            say("Not possible now: ${e.message ?: e.javaClass.simpleName}")
+            say(Api.why(e, "The update could not be loaded or handed to Android. This version stays as it is. Try it once more."))
         }
     }
 

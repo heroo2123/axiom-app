@@ -78,6 +78,7 @@ object Acts {
     private var number = ""
     private var job: Job? = null
 
+    private var given = false      // his yes (or a new key) is on its way: without an answer nobody may say that nothing was done
     private var alarmed = false
 
     /** It is being done at this moment, whether he still looks at it or not. */
@@ -126,6 +127,7 @@ object Acts {
         job?.cancel()
         unseen = false
         running = false
+        given = false
         val base = Store.base ?: return end("not", "No Axiom is connected.")
         val secret = Vault.secret ?: return end("not", "The app is locked.")
         job = Api.scope.launch(Dispatchers.Main) {
@@ -136,7 +138,7 @@ object Acts {
             } catch (_: Foreign) {
                 end("alarm", FOREIGN)
             } catch (e: Exception) {
-                end("not", e.message ?: "No answer from your server.")
+                if (given && e !is Api.Refused) end("unknown", UNSURE) else end("not", Api.why(e, if (e is java.io.IOException) NO_CARD else HERE))
             }
         }
     }
@@ -184,6 +186,10 @@ object Acts {
         if (its.isEmpty() || its == mine || its == Store.text("act.allowed")) return
         throw Foreign()
     }
+
+    private const val NO_CARD = "Your server did not answer, so no card came. Nothing was done. Try it once more."
+    private const val HERE = "That did not work on this phone. Nothing was done. Try it once more."
+    private const val UNSURE = "Your server does not answer. I do not know whether it was done. Look at Home and at Telegram before you touch it again."
 
     private const val FOREIGN = "Your Axiom says that a finger counts here, but the key it knows is not this phone's. Somebody else may have put it there. Nothing was done. In Telegram send /app, remove this phone, and connect it again."
 
@@ -248,7 +254,9 @@ object Acts {
     private suspend fun hand(base: String, secret: String, key: String) {
         val n = post(base, secret, "actkey", JSONObject().put("key", key)).getString("number")
         val signed = withContext(Dispatchers.IO) { Vault.sign("axiom-key:$n:$key") }
+        given = true
         post(base, secret, "actkey", JSONObject().put("key", key).put("number", n).put("signed", signed))
+        given = false
     }
 
     /** He would rather say yes in Telegram each time. A right that is still there is given back first. */
@@ -377,7 +385,7 @@ object Acts {
             }
             Vault.askFinger(a, c.title, c.place, s) { sig, how -> done(sig?.let { Vault.signed(it, "axiom-act:${c.raw}") }, how) }
         } else {
-            Vault.askAny(a, c.title, "Your yes comes in Telegram") { ok, how -> done(if (ok) runCatching { Vault.sign("axiom-ask:${c.raw}") }.getOrNull() else null, how.ifEmpty { "This phone could not sign it. Connect it again: /app in Telegram." }) }
+            Vault.askAny(a, c.title, "First your finger, then your yes in Telegram") { ok, how -> done(if (ok) runCatching { Vault.sign("axiom-ask:${c.raw}") }.getOrNull() else null, how.ifEmpty { "This phone could not sign it. Connect it again: /app in Telegram." }) }
         }
     }
 
@@ -387,6 +395,7 @@ object Acts {
         val away = card?.away == true
         go { base, secret ->
             running = true
+            given = true
             try {
                 for (i in 0 until 12) {
                     try {
@@ -398,7 +407,7 @@ object Acts {
                     }
                 }
             } catch (e: Api.Refused) {
-                end("not", e.message ?: "refused")
+                end("not", e.words)
                 return@go
             } catch (_: java.io.IOException) {
                 // no answer: it may have arrived. It is not sent again; the server is asked how the card stands
@@ -410,8 +419,8 @@ object Acts {
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
                     if (away && (e is Api.Refused || silent >= 2)) return@go end("told", AWAY)
-                    if (e !is java.io.IOException) throw e
-                    if (++silent > 30) return@go end("unknown", "Your server does not answer. I do not know whether it was done: look at Telegram before you try again.")
+                    if (e is Api.Refused && e.code != 503 && e.code != 429) return@go end("unknown", "${e.words.trimEnd('.')}. I do not know whether it was done.")
+                    if (++silent > 30) return@go end("unknown", UNSURE)
                     delay(LATER)
                     continue
                 }

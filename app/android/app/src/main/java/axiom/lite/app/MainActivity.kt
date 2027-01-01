@@ -369,7 +369,7 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun because(e: Exception) = "Not connected: ${brief(e.message ?: "", 200).ifEmpty { "no answer" }}"
+    private fun because(e: Exception) = "Not connected: ${brief(Api.why(e, if (e is java.io.IOException) "your server did not answer. Is this phone on the internet? Then send /app in Telegram once more for a new button." else "this phone could not finish it. Send /app in Telegram once more for a new button."), 200)}"
 
     /** His finger is the yes. Only then the code is used, and the answer is locked at once with the key his finger opened. */
     private fun connect(base: String, code: String, via: String, who: String) {
@@ -477,7 +477,7 @@ class MainActivity : ComponentActivity() {
                 }
                 null
             } catch (e: Exception) {
-                e.message ?: e.javaClass.simpleName
+                Api.why(e, if (e is java.io.IOException) "Your server did not answer this time" else "This phone could not sign it")
             }
             withContext(Dispatchers.Main) { Store.prove("signed", said == null, said ?: "with the key in this phone") }
         }

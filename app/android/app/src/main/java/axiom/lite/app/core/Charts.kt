@@ -140,7 +140,7 @@ object Charts {
                     throw e
                 } catch (e: Exception) {
                     failed[next.first] = (failed[next.first] ?: 0) + 1
-                    if ((failed[next.first] ?: 0) >= 4) withContext(Dispatchers.Main) { trouble = e.message ?: "no answer" }
+                    if ((failed[next.first] ?: 0) >= 4) withContext(Dispatchers.Main) { trouble = Api.why(e, "Your server does not answer now") }
                     delay(if ((e as? Api.Refused)?.code == 429) 1500L else 800L)
                 }
             }

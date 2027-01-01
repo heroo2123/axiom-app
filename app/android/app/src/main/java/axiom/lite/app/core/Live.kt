@@ -167,7 +167,7 @@ object Live {
                         if (first && readingSince == 0L) readingSince = now
                         reading = first && now - readingSince < READING_MS
                         away = e is IOException
-                        trouble = if (reading) "" else if (away) "your server does not answer" else e.message ?: "no answer"
+                        trouble = if (reading) "" else if (away) "your server does not answer" else Api.why(e, "your server\u2019s answer could not be read")
                     }
                 }
                 round++

@@ -165,7 +165,7 @@ object Chat {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                no(words, ask, e.message ?: "No answer from your server.")
+                no(words, ask, Api.why(e, "Your server did not answer. I do not know whether your words arrived: see whether they stand here before you send them again."))
             }
         }
         return true
@@ -233,7 +233,7 @@ object Chat {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                note = e.message ?: "No answer from your server."
+                note = Api.why(e, "Your server did not answer, so the earlier words are not here. Try again.")
             } finally {
                 reading = false
             }

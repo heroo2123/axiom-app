@@ -228,7 +228,7 @@ object Pages {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                withContext(Dispatchers.Main) { if (pages[k] == null) trouble[k] = if ((e as? Api.Refused)?.code == 404) "This is not there any more." else e.message ?: "no answer" }
+                withContext(Dispatchers.Main) { if (pages[k] == null) trouble[k] = if ((e as? Api.Refused)?.code == 404) "This is not there any more." else Api.why(e, "Your server does not answer now. The app tries again by itself.") }
             }
         }
     }

@@ -17,7 +17,11 @@ object Api {
     /** May this phone show Axiom's messages? The server's page can then say why none appears. Null: not known yet. */
     @Volatile var notes: Boolean? = null
 
-    class Refused(val code: Int, words: String) : Exception(words)
+    /** The server said no, and why, in its own words. */
+    class Refused(val code: Int, val words: String) : Exception(words)
+
+    /** What is said when something went wrong. Only the server's own words are shown as they are: what Android or a library calls it is for no person to read, so there [line] stands, a sentence of this app. */
+    fun why(e: Exception, line: String): String = (e as? Refused)?.words?.ifEmpty { null } ?: line
 
     private fun open(url: String, secret: String?): HttpURLConnection {
         require(url.startsWith("https://")) { "only https" }
@@ -96,7 +100,7 @@ object Api {
     fun piece(url: String, secret: String, max: Int): ByteArray {
         val c = open(url, secret)
         try {
-            if (c.responseCode != 200) throw Refused(c.responseCode, "the server answered ${c.responseCode}")
+            if (c.responseCode != 200) throw Refused(c.responseCode, "Your server could not answer that (${c.responseCode}).")
             return c.inputStream.use { it.few(max) }
         } finally {
             c.disconnect()
@@ -112,7 +116,7 @@ object Api {
             JSONObject()
         }
         if (code != 200) {
-            throw Refused(code, j.optString("error").ifEmpty { if (code == 404) "Axiom does not know this phone any more" else "the server answered $code" })
+            throw Refused(code, j.optString("error").ifEmpty { if (code == 404) "Axiom does not know this phone any more" else "Your server could not answer that ($code)." })
         }
         return j
     }

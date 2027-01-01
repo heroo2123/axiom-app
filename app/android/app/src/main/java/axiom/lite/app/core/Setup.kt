@@ -236,7 +236,7 @@ object Setup {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                trouble = e.message ?: "No answer from your server."
+                trouble = Api.why(e, "Your server did not answer, so this may not be written down. It starts nothing: touch it once more.")
             } finally {
                 keeping = false
                 job = null
@@ -306,7 +306,7 @@ object Setup {
                         break
                     }
                     if (!(code == null || code == 503 || code == 429) || ++wrong > 5) {
-                        if (!quiet || now == null) trouble = e.message ?: "No answer from your server."
+                        if (!quiet || now == null) trouble = Api.why(e, "Your server does not answer now. Nothing was done, and your answers so far are kept.")
                         behind = false
                         break
                     }

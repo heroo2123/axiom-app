@@ -87,7 +87,7 @@ internal fun Quick(p: Palette, can: Can, modifier: Modifier) {
 
 /** What can be done here: rows with a sign, what stops something apart from them at the end. Each leads to a card first; nothing happens by touching one. [his]: this page came after his finger, so a button of it may copy a text or open the browser; it lies on a sheet, where buttons are plainer than rows. */
 @Composable
-fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, late: Boolean = false, first: Boolean = false) {
+fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, late: Boolean = false, main: Can? = null) {
     if (can.isEmpty() && note.isEmpty()) return
     val here = LocalContext.current
     if (note.isNotEmpty()) Tx(Ty.NOTE, note, p.mut, Modifier.fillMaxWidth().padding(bottom = Std.GAP), TextAlign.Center)
@@ -98,9 +98,11 @@ fun Doing(p: Palette, can: List<Can>, note: String = "", his: Boolean = false, l
         Spacer(Modifier.height(Std.GAP))
         return
     }
-    (if (can.size > 3) can.chunked(2) else can.map { listOf(it) }).forEach { two ->      // many: two beside each other and equally high, one that is left over as wide as both
+    val at = can.indexOf(main)
+    val rows = if (can.size <= 3) can.map { listOf(it) } else if (at < 0) can.chunked(2) else can.take(at).chunked(2) + listOf(listOf(can[at])) + can.drop(at + 1).chunked(2)
+    rows.forEach { two ->      // many: two beside each other and equally high, one that is left over, and the blue one, as wide as both
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            two.forEach { c -> Box(Modifier.weight(1f).fillMaxHeight()) { Press(p, c.words, quiet = !first || c !== can[0] || c.red, red = c.red, modifier = Modifier.fillMaxHeight()) { tapped(here, c, true) } } }
+            two.forEach { c -> Box(Modifier.weight(1f).fillMaxHeight()) { Press(p, c.words, quiet = c !== main || c.red, red = c.red, modifier = Modifier.fillMaxHeight()) { tapped(here, c, true) } } }
         }
         Spacer(Modifier.height(8.dp))
     }
@@ -350,7 +352,7 @@ internal fun WorkSheet(p: Palette, inset: PaddingValues, onGone: () -> Unit) {
                         when (c.ask[0]) {
                             "pause" -> "Nothing new is opened, stops stay"
                             "resume" -> "New trades may open again"
-                            else -> if (Acts.may == false) "Shows a card first, then asks for your yes" else "Shows a card first, then asks for your finger"
+                            else -> if (Acts.may == true) "Shows a card first, then asks for your finger" else "Shows a card first, then asks for your yes"
                         },
                         p.mut,
                     )
@@ -375,12 +377,18 @@ private fun Private(p: Palette, ways: Boolean) {
     }
 }
 
+/** The button that leads on: the only one there is, or the one that says so. Where he chooses between answers none is blue: the app does not lean to one of them. */
+private fun onward(all: List<Can>): Can? {
+    val can = all.filter { it.words != "Cancel" && !it.words.startsWith("What is this") && !it.red }
+    return can.singleOrNull() ?: can.lastOrNull { c -> listOf("Next", "Skip", "Start ", "Begin", "Go on", "Yes, go ahead").any { c.words.startsWith(it) } }
+}
+
 /** What can be done on such a page, and the way out of it. */
 @Composable
 private fun Ways(p: Palette) {
     val page = Acts.page ?: return
     val out = page.can.any { it.words == "Cancel" }      // a way out is there already: then no second one, and what goes on is the blue button
-    Doing(p, page.can, his = true, first = out)
+    Doing(p, page.can, his = true, main = if (out) onward(page.can) else null)
     if (!out) Press(p, "Close", quiet = true) { Acts.close() }
 }
 
@@ -426,7 +434,7 @@ private fun CardOf(a: MainActivity, p: Palette) {
     Press(p, c.yes, red = c.red) { Acts.yes(a) }
     Spacer(Modifier.height(Std.GAP))
     Press(p, "Cancel", quiet = true) { Acts.close() }
-    Tx(Ty.NOTE, if (c.finger) "Confirm with your finger." else "Confirm it in Telegram.", p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
+    Tx(Ty.NOTE, if (c.finger) "Confirm with your finger." else "First your finger here, then your yes in Telegram.", p.mut, Modifier.fillMaxWidth().padding(top = Std.GAP), TextAlign.Center)
 }
 
 /** On the page of settings: how he says yes on this phone. */
@@ -438,7 +446,7 @@ fun ActCardOfSettings(p: Palette) {
         Tx(
             Ty.TEXT, when (Acts.may) {
                 true -> if (Acts.way == "finger") "You confirm each card with your finger. Telegram tells you each time." else "Your finger asks, and the yes comes in Telegram: so it is set there, in /app."
-                false -> "What you do here ends with a yes in Telegram."
+                false -> "First your finger here, then your yes in Telegram, on every card. Your finger alone is enough once you allow it with the button below."
                 null -> "This app shows a card first, always. It holds no key of an exchange and cannot withdraw."
             },
             p.mut, Modifier.padding(top = 2.dp, bottom = if (Acts.may == false) Std.TITLE else 0.dp),

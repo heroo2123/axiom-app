@@ -79,7 +79,7 @@ internal fun CheckCards(p: Palette) {
                 withContext(Dispatchers.IO) { Api.post("${Store.base}/api/test", JSONObject().put("wait", wait), Vault.secret) }
                 if (wait == 0) "Sent. Close the app at once: it comes in a few seconds." else "It comes in ${wait / 60} minutes. Lay the phone down with the screen off and do not touch it."
             } catch (e: Exception) {
-                "Not sent: ${e.message}"
+                Api.why(e, "Your server did not answer. If no message comes within a minute, send one more.")
             }
         }
     }

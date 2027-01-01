@@ -108,7 +108,7 @@ object Forms {
                 throw e
             } catch (e: Exception) {
                 if (of != turn) return@launch
-                trouble = e.message ?: "The picture did not arrive."
+                trouble = Api.why(e, "The picture did not arrive. Choose it once more.")
                 behind = false
             }
         }
@@ -146,7 +146,7 @@ object Forms {
                 } catch (e: Exception) {
                     val again = (e as? Api.Refused)?.code.let { it == null || it == 503 || it == 429 }
                     if (!again || ++wrong > 5) {
-                        trouble = e.message ?: "No answer from your server."
+                        trouble = Api.why(e, "Your server does not answer, so this cannot be worked out now. Nothing was done.")
                         behind = false
                         break
                     }
